@@ -1,0 +1,29 @@
+#mcs-online-account[hidden],#mcs-online-account [hidden]{display:none!important}
+#mcs-online-account{scroll-margin-top:18px;padding:clamp(15px,4vw,42px) 0;overflow-wrap:anywhere}
+#mcs-online-account .mcs-fb-card{width:min(100%,36rem);margin:0 auto;padding:clamp(20px,4vw,38px);display:grid;gap:16px;border:1px solid #d5e1d9;border-radius:20px;background:#fff;color:#163532;box-shadow:0 10px 26px #163c3010}
+#mcs-online-account h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.25}
+#mcs-online-account h2{font-size:1.14rem}
+#mcs-online-account h3{font-size:1.02rem;margin-top:8px}
+#mcs-online-account p{margin:0}
+#mcs-online-account .mcs-fb-eyebrow{font:700 .72rem/1.4 Arial,sans-serif;letter-spacing:.12em;color:#427264}
+#mcs-online-account .mcs-fb-muted,#mcs-online-account .mcs-fb-foot{color:#536962}
+#mcs-online-account .mcs-fb-foot{font-size:.82rem;border-top:1px solid #dae5dd;padding-top:14px}
+#mcs-online-account form,#mcs-online-account label{display:grid;gap:6px;margin:0}
+#mcs-online-account form{gap:14px}
+#mcs-online-account label{font-weight:650}
+#mcs-online-account input,#mcs-online-account textarea{min-width:0;width:100%;border:1px solid #a6beb2;border-radius:8px;padding:10px 12px;min-height:44px;font:inherit;color:inherit;background:white}
+#mcs-online-account textarea{resize:vertical}
+#mcs-online-account small{color:#536962}
+#mcs-online-account .mcs-fb-btn{border:1px solid #096a5e;border-radius:9px;min-height:44px;padding:9px 15px;background:#096a5e;color:white;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}
+#mcs-online-account .mcs-fb-btn.secondary{background:white;color:#155f52;border-color:#a6beb2}
+#mcs-online-account .mcs-fb-btn:disabled{opacity:.58;cursor:wait}
+#mcs-online-account .mcs-fb-actions,#mcs-online-account .mcs-fb-links,#mcs-online-account .mcs-fb-identity{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px}
+#mcs-online-account .mcs-fb-links a{display:inline-flex;align-items:center;min-height:36px;text-underline-offset:4px}
+#mcs-online-account .mcs-fb-error:empty{display:none}
+#mcs-online-account .mcs-fb-error{background:#fff1ec;border-radius:6px;padding:8px 12px;color:#85351e}
+#mcs-online-account .mcs-fb-status{background:#edf5ee;color:#325d4b;padding:10px 13px;border-radius:8px}
+#mcs-online-account .mcs-fb-badge{padding:4px 8px;border-radius:14px;background:#fff4d6;color:#715522;font-size:.78rem;font-weight:700}
+#mcs-online-account .mcs-fb-badge.verified{color:#166047;background:#e1f2e5}
+#mcs-online-account .mcs-fb-notice{display:grid;gap:7px;padding-top:14px;border-top:1px solid #dae5dd}
+#mcs-online-account .mcs-fb-notice form{margin-top:9px}
+#mcs-online-account .mcs-fb-notice p{white-space:pre-wrap}

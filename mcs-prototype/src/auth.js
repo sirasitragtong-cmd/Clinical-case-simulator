@@ -38,8 +38,9 @@ export async function identify(request, env) {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
   return env.DB.prepare("SELECT u.id,u.name,u.role,u.profession,u.year FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token_hash=? AND s.expires>?").bind(await digest(token),Date.now()).first();
 }
-async function session(ctx,id,extra = {}) {
+async function session(ctx,id,extra = {},adminLogin = false) {
   const user = await ctx.env.DB.prepare("SELECT "+userColumns+" FROM users WHERE id=?").bind(id).first();
+  if(!user || (adminLogin && !["super","system","academic"].includes(user.role)))ctx.fail(401,"ชื่อบัญชีหรือรหัสผ่านไม่ถูกต้อง");
   const seconds = user.role==="guest" ? 7200 : 604800;
   const token = random();
   const db=ctx.env.DB, old=cookieValue(ctx.request);
@@ -96,10 +97,13 @@ export async function auth(ctx) {
     return session(ctx,id);
   }
   const login=loginName(body.login);
-  if(["register","login","recover"].includes(action)){
+  const adminLogin=action==="admin-login";
+  const loginAction=action==="login" || adminLogin;
+  if(loginAction || action==="register" || action==="recover"){
     if(!/^[a-z0-9][a-z0-9._-]{2,47}$/.test(login))fail(400,"ใช้ชื่อบัญชีสมมติเป็น a–z ตัวเลข จุด ขีดกลาง หรือขีดล่าง 3–48 ตัวอักษร");
-    await limit(ctx,action,ip,action==="register"?40:140);
-    await limit(ctx,action+"-account",login,action==="register"?5:20);
+    const category=loginAction?"login":action;
+    await limit(ctx,category,ip,action==="register"?40:140);
+    await limit(ctx,category+"-account",login,action==="register"?5:20);
   }
   if(action==="register"){
     validatePassword(ctx,body.password);
@@ -111,19 +115,20 @@ export async function auth(ctx) {
     if(!saved.meta.changes)fail(409,"ชื่อบัญชีนี้มีผู้ใช้แล้ว");
     return session(ctx,id,{recoveryCode});
   }
-  if(action==="login"){
+  if(loginAction){
     const password=body.password;
     if(typeof password!=="string" || !password.length || password.length>128)fail(400,"กรุณาใส่รหัสผ่าน");
-    let row=await db.prepare("SELECT id,password_hash FROM users WHERE login=?").bind(login).first();
+    const findAccount=()=>db.prepare("SELECT id,password_hash FROM users WHERE login=?").bind(login).first();
+    let row=await findAccount();
     if(!row && login===loginName(env.ADMIN_LOGIN) && env.ADMIN_PASSWORD_HASH){
       if(!await matches(password,env.ADMIN_PASSWORD_HASH))fail(401,"ชื่อบัญชีหรือรหัสผ่านไม่ถูกต้อง");
       const id="mcs-owner";
       await db.prepare("INSERT INTO users(id,name,role,created,login,password_hash) VALUES(?,?,'super',?,?,?) ON CONFLICT(id) DO NOTHING").bind(id,"เจ้าของโครงการ",iso(),login,env.ADMIN_PASSWORD_HASH).run();
-      row=await db.prepare("SELECT id,password_hash FROM users WHERE login=?").bind(login).first();
+      row=await findAccount();
     }
     const ok=await matches(password,row?.password_hash||defaultVerifier);
     if(!row || !ok)fail(401,"ชื่อบัญชีหรือรหัสผ่านไม่ถูกต้อง");
-    return session(ctx,row.id);
+    return session(ctx,row.id,{},adminLogin);
   }
   if(action==="recover"){
     validatePassword(ctx,body.password);

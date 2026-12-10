@@ -1,0 +1,17 @@
+{
+  "name": "mcs-firebase-operators",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test provision.test.mjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-mcs-rules \"node --test rules.test.mjs\""
+  },
+  "dependencies": {"firebase-admin": "^13.0.0"},
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "firebase": "^12.0.0",
+    "firebase-tools": "^15.38.0"
+  }
+}
