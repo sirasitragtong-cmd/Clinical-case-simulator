@@ -30,6 +30,29 @@ function detail(row,key) {
     clinicalNote:clip(row.clinicalNote,4000),
     issues:(Array.isArray(row.issues)?row.issues:[]).map(i=>clip(i,1100)).filter(Boolean).slice(0,15),refs};
 }
+const sourceLabels = {
+  lab:'กรณีศึกษาปฏิบัติการโอสถกรรมศาสตร์ 2', cases:'เอกสารเคสฉบับสแกน',
+  ple:'แบบทดสอบความรู้วิชาชีพ PLE-CC1', skills:'คู่มือทักษะสมรรถนะร่วม พ.ศ. 2562'
+};
+export function designBrief(key) {
+  if(!Object.hasOwn(caseDrafts,key))return null;
+  const row=caseDrafts[key],m=metadata(row,key);
+  const link=(row.refs||[]).find(r=>safeLink(r?.url));
+  return {id:key,title:m.title,topic:m.topic,skill:m.skill,sourceId:m.sourceId,
+    sourceTitle:sourceLabels[m.sourceId]||m.sourceId,sourceUnit:m.sourceUnit,pages:m.pages,
+    reference:link?{title:clip(link.title,220),url:safeLink(link.url),locator:clip(link.locator,300)}:null};
+}
+export function repeatsDesignExample(key,format,content) {
+  const example=caseDrafts[key];
+  if(!example)return false;
+  const normalized=v=>typeof v==='string'?v.normalize('NFKC').toLocaleLowerCase('th-TH').replace(/\s+/g,''):'';
+  const nodes=format==='branch'?Object.values(content.nodes||{}):[content];
+  const original=normalized(example.prompt);
+  const options=list=>(list||[]).map(o=>normalized(o?.text)).filter(Boolean).sort().join('\n');
+  const originals=options(example.options);
+  return nodes.some(node=>(original&&normalized(node.prompt)===original)||
+    (originals&&Array.isArray(node.options)&&options(node.options)===originals));
+}
 async function importedId(ownerId,key) {
   const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mcs-case-import-v1\0'+ownerId+'\0'+key)));
   bytes[6]=(bytes[6]&15)|80;bytes[8]=(bytes[8]&63)|128;
@@ -64,6 +87,7 @@ export async function caseSourceApi(ctx) {
   let key;
   try {key=decodeURIComponent(bits[0]);}catch{fail(404,'ไม่พบหัวข้อนี้');}
   if(!Object.hasOwn(caseDrafts,key))fail(404,'ไม่พบหัวข้อนี้');
+  if(bits.length===2 && bits[1]==='brief' && request.method==='GET')return json({brief:designBrief(key)});
   const value=detail(caseDrafts[key],key);
   if(bits.length===1 && request.method==='GET')return json({case:value});
   if(bits.length!==2 || bits[1]!=='import')fail(404,'ไม่พบรายการ');

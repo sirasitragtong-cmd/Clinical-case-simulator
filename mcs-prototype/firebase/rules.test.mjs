@@ -95,3 +95,49 @@ test("legacy attempts keep their existing read, verified-shape create and immuta
   await assertFails(setDoc(doc(other,"user_attempts","wrong"),record));
   await assertFails(setDoc(doc(other,"unrelated","record"),{value:1}));
 });
+
+test("clinical v2 completions are separate from reading and immutable for each of the eight exercises", async () => {
+  const uid = "clinicalLearner";
+  const owner = db(uid, {}, "google.com");
+  const records = collection(owner, "mcs_profiles", uid, "clinical_v2");
+  const completion = () => ({completedAt: serverTimestamp()});
+  const previous = reading(owner, uid, exercises[0]);
+  await assertSucceeds(setDoc(previous, completion()));
+  assert.equal((await assertSucceeds(getDocs(records))).size, 0);
+
+  for (const id of exercises) {
+    const ref = doc(records, id);
+    assert.equal((await assertSucceeds(getDoc(ref))).exists(), false);
+    await assertSucceeds(setDoc(ref, completion()));
+    const saved = await assertSucceeds(getDoc(ref));
+    assert.deepEqual(Object.keys(saved.data()), ["completedAt"]);
+    assert.ok(saved.data().completedAt instanceof Timestamp);
+    await assertFails(setDoc(ref, completion()));
+    await assertFails(deleteDoc(ref));
+  }
+  assert.deepEqual((await assertSucceeds(getDocs(records))).docs.map(row => row.id).sort(), [...exercises].sort());
+  assert.equal((await assertSucceeds(getDocs(collection(owner, "mcs_profiles", uid, "reading")))).size, 1);
+});
+
+test("clinical v2 rejects forged data, unknown IDs, anonymous sessions and cross-account access", async () => {
+  const uid = "clinicalPrivacy";
+  const owner = db(uid);
+  const ref = client => doc(client, "mcs_profiles", uid, "clinical_v2", exercises[0]);
+  const list = client => collection(client, "mcs_profiles", uid, "clinical_v2");
+  const completion = () => ({completedAt: serverTimestamp()});
+  const unknown = doc(list(owner), "unrecognized-exercise");
+  await assertFails(getDoc(unknown));
+  await assertFails(setDoc(unknown, completion()));
+  for (const body of [{}, {completedAt: Timestamp.fromMillis(1)}, {...completion(), score: 1}]) {
+    await assertFails(setDoc(ref(owner), body));
+  }
+  // Every denied create here targets an absent document, exercising the create rule.
+  const outsiders = [db("differentLearner"), db("admin"), db(uid, {}, "anonymous"), app.unauthenticatedContext().firestore()];
+  for (const client of outsiders) await assertFails(setDoc(ref(client), completion()));
+  await assertSucceeds(setDoc(ref(owner), completion()));
+  for (const client of outsiders) {
+    await assertFails(getDoc(ref(client)));
+    await assertFails(getDocs(list(client)));
+    await assertFails(deleteDoc(ref(client)));
+  }
+});

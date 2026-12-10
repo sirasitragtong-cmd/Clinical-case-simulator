@@ -98,6 +98,15 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    match /mcs_profiles/{uid}/clinical_v2/{exerciseId} {
+      allow get: if ownsReading(uid) && knownExercise(exerciseId);
+      allow list: if ownsReading(uid);
+      allow create: if ownsReading(uid) && knownExercise(exerciseId)
+        && request.resource.data.keys().hasOnly(['completedAt'])
+        && request.resource.data.completedAt == request.time;
+      allow update, delete: if false;
+    }
+
     // Everything else stays closed.
     match /{document=**} {
       allow read, write: if false;
