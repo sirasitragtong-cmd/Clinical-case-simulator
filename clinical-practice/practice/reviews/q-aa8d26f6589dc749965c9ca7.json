@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "q-aa8d26f6589dc749965c9ca7",
+  "topicId": "sample-diabetes",
+  "exerciseId": "sample-diabetes",
+  "title": "การตรวจน้ำตาลด้วยตนเอง",
+  "correct": 0,
+  "feedback": [
+    "การล้างด้วยสบู่และน้ำแล้วเช็ดมือให้แห้งช่วยขจัดคราบที่อาจรบกวนค่าที่วัดได้",
+    "การเช็ดด้วยกระดาษแห้งอย่างเดียวอาจยังมีคราบน้ำตาลจากผลไม้ที่ปลายนิ้ว ทำให้ผลที่อ่านได้คลาดเคลื่อน"
+  ],
+  "refs": [
+    {
+      "label": "CDC · การตรวจระดับน้ำตาลในเลือด",
+      "url": "https://www.cdc.gov/diabetes/diabetes-testing/monitoring-blood-sugar.html"
+    }
+  ]
+}

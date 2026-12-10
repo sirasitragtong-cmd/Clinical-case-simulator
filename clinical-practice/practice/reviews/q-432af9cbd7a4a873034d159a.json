@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "q-432af9cbd7a4a873034d159a",
+  "topicId": "sample-asthma",
+  "exerciseId": "sample-asthma",
+  "title": "การสื่อสารเรื่องยาสูด",
+  "correct": 0,
+  "feedback": [
+    "เมื่อได้เห็นผู้ป่วยสาธิต เภสัชกรจะทราบว่าติดขัดตรงไหน แล้วช่วยฝึกเฉพาะขั้นตอนนั้นได้",
+    "การอธิบายซ้ำอาจช่วยทบทวน แต่ยังไม่บอกว่าเมื่อใช้จริงผู้ป่วยติดขัดที่ขั้นตอนใด"
+  ],
+  "refs": [
+    {
+      "label": "NICE NG245 · ข้อ 1.6.7 การประเมินเทคนิคการใช้ยาสูด",
+      "url": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109#page=17"
+    }
+  ]
+}

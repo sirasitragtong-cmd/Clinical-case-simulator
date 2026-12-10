@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "q-7f64700f93c9367d22064087",
+  "topicId": "sample-blood-pressure",
+  "exerciseId": "sample-blood-pressure",
+  "title": "การบันทึกค่าความดันที่บ้าน",
+  "correct": 1,
+  "feedback": [
+    "ค่าครั้งล่าสุดแสดงความดันได้เพียงช่วงเวลาเดียว ทำให้ทีมรักษาขาดข้อมูลจากการวัดครั้งก่อน ๆ",
+    "บันทึกค่าที่วัดตามแผนแต่ละครั้งพร้อมวันและเวลา เพื่อให้ทีมรักษาประเมินแนวโน้มจากข้อมูลหลายช่วงเวลา"
+  ],
+  "refs": [
+    {
+      "label": "American Heart Association · การวัดความดันโลหิตที่บ้าน",
+      "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home"
+    }
+  ]
+}
