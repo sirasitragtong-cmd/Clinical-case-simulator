@@ -1,4 +1,5 @@
 import { validateItem, settleEvent } from './learning.js';
+import { designBrief, repeatsDesignExample } from './case-source-api.js';
 
 const permitted = {
   author: ['teacher','academic','super'], review: ['academic'], classroom: ['teacher'],
@@ -121,9 +122,15 @@ export async function staff(ctx) {
     const title=str(b.title,200),skill=str(b.skill,100),disease=opt(b.disease,100),url=source(b.sourceUrl),section=opt(b.section,300);
     if(content.difficulty!==undefined)num(content.difficulty,1,3);
     delete content.caseSource;
+    delete content.designSource;
     if(b.id||b.parentId){
-      const prior=await one("SELECT json_extract(content_json,'$.caseSource') AS provenance FROM questions WHERE id=? AND owner_id=?",id(b.id||b.parentId),user.id);
+      const prior=await one("SELECT json_extract(content_json,'$.caseSource') AS provenance,json_extract(content_json,'$.designSource') AS design FROM questions WHERE id=? AND owner_id=?",id(b.id||b.parentId),user.id);
       if(prior?.provenance)content.caseSource=JSON.parse(prior.provenance);
+      if(prior?.design)content.designSource=JSON.parse(prior.design);
+    }else if(b.designCaseId){
+      const brief=designBrief(id(b.designCaseId));
+      if(!brief)fail(422,'ไม่พบหัวข้อต้นแบบที่เลือกสำหรับข้อสอบใหม่');
+      content.designSource=brief;
     }
     const state=JSON.stringify(content); const synthetic=b.synthetic===true||content.synthetic===true?1:0,rights=b.rights===true?1:0;
     if(b.id){
@@ -144,7 +151,10 @@ export async function staff(ctx) {
       await change(stmt("UPDATE questions SET state='returned',review_note=?,updated=? WHERE id=? AND state='review' AND owner_id<>?",reason,now,q.id,user.id),'question.return',q.id,reason);return json({ok:true});
     }
     if(q.synthetic||!q.rights||!q.source_url||!q.section)fail(422,'ต้องใช้ข้อสอบที่มีสิทธิ์เผยแพร่ มีแหล่งอ้างอิงพร้อมหน้าหรือหัวข้อ และผ่านการคัดแยกข้อมูลสาธิต');
-    const error=validate(q.format,JSON.parse(q.content_json));if(error)fail(422,error);
+    const content=JSON.parse(q.content_json);
+    const error=validate(q.format,content);if(error)fail(422,error);
+    if(content.designSource && repeatsDesignExample(content.designSource.id,q.format,content))
+      fail(422,'ข้อสอบใหม่ต้องเขียนสถานการณ์และชุดตัวเลือกขึ้นเอง กรุณาแก้ส่วนที่เหมือนตัวอย่างก่อนส่งตรวจ');
     if(submitting){
       if(!['private','central'].includes(b.scope)||(b.scope==='central'&&b.consent!==true))fail(422,'กรุณาระบุขอบเขตการใช้และยืนยันการส่งเข้าคลังกลาง');
       await change(stmt("UPDATE questions SET scope=?,consent=?,state='review',updated=? WHERE id=? AND owner_id=? AND state IN ('draft','returned') AND updated=?",b.scope,b.consent===true?1:0,now,q.id,user.id,q.updated),'question.submit',q.id);return json({ok:true});

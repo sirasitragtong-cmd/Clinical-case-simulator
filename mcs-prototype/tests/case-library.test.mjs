@@ -33,8 +33,8 @@ test('four source inventories resolve to independently written drafts; public me
   assert.equal(new Set(catalogue.cases.map(x=>x.id)).size,catalogue.cases.length);
   assert.deepEqual([...draftIds].sort(),catalogue.cases.map(x=>x.id).sort());
   for(const source of catalogue.sources)assert.ok(source.title?.trim() && source.coverageNote?.trim());
-  // Independent nonclinical evidence-reading exercises intentionally include
-  // local answer feedback. Only the clinical listings must omit answer keys.
+  // Published practice cases include learner feedback. Curated catalogue
+  // listings still omit the answer keys of the private source drafts.
   checkPublicFields(catalogue.sources);
   checkPublicFields(catalogue.cases);
   assert.equal(catalogue.sources.reduce((sum,source)=>sum+source.pages,0),690);
@@ -46,12 +46,18 @@ test('four source inventories resolve to independently written drafts; public me
     assert.ok(chapter.count>0&&chapter.rows.length>0);
     assert.ok(chapter.rows.every(row=>/\d/.test(row.page)&&row.items?.trim()));
   }
+  assert.equal(catalogue.clinicalBankVersion,2);
   const demonstrations=catalogue.demonstrations;
+  const sourceCases=JSON.parse(readFileSync(new URL('../src/reading-exercises.json',import.meta.url),'utf8'));
+  assert.deepEqual(demonstrations,sourceCases);
   assert.equal(demonstrations?.length,8);
   assert.equal(new Set(demonstrations.map(d=>d.id)).size,demonstrations.length);
   for(const sourceId of sourceIds)assert.equal(demonstrations.filter(d=>d.sourceId===sourceId).length,2);
   for(const demo of demonstrations){
     assert.ok(demo.id && demo.title && demo.prompt && demo.pages);
+    assert.ok(caseDrafts[demo.caseId], 'clinical case is traceable to a specific source exercise');
+    assert.equal(caseDrafts[demo.caseId].sourceId,demo.sourceId);
+    assert.ok(demo.refs?.some(ref=>ref.url?.startsWith('https://')&&ref.locator?.trim()),'clinical decision has a specific evidence reference');
     assert.ok(Array.isArray(demo.options)&&demo.options.length>=2);
     assert.ok(Number.isInteger(demo.correct)&&demo.correct>=0&&demo.correct<demo.options.length);
     assert.ok(demo.options.every(o=>o.text?.trim()&&o.feedback?.trim()));
@@ -140,4 +146,46 @@ test('public inventory visibility, source-detail authorization, idempotent priva
     }
   }
   assert.ok(ok(await student('/api/learn')).catalog.some(item=>item.id===imported.id||item.id===child));
+});
+
+test('topic briefs produce fresh private questions with preserved attribution and independent review',async t=>{
+  const room=setup(t),owner=room.api(),author=room.api(),peer=room.api(),student=room.api();
+  ok(await owner('/api/auth/login',{login:room.env.ADMIN_LOGIN,password:room.password}));
+  for(const [client,login] of [[author,'source-design-author'],[peer,'source-design-reviewer']]){
+    const user=ok(await client('/api/auth/register',{login,name:login,password:randomBytes(24).toString('base64url')})).user;
+    ok(await owner('/api/staff/roles',{id:user.id,role:'academic',reason:'Temporary source-design test role'}));
+  }
+  ok(await student('/api/auth/register',{login:'source-design-student',name:'QA',password:randomBytes(24).toString('base64url')}));
+  const source=Object.values(caseDrafts).find(c=>c.verification==='supported'&&c.refs?.[0]?.url);
+  assert.ok(source);
+  const origin='/api/staff/source-cases/'+encodeURIComponent(source.id);
+  assert.equal((await student(origin+'/brief')).status,403);
+  const brief=ok(await author(origin+'/brief')).brief;
+  checkPublicFields(brief);
+  assert.equal(brief.skill,source.skill);assert.equal(brief.sourceUnit,source.sourceUnit);assert.ok(brief.sourceTitle);
+  const draft={title:'ข้อสอบใหม่ในฐานทดสอบ',format:'mcq',disease:brief.topic,skill:brief.skill,
+    designCaseId:brief.id,sourceUrl:brief.reference.url,section:brief.reference.locator,rights:true,
+    content:{prompt:'ผู้ป่วยสมมตินำยาใหม่มาขอทบทวน ควรเริ่มประเมินอย่างไร',
+      options:[{id:'a',text:'ตรวจยาที่ใช้จริงและเวลาที่เริ่มยา',rationale:'ข้อมูลรายการยาช่วยให้ประเมินความเสี่ยงได้'},
+        {id:'b',text:'สรุปจากสีเม็ดยา',rationale:'สีเม็ดอย่างเดียวระบุตัวยาไม่ได้'}],correct:'a',maxPoints:10,timeSeconds:90}};
+  const first=ok(await author('/api/staff/questions',draft)).id;
+  const second=ok(await author('/api/staff/questions',draft)).id;
+  assert.notEqual(first,second);
+  const fetchQuestion=async()=>ok(await author('/api/staff/question?id='+first)).question;
+  const orig=await fetchQuestion();assert.equal(orig.state,'draft');assert.equal(orig.scope,'private');assert.equal(orig.reviewer_id,null);
+  assert.deepEqual(orig.content.designSource,brief);assert.equal(orig.content.caseSource,undefined);
+  const submit=()=>author('/api/staff/submit',{id:first,scope:'private'});
+  ok(await author('/api/staff/questions',{...draft,id:first,content:{...draft.content,prompt:source.prompt}}));
+  assert.equal((await submit()).status,422);
+  const options=source.options.map((o,i)=>({id:'o'+i,text:o.text,rationale:o.rationale})).reverse();
+  ok(await author('/api/staff/questions',{...draft,id:first,content:{...draft.content,options,correct:options[0].id}}));
+  assert.equal((await submit()).status,422);
+  const edited={...draft.content,prompt:'ผู้ป่วยสมมติจำชื่อยาที่เริ่มใช้ไม่ได้ เภสัชกรควรถามหรือหาข้อมูลอะไรเพิ่มเติม'};
+  ok(await author('/api/staff/questions',{...draft,id:first,content:{...edited,designSource:{id:'forged'}}}));
+  assert.deepEqual((await fetchQuestion()).content.designSource,brief);
+  ok(await submit());assert.equal((await fetchQuestion()).state,'review');
+  assert.ok(!ok(await student('/api/learn')).catalog.some(i=>i.id===first));
+  const decision={id:first,decision:'approve',reason:'Independent review in an isolated test database',qualified:true,checked:true};
+  assert.equal((await author('/api/staff/review',decision)).status,403);
+  ok(await peer('/api/staff/review',decision));assert.equal((await fetchQuestion()).state,'published');
 });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#194e45">
-<meta name="description" content="ทดลองขั้นตอนการฝึกและซ้อมแข่งขันของ MCS ด้วยสถานการณ์การจัดเอกสารจำลอง">
+<meta name="description" content="ฝึกตัดสินใจในเคสผู้ป่วยจำลองสำหรับเภสัชกร เลือกแนวทาง ซ้อมตอบ 3 เคส และทบทวนเหตุผลพร้อมแหล่งอ้างอิง">
 <title>MCS | ห้องฝึกเภสัชกรจำลอง</title>
 <style>
 :root{color-scheme:light;--ink:#142f32;--muted:#506663;--green:#106961;--green2:#074e4a;--mint:#e4f3e9;--violet:#5b489d;--lav:#f0ecfb;--line:#d8e4dc;--bg:#f6f8f6;font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,Arial,sans-serif;font-size:16px}
@@ -31,11 +31,13 @@
 .hero-links .hero-library{min-height:46px;background:#205c50;border:1px solid #a1cdb3;color:#f4ffe9}
 .hero-links .hero-library:hover{background:#2e6e5d;filter:none}
 @media(max-width:375px){.hero-links{gap:8px}.hero-links .btn{padding-inline:10px;gap:7px}}
+.clinical-run .clinical-stage h1{font-size:clamp(1.35rem,3vw,2rem);margin:6px 0 12px}.clinical-run .clinical-stage .case-setting{color:#376c59;font-size:.83rem;font-weight:700}.clinical-stage .patient-story{white-space:pre-line;font-size:1.02rem;line-height:1.8;padding:14px 16px;background:#f0f5ee;border-left:4px solid #7aa38a;border-radius:7px}.clinical-run .case-footnote{font-size:.86rem;color:#56665d;margin-top:12px}.clinical-feedback{border:1px solid #c3d5c9;border-left:4px solid #55936d;border-radius:12px;padding:clamp(14px,3vw,21px);background:#f3f8f1;margin:12px 0;overflow-wrap:anywhere}.clinical-feedback.review{border-left-color:#b78241;background:#fffbf0}.feedback-heading span{color:#4d6556;font-size:.8rem;font-weight:700}.feedback-heading h3{font-size:1.14rem;margin:3px 0 8px}.clinical-feedback p,.case-context{margin:6px 0}.case-context summary,.case-picker summary{cursor:pointer;color:#275e50;font-weight:650}.clinical-sources{padding-inline-start:22px;line-height:1.65;margin:9px 0}.clinical-sources li{margin:5px 0;overflow-wrap:anywhere}.clinical-sources span{color:#50645a}.case-picker{padding:12px 16px;border:1px solid #cddbcf;background:white;border-radius:10px}.case-picker>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-top:10px}.pick-patient{min-height:42px;padding:8px 10px;border:1px solid #afc8b8;border-radius:8px;background:#f6faf5;color:#245849;text-align:left}.round-review{margin-top:18px}.clinical-run .choice span{min-width:0;overflow-wrap:anywhere}.clinical-run .clinical-feedback+.box,.clinical-run section+.clinical-stage{margin-top:15px}
+
 </style>
 <link rel="stylesheet" href="./workspace/case-library.css">
 <link rel="stylesheet" href="./firebase-account.css">
-<script defer src="./firebase-account.js"></script>
-<script defer src="./workspace/case-library.js"></script>
+<script defer src="./firebase-account.js?v=clinical-2"></script>
+<script defer src="./workspace/case-library.js?v=clinical-2"></script>
 </head>
 <body>
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -116,17 +118,72 @@
 <script>
 'use strict';
 const main=document.getElementById('main'),modal=document.getElementById('confirm'),statusLine=document.getElementById('status');
-const records={
- t1:{title:'เริ่มจัดชุดเอกสาร',scene:'คุณได้รับบัตรงานที่ระบุว่าใช้แฟ้ม “ฝึก A” รุ่น 2 บนโต๊ะมีสามแฟ้มซึ่งติดฉลากต่างกัน',ask:'คุณจะหยิบแฟ้มใดเพื่อเริ่มงาน?',choices:['ฝึก A · รุ่น 1','ฝึก A · รุ่น 2','ฝึก B · รุ่น 2'],key:1,why:'ตรวจทั้งชื่อแฟ้มและเลขรุ่นก่อนหยิบ เอกสารที่ตรงส่วนเดียวอาจเป็นคนละชุด'},
- t2:{title:'ตรวจซองส่งงาน',scene:'บนบัตรงานระบุจุดรับ “โต๊ะใบไม้” แต่สติกเกอร์หน้าซองระบุ “โต๊ะเมฆ”',ask:'คุณจะทำอะไรกับซองนี้?',choices:['วางซองในถาดรอตรวจและขอยืนยันจุดรับ','ส่งไปยังโต๊ะเมฆตามสติกเกอร์','เขียนทับสติกเกอร์แล้วส่งทันที'],key:0,why:'เมื่อแหล่งข้อมูลสองแห่งระบุจุดรับต่างกัน การพักรายการไว้ก่อนทำให้ตรวจและแก้ไขได้ก่อนส่ง'},
- t3a:{title:'จุดตรวจยืนยัน',scene:'คุณพักซองไว้ ผู้ดูแลยืนยันเป็นลายลักษณ์อักษรว่าให้ส่งที่โต๊ะใบไม้ พร้อมสติกเกอร์ใหม่',ask:'ขั้นตอนใดทำให้ตรวจย้อนหลังได้ครบ?',choices:['ใช้สติกเกอร์เดิมต่อ','ส่งทั้งสองโต๊ะ','บันทึกการยืนยัน ติดสติกเกอร์ใหม่ และส่งโต๊ะใบไม้'],key:2,why:'บันทึกการยืนยันช่วยให้คนถัดไปทราบว่าใครตรวจและเหตุใดปลายทางจึงเปลี่ยน'},
- t3b:{title:'ติดตามซอง',scene:'ระบบแสดงว่าซองถูกเตรียมส่งโดยยังไม่มีการยืนยัน ผู้ดูแลแจ้งให้หยุดและตรวจรายการ',ask:'คุณจะกู้คืนขั้นตอนนี้อย่างไร?',choices:['ส่งซองใหม่ไปทั้งสองโต๊ะ','พักการส่ง ตรวจจุดรับกับผู้ดูแล และบันทึกผล','ปิดรายการเดิมทันที'],key:1,why:'การพักหรือเรียกคืนรายการแล้วตรวจจุดรับอีกครั้ง ช่วยให้เหลือหลักฐานว่าแก้ข้อขัดแย้งแล้ว'},
- c1:{title:'ตรวจใบงานสนามซ้อม',scene:'ใบงานรอบนี้มอบหมายซอง “L-08” และให้ส่งผ่านช่องสีน้ำเงิน',ask:'ตัวเลือกใดตรงคำสั่งทั้งสองข้อ?',choices:['ซอง L-08 ช่องสีเขียว','ซอง L-80 ช่องสีน้ำเงิน','ซอง L-08 ช่องสีน้ำเงิน'],key:2,why:'รหัสซองและช่องรับต้องตรงกับใบงานทั้งคู่'},
- c2:{title:'ปิดชุดการส่ง',scene:'พบซองหนึ่งใบที่ยังไม่มีเครื่องหมายรับมอบ บันทึกประจำรอบระบุว่าต้องมีหลักฐานรับมอบก่อนปิดงาน',ask:'คุณจะเลือกขั้นตอนใด?',choices:['ตรวจหลักฐานรับมอบก่อนปิดรายการ','ปิดงานแล้วเติมหลักฐานย้อนหลัง','ข้ามซองที่ยังไม่มีเครื่องหมาย'],key:0,why:'ปิดรายการหลังพบหลักฐานที่กำหนดไว้'},
- c3:{title:'ยืนยันผลสนามซ้อม',scene:'ผู้รับยืนยันแล้วว่าซอง L-08 ถึงจุดหมาย รายการส่งยังเปิดค้างอยู่',ask:'คุณจะทำสิ่งใดเพื่อให้รายการพร้อมตรวจสอบ?',choices:['ลบรายการที่เปิดอยู่','บันทึกหลักฐานการรับ แล้วเปลี่ยนสถานะเป็นเสร็จสิ้น','สร้างรายการซ้ำอีกหนึ่งรายการ'],key:1,why:'บันทึกหลักฐานให้ตรงรายการเดิมแล้วจึงปิดงาน'}
-};
+const roundLength=3;
+const records=new Map(), caseDeck=[], sourceTitles=new Map();
+const nextCase={training:0,competition:2};
+const formTurns=new Map();
+let clinicalLoad, round=[], roundForms=new Map(), editIndex=null;
+function clinicalText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sourceLinks(q){
+  const links=[];
+  for(const ref of q.refs||[]){
+    try{
+      const url=new URL(ref.url);
+      if(url.protocol!=='https:'||url.username||url.password)continue;
+      links.push(`<a href="${clinicalText(url.href)}" target="_blank" rel="noopener noreferrer">${clinicalText(ref.label||ref.title||url.hostname)}</a>${ref.locator?` <span>${clinicalText(ref.locator)}</span>`:''}`);
+    }catch{continue}
+  }
+  return links.length?`<ul class="clinical-sources">${links.map(link=>`<li>${link}</li>`).join('')}</ul>`:'';
+}
+async function loadClinicalBank(){
+  if(caseDeck.length)return;
+  if(clinicalLoad)return clinicalLoad;
+  clinicalLoad=(async()=>{
+    const response=await fetch('./workspace/case-catalogue.json?practice=clinical-2',{cache:'no-store'});
+    if(!response.ok)throw Error('bank');
+    const data=await response.json();
+    const cases=data.demonstrations;
+    if(data.clinicalBankVersion!==2||!Array.isArray(cases)||cases.length<roundLength)throw Error('bank');
+    for(const source of data.sources||[])sourceTitles.set(source.id,source.title);
+    const grouped=new Map();
+    const ids=new Set();
+    for(const q of cases){
+      if(!q||typeof q.id!=='string'||!q.id||ids.has(q.id)||!validForm(q))throw Error('bank');
+      const variants=q.variants||[];
+      if(!Array.isArray(variants)||variants.some(v=>!v||!v.variantId||v.variantId==='base'||!validForm({...v,refs:v.refs||q.refs}))||
+        new Set(variants.map(v=>v.variantId)).size!==variants.length)throw Error('bank');
+      ids.add(q.id);
+      if(!grouped.has(q.sourceId))grouped.set(q.sourceId,[]);
+      grouped.get(q.sourceId).push(q);
+    }
+    const groups=[...grouped.values()];
+    for(let i=0;i<Math.max(...groups.map(group=>group.length));i++){
+      for(const group of groups){
+        const q=group[i];
+        if(q){caseDeck.push(q.id);records.set(q.id,q)}
+      }
+    }
+  })();
+  try{await clinicalLoad}finally{clinicalLoad=null}
+}
+function validForm(q){
+  return typeof q.title==='string'&&typeof q.prompt==='string'&&Array.isArray(q.options)&&q.options.length>=2&&
+    q.options.every(o=>typeof o?.text==='string'&&typeof o.feedback==='string')&&Number.isInteger(q.correct)&&
+    Boolean(q.options[q.correct])&&Boolean(sourceLinks(q));
+}
+function formAt(id,index){
+  const base=records.get(id),variants=base.variants||[];
+  const slot=index%(1+variants.length);
+  if(!slot)return {...base,variantId:'base'};
+  const v=variants[slot-1];
+  return {...base,variantId:v.variantId,title:v.title,prompt:v.prompt,options:v.options,correct:v.correct,refs:v.refs||base.refs};
+}
+function pinForm(id,turn=formTurns.get(id)||0){
+  const q=formAt(id,turn);
+  roundForms.set(id,q);formTurns.set(id,turn+1);
+}
 let phase='home',mode='training',answer=null,history=[],item=null,confirmAction=null,returnFocus=null,voiceStream=null,recorder=null,voiceUrl=null,voiceJob=0;
-const roleName=()=>mode==='training'?'Training Mode':'Competition Mode';
+const roleName=()=>mode==='training'?'ฝึกเคสผู้ป่วย':'ซ้อมแข่งขัน';
 const currentColor=()=>mode==='training'?'':' arena';
 const pill=()=>'<span class="cat'+currentColor()+'">'+roleName()+'</span>';
 const button=(label,action,kind='')=>'<button type="button" class="btn '+kind+'" data-do="'+action+'">'+label+'</button>';
@@ -175,8 +232,9 @@ function navigate(next){
 function showRoute(initial=false){
  const next=currentRoute();
  if(activeRoute===next&&!initial)return;
- if(phase==='play' && (activeRoute==='training'||activeRoute==='competition')){
-  pausedRounds.set(mode,{item,history:[...history],answer});
+ if(modal.open)cancelConfirm();
+ if(['play','review'].includes(phase) && (activeRoute==='training'||activeRoute==='competition')){
+  pausedRounds.set(mode,{phase,item,history:[...history],answer,round:[...round],roundForms,editIndex});
  }
  cleanup();activeRoute=next;
  const isAccount=signedRoutes.has(next),isLibrary=next==='library';
@@ -193,7 +251,8 @@ function showRoute(initial=false){
  if(next==='training'||next==='competition'){
   const stored=pausedRounds.get(next);
   if(stored){
-   pausedRounds.delete(next);mode=next;phase='play';item=stored.item;history=stored.history;
+   pausedRounds.delete(next);mode=next;phase=stored.phase;item=stored.item;history=stored.history;round=stored.round;roundForms=stored.roundForms;editIndex=stored.editIndex;
+   if(phase==='review'){reviewRound();return}
    play();
    if(stored.answer!==null){
     const chosen=main.querySelector('input[value="'+stored.answer+'"]');
@@ -209,14 +268,14 @@ function home(){
  cleanup();phase='home';history=[];item=null;
  main.innerHTML=`<div class="home-stack"><section class="game-hero hero-frame" aria-labelledby="room-heading">
   <div class="hero-copy"><span class="game-label" lang="en-US">MCS PRACTICE ROOM</span><h1 id="room-heading">ห้องฝึก<strong>เภสัชกรจำลอง</strong></h1>
-  <p>ลองรับแฟ้ม ตรวจเอกสาร และส่งต่องานทีละขั้น หรือเลือกกรณีศึกษาที่อยากทบทวน</p>
-  <div class="hero-links"><a class="btn bright" data-do="training" href="#training">${svgIcon('play')}เริ่มชุดฝึก</a><a class="btn hero-library" href="#library">${svgIcon('book')}เปิดคลังเคส</a></div></div>
+  <p>รับบทเภสัชกร อ่านอาการและประวัติการใช้ยา เลือกการดูแลที่เหมาะกับผู้ป่วยแต่ละราย แล้วทบทวนเหตุผลจากหลักฐาน</p>
+  <div class="hero-links"><a class="btn bright" data-do="training" href="#training">${svgIcon('play')}เริ่มฝึกเคสผู้ป่วย</a><a class="btn hero-library" href="#library">${svgIcon('book')}เปิดคลังเคส</a></div></div>
   <figure class="scene art"><button type="button" class="pause-art" data-do="motion" aria-label="หยุดภาพเคลื่อนไหว" aria-pressed="false">${svgIcon('pause')}</button></figure></section>
   <div class="section-heading"><h2>เลือกโหมดฝึก</h2></div>
-  <div class="mode-grid"><article class="mode-card training"><span class="mode-icon">${svgIcon('clinic')}</span><div><span class="mode-en" lang="en-US">TRAINING</span><h3>ฝึกตามสถานการณ์</h3><p>เปิดคู่มือได้ระหว่างทำ คำตอบของคุณจะพาไปเจอสถานการณ์ถัดไป</p><a class="mode-link" data-do="training" href="#training">เข้าสู่การฝึก ${svgIcon('next')}</a></div></article>
-  <article class="mode-card competition"><span class="mode-icon">${svgIcon('arena')}</span><div><span class="mode-en" lang="en-US">COMPETITION</span><h3>ซ้อมแข่งขัน</h3><p>ลองยืนยันและล็อกคำตอบ 3 ข้อ สนามซ้อมนี้ไม่มีคะแนนหรืออันดับทางการ</p><a class="mode-link" data-do="competition" href="#competition">เข้าสนามซ้อม ${svgIcon('next')}</a></div></article></div>
+  <div class="mode-grid"><article class="mode-card training"><span class="mode-icon">${svgIcon('clinic')}</span><div><span class="mode-en" lang="en-US">TRAINING</span><h3>ฝึกตามสถานการณ์</h3><p>ฝึกโจทย์ผู้ป่วยที่แต่งใหม่จากทักษะในเอกสาร เปิดแนวทางได้ระหว่างฝึก แล้วดูเหตุผลหลังส่งชุดฝึก</p><a class="mode-link" data-do="training" href="#training">เข้าสู่การฝึก ${svgIcon('next')}</a></div></article>
+  <article class="mode-card competition"><span class="mode-icon">${svgIcon('arena')}</span><div><span class="mode-en" lang="en-US">COMPETITION</span><h3>ซ้อมแข่งขัน</h3><p>ประเมินผู้ป่วยจำลอง 3 รายด้วยตัวเอง ดูคะแนนฝึกและเหตุผลหลังจบรอบ</p><a class="mode-link" data-do="competition" href="#competition">เข้าสนามซ้อม ${svgIcon('next')}</a></div></article></div>
   <div class="section-heading"><h2>เครื่องมือทบทวน</h2></div><div class="utility-grid">
-  <article class="utility-card"><span class="utility-icon">${svgIcon('library')}</span><div><h3>คลังกรณีศึกษา</h3><p>ค้น <span class="shelf-number">212</span> หัวข้อจากเอกสาร 4 เล่ม พร้อมตัวอย่างฝึกอ่าน 8 ชุด</p>${goLink('library','เปิดคลังกรณีศึกษา','tile-link','next')}</div></article>
+  <article class="utility-card"><span class="utility-icon">${svgIcon('library')}</span><div><h3>คลังกรณีศึกษา</h3><p>ค้น <span class="shelf-number">212</span> หัวข้อจากเอกสาร 4 เล่ม พร้อมโจทย์แต่งใหม่ให้ฝึกตัดสินใจใน 8 หัวข้อ</p>${goLink('library','เปิดคลังกรณีศึกษา','tile-link','next')}</div></article>
   <article class="utility-card voice"><span class="utility-icon">${svgIcon('mic')}</span><div><h3>ห้องลองเสียง</h3><p>อัดคำตอบสั้น ๆ แล้วลองฟังเสียงของคุณบนเครื่องนี้</p><div id="voicebox"><button type="button" class="tile-link" data-do="voice">เปิดเครื่องบันทึก ${svgIcon('next')}</button></div></div></article></div></div>`;
  main.querySelector('.scene').prepend(document.getElementById('art').content.cloneNode(true));
  updateMotion();focusPage();
@@ -230,14 +289,14 @@ function updateMotion(){
  control.setAttribute('aria-label',scenePaused?'เล่นภาพเคลื่อนไหว':'หยุดภาพเคลื่อนไหว');
 }
 function exitHome(){
- if(phase==='play'){
+ if(phase==='play'||phase==='review'){
   confirmBox('ออกจากรอบนี้?','คำตอบในรอบนี้จะถูกล้างเมื่อออกจากการฝึก',()=>{
    pausedRounds.delete(mode);phase='intro';navigate('home');
   },'ออกจากรอบ');
  }else navigate('home');
 }
 document.getElementById('brand').addEventListener('click',event=>{
- if(phase==='play'&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();exitHome()}
+ if(['play','review'].includes(phase)&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();exitHome()}
 });
 document.getElementById('skip-content').addEventListener('click',event=>{
  event.preventDefault();focusPage(signedRoutes.has(activeRoute)?account:activeRoute==='library'?catalogue:main);
@@ -245,15 +304,148 @@ document.getElementById('skip-content').addEventListener('click',event=>{
 window.addEventListener('mcs-online-state',event=>accountState(event.detail));
 window.addEventListener('hashchange',()=>showRoute());
 
-function intro(next){cleanup();phase='intro';mode=next;const training=mode==='training';main.innerHTML='<div class="mainline"><div class="crumb">ห้องฝึก / '+roleName()+'</div><section class="box">'+pill()+'<h1>'+(training?'โต๊ะประสานงานเอกสาร':'สนามซ้อมการส่งเอกสาร')+'</h1><p class="sub">'+(training?'คุณจะรับแฟ้ม ตรวจซอง และติดตามผลจากการตัดสินใจของตัวเอง':'ลองรูปแบบการแข่งก่อนลงสนามจริง ทุกคนที่เปิดหน้านี้ซ้อมซ้ำได้')+'</p><div class="notice">'+(training?'3 ขั้นตอน · ประมาณ 2 นาที · เปิดคู่มือได้ระหว่างฝึก':'3 ข้อ · ยืนยันแล้วเปลี่ยนคำตอบไม่ได้ · สนามซ้อมนี้ไม่มีอันดับทางการ')+'</div><div class="actions">'+button(training?'เริ่มภารกิจ':'เริ่มรอบซ้อม','start',training?'':'violet')+button('กลับหน้าหลัก','home','ghost')+(training?' <a class="ghost" href="#library">เปิดคลังกรณีศึกษา</a>':'')+'</div></section></div>';focusPage()}
-function start(){history=[];item=mode==='training'?'t1':'c1';phase='play';play()}
-function play(){answer=null;const q=records[item],i=history.length;main.innerHTML='<div class="mainline"><div class="crumb">ห้องฝึก / '+roleName()+'</div><div class="meta">'+pill()+'<b class="small">ขั้นที่ '+(i+1)+' จาก 3</b></div><div class="progress'+currentColor()+'" aria-hidden="true">'+[0,1,2].map(j=>'<i class="'+(j<=i?'done':'')+'"></i>').join('')+'</div><section class="box stage"><h2>'+q.title+'</h2><p>'+q.scene+'</p>'+(mode==='training'?'<details class="rule"><summary>เปิดคู่มือการจัดเอกสาร</summary><p>ตรวจชื่อและรุ่นให้ตรงกับใบงาน หากข้อมูลขัดกันให้พักรายการไว้และขอยืนยัน เมื่อรับมอบแล้วให้เก็บหลักฐานก่อนปิดงาน</p></details>':'')+'<fieldset class="choices"><legend>'+q.ask+'</legend>'+q.choices.map((c,n)=>'<label class="choice"><input type="radio" name="answer" value="'+n+'"><span>'+c+'</span></label>').join('')+'</fieldset><div class="actions"><button class="btn '+(mode==='competition'?'violet':'')+'" data-do="commit" disabled>ยืนยันคำตอบ</button>'+button('ออกจากรอบ','leave','ghost')+'</div></section></div>';focusPage()}
-function commit(){if(phase!=='play'||!Number.isInteger(answer)||!records[item].choices[answer])return;const chosen=answer;confirmBox('ยืนยันคำตอบนี้?',records[item].choices[chosen]+' · เมื่อยืนยันแล้วจะย้อนกลับมาแก้ข้อนี้ไม่ได้',()=>{const old=item;history.push({id:old,answer:chosen});if(history.length===3){finish();return}item=mode==='competition'?['c1','c2','c3'][history.length]:old==='t1'?'t2':chosen===0?'t3a':'t3b';play();announce('บันทึกคำตอบแล้ว ข้อถัดไป')},'ยืนยันและไปต่อ')}
-function finish(){phase='result';const training=mode==='training',n=history.filter(h=>h.answer===records[h.id].key).length;main.innerHTML='<div class="mainline"><div class="crumb">ห้องฝึก / สรุปรอบ</div><section class="box">'+pill()+'<h1>'+(training?'สรุปการฝึกของคุณ':'ส่งคำตอบรอบซ้อมแล้ว')+'</h1>'+(training?'<div class="display">'+n+' / 3</div><p class="sub">ขั้นตอนที่สอดคล้องกับคู่มือจัดเอกสาร</p>':'<p class="sub">ยืนยันคำตอบครบทั้ง 3 ข้อแล้ว รอบซ้อมนี้ไม่มีการบันทึกอันดับหรือคะแนนทางการ</p>')+'</section>'+(training?'<section class="box"><h2>ทบทวนการตัดสินใจ</h2>'+history.map((h,i)=>{const q=records[h.id];return '<article class="lesson"><h3>'+ (i+1)+'. '+q.title+'</h3><p>คุณเลือก '+q.choices[h.answer]+'</p><p class="flag">'+(h.answer===q.key?'ตรงกับคู่มือ':'ขั้นตอนตามคู่มือ · '+q.choices[q.key])+'</p><p>'+q.why+'</p></article>'}).join('')+'<details class="rule"><summary>เปิดการ์ดทบทวน</summary><p>ถ้าชื่อปลายทางไม่ตรงกัน ขั้นแรกคืออะไร?</p><p><strong>พักรายการ ตรวจสอบกับผู้ดูแล และบันทึกหลักฐาน</strong></p></details></section>':'')+'<div class="actions">'+button(training?'ฝึกอีกครั้ง':'ซ้อมอีกครั้ง','start',training?'':'violet')+button('กลับหน้าหลัก','home','ghost')+'</div></div>';focusPage();announce('จบรอบแล้ว')}
+async function intro(next){
+  cleanup();phase='loading';mode=next;
+  main.innerHTML='<div class="mainline"><section class="box" aria-busy="true" role="status">กำลังเปิดเคสผู้ป่วยจำลอง…</section></div>';
+  try{
+    await loadClinicalBank();
+    if(activeRoute===next&&phase==='loading')start();
+  }catch{
+    if(activeRoute!==next)return;
+    phase='load-error';
+    main.innerHTML=`<div class="mainline"><section class="box"><h1>ยังเปิดชุดเคสผู้ป่วยไม่ได้</h1><p>ตรวจการเชื่อมต่อแล้วลองโหลดชุดเคสอีกครั้ง</p><div class="actions">${button('โหลดเคสอีกครั้ง','retry-bank')}${goLink('home','กลับห้องฝึก','btn ghost')}</div></section></div>`;
+    focusPage();
+  }
+}
+function start(){
+  if(!caseDeck.length){intro(mode);return}
+  const offset=nextCase[mode]%caseDeck.length;
+  round=Array.from({length:roundLength},(_,i)=>caseDeck[(offset+i)%caseDeck.length]);
+  nextCase[mode]=(offset+roundLength)%caseDeck.length;
+  roundForms=new Map();round.forEach(id=>pinForm(id));
+  history=[];editIndex=null;item=round[0];phase='play';play();
+}
+function parallelRound(){
+  if(phase!=='result'||!round.every(id=>records.get(id).variants?.length))return;
+  const previous=roundForms;
+  roundForms=new Map();
+  for(const id of round){
+    const order=['base',...records.get(id).variants.map(v=>v.variantId)];
+    const next=order.indexOf(previous.get(id).variantId)+1;
+    pinForm(id,next);
+  }
+  history=[];editIndex=null;item=round[0];phase='play';play();
+}
+function feedbackCard(h,number,showContext){
+  const q=roundForms.get(h.id),selected=q.options[h.answer],best=q.options[q.correct];
+  const right=h.answer===q.correct;
+  return `<article class="clinical-feedback ${right?'matched':'review'}">
+    <div class="feedback-heading"><span>${right?'ตรงกับแนวทาง':'จุดที่ควรทบทวน'}</span><h3>เคส ${number} · ${clinicalText(q.title)}</h3></div>
+    ${showContext?`<details class="case-context"><summary>อ่านสถานการณ์อีกครั้ง</summary><p>${clinicalText(q.prompt)}</p></details>`:''}
+    <p><b>คุณเลือก</b> ${clinicalText(selected.text)}</p><p>${clinicalText(selected.feedback)}</p>
+    ${right?'':`<p><b>แนวทางที่เหมาะสมกับเคสนี้</b> ${clinicalText(best.text)}</p><p>${clinicalText(best.feedback)}</p>`}
+    <details class="case-context"><summary>ที่มาของหัวข้อและแหล่งอ้างอิงของเคสนี้</summary>
+    <p>หัวข้ออ้างอิงจาก ${clinicalText(sourceTitles.get(q.sourceId)||q.sourceId)}${q.pages?' · หน้า '+clinicalText(q.pages):''}</p>${sourceLinks(q)}</details>
+  </article>`;
+}
+function casePicker(){
+  const answered=new Set(history.map(h=>h.id));
+  return `<details class="case-picker"><summary>เลือกเคสผู้ป่วยที่จะฝึก</summary><div>${caseDeck.map(id=>{
+    const q=roundForms.get(id)||formAt(id,formTurns.get(id)||0),current=id===item;
+    return `<button type="button" class="pick-patient" data-patient="${clinicalText(id)}" ${answered.has(id)||current?'disabled':''}>
+      ${clinicalText(q.title)}${current?' · เคสปัจจุบัน':answered.has(id)?' · ตอบแล้ว':''}</button>`;
+  }).join('')}</div></details>`;
+}
+function selectPatient(id){
+  if(mode!=='training'||phase!=='play'||editIndex!==null||!records.has(id)||history.some(h=>h.id===id))return;
+  const index=history.length,existing=round.indexOf(id);
+  if(existing>=0)round[existing]=round[index];
+  round[index]=id;
+  if(!roundForms.has(id))pinForm(id);
+  item=id;play();
+}
+function play(){
+  const q=roundForms.get(item),index=editIndex===null?history.length:editIndex,training=mode==='training';
+  answer=null;
+  main.innerHTML=`<div class="mainline clinical-run">
+    <div class="crumb"><a href="#home">ห้องฝึก</a> / ${roleName()}</div>
+    <div class="meta">${pill()}<b class="small">ผู้ป่วยรายที่ ${index+1} จาก ${roundLength}</b></div>
+    <div class="progress${currentColor()}" aria-hidden="true">${round.map((_,i)=>`<i class="${i<=index?'done':''}"></i>`).join('')}</div>
+    <section class="box stage clinical-stage" data-clinical-case="${clinicalText(q.id)}" data-clinical-variant="${clinicalText(q.variantId)}" aria-labelledby="case-title">
+      <p class="case-setting">${training?'เวรฝึกเภสัชกรรม':'สนามซ้อมเภสัชกรรม'} · ผู้ป่วยจำลอง</p>
+      <h1 id="case-title">${clinicalText(q.title)}</h1><p class="patient-story">${clinicalText(q.prompt)}</p>
+      ${training?`<details class="rule"><summary>เปิดแนวทางอ้างอิงก่อนตอบ</summary>${sourceLinks(q)}</details>`:''}
+      <fieldset class="choices"><legend>ในฐานะเภสัชกร คุณจะเลือกข้อใด?</legend>
+      ${q.options.map((choice,n)=>`<label class="choice"><input type="radio" name="answer" value="${n}"><span>${clinicalText(choice.text)}</span></label>`).join('')}</fieldset>
+      <div class="actions"><button type="button" class="btn ${training?'':'violet'}" data-do="commit" disabled>ยืนยันคำตอบ</button>${button('ออกจากรอบ','leave','ghost')}</div>
+      <p class="case-footnote">${training?'ตรวจทานและแก้คำตอบได้ก่อนส่งชุดฝึก':'ยืนยันทีละข้อแล้วส่งคำตอบทั้งชุด · สนามซ้อมส่วนบุคคล'}</p>
+      <p class="case-footnote">โจทย์แต่งใหม่จากทักษะในเอกสารต้นทาง อยู่ระหว่างรอผู้เชี่ยวชาญตรวจรับรองก่อนใช้วัดผล</p>
+    </section>${training&&editIndex===null?casePicker():''}</div>`;
+  focusPage();
+}
+function recordCompletion(id){
+  window.dispatchEvent(new CustomEvent('mcs:reading-complete',{detail:{exerciseId:id,clinicalBankVersion:2}}));
+}
+function commit(){
+  const q=roundForms.get(item);
+  if(phase!=='play'||!Number.isInteger(answer)||!q?.options[answer])return;
+  const chosen=answer,caseId=item,runMode=mode;
+  confirmBox(mode==='competition'?'ล็อกคำตอบข้อนี้?':'เก็บคำตอบข้อนี้?',q.options[chosen].text,()=>{
+    if(phase!=='play'||item!==caseId||mode!==runMode)return;
+    if(editIndex!==null){history[editIndex]={id:caseId,answer:chosen};editIndex=null;reviewRound();return}
+    history.push({id:caseId,answer:chosen});
+    if(history.length===roundLength){reviewRound();return}
+    item=round[history.length];play();
+    announce('เก็บคำตอบแล้ว เปิดเคสผู้ป่วยรายถัดไป');
+  },'ยืนยันคำตอบ');
+}
+function reviewRound(){
+  phase='review';answer=null;
+  const training=mode==='training',send=training?'ส่งชุดฝึก':'ส่งคำตอบรอบซ้อม';
+  main.innerHTML=`<div class="mainline clinical-run"><div class="crumb">ห้องฝึก / ตรวจทานก่อนส่ง</div><section class="box">${pill()}
+    <h1>ตรวจทานคำตอบทั้ง ${roundLength} เคส</h1>
+    <p class="sub">${training?'กลับไปแก้คำตอบรายข้อได้ เมื่อพร้อมแล้วกดส่งชุดฝึกเพื่อดูเหตุผลและการ์ดทบทวน':'คำตอบทั้งสามข้อถูกล็อกแล้ว กดส่งคำตอบรอบซ้อมเพื่อดูผลสำหรับทบทวน'}</p>
+    ${history.map((h,i)=>{const q=roundForms.get(h.id);return `<article class="lesson"><h3>${i+1}. ${clinicalText(q.title)}</h3>
+      <p>คุณเลือก ${clinicalText(q.options[h.answer].text)}</p>
+      ${training?`<button class="pick-patient" type="button" data-revise="${i}">แก้คำตอบเคสที่ ${i+1}</button>`:''}</article>`}).join('')}
+    <div class="actions">${button(send,'submit-round',training?'':'violet')}${button('ออกจากรอบ','leave','ghost')}</div></section></div>`;
+  focusPage();announce('ตอบครบแล้ว โปรดตรวจทานและส่งคำตอบ');
+}
+function reviseAnswer(index){
+  if(mode!=='training'||phase!=='review'||!Number.isInteger(index)||!history[index])return;
+  editIndex=index;item=history[index].id;phase='play';play();
+  answer=history[index].answer;main.querySelector('input[value="'+answer+'"]').checked=true;
+  main.querySelector('[data-do=commit]').disabled=false;
+}
+function submitRound(){
+  if(phase!=='review'||history.length!==roundLength)return;
+  const send=mode==='training'?'ส่งชุดฝึก':'ส่งคำตอบรอบซ้อม';
+  confirmBox(send+'?', 'หลังส่งแล้วจะเห็นเหตุผลของแต่ละคำตอบและการ์ดทบทวน',()=>{
+    if(phase!=='review')return;
+    finish();history.forEach(h=>recordCompletion(h.id));
+  },send);
+}
+function flashcards(){
+  return `<section class="box"><h2>การ์ดทบทวนหลังส่งคำตอบ</h2>${history.map((h,i)=>{
+    const q=roundForms.get(h.id),best=q.options[q.correct];
+    return `<details class="rule"><summary>การ์ด ${i+1} · ${clinicalText(q.title)}</summary>
+      <p>${clinicalText(q.prompt)}</p><p><strong>${clinicalText(best.text)}</strong></p><p>${clinicalText(best.feedback)}</p>${sourceLinks(q)}</details>`;
+  }).join('')}</section>`;
+}
+function finish(){
+  phase='result';
+  const training=mode==='training',score=history.filter(h=>h.answer===roundForms.get(h.id).correct).length;
+  main.innerHTML=`<div class="mainline clinical-run"><div class="crumb"><a href="#home">ห้องฝึก</a> / ผลการซ้อม</div>
+    <section class="box">${pill()}<h1>${training?'สรุปการฝึกเคสผู้ป่วย':'สรุปสนามซ้อมเภสัชกรรม'}</h1>
+    <div class="display" data-round-score>${score} / ${roundLength}</div><p class="sub">คำตอบที่ตรงกับแนวทางอ้างอิงในรอบนี้ · ใช้ทบทวนส่วนบุคคล</p><p class="case-footnote">โจทย์แต่งใหม่สำหรับฝึกทักษะ รอการตรวจรับรองทางวิชาการก่อนใช้สอบหรือจัดอันดับ</p>
+    <div class="actions">${button(training?'ฝึกเคสชุดถัดไป':'ซ้อมเคสชุดถัดไป','start',training?'':'violet')}${round.every(id=>records.get(id).variants?.length)?button('ลองโจทย์ใหม่ในหัวข้อเดิม','parallel-round','ghost'):''}${goLink('library','เปิดคลังกรณีศึกษา','btn ghost')}${goLink('home','กลับหน้าหลัก','btn ghost')}</div></section>
+    <section class="round-review"><h2>ทบทวนการตัดสินใจทั้ง ${roundLength} เคส</h2>${history.map((h,i)=>feedbackCard(h,i+1,true)).join('')}</section>${flashcards()}</div>`;
+  focusPage();announce('จบรอบแล้ว เปิดดูเหตุผลของแต่ละเคสได้');
+}
 function voiceText(s){const el=document.getElementById('voiceState');if(el)el.textContent=s}
-function voice(){const host=document.getElementById('voicebox');if(!host)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){host.innerHTML='<p class="notice">เบราว์เซอร์นี้ยังเปิดเครื่องบันทึกไม่ได้ คุณยังเข้าชุดฝึกแบบเลือกคำตอบได้</p>';return}host.innerHTML='<p class="small notice">กดเริ่มเพื่ออนุญาตใช้ไมโครโฟน ตัวอย่างประโยค “รับแฟ้มฝึก A รุ่น 2 แล้ว”</p><p id="voiceState" role="status">พร้อมบันทึก · สูงสุด 30 วินาที</p>'+button('เริ่มบันทึก','record','ghost')+'<button class="btn ghost" data-do="stop" disabled>หยุดบันทึก</button><div id="audioSlot"></div>'}
+function voice(){const host=document.getElementById('voicebox');if(!host)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){host.innerHTML='<p class="notice">เบราว์เซอร์นี้ยังเปิดเครื่องบันทึกไม่ได้ คุณยังเข้าชุดฝึกแบบเลือกคำตอบได้</p>';return}host.innerHTML='<p class="small notice">กดเริ่มเพื่ออนุญาตใช้ไมโครโฟน ตัวอย่างประโยค “ขอทราบรายการยาที่ใช้อยู่และอาการที่เกิดขึ้นค่ะ”</p><p id="voiceState" role="status">พร้อมบันทึก · สูงสุด 30 วินาที</p>'+button('เริ่มบันทึก','record','ghost')+'<button class="btn ghost" data-do="stop" disabled>หยุดบันทึก</button><div id="audioSlot"></div>'}
 async function record(){const rb=main.querySelector('[data-do=record]'),sb=main.querySelector('[data-do=stop]');if(!rb||rb.disabled)return;cleanup();const job=voiceJob;rb.disabled=true;document.getElementById('audioSlot').replaceChildren();voiceText('กำลังขออนุญาตไมโครโฟน…');try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(job!==voiceJob||!rb.isConnected){stream.getTracks().forEach(t=>t.stop());return}voiceStream=stream;const rec=new MediaRecorder(stream),chunks=[];recorder=rec;rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());voiceStream=null;recorder=null;rb.disabled=false;sb.disabled=true;if(job!==voiceJob||!rb.isConnected)return;voiceUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));const audio=document.createElement('audio');audio.controls=true;audio.src=voiceUrl;audio.setAttribute('aria-label','ฟังเสียงที่เพิ่งบันทึก');document.getElementById('audioSlot').replaceChildren(audio);voiceText('บันทึกแล้ว กดเล่นเพื่อตรวจเสียงของคุณ')};rec.start();sb.disabled=false;voiceText('กำลังบันทึก · กดหยุดเมื่อพูดเสร็จ');setTimeout(()=>{if(job===voiceJob&&rec.state==='recording')rec.stop()},30000)}catch{if(job!==voiceJob)return;cleanup();rb.disabled=false;sb.disabled=true;voiceText('เปิดไมโครโฟนไม่สำเร็จ โปรดอนุญาตสิทธิ์แล้วลองอีกครั้ง')}}
 main.addEventListener('change',e=>{if(e.target.name==='answer'&&phase==='play'){answer=Number(e.target.value);main.querySelector('[data-do=commit]').disabled=false}});
-main.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b||b.disabled)return;const a=b.dataset.do;if(b.tagName==='A')return;if(a==='motion'){scenePaused=!scenePaused;updateMotion()}else if(a==='training'||a==='competition')navigate(a);else if(a==='start')start();else if(a==='commit')commit();else if(a==='leave'||a==='home')exitHome();else if(a==='voice')voice();else if(a==='record')record();else if(a==='stop'&&recorder?.state==='recording')recorder.stop()});
+main.addEventListener('click',e=>{const revise=e.target.closest('[data-revise]');if(revise){reviseAnswer(Number(revise.dataset.revise));return}const patient=e.target.closest('[data-patient]');if(patient&&!patient.disabled){selectPatient(patient.dataset.patient);return}const b=e.target.closest('[data-do]');if(!b||b.disabled)return;const a=b.dataset.do;if(b.tagName==='A')return;if(a==='motion'){scenePaused=!scenePaused;updateMotion()}else if(a==='training'||a==='competition')navigate(a);else if(a==='start')start();else if(a==='parallel-round')parallelRound();else if(a==='retry-bank')intro(mode);else if(a==='commit')commit();else if(a==='submit-round')submitRound();else if(a==='leave'||a==='home')exitHome();else if(a==='voice')voice();else if(a==='record')record();else if(a==='stop'&&recorder?.state==='recording')recorder.stop()});
 window.addEventListener('pagehide',cleanup);accountState(window.MCSOnlineAccountState);showRoute(true);
 </script></body></html>

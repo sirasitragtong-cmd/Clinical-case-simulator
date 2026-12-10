@@ -136,7 +136,8 @@ const accounts = Object.fromEntries([
 ].map(item => [item.uid,item]));
 const calls = [];
 let announcement = null, denyWrite = false, googleUid = 'learner';
-const reading = new Map();
+const clinicalCompletions = new Map();
+const legacyCompletions = new Map([['learner',{completedAt:'previous-reading-bank'}]]);
 const readingId = 'lab-conflicting-fields';
 let linkMismatch = false;
 function accountMethods(person) {
@@ -168,11 +169,18 @@ function fakeServer(operation, args) {
   if (operation === 'claims') return person ? {sub:uid,user_id:uid,email:person.email,mcsAdmin:person.claim,email_verified:!uid.startsWith('unverified'),firebase:{sign_in_provider:args.provider}} : {};
   if (operation === 'verify' || operation === 'reset') return {};
   if (!person) return {denied:true};
-  const collection='mcs_profiles/'+uid+'/reading';
-  if(operation==='list'&&path===collection)return {ids:reading.get(uid)?[readingId]:[]};
+  const legacyPath='mcs_profiles/'+uid+'/reading';
+  if(operation==='list'&&path===legacyPath)return {ids:legacyCompletions.has(uid)?[readingId]:[]};
+  if(operation==='get'&&path===legacyPath+'/'+readingId)return {value:legacyCompletions.get(uid)};
+  const collection='mcs_profiles/'+uid+'/clinical_v2';
+  if(operation==='list'&&path===collection)return {ids:clinicalCompletions.has(uid)?[readingId]:[]};
   if(path===collection+'/'+readingId){
-    if(operation==='get')return {value:reading.get(uid)};
-    if(operation==='set'&&!reading.has(uid)){reading.set(uid,args.data);return {};}
+    if(operation==='get')return {value:clinicalCompletions.get(uid)};
+    if(operation==='set'&&!clinicalCompletions.has(uid)){
+      assert.deepEqual(args.data,{completedAt:{serverTimestamp:true}});
+      clinicalCompletions.set(uid,args.data);
+      return {};
+    }
   }
   if (operation === 'get') {
     if (path === 'mcs_roles/'+uid) return {cached:uid==='cached-role',pending:uid==='pending-role',value:person.role ? {role:person.role} : null};
@@ -284,14 +292,23 @@ try {
       await google.click();
       await panel.locator('.mcs-fb-identity').waitFor();
       assert.equal(await page.evaluate(()=>window.MCSOnlineAccountState.signedIn),true);
-      await panel.locator('a[href="#home"]').first().click();
-      await page.locator('#main a[href="#library"]').first().click();
+      const expectedCount=width===320?'0 / 8':'1 / 8';
+      await assertSoon(async()=> (await panel.locator('[data-mcs-reading]').innerText()).includes(expectedCount),
+        'older reading history cannot count as a completed clinical case');
+      assert.ok((await panel.locator('[data-mcs-reading]').innerText()).includes('เคส'));
+      await page.evaluate(id=>window.dispatchEvent(new CustomEvent('mcs:reading-complete',{detail:{exerciseId:id}})),readingId);
+      await panel.locator('a[href="#training"]').first().click();
+      await page.locator('[data-clinical-case]').waitFor();
+      assert.equal(await page.locator('#mcs-online-account').isVisible(),false);
+      if(width===320)assert.equal(clinicalCompletions.has('learner'),false,'unversioned legacy event cannot complete a clinical case');
+      assert.ok(!calls.some(c=>c.operation==='set'&&c.path?.includes('/reading/')));
+      await page.goto(base+'#library');
       const drill = page.locator('[data-cr-demo-card="0"]');
       await drill.waitFor();
       if(!await drill.evaluate(el=>el.open))await drill.locator('summary').click();
       await drill.locator('label').nth(1).click();
       await drill.locator('button[type=submit]').click();
-      await assertSoon(() => reading.has('learner'),'learner completion persisted to own UID');
+      await assertSoon(() => clinicalCompletions.has('learner'),'learner completion persisted to own UID');
       await assertSoon(async()=> await page.locator('[data-cr-meter]').getAttribute('value')==='1','case library received own saved progress');
       await page.reload();
       await assertSoon(async()=> await page.locator('[data-cr-meter]').getAttribute('value')==='1','account and late catalogue mount replay progress');
@@ -300,7 +317,7 @@ try {
       await drill.locator('button[type=submit]').click();
       await pageRoute(page,'online-account');
       await assertSoon(async()=> (await panel.locator('[data-mcs-reading]').innerText()).includes('1 / 8'),'persisted progress reflected after page reload');
-      assert.equal(calls.filter(c=>c.operation==='set'&&c.path==='mcs_profiles/learner/reading/'+readingId).length,1);
+      assert.equal(calls.filter(c=>c.operation==='set'&&c.path==='mcs_profiles/learner/clinical_v2/'+readingId).length,1);
       await pageRoute(page,'online-admin');
       const staffForm = form('admin');
       assert.equal(await staffForm.locator('[type=password]').getAttribute('autocomplete'), 'section-staff current-password');
@@ -434,6 +451,8 @@ try {
       accounts['role-doc'].role = 'admin';
     }
   }
+  assert.deepEqual(legacyCompletions.get('learner'),{completedAt:'previous-reading-bank'});
+  assert.ok(!calls.some(c=>c.path?.includes('/reading')),'the clinical player never reads or writes legacy progress');
   assert.deepEqual(unexpected,[],'no outbound data or unmocked host');
   assert.deepEqual(errors,[],'browser runtime errors');
 } finally {

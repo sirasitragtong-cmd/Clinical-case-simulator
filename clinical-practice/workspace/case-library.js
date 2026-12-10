@@ -44,6 +44,7 @@ const skillNames={
  "treatment_selection": "เลือกการรักษา",
  "triage": "คัดกรองและส่งต่อ"
 };
+window.MCSCaseSkillName = code => skillNames[code] || code;
 class CaseLibrary extends HTMLElement {
 
  connectedCallback(){
@@ -76,10 +77,10 @@ class CaseLibrary extends HTMLElement {
   const localStaff=this.staff&&document.getElementById('device-banner');
   const tab=(mode,label)=>`<button type="button" id="${this.instance}-${mode}-tab" role="tab" aria-controls="${this.instance}-${mode}" data-cr-mode="${mode}">${label} <span class="cr-qty" data-cr-total="${mode}"></span></button>`;
   this.innerHTML=`<section class="cr-shell" aria-label="คลังกรณีศึกษา">
-    <header class="cr-title"><h2>${this.staff?'คลังร่างสำหรับผู้สอน':'คลังกรณีศึกษา'}</h2><p>${this.staff?'ค้นร่าง ตรวจสอบหลักฐาน แล้วนำเข้าไปแก้ไขในพื้นที่ของคุณ':'ฝึกอ่านเอกสารทีละข้อ หรือค้นหัวข้อพร้อมหน้าต้นทางและแหล่งอ้างอิง'}</p></header>
+    <header class="cr-title"><h2>${this.staff?'คลังร่างสำหรับผู้สอน':'คลังกรณีศึกษา'}</h2><p>${this.staff?'เลือกต้นแบบข้อสอบที่เขียนใหม่ ตรวจหลักฐาน แล้วนำไปสร้างและแก้ไขข้อสอบของคุณ':'เลือกเคสผู้ป่วยสมมติ ตัดสินใจในบทบาทเภสัชกร แล้วตรวจเหตุผลกับแหล่งอ้างอิงหลังส่งคำตอบ'}</p></header>
     ${localStaff?'<p class="cr-hint">พื้นที่ทดลองบนอุปกรณ์นี้ ร่างที่นำเข้าจะบันทึกไว้ในเบราว์เซอร์นี้</p>':''}
     <p class="cr-load" data-cr-loading role="status">กำลังเปิดคลัง…</p>
-    ${this.staff?'':`<div class="cr-tabs" aria-label="เลือกส่วนของคลัง" role="tablist" hidden>${tab('practice','ฝึกอ่าน')}${tab('browse','ค้นหัวข้อ')}</div>`}
+    ${this.staff?'':`<div class="cr-tabs" aria-label="เลือกส่วนของคลัง" role="tablist" hidden>${tab('practice','ฝึกตัดสินใจ')}${tab('browse','ค้นหัวข้อ')}</div>`}
     <section id="${this.instance}-practice" class="cr-demo" data-cr-panel="practice" ${this.staff?'':`role="tabpanel" aria-labelledby="${this.instance}-practice-tab"`} hidden></section>
     <section id="${this.instance}-browse" class="cr-browse" data-cr-panel="browse" ${this.staff?'':`role="tabpanel" aria-labelledby="${this.instance}-browse-tab"`} hidden>
       <div class="cr-search"><label>ค้นในคลัง<input type="search" data-cr-search placeholder="เช่น ยากันชัก หัวใจ หรือชื่อเอกสาร"></label><button type="button" data-cr-clear-search hidden>ล้างคำค้น</button></div>
@@ -105,6 +106,15 @@ class CaseLibrary extends HTMLElement {
   this.onclick=e=>{
    const b=e.target.closest('button');if(!b||!this.contains(b))return;
    if(b.dataset.crMode)return this.switchMode(b.dataset.crMode);
+   if(b.dataset.crPracticeCase){
+    const index=this.demos?.findIndex(d=>d.caseId===b.dataset.crPracticeCase);
+    if(index>=0){
+     this.switchMode('practice');
+     const card=this.querySelector('[data-cr-demo-card="'+index+'"]');
+     card.open=true;card.querySelector('summary').focus();
+    }
+    return;
+   }
    if(b.hasAttribute('data-cr-reload'))return this.load();
    if(b.hasAttribute('data-cr-clear-search')||b.hasAttribute('data-cr-clear-all')){
     this.query='';const input=this.querySelector('[data-cr-search]');input.value='';
@@ -119,6 +129,13 @@ class CaseLibrary extends HTMLElement {
    if(b.hasAttribute('data-cr-detail'))return this.open(b);
    if(b.hasAttribute('data-cr-import'))return this.importDraft(b);
    if(b.hasAttribute('data-cr-next-demo'))return this.nextDemo(Number(b.closest('[data-cr-demo-card]').dataset.crDemoCard));
+   if(b.hasAttribute('data-cr-variant')){
+    const card=b.closest('[data-cr-demo-card]'),index=Number(card.dataset.crDemoCard);
+    const formCount=1+this.demos[index].variants.length;
+    card.dataset.form=String((Number(card.dataset.form||0)+1)%formCount);
+    this.drawDemonstration(card,index);card.querySelector('legend')?.scrollIntoView({block:'nearest'});
+    card.querySelector('input')?.focus();return;
+   }
    if(b.hasAttribute('data-cr-demo-reset')){
     const card=b.closest('[data-cr-demo-card]');this.drawDemonstration(card,Number(card.dataset.crDemoCard));
     card.querySelector('input')?.focus();
@@ -170,17 +187,18 @@ class CaseLibrary extends HTMLElement {
  attachDemonstrations(data){
   this.demos=(Array.isArray(data.demonstrations)?data.demonstrations:[]).filter(d=>typeof d?.id==='string'&&typeof d.title==='string'&&typeof d.prompt==='string'&&Array.isArray(d.options)&&d.options.length>=2&&Number.isInteger(d.correct)&&d.correct>=0&&d.correct<d.options.length&&d.options.every(o=>typeof o.text==='string'&&typeof o.feedback==='string'));
   const userId=window.MCS?.state?.user?.id||'anonymous';
-  this.storageKey='mcs.reading.tab.v1.'+userId;
+  if(data.clinicalBankVersion!==2)throw Error('กำลังปรับปรุงชุดข้อสอบ กรุณาลองเปิดคลังอีกครั้ง');
+  this.storageKey='mcs.clinical.tab.v2.'+userId;
   if(!this.hostProgress)this.restoreTabProgress();
   const group=this.querySelector('.cr-demo');
-  group.innerHTML=`<div class="cr-drill-head"><div><h3>แบบฝึกอ่านหลักฐาน</h3><p>เลือกคำตอบเพื่อดูเหตุผล ลองใหม่ได้ทุกข้อ</p></div><div class="cr-progress"><strong data-cr-done></strong><progress data-cr-meter aria-label="จำนวนแบบฝึกอ่านที่ทำแล้ว"></progress><small data-cr-scope></small></div></div><div class="cr-deck"></div>`;
+  group.innerHTML=`<div class="cr-drill-head"><div><h3>ฝึกตัดสินใจทีละเคส</h3><p>ข้อสอบตัวอย่างเขียนใหม่จากทักษะในเอกสารต้นทาง ส่งคำตอบแต่ละเคสเพื่อดูเฉลยและเหตุผล รุ่นนี้ใช้ซ้อมก่อนการตรวจรับสำหรับสอบเก็บคะแนน</p></div><div class="cr-progress"><strong data-cr-done></strong><progress data-cr-meter aria-label="จำนวนเคสที่ทำแล้ว"></progress><small data-cr-scope></small></div></div><div class="cr-deck"></div>`;
   const deck=group.querySelector('.cr-deck');
   const notice=document.createElement('p');notice.dataset.crSync='';notice.hidden=true;notice.className='cr-hint';notice.setAttribute('role','status');deck.before(notice);
   this.demos.forEach((d,i)=>{
    const card=document.createElement('details');card.dataset.crDemoCard=String(i);card.setAttribute('name',this.instance+'-drill');
    this.drawDemonstration(card,i);deck.append(card);
   });
-  if(!this.demos.length)deck.textContent='ยังไม่มีแบบฝึกอ่าน';
+  if(!this.demos.length)deck.textContent='ยังไม่มีเคสพร้อมให้ฝึก';
   group.addEventListener('toggle',e=>{
    const card=e.target;if(!card.matches('[data-cr-demo-card]')||!card.open)return;
    for(const other of deck.children)if(other!==card)other.open=false;
@@ -213,7 +231,7 @@ class CaseLibrary extends HTMLElement {
   const group=this.querySelector('.cr-demo'),counter=group.querySelector('[data-cr-done]');if(!counter)return;
   counter.textContent=done===total&&total?`ทำครบ ${total} ข้อแล้ว`:`ทำแล้ว ${done} จาก ${total} ข้อ`;
   const meter=group.querySelector('progress');meter.max=Math.max(1,total);meter.value=done;
-  group.querySelector('[data-cr-scope]').textContent=this.waitingForAccount?'ยังตรวจผลจากบัญชีไม่ได้':this.hostProgress?'แบบฝึกอ่าน · ไม่รวมคะแนนแข่งขัน':'ในแท็บนี้ · ไม่รวมคะแนนแข่งขัน';
+  group.querySelector('[data-cr-scope]').textContent=this.waitingForAccount?'ยังตรวจผลจากบัญชีไม่ได้':this.hostProgress?'ประวัติเคสฝึกในบัญชี':'ประวัติเคสฝึกในแท็บนี้';
   group.querySelectorAll('[data-cr-demo-card]').forEach(card=>{
    const i=Number(card.dataset.crDemoCard),complete=this.completed.has(this.demos[i].id);
    card.classList.toggle('cr-done',complete);
@@ -221,30 +239,36 @@ class CaseLibrary extends HTMLElement {
    const text=card.querySelector('[data-cr-card-state]');text.textContent=complete?'ทำแล้ว':'';
   });
  }
+ activeForm(card,index){
+  const base=this.demos[index],variant=base.variants?.[Number(card.dataset.form||0)-1];
+  return variant?{...base,...variant,id:base.id}:base;
+ }
  drawDemonstration(card,index){
-  const d=this.demos[index],source=this.sources.get(String(d.sourceId))||d.sourceId;
+  const d=this.activeForm(card,index),source=this.sources.get(String(d.sourceId))||d.sourceId;
   const complete=this.completed.has(d.id);card.classList.toggle('cr-done',complete);
   card.innerHTML=`<summary><span class="cr-marker" data-cr-marker aria-hidden="true">${complete?'✓':index+1}</span><span>${html(d.title)}<small class="cr-card-state" data-cr-card-state>${complete?'ทำแล้ว':''}</small></span><span class="cr-chevron" aria-hidden="true"></span></summary><form data-cr-demo-form>
     <fieldset><legend>${html(d.prompt)}</legend>${d.options.map((o,i)=>`<label class="cr-demo-choice"><input type="radio" name="choice" value="${i}" required><span>${html(o.text)}</span></label>`).join('')}</fieldset>
     <div data-cr-demo-feedback tabindex="-1" role="status" hidden></div>
-    <div class="cr-actions"><button class="cr-primary" type="submit">ตรวจคำตอบ</button><button type="button" class="cr-primary" data-cr-next-demo hidden>ข้อถัดไป</button><button type="button" data-cr-demo-reset hidden>ลองอีกครั้ง</button></div>
+    <div class="cr-actions"><button class="cr-primary" type="submit">ตรวจคำตอบ</button><button type="button" class="cr-primary" data-cr-next-demo hidden>ข้อถัดไป</button>${d.variants?.length?'<button type="button" data-cr-variant hidden>ลองโจทย์ใหม่ในหัวข้อนี้</button>':''}<button type="button" data-cr-demo-reset hidden>ลองอีกครั้ง</button></div>
     <p class="cr-meta">${html(source)}${pages(d.pages)?' · หน้า PDF '+html(pages(d.pages)):''}</p></form>`;
  }
  submitDrill(form){
-  const card=form.closest('[data-cr-demo-card]'),item=this.demos[Number(card.dataset.crDemoCard)];
+  const card=form.closest('[data-cr-demo-card]'),item=this.activeForm(card,Number(card.dataset.crDemoCard));
   const selected=form.querySelector('input:checked');if(!selected||selected.disabled)return;
   const index=Number(selected.value),choice=item.options[index];if(!choice)return;
   const out=form.querySelector('[data-cr-demo-feedback]'),correct=index===item.correct;
   out.classList.toggle('cr-revisit',!correct);
-  out.innerHTML=`<strong>${correct?'ตรงกับหลักฐาน':'ลองดูเหตุผลของข้อนี้'}</strong><p>${html(choice.feedback)}</p>${item.refs?.length?`<details><summary>เปิดแหล่งอ้างอิง</summary>${refs(item.refs)}</details>`:''}`;
+  const best=item.options[item.correct];
+  out.innerHTML=`<strong>${correct?'ตอบถูก':'คำตอบนี้ยังไม่เหมาะที่สุด'}</strong><p>${html(choice.feedback)}</p>${correct?'':`<p><strong>คำตอบที่เหมาะที่สุด</strong> ${html(best.text)}</p><p>${html(best.feedback)}</p>`}${item.refs?.length?`<details><summary>เปิดแหล่งอ้างอิง</summary>${refs(item.refs)}</details>`:''}`;
   out.hidden=false;form.querySelectorAll('input').forEach(i=>i.disabled=true);
   form.querySelector('[type=submit]').hidden=true;form.querySelector('[data-cr-demo-reset]').hidden=false;
+  const variantButton=form.querySelector('[data-cr-variant]');if(variantButton)variantButton.hidden=false;
   this.completed.add(item.id);
   if(!this.hostProgress){try{sessionStorage.setItem(this.storageKey,JSON.stringify([...this.completed]))}catch{}}
   this.updateProgress();
   form.querySelector('[data-cr-next-demo]').hidden=this.demos.every(d=>this.completed.has(d.id));
   out.focus();
-  window.dispatchEvent(new CustomEvent('mcs:reading-complete',{detail:{exerciseId:item.id}}));
+  window.dispatchEvent(new CustomEvent('mcs:reading-complete',{detail:{exerciseId:item.id,clinicalBankVersion:2}}));
  }
  nextDemo(index){
   const ordered=[...this.demos.keys()].map(i=>(index+1+i)%this.demos.length);
@@ -277,7 +301,7 @@ class CaseLibrary extends HTMLElement {
    const citations=Array.isArray(c.refs)?c.refs.filter(r=>safeUrl(r?.url)):[];
    const check=status(c)==='needs-review';
    return `<article class="cr-row" data-cr-id="${html(c.id)}"><div class="cr-row-main"><p class="cr-topic">${html(c.topic||'กรณีศึกษา')}</p><h3>${html(c.title||'หัวข้อกรณีศึกษา')}</h3><p class="cr-meta">${html(source)}${loc?` · หน้า PDF ${html(loc)}`:''}</p>
-    <div class="cr-row-footer"><small class="cr-state${check?' cr-check':''}">${check?'ต้องทบทวนหลักฐาน':'เทียบหลักฐานแล้ว · รอผู้เชี่ยวชาญ'}</small>${this.staff&&c.available?'<button type="button" data-cr-detail aria-expanded="false">เปิดร่างและตรวจทาน</button>':''}</div>
+    <div class="cr-row-footer"><small class="cr-state${check?' cr-check':''}">${check?'ต้องทบทวนหลักฐาน':'เทียบหลักฐานแล้ว · รอผู้เชี่ยวชาญ'}</small>${!this.staff&&this.demos?.some(d=>d.caseId===c.id)?`<button type="button" data-cr-practice-case="${html(c.id)}">ลองข้อสอบจากหัวข้อนี้</button>`:''}${this.staff&&c.available?'<button type="button" data-cr-detail aria-expanded="false">เปิดร่างและตรวจทาน</button>':''}</div>
     <details class="cr-row-refs"><summary>ทักษะและแหล่งที่มา</summary>${c.skill?`<p>ทักษะ · ${html(skillNames[c.skill]||c.skill)}</p>`:''}${c.sourceUnit&&c.sourceUnit!==source?`<p>ส่วนต้นทาง · ${html(c.sourceUnit)}</p>`:''}${refs(citations)}</details></div><div class="cr-detail" data-cr-body hidden></div></article>`;
   }).join('')||'<p class="cr-hint">ลองค้นด้วยชื่อโรค ทักษะ หรือชื่อเอกสารสั้น ๆ หรือล้างตัวกรองเพื่อดูหัวข้อทั้งหมด</p>';
  }
@@ -295,7 +319,7 @@ class CaseLibrary extends HTMLElement {
   try{
     const {case:c}=await window.MCS.api('/api/staff/source-cases/'+encodeURIComponent(id));
     const hasSelected=c.correct!==null&&Number.isInteger(c.correct)&&Boolean(c.options[c.correct]);
-    target.innerHTML=`<h4>โจทย์ที่เขียนขึ้นใหม่ · ฉบับร่าง</h4><p>${html(c.prompt||'ผู้เขียนต้องร่างโจทย์จากหัวข้อนี้ก่อน')}</p>${c.options.length?`<ol class="cr-options">${c.options.map(o=>`<li><strong>${html(o.text||'รอระบุตัวเลือก')}</strong>${o.rationale?`<p>${html(o.rationale)}</p>`:''}</li>`).join('')}</ol>`:''}<p class="cr-hint">${hasSelected?`เฉลยที่เสนอเพื่ออภิปราย · ตัวเลือก ${c.correct+1}`:'ยังไม่มีเฉลยที่สรุปได้'}${c.verification!=='supported'?' · การนำเข้าจะเว้นเฉลยไว้ให้ผู้เขียนพิจารณา':''}</p>${evidence(c)}<div class="cr-actions"><button type="button" data-cr-import>นำเข้าเป็นร่าง</button><a href="#${window.MCS.state.user?.role==='teacher'?'teacher':'admin'}/new">เขียนข้อสอบใหม่สำหรับสนามแข่งขัน</a></div><p class="cr-feedback" role="status"></p>`;
+    target.innerHTML=`<h4>โจทย์ที่เขียนขึ้นใหม่ · ฉบับร่าง</h4><p>${html(c.prompt||'ผู้เขียนต้องร่างโจทย์จากหัวข้อนี้ก่อน')}</p>${c.options.length?`<ol class="cr-options">${c.options.map(o=>`<li><strong>${html(o.text||'รอระบุตัวเลือก')}</strong>${o.rationale?`<p>${html(o.rationale)}</p>`:''}</li>`).join('')}</ol>`:''}<p class="cr-hint">${hasSelected?`เฉลยที่เสนอเพื่ออภิปราย · ตัวเลือก ${c.correct+1}`:'ยังไม่มีเฉลยที่สรุปได้'}${c.verification!=='supported'?' · การนำเข้าจะเว้นเฉลยไว้ให้ผู้เขียนพิจารณา':''}</p>${evidence(c)}<div class="cr-actions"><button type="button" data-cr-import>นำเข้าเป็นร่าง</button><a data-cr-design href="#${window.MCS.state.user?.role==='teacher'?'teacher':'admin'}/new-from-source/${encodeURIComponent(c.id)}">ใช้หัวข้อนี้ออกข้อสอบใหม่</a></div><p class="cr-feedback" role="status"></p>`;
   }catch(err){target.textContent=err.message||'เปิดร่างไม่ได้'}finally{button.disabled=false}
  }
  async importDraft(button){

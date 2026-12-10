@@ -25,7 +25,7 @@
   const link=(view,label)=>`<a href="#online-${view}">${label}</a>`;
   const announcementRef=app=>app.firestore().collection('mcs_announcements').doc('current');
   const signed=user=>Boolean(user?.uid&&user.email&&!user.isAnonymous);
-  const readingRef=user=>primary.firestore().collection('mcs_profiles').doc(user.uid).collection('reading');
+  const readingRef=user=>primary.firestore().collection('mcs_profiles').doc(user.uid).collection('clinical_v2');
   let readingState={completedIds:[],available:false},readingOwner=null;
   function publishIdentity(available,user=null,isAdmin=false){
     const account={ready:available,signedIn:signed(user),verified:Boolean(signed(user)&&user.emailVerified),isAdmin:isAdmin===true};
@@ -36,7 +36,7 @@
     readingState={completedIds:[...completedIds],available};
     window.dispatchEvent(new CustomEvent('mcs:reading-progress',{detail:{completedIds:[...completedIds],signedIn:signed(auth?.currentUser),available,reset}}));
     const slot=mount.querySelector('[data-mcs-reading]');
-    if(slot)slot.textContent=available?'แบบฝึกอ่านเคสที่บันทึกแล้ว '+completedIds.length+' / '+exercises.size+' ชุด':'ยังตรวจสอบประวัติการอ่านจากโครงการไม่ได้';
+    if(slot)slot.textContent=available?'เคสฝึกที่บันทึกแล้ว '+completedIds.length+' / '+exercises.size+' เคส':'ยังตรวจสอบประวัติเคสฝึกจากบัญชีไม่ได้';
   }
   async function fetchReading(user){
     const version=++progressRevision;
@@ -227,7 +227,7 @@
       // Render Auth independently from Firestore availability.
       const uid=user.uid;
       paint(`<h1>บัญชีผู้เรียน MCS</h1>${verification(user)}${!user.emailVerified?'<p>กดลิงก์ในอีเมลยืนยัน แล้วกลับมาตรวจสถานะบัญชี</p>':''}
-        <section class="mcs-fb-notice"><h2>ประวัติการเรียน</h2><p data-mcs-reading aria-live="polite">${readingState.available?'แบบฝึกอ่านเคสที่บันทึกแล้ว '+readingState.completedIds.length+' / '+exercises.size+' ชุด':'กำลังตรวจสอบประวัติการอ่าน…'}</p><a href="#home">กลับไปฝึกต่อ</a></section>
+        <section class="mcs-fb-notice"><h2>เคสผู้ป่วยที่เคยฝึก</h2><p data-mcs-reading aria-live="polite">${readingState.available?'เคสฝึกที่บันทึกแล้ว '+readingState.completedIds.length+' / '+exercises.size+' เคส':'กำลังตรวจสอบประวัติเคสฝึก…'}</p><a href="#training">เริ่มชุดฝึกเคสผู้ป่วย</a> · <a href="#library">เลือกฝึกทีละเคส</a></section>
         <div class="mcs-fb-actions">${!user.emailVerified?button('verify','ส่งอีเมลยืนยัน'):''}${button('refresh','ตรวจสถานะบัญชี',true)}${button('signout','ออกจากระบบ',true)}</div>
         ${passwordLinkSection(user)}
         <div data-mcs-announcement aria-live="polite">กำลังโหลดประกาศ…</div><nav class="mcs-fb-links">${link('admin','ทางเข้าผู้ดูแล')}${link('reset','ตั้งรหัสผ่านใหม่')}</nav>`);
@@ -415,7 +415,7 @@
   });
   window.addEventListener('mcs:reading-complete',async event=>{
     const id=event.detail?.exerciseId;
-    if(!exercises.has(id))return;
+    if(event.detail?.clinicalBankVersion!==2||!exercises.has(id))return;
     if(!window.MCSOnlineAccountState?.ready){try{await ready()}catch{return}}
     const user=auth?.currentUser;
     if(!signed(user))return;
