@@ -47,6 +47,57 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // MCS roles belong to this application only and are provisioned with IAM.
+    match /mcs_roles/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    function isMcsAdmin() {
+      return request.auth != null
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && (request.auth.token.get('mcsAdmin', false) == true
+          || get(/databases/$(database)/documents/mcs_roles/$(request.auth.uid)).data.role == 'admin');
+    }
+
+    function validMcsAnnouncement() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['title', 'body', 'authorUid', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'body', 'authorUid', 'updatedAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 2000
+        && data.authorUid == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    // One current, centrally shared announcement. A collection query is unnecessary.
+    match /mcs_announcements/current {
+      allow get: if request.auth != null;
+      allow create, update: if isMcsAdmin() && validMcsAnnouncement();
+      allow delete: if isMcsAdmin();
+    }
+
+    function ownsReading(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function knownExercise(id) {
+      return id in ['lab-conflicting-fields', 'ple-identify-evidence',
+        'chart-deidentify', 'skills-search', 'skills-rash-sequence',
+        'ple-clinic-bp-follow-up', 'cases-alcohol-clock', 'lab-two-prescribers'];
+    }
+
+    match /mcs_profiles/{uid}/reading/{exerciseId} {
+      allow get: if ownsReading(uid) && knownExercise(exerciseId);
+      allow list: if ownsReading(uid);
+      allow create: if ownsReading(uid) && knownExercise(exerciseId)
+        && request.resource.data.keys().hasOnly(['completedAt'])
+        && request.resource.data.completedAt == request.time;
+      allow update, delete: if false;
+    }
+
     // Everything else stays closed.
     match /{document=**} {
       allow read, write: if false;
