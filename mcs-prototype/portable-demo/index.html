@@ -27,6 +27,10 @@
 
 .scene.art{position:relative;inset:auto;width:100%;height:auto}.scene .pause-art svg{width:16px;height:16px}
 @media(max-width:500px){.scene.art{aspect-ratio:2.06}.scene.art>svg{height:100%;top:0}}
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:100%}
+.hero-links .hero-library{min-height:46px;background:#205c50;border:1px solid #a1cdb3;color:#f4ffe9}
+.hero-links .hero-library:hover{background:#2e6e5d;filter:none}
+@media(max-width:375px){.hero-links{gap:8px}.hero-links .btn{padding-inline:10px;gap:7px}}
 </style>
 <link rel="stylesheet" href="./workspace/case-library.css">
 <link rel="stylesheet" href="./firebase-account.css">
@@ -206,7 +210,7 @@ function home(){
  main.innerHTML=`<div class="home-stack"><section class="game-hero hero-frame" aria-labelledby="room-heading">
   <div class="hero-copy"><span class="game-label" lang="en-US">MCS PRACTICE ROOM</span><h1 id="room-heading">ห้องฝึก<strong>เภสัชกรจำลอง</strong></h1>
   <p>ลองรับแฟ้ม ตรวจเอกสาร และส่งต่องานทีละขั้น หรือเลือกกรณีศึกษาที่อยากทบทวน</p>
-  <a class="btn bright" data-do="training" href="#training">${svgIcon('play')}เริ่มชุดฝึก</a></div>
+  <div class="hero-links"><a class="btn bright" data-do="training" href="#training">${svgIcon('play')}เริ่มชุดฝึก</a><a class="btn hero-library" href="#library">${svgIcon('book')}เปิดคลังเคส</a></div></div>
   <figure class="scene art"><button type="button" class="pause-art" data-do="motion" aria-label="หยุดภาพเคลื่อนไหว" aria-pressed="false">${svgIcon('pause')}</button></figure></section>
   <div class="section-heading"><h2>เลือกโหมดฝึก</h2></div>
   <div class="mode-grid"><article class="mode-card training"><span class="mode-icon">${svgIcon('clinic')}</span><div><span class="mode-en" lang="en-US">TRAINING</span><h3>ฝึกตามสถานการณ์</h3><p>เปิดคู่มือได้ระหว่างทำ คำตอบของคุณจะพาไปเจอสถานการณ์ถัดไป</p><a class="mode-link" data-do="training" href="#training">เข้าสู่การฝึก ${svgIcon('next')}</a></div></article>
