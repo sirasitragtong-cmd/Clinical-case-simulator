@@ -378,7 +378,13 @@ export async function learning(ctx){
       if(best?.position===1)s.progress.achievements.push('อันดับหนึ่งในสนาม');
       if(best?.position>=1&&best.position<=10)s.progress.achievements.push('สิบอันดับแรกของสนาม');
     }
-    const catalog=comp?[]:(await bank(db,now)).map(({content,source_url,...i})=>i);
+    const topics=new Map();
+    for(const {disease,skill} of comp?[]:await bank(db,now)){
+      const key=JSON.stringify([disease,skill]);
+      if(!topics.has(key))topics.set(key,{disease,skill,count:0});
+      topics.get(key).count++;
+    }
+    const catalog=[...topics.values()];
     const active=uid?await list(db,"SELECT id,mode FROM learn_attempts WHERE user_id=? AND status='active' ORDER BY created DESC LIMIT 20",uid):[];
     return json({catalog,active,events:await loadEvents(db,uid),progress:s.progress,mastery:comp?[]:s.mastery,mistakes:comp?[]:s.mistakes,
       history:(uid?await list(db,"SELECT id,mode,submitted,score_bp,json_extract(state_json,'$.releaseAt') AS releaseAt FROM learn_attempts WHERE user_id=? AND status='submitted' ORDER BY submitted DESC LIMIT 30",uid):[]).map(row=>{const sealed=row.mode==='competition'&&row.releaseAt>now;return {id:row.id,mode:row.mode,date:row.submitted,scoreBp:sealed?null:row.score_bp,sealed};})});

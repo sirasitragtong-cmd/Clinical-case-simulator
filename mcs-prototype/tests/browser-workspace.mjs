@@ -5,10 +5,18 @@ import { pbkdf2Sync, randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { basename, extname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { caseDrafts } from '../src/case-drafts.js';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE
   ? pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE)).href : 'playwright-core');
 const files = process.env.MCS_WORKSPACE_DIR || fileURLToPath(new URL('../browser-workspace/', import.meta.url));
+const shippedWorker = await readFile(resolve(files,'app-worker.js'),'utf8');
+const shippedTopics = JSON.parse(await readFile(resolve(files,'case-catalogue.json'),'utf8'));
+assert.ok(shippedTopics.topics.length && shippedTopics.topics.every(t=>Object.keys(t).sort().join(',')==='id,title'));
+assert.deepEqual(Object.keys(shippedTopics).sort(),['locale','topics','version']);
+for(const item of Object.values(caseDrafts)){
+  assert.ok(!shippedWorker.includes(JSON.stringify(item.id)) && !shippedWorker.includes(item.prompt), 'The public workspace must omit the instructor seed: '+item.id);
+}
 const site = 'https://mcs.test/example/mcs/workspace/';
 const types = { '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.mjs':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.sql':'text/plain' };
 const keys = new Set();

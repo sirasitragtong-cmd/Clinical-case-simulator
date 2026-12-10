@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "q-ff0632bdbec94ef99c533287",
+  "topicId": "alcohol-care",
+  "exerciseId": "cases-alcohol-clock",
+  "title": "มือสั่นหลังหยุดดื่ม และเคยชักครั้งก่อน",
+  "correct": 0,
+  "feedback": [
+    "อาการปัจจุบันร่วมกับการเคยชักระหว่างถอนเพิ่มความเสี่ยงต่อภาวะแทรกซ้อน ต้องอยู่ในสถานที่ที่เฝ้าระวังและรักษาได้ พร้อมประเมินสาเหตุอื่นของการสับสน ประวัติชักเดิมไม่ได้แปลว่าครั้งนี้ชักแล้ว",
+    "ชีพจรครั้งเดียวไม่ตัดความเสี่ยงจากประวัติชักและการเปลี่ยนแปลงของการรู้สึกตัว การติดตามที่บ้านไม่เพียงพอสำหรับอาการชุดนี้",
+    "คะแนนช่วยติดตามอาการได้ แต่ความสับสนอาจทำให้ตอบคำถามได้ไม่ครบ ประวัติชักและการรู้สึกตัวที่เปลี่ยนเป็นข้อมูลสำคัญที่ต้องส่งให้ทีมประเมินทันที",
+    "การบำบัดต่อเนื่องมีประโยชน์ แต่ช่วงนี้ต้องจัดการความเสี่ยงเฉียบพลันก่อน แล้วจึงเชื่อมต่อบริการดูแลการดื่มในระยะยาว"
+  ],
+  "refs": [
+    {
+      "label": "NICE CG100 · ข้อบ่งชี้รับผู้ที่ถอนสุราไว้ในโรงพยาบาล",
+      "title": "NICE CG100 · ข้อบ่งชี้รับผู้ที่ถอนสุราไว้ในโรงพยาบาล",
+      "url": "https://www.nice.org.uk/guidance/cg100/resources/alcoholuse-disorders-diagnosis-and-management-of-physical-complications-35109322251973#page=6",
+      "locator": "ข้อ 1.1.1.1 การรับไว้ดูแลเมื่อมีหรือเสี่ยงสูงต่ออาการชักหรือเพ้อจากการถอนสุรา"
+    },
+    {
+      "label": "ASAM · Clinical Practice Guideline on Alcohol Withdrawal Management",
+      "title": "ASAM · Clinical Practice Guideline on Alcohol Withdrawal Management",
+      "url": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline",
+      "locator": "คำแนะนำ II.5 ปัจจัยเสี่ยง รวมถึงประวัติชักหรือเพ้อจากการถอนสุรา"
+    }
+  ],
+  "sourceId": "cases",
+  "pages": "2, 5–8, 14–16"
+}

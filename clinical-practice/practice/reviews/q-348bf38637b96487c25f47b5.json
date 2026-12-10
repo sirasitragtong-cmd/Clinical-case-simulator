@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "q-348bf38637b96487c25f47b5",
+  "topicId": "neonatal-care",
+  "exerciseId": "lab-conflicting-fields",
+  "title": "ผลระดับยาที่เจาะหลังให้ยา",
+  "correct": 1,
+  "feedback": [
+    "ลำดับครั้งที่ให้ยาไม่ได้บอกว่าตัวอย่างเลือดอยู่ที่จุดต่ำสุด",
+    "ตัวอย่างหลังให้ยาไม่ใช่ระดับต่ำสุด การปรับช่วงห่างต้องใช้ระดับที่เก็บถูกเวลา ร่วมกับการทำงานของไตและสภาพผู้ป่วย",
+    "การกำจัดยาในทารกแตกต่างกัน และข้อมูลที่ให้ไม่พอสำหรับการประมาณเช่นนั้น",
+    "ความเข้มข้นหลังให้ยากับก่อนให้ยามีความหมายคนละอย่าง"
+  ],
+  "refs": [
+    {
+      "title": "NICE NG195 • Therapeutic drug monitoring",
+      "label": "NICE NG195 • Therapeutic drug monitoring",
+      "url": "https://www.nice.org.uk/guidance/ng195/chapter/recommendations",
+      "locator": "Therapeutic monitoring of gentamicin · การกำหนดเวลาเจาะระดับต่ำสุด"
+    }
+  ],
+  "sourceId": "lab",
+  "pages": "52"
+}

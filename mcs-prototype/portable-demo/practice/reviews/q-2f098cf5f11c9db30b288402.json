@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "q-2f098cf5f11c9db30b288402",
+  "topicId": "medication-safety",
+  "exerciseId": "lab-two-prescribers",
+  "title": "อาเจียนและเดินเซระหว่างใช้ lithium",
+  "correct": 3,
+  "feedback": [
+    "ภาวะขาดน้ำอาจเพิ่มความเสี่ยงพิษ และอาการทางระบบประสาทครั้งใหม่ต้องประเมินเร่งด่วน",
+    "เมื่อสงสัยพิษต้องประเมินและตรวจเร่งด่วน การรอกำหนดเดิมอาจทำให้อาการรุนแรงขึ้น",
+    "การปรับขนาดล่วงหน้าโดยไม่ทราบระดับยา การทำงานของไต และความรุนแรงไม่เพียงพอ",
+    "อาเจียนร่วมกับมือสั่นหยาบและเดินเซทำให้สงสัยพิษจาก lithium ต้องหยุดรับยาระหว่างรอการประเมินอย่างเร่งด่วน"
+  ],
+  "refs": [
+    {
+      "title": "NHS SPS • Lithium monitoring",
+      "label": "NHS SPS • Lithium monitoring",
+      "url": "https://sps.nhs.uk/monitorings/lithium-monitoring/",
+      "locator": "Risk of toxicity · Signs and symptoms / Action required"
+    }
+  ],
+  "sourceId": "lab",
+  "pages": "26–28"
+}

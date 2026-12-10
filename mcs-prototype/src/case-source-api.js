@@ -1,4 +1,5 @@
 import { caseDrafts } from './case-drafts.js';
+import { caseSources } from './case-source-descriptions.js';
 
 const authorRoles = new Set(['teacher','academic','super']);
 const clip = (v,n) => typeof v === 'string' ? v.trim().slice(0,n) : '';
@@ -30,16 +31,12 @@ function detail(row,key) {
     clinicalNote:clip(row.clinicalNote,4000),
     issues:(Array.isArray(row.issues)?row.issues:[]).map(i=>clip(i,1100)).filter(Boolean).slice(0,15),refs};
 }
-const sourceLabels = {
-  lab:'กรณีศึกษาปฏิบัติการโอสถกรรมศาสตร์ 2', cases:'เอกสารเคสฉบับสแกน',
-  ple:'แบบทดสอบความรู้วิชาชีพ PLE-CC1', skills:'คู่มือทักษะสมรรถนะร่วม พ.ศ. 2562'
-};
 export function designBrief(key) {
   if(!Object.hasOwn(caseDrafts,key))return null;
   const row=caseDrafts[key],m=metadata(row,key);
   const link=(row.refs||[]).find(r=>safeLink(r?.url));
   return {id:key,title:m.title,topic:m.topic,skill:m.skill,sourceId:m.sourceId,
-    sourceTitle:sourceLabels[m.sourceId]||m.sourceId,sourceUnit:m.sourceUnit,pages:m.pages,
+    sourceTitle:caseSources.find(s=>s.id===m.sourceId)?.title||m.sourceId,sourceUnit:m.sourceUnit,pages:m.pages,
     reference:link?{title:clip(link.title,220),url:safeLink(link.url),locator:clip(link.locator,300)}:null};
 }
 export function repeatsDesignExample(key,format,content) {
@@ -81,7 +78,7 @@ export async function caseSourceApi(ctx) {
   if(!authorRoles.has(user.role))fail(403,'ส่วนนี้สำหรับอาจารย์และผู้ดูแลวิชาการที่มีสิทธิ์เขียนข้อสอบ');
   const bits=url.pathname.slice(prefix.length).split('/').filter(Boolean);
   if(!bits.length && request.method==='GET'){
-    return json({cases:Object.entries(caseDrafts).map(([key,row])=>metadata(row,key))});
+    return json({sources:caseSources,cases:Object.entries(caseDrafts).map(([key,row])=>({...metadata(row,key),refs:row.refs.slice(0,2)}))});
   }
   if(!bits.length||bits.length>2)fail(404,'ไม่พบหัวข้อนี้');
   let key;

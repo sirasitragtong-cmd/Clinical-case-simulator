@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "q-ea7d7bdcde5601d2a275a372",
+  "topicId": "neurology-nutrition",
+  "exerciseId": "chart-deidentify",
+  "title": "สับสนและเดินเซระหว่างรักษาอาการถอนสุรา",
+  "correct": 3,
+  "feedback": [
+    "ภาวะถอนสุราอาจเกิดร่วมกับ Wernicke encephalopathy ได้ อาการทางตาและการทรงตัวทำให้ต้องประเมินพร้อมกัน การรอคะแนนรอบต่อไปอาจเสียเวลา",
+    "การป้องกันกับการรักษาเมื่อสงสัยโรคเป็นคนละสถานการณ์ อาการทางระบบประสาทในผู้ที่โภชนาการไม่ดีต้องให้ทีมประเมินและรักษาเร่งด่วน",
+    "การรักษาภาวะที่สงสัยไม่ควรรอผลยืนยัน เพราะการรักษาช้าอาจทำให้ความเสียหายทางระบบประสาทคงอยู่",
+    "อาการสับสน เดินเซ และการกลอกตาผิดปกติในผู้มีความเสี่ยงทำให้สงสัยภาวะขาดไทอะมีนที่กระทบสมอง ควรให้ทีมเริ่มไทอะมีนทางฉีดตามแนวทางโรงพยาบาล พร้อมประเมินสาเหตุอื่นและดูแลการถอนสุราต่อ"
+  ],
+  "refs": [
+    {
+      "label": "NICE CG100 · ไทอะมีนเมื่อสงสัย Wernicke encephalopathy",
+      "title": "NICE CG100 · ไทอะมีนเมื่อสงสัย Wernicke encephalopathy",
+      "url": "https://www.nice.org.uk/guidance/cg100/resources/alcoholuse-disorders-diagnosis-and-management-of-physical-complications-pdf-35109322251973#page=9",
+      "locator": "ข้อ 1.2.1.1–1.2.1.4 ข้อบ่งใช้และวิถีการให้ไทอะมีน"
+    },
+    {
+      "label": "UK DHSC · การดูแลผู้ป่วยที่มีปัญหาจากแอลกอฮอล์ในโรงพยาบาล",
+      "title": "UK DHSC · การดูแลผู้ป่วยที่มีปัญหาจากแอลกอฮอล์ในโรงพยาบาล",
+      "url": "https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/16-alcohol-care-in-acute-hospitals",
+      "locator": "ข้อ 16.9.4 การประเมิน ป้องกัน และรักษา Wernicke encephalopathy"
+    }
+  ],
+  "sourceId": "cases",
+  "pages": "3–4, 6, 8, 10"
+}

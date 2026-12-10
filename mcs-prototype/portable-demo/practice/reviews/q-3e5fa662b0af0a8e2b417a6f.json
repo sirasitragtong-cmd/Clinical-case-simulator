@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "q-3e5fa662b0af0a8e2b417a6f",
+  "topicId": "neurology-nutrition",
+  "exerciseId": "chart-deidentify",
+  "title": "ป้องกันภาวะขาดไทอะมีนในหอผู้ป่วย",
+  "correct": 0,
+  "feedback": [
+    "ภาวะทุพโภชนาการร่วมกับการรับไว้รักษาด้วยโรคเฉียบพลันเข้าเกณฑ์ป้องกันด้วยไทอะมีนชนิดฉีดแม้ยังไม่มีอาการทางระบบประสาท",
+    "การรออาการจะพลาดช่วงป้องกัน หากสงสัย Wernicke ต้องประเมินเพื่อรักษา",
+    "ความเสี่ยงขาดไทอะมีนสัมพันธ์กับภาวะโภชนาการและโรคร่วมด้วย",
+    "อาหารเป็นส่วนหนึ่งของการดูแล แต่ผู้ป่วยรายนี้มีข้อบ่งชี้ให้ป้องกันตั้งแต่ขณะรักษาตัว"
+  ],
+  "refs": [
+    {
+      "title": "NICE CG100 • Wernicke’s encephalopathy",
+      "label": "NICE CG100 • Wernicke’s encephalopathy",
+      "url": "https://www.nice.org.uk/guidance/cg100/chapter/recommendations",
+      "locator": "ข้อ 1.2.1.3 · prophylactic parenteral thiamine followed by oral thiamine"
+    }
+  ],
+  "sourceId": "cases",
+  "pages": "3–4, 6, 8, 10"
+}

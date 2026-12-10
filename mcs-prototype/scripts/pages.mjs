@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, readdirSync } from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import './build.mjs';
+import { browserWorker } from './build.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const output=path.join(root,'browser-workspace');
 mkdirSync(output,{recursive:true});
@@ -14,5 +14,5 @@ for(const file of readdirSync(path.join(root,'public'))){
   }else copyFileSync(source,dest);
 }
 copyFileSync(path.join(root,'drizzle/0000_mcs.sql'),path.join(output,'schema.sql'));
-copyFileSync(path.join(root,'dist/server/index.js'),path.join(output,'app-worker.js'));
+writeFileSync(path.join(output,'app-worker.js'),browserWorker());
 console.log('Prepared GitHub Pages workspace with relative URLs.');
