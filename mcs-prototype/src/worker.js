@@ -1,6 +1,7 @@
 import { auth, identify } from './auth.js';
 import { learning } from './learning.js';
 import { staff } from './staff.js';
+import { caseSourceApi } from './case-source-api.js';
 
 function json(value,status=200) {
   return new Response(JSON.stringify(value),{status,headers:{
@@ -41,7 +42,7 @@ export default {
         if(request.headers.get("Sec-Fetch-Site")==="cross-site")fail(403,"คำขอมาจากเว็บไซต์อื่น");
       }
       const ctx={request,url,env,body:method==="POST"?await parse(request):{},user:await identify(request,env),json,fail};
-      return await auth(ctx) || await staff(ctx) || await learning(ctx) || json({error:"ไม่พบรายการ",message:"ไม่พบรายการ"},404);
+      return await auth(ctx) || await caseSourceApi(ctx) || await staff(ctx) || await learning(ctx) || json({error:"ไม่พบรายการ",message:"ไม่พบรายการ"},404);
     }catch(error){
       const status=Number.isInteger(error.status)&&error.status>=400&&error.status<=599?error.status:500;
       const message=status>=500 ? "ระบบยังไม่พร้อม กรุณาลองอีกครั้ง" : error.message;

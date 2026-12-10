@@ -1,0 +1,42 @@
+.cr-library{display:block;min-width:0;margin:20px 0;color:#193a36;font:inherit}
+.cr-library>section{border:1px solid #d3e2d9;border-radius:16px;padding:clamp(15px,2.2vw,28px);background:#fff;color:#193a36}
+.cr-library [hidden]{display:none!important}
+.cr-title,.cr-row,.cr-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cr-title h2{font-size:clamp(1.2rem,2vw,1.6rem);margin:2px 0 5px}
+.cr-overline{font:700 .68rem Arial,sans-serif;letter-spacing:.15em;color:#33705f}
+.cr-title+p,.cr-library p,.cr-library h3,.cr-library h4{margin:4px 0}
+.cr-library .cr-hint,.cr-evidence{line-height:1.55;background:#f1f6f2;border-left:3px solid #75a88f;padding:9px 12px;border-radius:4px;color:#334f45}
+.cr-library .cr-count{font-weight:700;margin:15px 0 8px}
+.cr-controls{display:grid;grid-template-columns:1.5fr 1.2fr 1fr 1.2fr;gap:10px;margin-bottom:10px}
+.cr-controls>label{display:grid;gap:3px;font-size:.85rem;font-weight:650}
+.cr-controls :is(input,select){font:inherit;min-width:0;min-height:44px;width:100%;border:1px solid #aabfb1;border-radius:8px;padding:8px 10px;background:#fff;color:#193a36}
+.cr-controls select{overflow:hidden;text-overflow:ellipsis}
+.cr-library .cr-row{border-top:1px solid #dce7df;padding:15px 0;align-items:center}
+.cr-row-main{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}
+.cr-topic,.cr-meta,.cr-refs small{font-size:.85rem;color:#4b645b}
+.cr-topic{font-weight:650}
+.cr-row h3{font-size:1.09rem}
+.cr-library .cr-state{display:inline-block;width:fit-content;margin:5px 0;padding:3px 9px;border-radius:99px;border:1px solid #c9dfd0;color:#275d41;background:#edf6ed;font-size:.76rem;font-weight:650}
+.cr-library .cr-check{border-color:#ebd7aa;color:#735517;background:#fff6df}
+.cr-library button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;border:1px solid #b6ccbf;background:#f8fbf8;padding:8px 14px;font:inherit;color:#215344;font-weight:650;cursor:pointer}
+.cr-library button:disabled{cursor:wait;opacity:.6}
+.cr-detail{flex-basis:100%;width:100%;min-width:0;overflow-wrap:anywhere;border-top:1px dashed #c8dace;padding:12px 0 0}
+.cr-library ul,.cr-library ol,.cr-evidence ul{padding-inline-start:22px;margin:8px 0}
+.cr-options li,.cr-refs li{margin:6px 0}
+.cr-evidence{overflow-wrap:anywhere;margin:10px 0}
+.cr-actions{justify-content:flex-start;margin:10px 0 0}
+.cr-actions [data-cr-import]{background:#126b5d;color:white;border-color:#126b5d}
+.cr-library a{color:#116051;text-decoration:underline}
+.cr-library :is(button,input,select,a):focus-visible{outline:3px solid #ad6b17;outline-offset:3px}
+.cr-feedback:empty{display:none}
+.cr-demo{margin-top:16px;padding:15px;border:1px solid #bfdcca;border-radius:12px;background:#f2f8f3}
+.cr-demo>h3{font-size:1.2rem}.cr-demo>details{margin-top:8px;padding:0 12px;border:1px solid #ccddcf;border-radius:9px;background:#fff}
+.cr-demo summary{padding:12px 0;cursor:pointer;min-height:44px;font-weight:650;color:#235744}
+.cr-demo form{padding:0 0 12px}.cr-demo fieldset{min-width:0;border:0;padding:0;margin:4px 0}.cr-demo legend{font-weight:650;margin-bottom:5px}
+.cr-demo-choice{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 8px;cursor:pointer}
+.cr-demo-choice input{width:17px;height:17px;accent-color:#226e56;flex:none}
+.cr-demo [data-cr-demo-feedback]{margin-top:8px;background:#e5f2e7;padding:10px 12px;border-radius:7px;outline-offset:2px}
+@media(max-width:720px){.cr-controls{grid-template-columns:1fr 1fr}.cr-controls>label:first-child{grid-column:1/-1}}
+@media(max-width:430px){.cr-controls{grid-template-columns:minmax(0,1fr)}.cr-controls>label{grid-column:1}.cr-title{align-items:flex-start}.cr-library>section{padding:14px}.cr-title>.cr-state{margin-top:1px}}
+
+.cr-library .cr-coverage{margin:10px 0 16px;padding:9px 12px;background:#f5f8f5;border-radius:9px}.cr-coverage summary{cursor:pointer;min-height:40px;font-weight:650}.cr-coverage section+section{margin-top:10px;border-top:1px solid #dce7de;padding-top:8px}.cr-coverage :is(p,li),.cr-citations{font-size:.85rem}.cr-controls>label{min-width:0}

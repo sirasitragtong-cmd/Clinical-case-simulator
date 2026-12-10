@@ -145,6 +145,8 @@ function parseQuestion(row) {
     source_url:row.source_url||'',content,version:row.version};
 }
 const reviewedSQL="q.state='published' AND q.synthetic=0 AND q.reviewer_id IS NOT NULL AND q.reviewer_id<>q.owner_id AND length(q.reviewer_id)>0";
+// Standalone browser distributions contain the authored drafts and their proposed keys.
+const examOnlySQL="json_type(q.content_json,'$.caseSource') IS NULL";
 const reservedSQL="NOT EXISTS (SELECT 1 FROM events e, json_each(e.question_ids) x WHERE e.status='published' AND COALESCE(e.release_at,e.ends_at)>? AND x.value=q.id)";
 async function bank(db,now) {
   const rows=await list(db,"SELECT q.* FROM questions q WHERE q.scope='central' AND "+reviewedSQL+" AND "+reservedSQL+" ORDER BY q.created DESC LIMIT 500",now);
@@ -215,7 +217,7 @@ async function competitionItems(db,event,id,now,fail) {
   if(event.scope==='classroom'&&!await first(db,'SELECT 1 FROM memberships WHERE class_id=? AND user_id=?',event.class_id,id))fail(403,'สนามนี้สำหรับสมาชิกห้องเรียน');
   const ids=JSON.parse(event.question_ids);
   if(!Array.isArray(ids)||ids.length<1||ids.length>50||new Set(ids).size!==ids.length)fail(409,'ชุดการแข่งขันยังไม่พร้อม');
-  const rows=await list(db,'SELECT q.* FROM questions q WHERE q.id IN ('+ids.map(()=>'?').join(',')+') AND '+reviewedSQL+
+  const rows=await list(db,'SELECT q.* FROM questions q WHERE q.id IN ('+ids.map(()=>'?').join(',')+') AND '+examOnlySQL+' AND '+reviewedSQL+
     " AND (q.scope='central' OR (?='classroom' AND q.owner_id=(SELECT owner_id FROM classes WHERE id=?)))",...ids,event.scope,event.class_id);
   const questions=ids.map(v=>{const row=rows.find(x=>x.id===v);return row?parseQuestion(row):null;});
   if(questions.some(q=>!q))fail(409,'ชุดการแข่งขันมีข้อที่ยังไม่พร้อมให้ใช้');
@@ -268,10 +270,11 @@ async function newAttempt(ctx,b,now) {
   const display='ผู้เล่น '+user.id.replace(/[^A-Za-z0-9]/g,'').slice(-6).toUpperCase();
   const publishedGuard=" AND (?='orientation' OR (SELECT COUNT(*) FROM questions q WHERE q.id IN (SELECT value FROM json_each(?)) AND "+reviewedSQL+")=?)";
   const reservationGuard=" AND (?<>'training' OR NOT EXISTS(SELECT 1 FROM events e,json_each(e.question_ids) reserved,json_each(?) picked WHERE e.status='published' AND COALESCE(e.release_at,e.ends_at)>? AND reserved.value=picked.value))";
-  const selectGuard=" WHERE NOT EXISTS(SELECT 1 FROM learn_attempts a JOIN events e ON e.id=a.event_id WHERE a.user_id=? AND a.mode='competition' AND a.status='active' AND e.ends_at>? AND e.status='published') AND (?<>'training' OR (SELECT COALESCE(SUM(units),0) FROM learn_attempts WHERE user_id=? AND day=? AND mode='training')<5)"+publishedGuard+reservationGuard;
+  const examGuard=" AND (?<>'competition' OR NOT EXISTS(SELECT 1 FROM questions q WHERE q.id IN (SELECT value FROM json_each(?)) AND NOT ("+examOnlySQL+")))";
+  const selectGuard=" WHERE NOT EXISTS(SELECT 1 FROM learn_attempts a JOIN events e ON e.id=a.event_id WHERE a.user_id=? AND a.mode='competition' AND a.status='active' AND e.ends_at>? AND e.status='published') AND (?<>'training' OR (SELECT COALESCE(SUM(units),0) FROM learn_attempts WHERE user_id=? AND day=? AND mode='training')<5)"+publishedGuard+reservationGuard+examGuard;
   const pickedIds=JSON.stringify(items.map(i=>i.id));
   const result=await db.prepare('INSERT OR IGNORE INTO learn_attempts(id,user_id,display_name,mode,event_id,created,updated,day,units,client_key,state_json,snapshot_json) SELECT ?,?,?,?,?,?,?,?,?,?,?,?'+selectGuard)
-    .bind(id,user.id,display,mode,event?.id||null,now,now,today,mode==='training'?1:0,key,JSON.stringify(state),JSON.stringify(items),user.id,now,mode,user.id,today,mode,pickedIds,items.length,mode,pickedIds,now).run();
+    .bind(id,user.id,display,mode,event?.id||null,now,now,today,mode==='training'?1:0,key,JSON.stringify(state),JSON.stringify(items),user.id,now,mode,user.id,today,mode,pickedIds,items.length,mode,pickedIds,now,mode,pickedIds).run();
   if(!result.meta.changes){
     const other=await first(db,"SELECT * FROM learn_attempts WHERE user_id=? AND (client_key=? OR event_id=? OR (status='active' AND mode=?)) ORDER BY created DESC LIMIT 1",user.id,key,event?.id||null,mode);
     if(other&&(mode!=='competition'||other.event_id===event.id))return decode(other);
@@ -325,7 +328,7 @@ async function checkLive(db,a,now,fail) {
   }
   if(a.row.mode!=='orientation' && a.row.status==='active'){
     const ids=a.items.map(i=>i.id);
-    const r=await first(db,'SELECT COUNT(*) AS n FROM questions q WHERE q.id IN ('+ids.map(()=>'?').join(',')+') AND '+reviewedSQL,...ids);
+    const r=await first(db,'SELECT COUNT(*) AS n FROM questions q WHERE q.id IN ('+ids.map(()=>'?').join(',')+') AND '+reviewedSQL+(a.row.mode==='competition'?' AND '+examOnlySQL:''),...ids);
     if(Number(r.n)!==ids.length)fail(409,'มีข้อสอบที่ผู้ตรวจระงับ กรุณาออกจากชุดแล้วเลือกชุดใหม่');
   }
   if(a.row.status!=='active')return a;

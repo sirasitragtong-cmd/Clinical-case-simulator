@@ -15,6 +15,7 @@
     const sequence=++token;
     if(!me||!['super','system','academic','teacher'].includes(me.role)){app.innerHTML='<section class="stf"><h1>พื้นที่สำหรับผู้ดูแล</h1><p>เข้าสู่ระบบด้วยบัญชีที่ได้รับสิทธิ์ก่อน</p></section>';return;}
     const canAuthor=['teacher','academic','super'].includes(me.role), canReview=me.role==='academic',people=['super','system'].includes(me.role),teacher=me.role==='teacher';
+    const deviceOnly=Boolean(document.getElementById('device-banner'));
     const base=teacher?'#teacher':'#admin';const parts=(location.hash||String(route||'')).replace(/^#/,'').split('/');
     const tab=parts[1]||'home';const target=parts[2]||'';
     const nav=(name,id)=>`<a href="${base}/${id}" ${tab===id?'aria-current="page"':''}>${name}</a>`;
@@ -31,7 +32,7 @@
     const submit=title=>`<div><button type="submit" class="primary">${title}</button></div>`;
     const call=(path,body)=>api('/api/staff/'+path,body);
     const root=document.createElement('section');root.className='stf';
-    root.innerHTML=`<header class="sh"><p class="kicker">MCS · ${e(roleLabels[me.role])}</p><h1>${teacher?'พื้นที่อาจารย์':'ศูนย์จัดการ MCS'}</h1><p class="sub">${teacher?'จัดห้องเรียน ออกแบบข้อสอบ และดูผลการแข่งขันของห้องเรียน':'จัดการข้อมูลและการเผยแพร่ตามสิทธิ์ของบัญชีนี้'}</p></header><nav class="tabs" aria-label="เมนูเจ้าหน้าที่">${nav('ภาพรวม','home')}${teacher?nav('ห้องเรียน','rooms'):''}${canAuthor?nav('สตูดิโอข้อสอบ','studio'):''}${canReview?nav('ตรวจวิชาการ','review')+nav('แนวทาง','guides'):''}${teacher||people?nav('การแข่งขัน','events'):''}${people?nav('ผู้ใช้งาน','users'):''}${me.role==='super'?nav('บันทึกระบบ','audit'):''}</nav><div class="msg" role="status" aria-live="polite"></div><div class="body" aria-busy="true">กำลังโหลดข้อมูล…</div>`;
+    root.innerHTML=`<header class="sh"><p class="kicker">MCS · ${e(roleLabels[me.role])}</p><h1>${teacher?'พื้นที่อาจารย์':'ศูนย์จัดการ MCS'}</h1><p class="sub">${teacher?'จัดห้องเรียน ออกแบบข้อสอบ และดูผลการแข่งขันของห้องเรียน':'จัดการข้อมูลและการเผยแพร่ตามสิทธิ์ของบัญชีนี้'}</p></header><nav class="tabs" aria-label="เมนูเจ้าหน้าที่">${nav('ภาพรวม','home')}${teacher?nav('ห้องเรียน','rooms'):''}${canAuthor?nav('สตูดิโอข้อสอบ','studio')+nav('คลังร่างจากเอกสาร','source-cases'):''}${canReview?nav('ตรวจวิชาการ','review')+nav('แนวทาง','guides'):''}${teacher||people?nav('การแข่งขัน','events'):''}${people?nav('ผู้ใช้งาน','users'):''}${me.role==='super'?nav('บันทึกระบบ','audit'):''}</nav><div class="msg" role="status" aria-live="polite"></div><div class="body" aria-busy="true">กำลังโหลดข้อมูล…</div>`;
     app.replaceChildren(root);
     const body=root.querySelector('.body'),message=root.querySelector('.msg');
     const notice=(s,err=false)=>{message.textContent=s;message.className='msg'+(err?' err':'');message.scrollIntoView({block:'nearest'});};
@@ -39,7 +40,7 @@
     let data={};
     const load=async()=>{data=await api('/api/staff');};
     const date=t=>t?e(thDate(t)):'—';
-    const bankItems=()=>data.bank.filter(q=>q.format!=='voice'&&(teacher||q.scope==='central'));
+    const bankItems=()=>data.bank.filter(q=>!q.public_practice&&q.format!=='voice'&&(teacher||q.scope==='central'));
     function overview(){
       const stats=teacher?[[data.rooms.length,'ห้องของฉัน'],[data.mine.length,'ข้อสอบของฉัน'],[data.events.length,'การแข่งขัน']]:canReview?[[data.queue.length,'รอตรวจอิสระ'],[data.bank.length,'ข้อสอบเผยแพร่'],[data.guidelines.length,'แนวทาง']]:[[data.users.length,'บัญชีที่แสดง'],[data.events.length,'การแข่งขันทางการ'],[data.bank.length,'ข้อสอบพร้อมใช้']];
       const actions=teacher?link('สร้างห้องเรียน','rooms',true)+link('เขียนข้อสอบ','studio'):canReview?link('เปิดคิวตรวจ','review',true)+link('จัดการแนวทาง','guides'):link('จัดการบทบาทผู้ใช้','users',true)+link('ดูการแข่งขัน','events');
@@ -50,10 +51,11 @@
         box('สร้างห้องเรียน',`<form data-form="room">${field('name','ชื่อห้องเรียน','','text',true,'maxlength="150"')}${area('description','คำอธิบาย (ถ้ามี)','',false)}${submit('สร้างห้องและรับรหัสเชิญ')}</form>`);
     }
     const qrow=q=>row(e(q.title),e(formatName(q.format))+' · รุ่น '+q.version+' · '+e(formatName(q.state)),link('เปิดข้อสอบ','item/'+q.id));
-    function studio(){return box('ข้อสอบของฉัน',`<div class="actions">${link('สร้างข้อสอบ','new',true)}</div><div class="mt">${data.mine.length?data.mine.map(qrow).join(''):empty('ยังไม่มีข้อสอบส่วนตัว')}</div>`);}
+    function studio(){return box('ข้อสอบของฉัน',`<div class="actions">${link('สร้างข้อสอบ','new',true)}${link('คลังร่างจากเอกสาร','source-cases')}</div><div class="mt">${data.mine.length?data.mine.map(qrow).join(''):empty('ยังไม่มีข้อสอบส่วนตัว')}</div>`);}
     function editor(q={}){
       const c=q.content||{}, f=q.format||'mcq';
-      return box(q.id?'แก้ไขหรือสร้างรุ่นใหม่':'สร้างข้อสอบส่วนตัว',`<form data-form="question">
+      return box(q.id?'แก้ไขหรือสร้างรุ่นใหม่':deviceOnly?'เขียนข้อสอบบนอุปกรณ์นี้':'สร้างข้อสอบส่วนตัว',`<form data-form="question">
+        ${c.caseSource&&window.MCSCaseEvidence?window.MCSCaseEvidence(c.caseSource):''}
         ${field('title','ชื่อข้อสอบ',q.title,'text',true,'maxlength="200"')}
         <div class="fields">${sel('format','รูปแบบ',[['mcq','ปรนัย'],['branch','เคสแตกแขนง'],['voice','ตอบด้วยเสียง']],f)}${field('skill','ทักษะหลัก',q.skill)}${field('disease','กลุ่มโรค (ถ้ามี)',q.disease,'text',false)}</div>
         <div class="fields">${sel('difficulty','ระดับความยาก',[['1','พื้นฐาน'],['2','ประยุกต์'],['3','คลินิก']],String(c.difficulty||1))}${field('objective','จุดประสงค์การเรียนรู้ (ถ้ามี)',c.objective,'text',false)}</div>
@@ -63,7 +65,7 @@
         ${check('safetyAssessed','ข้อสอบนี้ประเมินความปลอดภัย',!!c.safetyAssessed)}
         ${check('rights','ยืนยันสิทธิ์ใช้เนื้อหาและได้ตัดข้อมูลระบุตัวผู้ป่วยแล้ว',!!q.rights)}
         ${check('synthetic','เก็บเป็นตัวอย่างสาธิตเท่านั้น (เผยแพร่ให้ผู้เรียนไม่ได้)',!!q.synthetic)}
-        ${submit('บันทึกฉบับร่างส่วนตัว')}</form>`);
+        ${btn('ทดลองทำร่างปรนัยก่อนบันทึก','author-preview')}<div data-author-preview></div>${submit(deviceOnly?'บันทึกร่างบนอุปกรณ์นี้':'บันทึกฉบับร่างส่วนตัว')}</form>`);
     }
     const defaultBranch=()=>({start:'first',nodes:{first:{prompt:'',maxPoints:10,timeSeconds:90,timeoutNext:'end',options:[{id:'a',text:'',rationale:'',points:10,next:'end'},{id:'b',text:'',rationale:'',points:0,next:'end'}]},end:{terminal:true}}});
     function authorFields(f,c={}){
@@ -71,7 +73,7 @@
       if(f==='voice')return `${area('prompt','คำสั่งสำหรับผู้ตอบ',c.prompt)}<div class="fields">${field('timeSeconds','เวลาบันทึก (วินาที)',c.timeSeconds||60,'number',true,'min="10" max="90"')}${field('maxPoints','คะแนนเต็ม',c.maxPoints||10,'number',true,'min="1"')}</div>
         <div class="rubric-list">${(c.rubric||[{concept:'',points:10}]).map(r=>rubricRow(r)).join('')}</div>${btn('เพิ่มเกณฑ์ประเมิน','add-rubric')}<p class="meta">ต้นแบบรองรับการทดลองบันทึก การให้คะแนนเสียงจริงยังรอผู้เชี่ยวชาญตรวจสอบ</p>`;
       return `${area('prompt','โจทย์',c.prompt)}<div class="fields">${field('maxPoints','คะแนนเต็ม',c.maxPoints||10,'number',true,'min="1" max="1000"')}${field('timeSeconds','เวลาต่อข้อ (วินาที)',c.timeSeconds||90,'number',true,'min="1" max="3600"')}</div>
-        <fieldset><legend>ตัวเลือกและเหตุผล</legend><div class="opts">${(c.options||[{id:'a'},{id:'b'},{id:'c'},{id:'d'},{id:'e'}]).map((o,i)=>mcqOption(o,c.correct||'a',i)).join('')}</div>${btn('เพิ่มตัวเลือก','add-option')}</fieldset>`;
+        <fieldset><legend>ตัวเลือกและเหตุผล</legend><div class="opts">${(c.options||[{id:'a'},{id:'b'},{id:'c'},{id:'d'},{id:'e'}]).map((o,i)=>mcqOption(o,c.correct||'',i)).join('')}</div>${btn('เพิ่มตัวเลือก','add-option')}</fieldset>`;
     }
     function mcqOption(o,correct,i){return `<div class="opt" data-choice="${e(o.id)}"><label class="check"><input type="radio" name="correct" value="${e(o.id)}" ${o.id===correct?'checked':''}>เลือกข้อ ${i+1} เป็นคำตอบที่ถูก</label><div class="fields">${field('choiceText','คำตอบ',o.text,'text',false)}${field('reason','เหตุผล',o.rationale,'text',false)}${field('critical','รหัส Critical Error (ถ้ามี)',(o.critical||[]).join(', '),'text',false)}</div>${btn('ลบตัวเลือก','remove-field')}</div>`;}
     function rubricRow(r={}){return `<div class="opt fields" data-rubric>${field('concept','แนวคิดที่ต้องอธิบาย',r.concept)}${field('points','คะแนน',r.points||1,'number',true,'min="1"')}${btn('ลบเกณฑ์','remove-field')}</div>`;}
@@ -94,7 +96,7 @@
     let currentQ=null,preview=null;
     function item(q){
       const own=me.id===q.owner_id,editable=['draft','returned'].includes(q.state);
-      return box(e(q.title),`<p><span class="badge">${e(formatName(q.state))}</span> · ${e(formatName(q.format))} · รุ่น ${q.version}</p><p class="sub">${e(q.skill)} · ${q.scope==='central'?'คลังกลาง':'เฉพาะเจ้าของและห้องที่ได้รับสิทธิ์'}</p>${q.review_note?`<p class="empty">ความเห็นผู้ตรวจ · ${e(q.review_note)}</p>`:''}<p class="sub">${q.source_url?`<a target="_blank" rel="noopener noreferrer" href="${e(q.source_url)}">เปิดแหล่งอ้างอิง</a> · ${e(q.section)}`: 'ยังไม่มีแหล่งอ้างอิง'}</p><div class="actions mt">${btn('ทดลองทำแบบผู้เรียน','preview',q.id,true)}${own?link(editable?'แก้ไขร่าง':'คัดลอกเป็นรุ่นใหม่','edit/'+q.id):''}</div><div data-preview></div>`)+
+      return box(e(q.title),`${q.content?.caseSource&&window.MCSCaseEvidence?window.MCSCaseEvidence(q.content.caseSource):''}<p><span class="badge">${e(formatName(q.state))}</span> · ${e(formatName(q.format))} · รุ่น ${q.version}</p><p class="sub">${e(q.skill)} · ${q.scope==='central'?'คลังกลาง':deviceOnly?'ร่างในฐานข้อมูลบนอุปกรณ์นี้':'เฉพาะเจ้าของและห้องที่ได้รับสิทธิ์'}</p>${q.review_note?`<p class="empty">ความเห็นผู้ตรวจ · ${e(q.review_note)}</p>`:''}<p class="sub">${q.source_url?`<a target="_blank" rel="noopener noreferrer" href="${e(q.source_url)}">เปิดแหล่งอ้างอิง</a> · ${e(q.section)}`: 'ยังไม่มีแหล่งอ้างอิง'}</p><div class="actions mt">${btn('ทดลองทำแบบผู้เรียน','preview',q.id,true)}${own?link(editable?'แก้ไขร่าง':'คัดลอกเป็นรุ่นใหม่','edit/'+q.id):''}</div><div data-preview></div>`)+
       (own&&editable?box('ส่งให้ผู้ตรวจอิสระ',`<form data-form="submitItem">${sel('scope','ขอบเขตการใช้',[['private','ใช้ในห้องเรียนของฉัน'],['central','สมทบคลังกลาง']],'private')}${check('consent','ยินยอมสมทบคลังกลางเมื่อเลือกขอบเขตคลังกลาง')}${submit('ส่งตรวจวิชาการ')}</form>`):'')+
       (canReview&&!own&&q.state==='review'?box('บันทึกผลตรวจวิชาการ',`<form data-form="decision">${sel('decision','ผลการตรวจ',[['return','ส่งกลับให้แก้ไข'],['approve','อนุมัติและเผยแพร่']],'return')}${area('reason','เหตุผลและหลักฐานการตรวจ')}${check('qualified','ยืนยันคุณสมบัติผู้ตรวจในหัวข้อนี้')}${check('checked','ตรวจเนื้อหา สิทธิ์ แหล่งอ้างอิง เฉลย คะแนน และความปลอดภัยครบแล้ว')}${submit('ยืนยันผลตรวจ')}</form>`):'');
     }
@@ -107,7 +109,7 @@
       preview=node;out.innerHTML=box('ทดลองทำ · ไม่บันทึกคะแนน',`<p>${e(node.prompt||'ยังไม่มีโจทย์')}</p><div class="actions mt">${(node.options||[]).map(o=>btn(e(o.text||'ยังไม่มีข้อความ'),'preview-answer',o.id)).join('')}</div><p data-reason class="sub"></p>`);
     }
     function eventTab(){const bank=bankItems();return box('การแข่งขันที่จัด',data.events.length?data.events.map(v=>row(e(v.title),e(v.arena)+' · '+date(v.starts_at)+' – '+date(v.ends_at)+' · '+(v.status==='cancelled'?'ยกเลิกแล้ว':v.scope==='official'?'ทางการ':'ห้องเรียน'),(v.release_at<=Date.now()?link('ดูผล','result/'+v.id):'')+(v.starts_at>Date.now()&&v.status!=='cancelled'?btn('ยกเลิก','cancel',v.id):''))).join(''):empty('ยังไม่มีรายการแข่งขัน'))+
-      box('จัดการแข่งขัน',(!bank.length?empty('ยังไม่มีข้อสอบที่ผ่านการตรวจสำหรับสร้างชุดแข่งขัน'):'')+(!teacher||data.rooms.length?`<form data-form="event" class="mt">${field('title','ชื่อการแข่งขัน')}${teacher?sel('classId','ห้องเรียน',data.rooms.map(r=>[r.id,r.name])):''}<div class="fields">${sel('arena','สนาม',[['disease','Disease Arena'],['skill','Skill Arena'],['integrated','Integrated Arena']],'disease')}${field('seconds','เวลาต่อข้อ (วินาที)',90,'number',true,'min="5" max="3600"')}</div><div class="fields">${field('startsAt','เริ่ม (เวลาไทย)',localDate(Date.now()+3600000),'datetime-local')}${field('endsAt','ปิดรับ (เวลาไทย)',localDate(Date.now()+86400000),'datetime-local')}</div>${field('releaseAt','ประกาศผล (เวลาไทย / เว้นไว้เพื่อประกาศเมื่อปิดรับ)','','datetime-local',false)}${teacher?'':field('season','ชื่อฤดูกาล (ถ้ามี)','','text',false)+check('designated','ใช้สนามนี้คำนวณอันดับรวมของฤดูกาล')}${check('safetyRequired','สนามนี้ต้องมีข้อที่ประเมินความปลอดภัย')}<fieldset><legend>ข้อสอบที่ผ่านการรับรอง</legend>${bank.map(q=>`<label class="check"><input type="checkbox" name="qid" value="${e(q.id)}">${e(q.title)} · รุ่น ${q.version}</label>`).join('')||'รอข้อสอบที่ผ่านการรับรอง'}</fieldset>${bank.length?submit('ยืนยันชุดและเผยแพร่การแข่งขัน'):''}</form>`:empty('สร้างห้องเรียนก่อนจัดการแข่งขัน')));}
+      box('จัดการแข่งขัน',box('ข้อสอบสำหรับสนามแข่งขัน',`<p>เลือกข้อสอบใหม่ที่ยังไม่เปิดเฉลย ข้อจากคลังร่างสาธารณะใช้ฝึกได้หลังผ่านการตรวจเท่านั้น เพราะเฉลยตัวอย่างแจกมาพร้อมหน้าเว็บ</p>${canAuthor?link('เขียนข้อสอบใหม่สำหรับสนาม','new'):''}`)+(!bank.length?empty('ยังไม่มีข้อสอบที่ผ่านการตรวจสำหรับสร้างชุดแข่งขัน'):'')+(!teacher||data.rooms.length?`<form data-form="event" class="mt">${field('title','ชื่อการแข่งขัน')}${teacher?sel('classId','ห้องเรียน',data.rooms.map(r=>[r.id,r.name])):''}<div class="fields">${sel('arena','สนาม',[['disease','Disease Arena'],['skill','Skill Arena'],['integrated','Integrated Arena']],'disease')}${field('seconds','เวลาต่อข้อ (วินาที)',90,'number',true,'min="5" max="3600"')}</div><div class="fields">${field('startsAt','เริ่ม (เวลาไทย)',localDate(Date.now()+3600000),'datetime-local')}${field('endsAt','ปิดรับ (เวลาไทย)',localDate(Date.now()+86400000),'datetime-local')}</div>${field('releaseAt','ประกาศผล (เวลาไทย / เว้นไว้เพื่อประกาศเมื่อปิดรับ)','','datetime-local',false)}${teacher?'':field('season','ชื่อฤดูกาล (ถ้ามี)','','text',false)+check('designated','ใช้สนามนี้คำนวณอันดับรวมของฤดูกาล')}${check('safetyRequired','สนามนี้ต้องมีข้อที่ประเมินความปลอดภัย')}<fieldset><legend>ข้อสอบที่ผ่านการรับรอง</legend>${bank.map(q=>`<label class="check"><input type="checkbox" name="qid" value="${e(q.id)}">${e(q.title)} · รุ่น ${q.version}</label>`).join('')||'รอข้อสอบที่ผ่านการรับรอง'}</fieldset>${bank.length?submit('ยืนยันชุดและเผยแพร่การแข่งขัน'):''}</form>`:empty('สร้างห้องเรียนก่อนจัดการแข่งขัน')));}
     function users(){
       const allowed=me.role==='super'?['student','teacher','system','academic']:['student','teacher'];
       return box('จัดการสิทธิ์ผู้ใช้งาน',`<p class="meta">ตรวจสอบตัวตนและคุณสมบัติของผู้ใช้ก่อนให้สิทธิ์อาจารย์หรือผู้ตรวจทางวิชาการ</p>${data.users.map(u=>row(e(u.name),e(roleLabels[u.role]||u.role),u.id!==me.id&&allowed.includes(u.role)?btn('เปลี่ยนบทบาท','role',u.id):'')).join('')}<div data-role-form></div>`);
@@ -119,6 +121,7 @@
       if(tab==='rooms'&&teacher)html=rooms();
       else if(tab==='room'&&teacher){const r=data.rooms.find(x=>x.id===target);if(!r)throw Error('ไม่มีสิทธิ์ดูห้องนี้');const m=(await call('members?id='+encodeURIComponent(target))).members;html=box(e(r.name),m.length?m.map(u=>row(e(u.name),'เข้าร่วม '+date(u.created),btn('นำออกจากห้อง','remove',u.id))).join(''):empty('ยังไม่มีนักศึกษาเข้าร่วม'));}
       else if(tab==='studio'&&canAuthor)html=studio();
+      else if(tab==='source-cases'&&canAuthor)html='<mcs-case-library context="staff"></mcs-case-library>';
       else if(tab==='new'&&canAuthor)html=editor();
       else if(['item','edit'].includes(tab)){currentQ=(await call('question?id='+encodeURIComponent(target))).question; html=tab==='item'?item(currentQ):editor(currentQ);}
       else if(tab==='review'&&canReview)html=box('รอตรวจโดยผู้เชี่ยวชาญอิสระ',data.queue.length?data.queue.map(qrow).join(''):empty('ยังไม่มีข้อสอบในคิวตรวจ'))+box('คลังข้อสอบที่เผยแพร่',data.bank.length?data.bank.map(q=>row(e(q.title),e(q.skill)+' · รุ่น '+q.version,link('ดูรายละเอียด','item/'+q.id)+btn('ยุติการใช้','retire',q.id))).join(''):empty('ยังไม่มีข้อสอบที่เผยแพร่'));
@@ -151,6 +154,16 @@
         if(act==='template'){const goal=value(f,'objective');if(!goal)throw Error('ระบุจุดประสงค์การเรียนรู้ก่อนสร้างโครงร่าง');const prompt=f.querySelector('[name=prompt],[name=nodePrompt]');if(prompt?.value && !await confirm('แทนที่ข้อความโจทย์ในร่างนี้หรือไม่'))return;if(prompt)prompt.value='จากสถานการณ์ที่ผู้เขียนกำหนด ผู้เรียนจะอธิบายหรือประยุกต์ '+goal+' อย่างไร';notice('เพิ่มโครงร่างจากแม่แบบ Mock แล้ว กรุณาเขียนสถานการณ์ ตัวเลือก เหตุผล และแหล่งอ้างอิงก่อนส่งตรวจ');}
         if(act==='rotate'){if(!await confirm('ออกรหัสใหม่และยุติการใช้รหัสเดิมหรือไม่'))return;const r=await call('rotate',{id:key});notice('รหัสเชิญใหม่  '+r.code+'  · ใช้ได้ถึง '+thDate(r.expiresAt));}
         if(['cancel','remove','retire','withdraw'].includes(act))incident(act,key);
+        if(act==='author-preview'){
+          const draft=pack(f);if(draft.format!=='mcq')throw Error('ตัวอย่างก่อนบันทึกรองรับเฉพาะปรนัย รูปแบบอื่นให้บันทึกร่างก่อนทดลอง');
+          const c=draft.content,box=f.querySelector('[data-author-preview]');
+          if(!c.prompt?.trim()||c.options.length<2)throw Error('กรอกโจทย์และตัวเลือกอย่างน้อยสองข้อก่อนทดลอง');
+          box.innerHTML='<div class="panel"><h3>ตัวอย่างปรนัยจากร่างปัจจุบัน</h3><p>ทดลองเลือกคำตอบโดยไม่บันทึกคะแนน</p><p>'+e(c.prompt)+'</p><div class="actions">'+c.options.map(o=>btn(e(o.text||'ตัวเลือกยังไม่มีข้อความ'),'author-answer',o.id)).join('')+'</div><p role="status" data-draft-feedback></p></div>';
+        }
+        if(act==='author-answer'){
+          const c=pack(f).content,o=c.options.find(x=>x.id===key);if(!o)return;
+          f.querySelector('[data-draft-feedback]').textContent=(c.correct?(c.correct===key?'ตรงกับเฉลยร่าง':'ต่างจากเฉลยร่าง'):'ยังไม่มีเฉลยที่กำหนด')+' · '+(o.rationale||'รอผู้เขียนระบุเหตุผล');
+        }
         if(act==='preview')showPreview();
         if(act==='preview-answer'){const o=preview?.options?.find(x=>x.id===key);if(!o)return;if(currentQ.format==='branch'){showPreview(o.next);notice('เหตุผลของทางเลือก · '+o.rationale);}else root.querySelector('[data-reason]').textContent=(key===currentQ.content.correct?'ตอบถูก · ':'ทบทวน · ')+o.rationale;}
         if(act==='role'){const who=data.users.find(x=>x.id===key);const choices=(me.role==='super'?['student','teacher','system','academic']:['student','teacher']).filter(x=>x!==who.role);body.querySelector('[data-role-form]').innerHTML=box('เปลี่ยนบทบาท · '+e(who.name),`<form data-form="role" data-id="${e(key)}">${sel('role','บทบาทใหม่',choices.map(r=>[r,roleLabels[r]]))}${area('reason','หลักฐานการตรวจสอบหรือเหตุผล')}${submit('ยืนยันเปลี่ยนบทบาท')}</form>`);body.querySelector('[data-role-form] select').focus();}

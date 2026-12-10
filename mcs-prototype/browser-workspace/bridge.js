@@ -20,6 +20,13 @@
     });
   }
 
+  window.addEventListener('mcs-offline-notice', event => {
+    if (typeof event.detail?.message === 'string') notify(event.detail.message);
+  });
+  if (typeof window.MCSOfflineNotice === 'string' && window.MCSOfflineNotice) {
+    notify(window.MCSOfflineNotice);
+  }
+
   window.fetch = async (input, init) => {
     const isRequest = input instanceof Request;
     const url = new URL(isRequest ? input.url : input, document.baseURI);

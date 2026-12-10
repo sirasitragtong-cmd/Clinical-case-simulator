@@ -22,12 +22,13 @@ function bundle(file){
   return name;
 }
 const entry=bundle('src/worker.js');
-const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml; charset=utf-8','.json':'application/json; charset=utf-8'};
 const assets={};
 for(const file of readdirSync(path.join(root,'public'))){
   if(!types[path.extname(file)])throw Error('Unsupported asset: '+file);
   const source=read('public/'+file);
   if(file.endsWith('.js'))new vm.Script(source,{filename:file});
+  if(file.endsWith('.json'))JSON.parse(source);
   assets['/'+file]=[types[path.extname(file)],source];
 }
 for(const match of assets['/index.html'][1].matchAll(/(?:src|href)="(\/[^"]+)"/g))if(!assets[match[1]])throw Error('Missing asset '+match[1]);

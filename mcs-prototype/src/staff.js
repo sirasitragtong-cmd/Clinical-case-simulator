@@ -75,7 +75,7 @@ export async function staff(ctx) {
     const [rooms,mine,queue,bank,events,users,logs,guidelines,issues]=await Promise.all([
       user.role==='teacher'?classes():[],author?all('SELECT '+meta+' FROM questions WHERE owner_id=? ORDER BY updated DESC LIMIT 120',user.id):[],
       reviewer?all("SELECT "+meta+" FROM questions WHERE state='review' AND owner_id<>? ORDER BY updated LIMIT 100",user.id):[],
-      all("SELECT q.id,q.title,q.format,q.scope,q.state,q.owner_id,q.disease,q.skill,q.version,q.synthetic,coalesce(json_extract(q.content_json,'$.difficulty'),1) AS difficulty FROM questions q WHERE q.state='published' AND q.synthetic=0 AND (q.scope='central' OR q.owner_id=?) ORDER BY q.updated DESC LIMIT 200",user.id),
+      all("SELECT q.id,q.title,q.format,q.scope,q.state,q.owner_id,q.disease,q.skill,q.version,q.synthetic,(json_type(q.content_json,'$.caseSource') IS NOT NULL) AS public_practice,coalesce(json_extract(q.content_json,'$.difficulty'),1) AS difficulty FROM questions q WHERE q.state='published' AND q.synthetic=0 AND (q.scope='central' OR q.owner_id=?) ORDER BY q.updated DESC LIMIT 200",user.id),
       user.role==='teacher'?all('SELECT '+fields+' FROM events WHERE creator_id=? ORDER BY created DESC LIMIT 100',user.id):people?all("SELECT "+fields+" FROM events WHERE scope='official' ORDER BY created DESC LIMIT 100"):[],
       people?all('SELECT id,name,role,created FROM users ORDER BY created DESC LIMIT 150'):[],
       user.role==='super'?all('SELECT a.action,a.target_id,a.reason,a.created,u.name AS actor FROM staff_events_audit a LEFT JOIN users u ON a.actor_id=u.id ORDER BY a.created DESC LIMIT 80'):[],
@@ -120,6 +120,11 @@ export async function staff(ctx) {
     if(!['mcq','branch','voice'].includes(format)||!content||typeof content!=='object'||JSON.stringify(content).length>50000)fail(422,'ตรวจสอบรูปแบบและขนาดข้อสอบ');
     const title=str(b.title,200),skill=str(b.skill,100),disease=opt(b.disease,100),url=source(b.sourceUrl),section=opt(b.section,300);
     if(content.difficulty!==undefined)num(content.difficulty,1,3);
+    delete content.caseSource;
+    if(b.id||b.parentId){
+      const prior=await one("SELECT json_extract(content_json,'$.caseSource') AS provenance FROM questions WHERE id=? AND owner_id=?",id(b.id||b.parentId),user.id);
+      if(prior?.provenance)content.caseSource=JSON.parse(prior.provenance);
+    }
     const state=JSON.stringify(content); const synthetic=b.synthetic===true||content.synthetic===true?1:0,rights=b.rights===true?1:0;
     if(b.id){
       const q=id(b.id);await change(stmt("UPDATE questions SET format=?,title=?,disease=?,skill=?,content_json=?,synthetic=max(synthetic,?),rights=?,source_url=?,section=?,state='draft',scope='private',consent=0,updated=? WHERE id=? AND owner_id=? AND state IN ('draft','returned')",format,title,disease,skill,state,synthetic,rights,url,section,now,q,user.id),'question.edit',q);return json({id:q});
@@ -173,9 +178,9 @@ export async function staff(ctx) {
     const ids=b.questionIds;if(!Array.isArray(ids)||!ids.length||ids.length>50||new Set(ids).size!==ids.length)fail(422,'เลือกข้อสอบที่ผ่านการรับรอง 1–50 ข้อโดยไม่ซ้ำ');
     ids.forEach(x=>id(x));const seconds=num(b.seconds,5,3600),safety=b.safetyRequired===true, season=opt(b.season,100)||null,designation=official&&b.designated===true;
     if(designation&&!season)fail(422,'กรุณาระบุฤดูกาล');
-    const perm="state='published' AND reviewer_id<>owner_id AND synthetic=0 AND format IN ('mcq','branch') AND (scope='central' OR (?=0 AND scope='private' AND owner_id=?))";
+    const perm="state='published' AND reviewer_id<>owner_id AND synthetic=0 AND format IN ('mcq','branch') AND json_type(content_json,'$.caseSource') IS NULL AND (scope='central' OR (?=0 AND scope='private' AND owner_id=?))";
     const set=await all('SELECT id,content_json FROM questions WHERE id IN ('+placeholders(ids)+') AND '+perm,...ids,official?1:0,user.id);
-    if(set.length!==ids.length || safety && !set.some(q=>JSON.parse(q.content_json).safetyAssessed===true))fail(422,'ชุดข้อสอบไม่มีสิทธิ์ใช้ หรือยังไม่ผ่านเกณฑ์ความปลอดภัยของสนาม');
+    if(set.length!==ids.length || safety && !set.some(q=>JSON.parse(q.content_json).safetyAssessed===true))fail(422,'ต้องใช้ข้อสอบใหม่ที่ยังไม่เปิดเฉลยและผ่านเกณฑ์ของสนาม ข้อที่นำเข้าจากคลังร่างสาธารณะใช้ฝึกได้เท่านั้น');
     const event=uuid();
     const keys=JSON.stringify(ids),selected="(SELECT value FROM json_each(?))";
     const eligible="(SELECT COUNT(*) FROM questions WHERE id IN "+selected+" AND "+perm+")=?";
