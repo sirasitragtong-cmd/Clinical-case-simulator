@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "q-d19353320a5b037d4bd4301b",
+  "topicId": "neonatal-care",
+  "exerciseId": "lab-conflicting-fields",
+  "title": "ตรวจแผน gentamicin ในทารกคลอดก่อนกำหนด",
+  "correct": 2,
+  "feedback": [
+    "ทารกที่เกิดวันเดียวกันอาจมีวุฒิภาวะของไตต่างกัน การจัดกลุ่มด้วยจำนวนวันหลังคลอดอย่างเดียวจึงอาจทำให้เลือกรอบยาไม่เหมาะสม",
+    "ตัวเลขแรกคืออายุครรภ์ ณ วันเกิด ต้องรวมเวลาหลังคลอดเพื่อหาอายุหลังประจำเดือน และทบทวนข้อมูลปัจจุบันของทารก",
+    "30 สัปดาห์ 6 วัน บวกอีก 3 วัน เท่ากับ 31 สัปดาห์ 2 วัน ประกอบกับเวลาให้ยาครั้งแรก การทำงานของไต และระดับยาต่ำสุดตามแนวทางทารกแรกเกิด จึงทบทวนแผนได้ ถ้าให้ครั้งที่สอง แนวทาง NICE ให้เจาะระดับยาก่อนครั้งนั้นและนำผลมาพิจารณาก่อนครั้งที่สาม",
+    "แม้นับอายุถูก แต่ gentamicin ถูกกำจัดทางไต ทารกที่อายุเท่ากันอาจกำจัดยาต่างกัน จึงยังสรุปช่วงให้ยาจากอายุลำพังไม่ได้"
+  ],
+  "refs": [
+    {
+      "label": "US FDA · อายุที่ใช้ในเภสัชวิทยาทารกแรกเกิด",
+      "title": "US FDA · อายุที่ใช้ในเภสัชวิทยาทารกแรกเกิด",
+      "url": "https://www.fda.gov/media/129532/download#page=7",
+      "locator": "General Clinical Pharmacology Considerations for Neonatal Studies — postmenstrual age, gestational age and postnatal age"
+    },
+    {
+      "label": "NICE NG195 · การติดตามระดับ gentamicin ในทารก",
+      "title": "NICE NG195 · การติดตามระดับ gentamicin ในทารก",
+      "url": "https://www.nice.org.uk/guidance/ng195/resources/neonatal-infection-antibiotics-for-prevention-and-treatment-pdf-66142083827653#page=51",
+      "locator": "ข้อ 1.35.1–1.35.5 การเจาะระดับยาต่ำสุด การปรับช่วงให้ยา และการพิจารณาไต"
+    }
+  ],
+  "sourceId": "lab",
+  "pages": "52"
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "q-74052f58a3afce686d1b700a",
+  "topicId": "medication-safety",
+  "exerciseId": "lab-two-prescribers",
+  "title": "คลินิกความดันเพิ่ม enalapril ให้คนที่ใช้ lithium",
+  "correct": 1,
+  "feedback": [
+    "อันตรกิริยานี้เกี่ยวข้องกับการกำจัด lithium ทางไต การเว้นช่วงกินยาไม่ได้ป้องกันระดับ lithium สูง จึงยังต้องวางแผนติดตาม",
+    "enalapril อาจทำให้ระดับ lithium สูงขึ้นแม้ขนาด lithium คงเดิม ควรประสานผู้สั่งยาเรื่องการเจาะระดับยาที่แปลผลได้และติดตามไต พร้อมให้ผู้ป่วยขอประเมินเร่งด่วนหากสั่นมากขึ้น เดินเซ หรือสับสน",
+    "การติดตาม enalapril มีความสำคัญ แต่การเพิ่มยาที่มีผลต่อไตทำให้ระดับ lithium เปลี่ยนได้ จึงต้องรวมการติดตาม lithium ไว้ในแผนด้วย",
+    "ผลเดิมสะท้อนช่วงก่อนเพิ่ม enalapril การรออาการชัดอาจพบพิษช้า ควรกำหนดการติดตามล่วงหน้าร่วมกับผู้ดูแล"
+  ],
+  "refs": [
+    {
+      "label": "DailyMed · เอกสารกำกับยา lithium carbonate",
+      "title": "DailyMed · เอกสารกำกับยา lithium carbonate",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8f37c66-0b88-4f7c-e053-2995a90a4dea",
+      "locator": "ข้อ 2.3 การติดตามหลังเปลี่ยนยาที่ใช้ร่วม และข้อ 7.1 Renin–Angiotensin System Antagonists ในตารางอันตรกิริยา"
+    }
+  ],
+  "sourceId": "lab",
+  "pages": "26–28"
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "q-7e035a49e1a566b778fb4af2",
+  "topicId": "respiratory-care",
+  "exerciseId": "ple-identify-evidence",
+  "title": "เลือกเครื่องสูดยาให้เหมาะกับมือของผู้ป่วย",
+  "correct": 2,
+  "feedback": [
+    "เพิ่มความถี่ไม่ได้แก้ขั้นตอนบรรจุยา และอาจทำให้ใช้ยาผิดขนาด",
+    "ผู้ป่วยเข้าใจวิธีแล้ว แต่ข้อจำกัดอยู่ที่การใช้มือ จึงต้องทดสอบอุปกรณ์ที่ใช้ได้จริง",
+    "ชนิดอุปกรณ์ควรเหมาะกับความสามารถของผู้ใช้ การสาธิตช่วยยืนยันว่าสามารถรับยาได้จริง",
+    "ยังไม่มีหลักฐานว่ายาเดิมไม่ได้ผลเมื่อส่งยาถึงทางเดินหายใจได้"
+  ],
+  "refs": [
+    {
+      "title": "NICE NG115 • Inhaler delivery systems",
+      "label": "NICE NG115 • Inhaler delivery systems",
+      "url": "https://www.nice.org.uk/guidance/ng115/chapter/recommendations",
+      "locator": "ข้อ 1.2.21–1.2.23 · การเลือกอุปกรณ์และตรวจวิธีใช้"
+    }
+  ],
+  "sourceId": "ple",
+  "pages": "31–32"
+}

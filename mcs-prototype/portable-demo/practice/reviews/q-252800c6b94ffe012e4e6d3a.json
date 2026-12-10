@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "q-252800c6b94ffe012e4e6d3a",
+  "topicId": "hypertension",
+  "exerciseId": "ple-clinic-bp-follow-up",
+  "title": "สอนวัดความดันที่บ้านเพื่อยืนยันผล",
+  "correct": 2,
+  "feedback": [
+    "การเลือกวัดเมื่อมีอาการอาจทำให้ข้อมูลไม่สะท้อนระดับความดันปกติ",
+    "การวัดหลายครั้งในวันเดียวไม่ได้แสดงความแปรปรวนระหว่างวัน",
+    "การวัดซ้ำตามช่วงเวลาที่กำหนดและเฉลี่ยหลังตัดวันแรกช่วยยืนยันผลได้ตามวิธี HBPM ของแนวทางนี้",
+    "ค่าสูงสุดเพียงค่าเดียวไม่ใช่ค่าเฉลี่ยที่ใช้ยืนยันการวินิจฉัย"
+  ],
+  "refs": [
+    {
+      "title": "NICE NG136 • Home blood pressure monitoring",
+      "label": "NICE NG136 • Home blood pressure monitoring",
+      "url": "https://www.nice.org.uk/guidance/ng136/chapter/recommendations",
+      "locator": "ข้อ 1.2.7 · วิธีบันทึกและเฉลี่ยผล HBPM"
+    }
+  ],
+  "sourceId": "ple",
+  "pages": "6–8"
+}

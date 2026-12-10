@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "q-e01b1e1ccf344887df98f374",
+  "topicId": "alcohol-care",
+  "exerciseId": "cases-alcohol-clock",
+  "title": "มีแอลกอฮอล์ในเลือดขณะเริ่มมีอาการ",
+  "correct": 0,
+  "feedback": [
+    "การลดปริมาณลงมากอาจทำให้เกิดอาการถอนได้ขณะที่ยังตรวจพบแอลกอฮอล์ ผลเลือดเพียงค่าเดียวไม่ยืนยันหรือตัดโรค",
+    "อาการอาจเกิดขึ้นในช่วงที่ระดับแอลกอฮอล์ลดลง จึงไม่ควรรอผลเป็นศูนย์",
+    "ผลบวกบอกว่ามีแอลกอฮอล์อยู่ แต่ไม่ระบุสาเหตุของอาการมือสั่นหรือใจสั่น",
+    "ต้องพิจารณาการตรวจผู้ป่วยและประวัติร่วมด้วย ระดับเลือดอย่างเดียวไม่จัดระดับความรุนแรงของการถอนได้"
+  ],
+  "refs": [
+    {
+      "title": "ASAM • Alcohol Withdrawal Management",
+      "label": "ASAM • Alcohol Withdrawal Management",
+      "url": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline",
+      "locator": "Recommendation I.7 · การแปลผลระดับแอลกอฮอล์ในเลือด"
+    }
+  ],
+  "sourceId": "cases",
+  "pages": "2, 5–8, 14–16"
+}
