@@ -127,9 +127,15 @@ try {
         window.addEventListener('mcs:reading-complete',e=>window.finishedCases.push(e.detail));
       });
       await page.goto(site+'#home');
+      await page.getByRole('heading',{name:'พื้นที่ฝึกของคุณ',exact:true}).waitFor();
+      assert.equal(await page.locator('.hero-cta').innerText(),'ฝึกกับเคสผู้ป่วย');
+      assert.equal(await page.locator('.hero-cta').getAttribute('href'),'#training');
+      assert.ok(await page.locator('.hero-art').evaluate(image=>image.complete && image.naturalWidth>0));
+      assert.equal(await page.locator('a[href="./workspace/"]').count(),0);
+      assert.ok(await page.locator(width===320?'.bottom-nav':'.rail').isVisible());
       const seen = new Set();
       for (const mode of ['training', 'competition']) {
-        await page.locator('.mode-card.'+mode+' [data-do='+mode+']').click();
+        await page.locator('.mode-card[data-do='+mode+']').click();
         const hasVariants = [...cases.values()].every(q=>q.variants?.length);
         const transitions = mode==='training'
           ? (hasVariants ? ['parallel-round','start','start'] : ['start','start']) : [];
