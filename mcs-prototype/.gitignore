@@ -1,0 +1,10 @@
+dist/
+outputs/
+.sites-runtime/
+.sites-checkout/
+.local/
+.env*
+.dev.vars*
+node_modules/
+*.sqlite*
+*.log

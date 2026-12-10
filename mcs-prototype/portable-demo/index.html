@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="th-TH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#074b49">
+<meta name="description" content="ทดลองขั้นตอนการฝึกและซ้อมแข่งขันของ MCS ด้วยสถานการณ์การจัดเอกสารจำลอง">
+<title>MCS | ห้องฝึกสาธิต</title>
+<style>
+:root{color-scheme:light;--ink:#142f32;--muted:#506663;--green:#106961;--green2:#074e4a;--mint:#e4f3e9;--violet:#5b489d;--lav:#f0ecfb;--line:#d8e4dc;--bg:#f6f8f6;font-family:"Noto Sans Thai","Leelawadee UI",Tahoma,Arial,sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);line-height:1.65}button,a{font:inherit;touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}a{color:var(--green)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd7919;outline-offset:4px}header{background:#fff;border-bottom:1px solid var(--line)}.wrap{max-width:1100px;margin:auto;padding:0 clamp(16px,4vw,52px)}.head{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font:750 30px/1 Arial,sans-serif;letter-spacing:-2px;display:inline-flex;align-items:center;gap:10px;color:var(--ink);background:transparent;border:0;padding:4px 0;min-height:44px}.mark{width:36px;height:36px}.role,.cat{font-size:.82rem;font-weight:700;padding:4px 11px;border-radius:30px;display:inline-flex;align-items:center;gap:6px}.role{color:#3d6052;background:#edf5ef;border:1px solid #d2e3d8}.cat{background:var(--mint);color:var(--green)}.cat.arena{background:var(--lav);color:var(--violet)}.kicker{font:750 .71rem/1.5 Arial,sans-serif;letter-spacing:2px;margin-bottom:9px}.crumb{margin:24px 0 14px;color:var(--muted);font-size:.9rem}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:315px;border-radius:24px;background:radial-gradient(ellipse at 86% 90%,#177b6e,transparent 54%),linear-gradient(110deg,#073c40,#075c57);color:#fff;padding:35px 5%;display:flex;align-items:center}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#b6e4ce17 1px,transparent 1px),linear-gradient(90deg,#b6e4ce17 1px,transparent 1px);background-size:33px 33px;mask-image:linear-gradient(90deg,transparent 20%,#000 75%);z-index:-1}.hero .kicker{color:#bfecaa}.hero h1{font-size:clamp(2rem,4.8vw,3.55rem);letter-spacing:-.055em}.hero h1 span{color:#d1efb5}.hero p{margin:12px 0 18px;color:#def2e7}.hero .copy{max-width:55%;z-index:1}.art{position:absolute;right:1.5%;width:45%;height:100%;top:0}.art svg{display:block;width:100%;height:100%}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:46px;padding:9px 19px;border-radius:10px;border:1px solid transparent;background:var(--green);color:white;font-weight:700;text-decoration:none}.btn:hover{filter:brightness(.94)}.btn.ghost{background:white;color:var(--ink);border-color:#b9ccc0}.btn.bright{color:#173f31;background:#ceefb0}.btn.violet{background:var(--violet)}.sec{margin:28px 0 13px;font-size:1.35rem}.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card,.box{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 4px 16px #1a3c3507}.card{padding:23px;display:flex;align-items:flex-start;flex-direction:column;gap:10px}.card h3{font-size:1.25rem}.card p,.sub,.lesson p,footer{color:var(--muted)}.card .btn{margin-top:auto}.card .cat{margin-bottom:3px}.box{padding:clamp(17px,3vw,34px);margin:12px 0}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}.small{font-size:.88rem}.notice{background:#eff6ee;color:#42634d;border-left:3px solid #84b591;border-radius:3px 10px 10px 3px;padding:11px 15px;margin:15px 0}.mainline{max-width:850px;margin:auto}.mainline h1{font-size:clamp(1.6rem,3.7vw,2.25rem);margin-top:13px}.mainline h2{font-size:clamp(1.25rem,2.9vw,1.75rem);margin-bottom:8px}.sub{margin-top:6px}.meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.progress{display:flex;gap:5px;margin-top:13px}.progress i{flex:1;border-radius:15px;height:6px;background:#e0e9e1}.progress .done{background:#45957d}.progress.arena .done{background:#8775ba}.choices{display:grid;gap:9px;padding:0;border:0;margin:20px 0}legend{font-weight:700;margin-bottom:6px}.choice{display:flex;gap:12px;align-items:center;min-height:51px;padding:9px 14px;border:1px solid #c7d7cc;border-radius:10px;cursor:pointer}.choice:has(input:checked){background:var(--mint);border-color:#47836a}.choice input{width:19px;height:19px;accent-color:var(--green);flex:none}.rule{background:#f5f8f4;border:1px solid var(--line);border-radius:11px;padding:8px 14px;margin:10px 0}.rule summary{min-height:44px;align-content:center;cursor:pointer;font-weight:700;display:list-item}.rule p{padding:4px 0 9px;color:var(--muted)}.lesson{padding:15px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border:0}.lesson h3{font-size:1.04rem}.flag{font-weight:700;color:var(--green)}.display{font:700 clamp(2.2rem,6vw,4.3rem)/1.3 Arial,sans-serif;color:var(--green);margin:12px 0}footer{margin:25px auto 0;border-top:1px solid var(--line);padding:19px 0 28px;font-size:.82rem}dialog{color:var(--ink);max-width:390px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 16px 80px #153a3250}dialog p{margin:10px 0;color:var(--muted)}dialog::backdrop{background:#173b3470}.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}.skip:focus{position:absolute;z-index:9;top:5px;left:6px;background:white;padding:6px}.stage{margin-top:20px}.voice audio{width:100%;max-width:450px;margin-top:10px}.voice button{margin:6px 7px 0 0}.empty{display:none}
+@media(max-width:650px){.head{min-height:60px}.crumb{margin:16px 0 9px}.hero{min-height:235px;padding:20px 15px;border-radius:17px}.hero .copy{max-width:64%}.art{width:42%;right:-2%;top:4%;height:90%}.hero p{font-size:.89rem;margin:7px 0 12px}.hero h1{font-size:clamp(1.65rem,7vw,2.25rem)}.hero .kicker{font-size:.58rem;letter-spacing:1.1px}.cards{grid-template-columns:1fr;gap:10px}.card{padding:17px}.sec{margin:22px 0 10px}.card .btn{font-size:.88rem}.role{font-size:.73rem}.mainline .box{padding:16px}.mainline .actions .btn{flex:1}.btn{min-height:44px;padding:8px 14px}.hero .btn{font-size:.88rem}}
+@media(max-width:375px){.hero .copy{max-width:69%}.art{right:-4%;width:41%}.card p{font-size:.91rem}.role{padding:3px 8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+<header><div class="wrap head"><button class="brand" id="brand" aria-label="MCS กลับหน้าหลัก"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="0" width="40" height="40" rx="12" fill="#09685f"/><path d="M8 23h6l3-12 5 21 3-14h7" fill="none" stroke="#cff2ba" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>MCS</button><span class="role">เวอร์ชันสาธิต</span></div></header>
+<div class="wrap"><main id="main" tabindex="-1"></main><aside style="padding:16px 0 8px"><a class="ghost" style="display:inline-block;padding:12px 16px;border:1px solid currentColor;border-radius:12px;font-weight:700" href="./workspace/">เปิดระบบเต็มบนอุปกรณ์นี้</a><p style="margin-top:8px">ทดลองสมัครบัญชี สร้างห้องเรียน และจัดการแข่งขัน ข้อมูลในพื้นที่นี้เก็บแยกตามเบราว์เซอร์</p></aside><footer>MCS · สถานการณ์จำลองเกี่ยวกับการจัดเอกสารสำหรับทดลองใช้ระบบฝึก</footer></div>
+<div class="sr" role="status" aria-live="polite" id="status"></div>
+<dialog id="confirm"><h2 id="modalTitle">ยืนยันคำตอบ</h2><p id="modalText"></p><div class="actions"><button type="button" class="btn ghost" id="no">กลับ</button><button type="button" class="btn" id="yes">ยืนยัน</button></div></dialog>
+<template id="art"><svg xmlns="http://www.w3.org/2000/svg" width="480" height="380" viewBox="0 0 480 380" fill="none">
+  <title>ภาพประกอบอุปกรณ์ฝึกเภสัชกรรม</title>
+  <defs>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#77e2ce"/><stop offset=".46" stop-color="#43baa8"/><stop offset="1" stop-color="#258e85"/>
+    </linearGradient>
+    <linearGradient id="paper" x1=".2" y1="0" x2=".9" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fffef7"/><stop offset="1" stop-color="#dceee6"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0.8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#517a82"/><stop offset=".28" stop-color="#d1efe7"/><stop offset=".5" stop-color="#8eafae"/><stop offset=".74" stop-color="#e3f8ed"/><stop offset="1" stop-color="#618b90"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e2d8ff"/><stop offset=".42" stop-color="#a895dd"/><stop offset="1" stop-color="#715fba"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2=".75" gradientUnits="objectBoundingBox">
+      <stop stop-color="#b1c8d6"/><stop offset=".27" stop-color="#f5f4ff"/><stop offset=".62" stop-color="#c3c2e0"/><stop offset="1" stop-color="#a1b7c7"/>
+    </linearGradient>
+    <pattern id="dimples" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1.1" cy="1" r=".6" fill="#5c7391" opacity=".48"/></pattern>
+    <filter id="blur" x="-35%" y="-60%" width="180%" height="230%"><feGaussianBlur stdDeviation="7"/></filter>
+    <g id="tablet">
+      <rect x="-1" y="2" width="31" height="22" rx="11" fill="#688398" opacity=".52"/>
+      <rect x="-1" y="-1" width="31" height="22" rx="11" fill="#edf3fa" stroke="#8e9bb1" stroke-width="1.4"/>
+      <rect x="2.3" y="1.8" width="25" height="16.4" rx="8.1" fill="url(#purple)"/>
+      <path d="M14.8 3.1v13.8" stroke="#7465aa" stroke-width="1.15"/>
+      <path d="M5.7 7.5c2-3.1 5.1-3.4 7.1-3.4m4 0c3.1-.2 5 .8 6.5 2" stroke="white" stroke-opacity=".88" stroke-width="1.45" stroke-linecap="round"/>
+    </g>
+    <g id="check"><rect x=".5" y=".5" width="12" height="12" rx="3" fill="#def2e9" stroke="#94bfb0"/><path d="m3.5 6.8 2.1 2.1 4-4.7" stroke="#428a76" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <!-- Broad, soft contact shadows separate the loose objects from the field. -->
+  <g fill="#073e43" opacity=".23" filter="url(#blur)">
+    <path d="m65 220 110-157 187 65-116 173z"/>
+    <path d="m221 320 80-49 73 28-71 54z"/>
+    <ellipse cx="368" cy="220" rx="42" ry="10" transform="rotate(18 368 220)"/>
+  </g>
+  <!-- The tube lies behind the board; the diaphragm rests on its lower corner. -->
+  <path d="M369 113c12 22 48 25 53 58 4 26-17 34-38 30-21-5-37-2-40 14-3 18 28 20 20 40-5 14-23 17-37 8" stroke="#194e58" stroke-width="12" stroke-linecap="round"/>
+  <path d="M369 111c12 22 48 25 53 58 4 26-17 34-38 30-21-5-37-2-40 14-3 18 28 20 20 40-5 14-23 17-37 8" stroke="#34767b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M369 109c12 22 48 25 53 58 4 26-17 34-38 30" stroke="#69a39c" stroke-opacity=".76" stroke-width="2" stroke-linecap="round"/>
+  <!-- Clipboard and its paper are drawn on a single oblique plane. -->
+  <g transform="matrix(.96 .32 -.53 .82 171 36)">
+    <rect x="1" y="7" width="216" height="248" rx="12" fill="#135f60" stroke="#276f70" stroke-width="2"/>
+    <rect x="0" y="0" width="216" height="248" rx="12" fill="url(#board)" stroke="#317f78" stroke-width="2"/>
+    <rect x="3.8" y="3.5" width="207" height="237" rx="9" stroke="#abf2dc" stroke-opacity=".61" stroke-width="1.5"/>
+    <path d="M18 22h178v209H18z" fill="#20786c" opacity=".36"/>
+    <rect x="14" y="20" width="183" height="208" rx="3" fill="#abc9b6" stroke="#70a796"/>
+    <rect x="14" y="17" width="182" height="208" rx="3" fill="#d4e6d7" stroke="#92b9a8"/>
+    <path d="M18 13h169l10 12v189c0 3-1 5-5 5H18a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="url(#paper)" stroke="#9fc4b3"/>
+    <path d="M187 13v11c0 2 2 3 4 3h6" fill="#caddcf"/>
+    <path d="M17 216h173" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/>
+    <g>
+      <path d="M72 8h18c1-11 8-17 18-17s17 6 18 17h18a5 5 0 0 1 5 5v10H67V13a5 5 0 0 1 5-5Z" fill="#598c83" opacity=".48" transform="translate(0 4)"/>
+      <path d="M72 6h18c1-11 8-17 18-17s17 6 18 17h18a5 5 0 0 1 5 5v10H67V11a5 5 0 0 1 5-5Z" fill="url(#steel)" stroke="#507d7a" stroke-width="1.7"/>
+      <path d="M71 17h74" stroke="#608b84" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="108" cy="1" r="4.7" fill="#508780" stroke="#d4ede1" stroke-width="1.7"/>
+    </g>
+    <rect x="30" y="40" width="26" height="26" rx="7" fill="#288e83"/>
+    <path d="M43 46v14m-7-7h14" stroke="#eefff1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M67 46h48m-48 10h29" stroke="#688a83" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M31 77h149" stroke="#b5cec1" stroke-width="1.4"/>
+    <g transform="translate(32 91)"><use href="#check"/><path d="M23 4h61m-61 7h42" stroke="#91aaa0" stroke-width="3" stroke-linecap="round"/></g>
+    <g transform="translate(32 115)"><use href="#check"/><path d="M23 4h79m-79 7h48" stroke="#91aaa0" stroke-width="3" stroke-linecap="round"/></g>
+    <g transform="translate(32 139)"><use href="#check"/><path d="M23 4h54m-54 7h30" stroke="#91aaa0" stroke-width="3" stroke-linecap="round"/></g>
+    <path d="M31 169h149" stroke="#bdd2c5"/>
+    <path d="M33 185h34m-34 8h21" stroke="#97b3a3" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M106 197c4-3 7-7 9-13 3-6 7-11 9-6 3 9-13 26-10 20 2-4 8-12 12-12 3 0-2 8 2 8s8-6 11-3c3 3 8 0 12-1" stroke="#5d9286" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+  <!-- Stethoscope yoke, ear tubes, and softly beveled end caps. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M359 51c-10 0-15 6-15 17 1 16 7 29 19 40m30-66c7 5 9 11 6 23-4 18-13 36-30 45" stroke="#527882" stroke-width="6"/>
+    <path d="M359 49c-10 0-15 6-15 17 1 16 7 29 19 40m30-66c7 5 9 11 6 23-4 18-13 36-30 45" stroke="#d2e8df" stroke-width="4.6"/>
+    <path d="M348 81c2 9 8 19 15 26m28-25c-4 11-12 22-22 28" stroke="#245b65" stroke-width="8"/>
+    <path d="M351 88c3 7 8 14 13 18m23-17c-4 8-10 15-18 20" stroke="#447e80" stroke-width="2"/>
+    <path d="m362 106 7 9 4-8" stroke="#255c65" stroke-width="9"/>
+    <path d="m357 50 6 1m29-10-5-2" stroke="#184a56" stroke-width="9"/>
+    <path d="m358 47 4 1m30-9-4-2" stroke="#4b7e80" stroke-width="2"/>
+  </g>
+  <path d="m322 260 7 1" stroke="#70949a" stroke-width="9" stroke-linecap="round"/>
+  <g transform="rotate(14 310 258)">
+    <ellipse cx="309" cy="263" rx="23" ry="16.4" fill="#214f5b"/>
+    <ellipse cx="309" cy="259" rx="23" ry="17.4" fill="url(#steel)" stroke="#477881" stroke-width="1.4"/>
+    <ellipse cx="309" cy="256" rx="18.2" ry="12.7" fill="#4d8e8f" stroke="#e0eee3" stroke-width="1.5"/>
+    <ellipse cx="309" cy="255" rx="13.2" ry="8.6" fill="#377782" stroke="#376c73" stroke-width="1.2"/>
+    <path d="M306 250c-4 0-7 2-8 4" stroke="#a6d6c9" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+  <!-- Independent foil card with six individually moulded blisters. -->
+  <g transform="matrix(.92 .31 -.6 .78 264 233)">
+    <rect x="1" y="4" width="99" height="98" rx="9" fill="#7892a7" stroke="#66869a" stroke-width="1.8"/>
+    <rect width="99" height="98" rx="8" fill="url(#foil)" stroke="#8195ae" stroke-width="1.6"/>
+    <rect x="3" y="3" width="93" height="92" rx="6" fill="url(#dimples)" stroke="#ecedf4"/>
+    <path d="M49.5 5v87M5 33h89M5 64h89" stroke="#8293aa" stroke-opacity=".55" stroke-dasharray="2 3"/>
+    <use href="#tablet" x="10" y="7"/><use href="#tablet" x="58" y="7"/>
+    <use href="#tablet" x="10" y="38"/><use href="#tablet" x="58" y="38"/>
+    <use href="#tablet" x="10" y="69"/><use href="#tablet" x="58" y="69"/>
+  </g>
+</svg>
+</template>
+<script>
+'use strict';
+const main=document.getElementById('main'),modal=document.getElementById('confirm'),statusLine=document.getElementById('status');
+const records={
+ t1:{title:'เริ่มจัดชุดเอกสาร',scene:'คุณได้รับบัตรงานที่ระบุว่าใช้แฟ้ม “ฝึก A” รุ่น 2 บนโต๊ะมีสามแฟ้มซึ่งติดฉลากต่างกัน',ask:'คุณจะหยิบแฟ้มใดเพื่อเริ่มงาน?',choices:['ฝึก A · รุ่น 1','ฝึก A · รุ่น 2','ฝึก B · รุ่น 2'],key:1,why:'ตรวจทั้งชื่อแฟ้มและเลขรุ่นก่อนหยิบ เอกสารที่ตรงส่วนเดียวอาจเป็นคนละชุด'},
+ t2:{title:'ตรวจซองส่งงาน',scene:'บนบัตรงานระบุจุดรับ “โต๊ะใบไม้” แต่สติกเกอร์หน้าซองระบุ “โต๊ะเมฆ”',ask:'คุณจะทำอะไรกับซองนี้?',choices:['วางซองในถาดรอตรวจและขอยืนยันจุดรับ','ส่งไปยังโต๊ะเมฆตามสติกเกอร์','เขียนทับสติกเกอร์แล้วส่งทันที'],key:0,why:'เมื่อแหล่งข้อมูลสองแห่งระบุจุดรับต่างกัน การพักรายการไว้ก่อนทำให้ตรวจและแก้ไขได้ก่อนส่ง'},
+ t3a:{title:'จุดตรวจยืนยัน',scene:'คุณพักซองไว้ ผู้ดูแลยืนยันเป็นลายลักษณ์อักษรว่าให้ส่งที่โต๊ะใบไม้ พร้อมสติกเกอร์ใหม่',ask:'ขั้นตอนใดทำให้ตรวจย้อนหลังได้ครบ?',choices:['ใช้สติกเกอร์เดิมต่อ','ส่งทั้งสองโต๊ะ','บันทึกการยืนยัน ติดสติกเกอร์ใหม่ และส่งโต๊ะใบไม้'],key:2,why:'บันทึกการยืนยันช่วยให้คนถัดไปทราบว่าใครตรวจและเหตุใดปลายทางจึงเปลี่ยน'},
+ t3b:{title:'ติดตามซอง',scene:'ระบบแสดงว่าซองถูกเตรียมส่งโดยยังไม่มีการยืนยัน ผู้ดูแลแจ้งให้หยุดและตรวจรายการ',ask:'คุณจะกู้คืนขั้นตอนนี้อย่างไร?',choices:['ส่งซองใหม่ไปทั้งสองโต๊ะ','พักการส่ง ตรวจจุดรับกับผู้ดูแล และบันทึกผล','ปิดรายการเดิมทันที'],key:1,why:'การพักหรือเรียกคืนรายการแล้วตรวจจุดรับอีกครั้ง ช่วยให้เหลือหลักฐานว่าแก้ข้อขัดแย้งแล้ว'},
+ c1:{title:'ตรวจใบงานสนามซ้อม',scene:'ใบงานรอบนี้มอบหมายซอง “L-08” และให้ส่งผ่านช่องสีน้ำเงิน',ask:'ตัวเลือกใดตรงคำสั่งทั้งสองข้อ?',choices:['ซอง L-08 ช่องสีเขียว','ซอง L-80 ช่องสีน้ำเงิน','ซอง L-08 ช่องสีน้ำเงิน'],key:2,why:'รหัสซองและช่องรับต้องตรงกับใบงานทั้งคู่'},
+ c2:{title:'ปิดชุดการส่ง',scene:'พบซองหนึ่งใบที่ยังไม่มีเครื่องหมายรับมอบ บันทึกประจำรอบระบุว่าต้องมีหลักฐานรับมอบก่อนปิดงาน',ask:'คุณจะเลือกขั้นตอนใด?',choices:['ตรวจหลักฐานรับมอบก่อนปิดรายการ','ปิดงานแล้วเติมหลักฐานย้อนหลัง','ข้ามซองที่ยังไม่มีเครื่องหมาย'],key:0,why:'ปิดรายการหลังพบหลักฐานที่กำหนดไว้'},
+ c3:{title:'ยืนยันผลสนามซ้อม',scene:'ผู้รับยืนยันแล้วว่าซอง L-08 ถึงจุดหมาย รายการส่งยังเปิดค้างอยู่',ask:'คุณจะทำสิ่งใดเพื่อให้รายการพร้อมตรวจสอบ?',choices:['ลบรายการที่เปิดอยู่','บันทึกหลักฐานการรับ แล้วเปลี่ยนสถานะเป็นเสร็จสิ้น','สร้างรายการซ้ำอีกหนึ่งรายการ'],key:1,why:'บันทึกหลักฐานให้ตรงรายการเดิมแล้วจึงปิดงาน'}
+};
+let phase='home',mode='training',answer=null,history=[],item=null,confirmAction=null,returnFocus=null,voiceStream=null,recorder=null,voiceUrl=null,voiceJob=0;
+const roleName=()=>mode==='training'?'Training Mode':'Competition Mode';
+const currentColor=()=>mode==='training'?'':' arena';
+const pill=()=>'<span class="cat'+currentColor()+'">'+roleName()+'</span>';
+const button=(label,action,kind='')=>'<button type="button" class="btn '+kind+'" data-do="'+action+'">'+label+'</button>';
+function announce(s){statusLine.textContent='';setTimeout(()=>{statusLine.textContent=s},10)}
+function focusPage(){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+function cleanup(){voiceJob++;if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;recorder.stop()}recorder=null;if(voiceStream){voiceStream.getTracks().forEach(t=>t.stop());voiceStream=null}if(voiceUrl){URL.revokeObjectURL(voiceUrl);voiceUrl=null}}
+function confirmBox(title,text,callback,ok='ยืนยัน'){returnFocus=document.activeElement;document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('yes').textContent=ok;confirmAction=callback;modal.showModal();document.getElementById('no').focus()}
+function cancelConfirm(){confirmAction=null;modal.close();if(returnFocus&&returnFocus.isConnected)returnFocus.focus()}
+document.getElementById('no').onclick=cancelConfirm;modal.addEventListener('cancel',e=>{e.preventDefault();cancelConfirm()});
+document.getElementById('yes').onclick=()=>{const cb=confirmAction;confirmAction=null;modal.close();if(cb)cb()};
+function home(){cleanup();phase='home';history=[];item=null;main.innerHTML='<div class="crumb">ห้องฝึก / ภาพรวม</div><section class="hero"><div class="copy"><div class="kicker">MCS PRACTICE ROOM</div><h1>ห้องฝึก<span>จำลอง</span></h1><p>ลองตัดสินใจทีละขั้น ผ่านภารกิจตรวจแฟ้มและส่งต่องาน</p>'+button('เริ่มชุดฝึก','training','bright')+'</div><div class="art" aria-hidden="true"></div></section><h2 class="sec">เลือกวิธีฝึก</h2><div class="cards"><section class="card"><span class="cat">Training Mode</span><h3>ฝึกตามสถานการณ์</h3><p>เปิดคู่มือระหว่างทำ คำตอบของคุณจะกำหนดเหตุการณ์ถัดไป และมีคำอธิบายหลังจบชุด</p>'+button('เข้าสู่การฝึก','training','ghost')+'</section><section class="card"><span class="cat arena">Competition Mode</span><h3>ซ้อมแข่งขัน</h3><p>ทดลองยืนยันและล็อกคำตอบทั้งสามข้อในสนามซ้อม ผลรอบนี้แสดงเฉพาะบนหน้าจอของคุณ</p>'+button('เข้าสนามซ้อม','competition','ghost')+'</section></div><section class="box voice"><h2>ทดลองตอบด้วยเสียง</h2><p class="sub">ลองพูดชื่อแฟ้มและเลขรุ่น แล้วฟังเสียงของคุณเอง ไฟล์เสียงอยู่ในหน้านี้ชั่วคราวและไม่มีการให้คะแนน</p><div id="voicebox">'+button('เปิดเครื่องบันทึก','voice','ghost')+'</div></section>'; main.querySelector('.art').append(document.getElementById('art').content.cloneNode(true));focusPage()}
+function exitHome(){if(phase==='play'){confirmBox('ออกจากรอบนี้?','คำตอบในรอบที่กำลังทำจะหายเมื่อออกจากหน้านี้',home,'ออกจากรอบ')}else home()}
+document.getElementById('brand').onclick=exitHome;
+function intro(next){cleanup();phase='intro';mode=next;const training=mode==='training';main.innerHTML='<div class="mainline"><div class="crumb">ห้องฝึก / '+roleName()+'</div><section class="box">'+pill()+'<h1>'+(training?'โต๊ะประสานงานเอกสาร':'สนามซ้อมการส่งเอกสาร')+'</h1><p class="sub">'+(training?'คุณจะรับแฟ้ม ตรวจซอง และติดตามผลจากการตัดสินใจของตัวเอง':'ลองรูปแบบการแข่งก่อนลงสนามจริง ทุกคนที่เปิดหน้านี้ซ้อมซ้ำได้')+'</p><div class="notice">'+(training?'3 ขั้นตอน · ประมาณ 2 นาที · เปิดคู่มือได้ระหว่างฝึก':'3 ข้อ · ยืนยันแล้วเปลี่ยนคำตอบไม่ได้ · สนามซ้อมนี้ไม่มีอันดับทางการ')+'</div><div class="actions">'+button(training?'เริ่มภารกิจ':'เริ่มรอบซ้อม','start',training?'':'violet')+button('กลับหน้าหลัก','home','ghost')+'</div></section></div>';focusPage()}
+function start(){history=[];item=mode==='training'?'t1':'c1';phase='play';play()}
+function play(){answer=null;const q=records[item],i=history.length;main.innerHTML='<div class="mainline"><div class="crumb">ห้องฝึก / '+roleName()+'</div><div class="meta">'+pill()+'<b class="small">ขั้นที่ '+(i+1)+' จาก 3</b></div><div class="progress'+currentColor()+'" aria-hidden="true">'+[0,1,2].map(j=>'<i class="'+(j<=i?'done':'')+'"></i>').join('')+'</div><section class="box stage"><h2>'+q.title+'</h2><p>'+q.scene+'</p>'+(mode==='training'?'<details class="rule"><summary>เปิดคู่มือการจัดเอกสาร</summary><p>ตรวจชื่อและรุ่นให้ตรงกับใบงาน หากข้อมูลขัดกันให้พักรายการไว้และขอยืนยัน เมื่อรับมอบแล้วให้เก็บหลักฐานก่อนปิดงาน</p></details>':'')+'<fieldset class="choices"><legend>'+q.ask+'</legend>'+q.choices.map((c,n)=>'<label class="choice"><input type="radio" name="answer" value="'+n+'"><span>'+c+'</span></label>').join('')+'</fieldset><div class="actions"><button class="btn '+(mode==='competition'?'violet':'')+'" data-do="commit" disabled>ยืนยันคำตอบ</button>'+button('ออกจากรอบ','leave','ghost')+'</div></section></div>';focusPage()}
+function commit(){if(phase!=='play'||!Number.isInteger(answer)||!records[item].choices[answer])return;const chosen=answer;confirmBox('ยืนยันคำตอบนี้?',records[item].choices[chosen]+' · เมื่อยืนยันแล้วจะย้อนกลับมาแก้ข้อนี้ไม่ได้',()=>{const old=item;history.push({id:old,answer:chosen});if(history.length===3){finish();return}item=mode==='competition'?['c1','c2','c3'][history.length]:old==='t1'?'t2':chosen===0?'t3a':'t3b';play();announce('บันทึกคำตอบแล้ว ข้อถัดไป')},'ยืนยันและไปต่อ')}
+function finish(){phase='result';const training=mode==='training',n=history.filter(h=>h.answer===records[h.id].key).length;main.innerHTML='<div class="mainline"><div class="crumb">ห้องฝึก / ผลรอบสาธิต</div><section class="box">'+pill()+'<h1>'+(training?'สรุปการฝึกของคุณ':'ส่งคำตอบรอบซ้อมแล้ว')+'</h1>'+(training?'<div class="display">'+n+' / 3</div><p class="sub">ขั้นตอนที่สอดคล้องกับคู่มือจัดเอกสาร</p>':'<p class="sub">ยืนยันคำตอบครบทั้ง 3 ข้อแล้ว รอบซ้อมนี้ไม่มีการบันทึกอันดับหรือคะแนนทางการ</p>')+'</section>'+(training?'<section class="box"><h2>ทบทวนการตัดสินใจ</h2>'+history.map((h,i)=>{const q=records[h.id];return '<article class="lesson"><h3>'+ (i+1)+'. '+q.title+'</h3><p>คุณเลือก '+q.choices[h.answer]+'</p><p class="flag">'+(h.answer===q.key?'ตรงกับคู่มือ':'ขั้นตอนตามคู่มือ · '+q.choices[q.key])+'</p><p>'+q.why+'</p></article>'}).join('')+'<details class="rule"><summary>เปิดการ์ดทบทวน</summary><p>ถ้าชื่อปลายทางไม่ตรงกัน ขั้นแรกคืออะไร?</p><p><strong>พักรายการ ตรวจสอบกับผู้ดูแล และบันทึกหลักฐาน</strong></p></details></section>':'')+'<div class="actions">'+button(training?'ฝึกอีกครั้ง':'ซ้อมอีกครั้ง','start',training?'':'violet')+button('กลับหน้าหลัก','home','ghost')+'</div></div>';focusPage();announce('จบรอบแล้ว')}
+function voiceText(s){const el=document.getElementById('voiceState');if(el)el.textContent=s}
+function voice(){const host=document.getElementById('voicebox');if(!host)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){host.innerHTML='<p class="notice">เบราว์เซอร์นี้ยังเปิดเครื่องบันทึกไม่ได้ คุณยังเข้าชุดฝึกแบบเลือกคำตอบได้</p>';return}host.innerHTML='<p class="small notice">กดเริ่มเพื่ออนุญาตใช้ไมโครโฟน ตัวอย่างประโยค “รับแฟ้มฝึก A รุ่น 2 แล้ว”</p><p id="voiceState" role="status">พร้อมบันทึก · สูงสุด 30 วินาที</p>'+button('เริ่มบันทึก','record','ghost')+'<button class="btn ghost" data-do="stop" disabled>หยุดบันทึก</button><div id="audioSlot"></div>'}
+async function record(){const rb=main.querySelector('[data-do=record]'),sb=main.querySelector('[data-do=stop]');if(!rb||rb.disabled)return;cleanup();const job=voiceJob;rb.disabled=true;document.getElementById('audioSlot').replaceChildren();voiceText('กำลังขออนุญาตไมโครโฟน…');try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(job!==voiceJob||!rb.isConnected){stream.getTracks().forEach(t=>t.stop());return}voiceStream=stream;const rec=new MediaRecorder(stream),chunks=[];recorder=rec;rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());voiceStream=null;recorder=null;rb.disabled=false;sb.disabled=true;if(job!==voiceJob||!rb.isConnected)return;voiceUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));const audio=document.createElement('audio');audio.controls=true;audio.src=voiceUrl;audio.setAttribute('aria-label','ฟังเสียงที่เพิ่งบันทึก');document.getElementById('audioSlot').replaceChildren(audio);voiceText('บันทึกแล้ว กดเล่นเพื่อตรวจเสียงของคุณ')};rec.start();sb.disabled=false;voiceText('กำลังบันทึก · กดหยุดเมื่อพูดเสร็จ');setTimeout(()=>{if(job===voiceJob&&rec.state==='recording')rec.stop()},30000)}catch{if(job!==voiceJob)return;cleanup();rb.disabled=false;sb.disabled=true;voiceText('เปิดไมโครโฟนไม่สำเร็จ โปรดอนุญาตสิทธิ์แล้วลองอีกครั้ง')}}
+main.addEventListener('change',e=>{if(e.target.name==='answer'&&phase==='play'){answer=Number(e.target.value);main.querySelector('[data-do=commit]').disabled=false}});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b||b.disabled)return;const a=b.dataset.do;if(a==='training'||a==='competition')intro(a);else if(a==='start')start();else if(a==='commit')commit();else if(a==='leave'||a==='home')exitHome();else if(a==='voice')voice();else if(a==='record')record();else if(a==='stop'&&recorder?.state==='recording')recorder.stop()});
+window.addEventListener('pagehide',cleanup);home();
+</script></body></html>

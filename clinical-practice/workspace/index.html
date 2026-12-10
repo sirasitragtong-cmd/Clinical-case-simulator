@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th-TH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#064f52">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="MCS รุ่นทดลองบนอุปกรณ์นี้ สำหรับลองระบบด้วยข้อมูลสมมติ">
+  <title>MCS · พื้นที่ทดลองบนอุปกรณ์</title>
+  <link rel="icon" href="./mcs-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./theme.css">
+  <style>
+    #device-banner{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 16px;background:#153e40;color:#f0fff7;border-bottom:1px solid #77a99c;line-height:1.45;font-size:.85rem}
+    #device-banner strong{color:#d6ffc5;font-weight:700}
+    #device-banner .device-icon{flex:none;width:19px;height:19px;color:#c4edba}
+    #device-banner a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#fff;text-underline-offset:3px;font-weight:650;white-space:nowrap}
+    #device-banner a:focus-visible{outline:3px solid #ffda85}
+    #device-warning{font-size:.84rem;color:#784000;background:#fff2ce;margin:0;padding:9px 16px}
+    .rail{top:var(--device-notice-height,44px);height:calc(100dvh - var(--device-notice-height,44px));min-height:0}
+    @media(max-width:640px){#device-banner{line-height:1.4;justify-content:space-between;gap:7px;padding:4px 11px;font-size:.75rem}#device-banner .device-icon{display:none}#device-banner a{min-width:40px;min-height:44px}#device-banner strong{display:block}.workspace{scroll-margin-top:calc(var(--device-notice-height,52px) + 6px)}}
+    @media(max-height:450px){#device-banner{position:static}.rail{top:0;height:100dvh}}
+  </style>
+  <script defer src="./runtime.js"></script>
+  <script defer src="./bridge.js"></script>
+  <script defer src="./staff-ui.js"></script>
+  <script defer src="./player.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+  <aside id="device-banner" aria-label="ขอบเขตของพื้นที่ทดลอง">
+    <svg class="device-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+    <span><strong>พื้นที่ทดลองบนอุปกรณ์นี้</strong> · บัญชี ห้องเรียน และอันดับอยู่เฉพาะเบราว์เซอร์นี้<br>ใช้ข้อมูลสมมติเพื่อทดลองระบบ งดใช้ข้อมูลนักศึกษาจริงหรือจัดสอบจริง</span>
+    <a href="../" aria-label="กลับหน้าเดโม MCS">กลับหน้าเดโม</a>
+  </aside>
+  <p id="device-warning" role="alert" hidden></p>
+  <div id="shell"></div>
+  <div id="announcer" class="sr" role="status" aria-live="polite"></div>
+  <div id="notices"></div>
+  <dialog id="confirm-dialog"><form method="dialog"><div class="dialog-mark" id="dialog-icon"></div><h2 id="dialog-title"></h2><p id="dialog-copy"></p><div class="actions"><button class="btn light" value="cancel">กลับ</button><button class="btn primary" id="dialog-yes" value="confirm">ยืนยัน</button></div></form></dialog>
+  <noscript>กรุณาเปิด JavaScript เพื่อทดลอง MCS บนเบราว์เซอร์นี้</noscript>
+</body>
+</html>
