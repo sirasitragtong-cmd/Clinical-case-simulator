@@ -12,7 +12,7 @@
 
   async function read(path) {
     const url = new URL(path, base);
-    if (path === 'topics.json') url.searchParams.set('v','learner-design-20261210');
+    if (path === 'topics.json') url.searchParams.set('v','native-skills-1');
     const response = await fetch(url, {credentials: 'same-origin'});
     if (!response.ok) throw new Error('โหลดข้อมูลชุดฝึกไม่ได้');
     return response.json();
@@ -102,7 +102,7 @@
       if (!topic || !Number.isInteger(length) || length < 1 || length > topic.questionCount) fail();
       steps = await choose(topic, length);
     } else if (mode === 'competition') {
-      const selected = shuffled(all.filter(topic => !topic.sample)).slice(0,3);
+      const selected = shuffled(all.filter(topic => !topic.sample && !topic.skillDrill)).slice(0,3);
       steps = (await Promise.all(selected.map(topic => choose(topic,1)))).flat();
     } else fail();
     const run = {token:crypto.randomUUID(), mode, steps, index:0, sealed:false};
