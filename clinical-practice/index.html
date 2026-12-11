@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="./firebase-account.css">
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
 <script defer src="./firebase-account.js?v=subject-1"></script>
-<script defer src="./topic-practice.js?v=native-skills-1"></script>
+<script defer src="./topic-practice.js?v=disease-en-1"></script>
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -229,7 +229,7 @@ async function updateProgress(){
 function cardKey(){return identity.signedIn?(identity.subject?'mcs.cards.1.'+identity.subject:null):'mcs.cards.guest.1'}
 function savedCards(){try{const rows=JSON.parse(sessionStorage.getItem(cardKey())||'[]');return Array.isArray(rows)?rows:[]}catch{return []}}
 function rememberCards(result){const key=cardKey();if(!key)return;const rows=savedCards();for(const item of result.items){const q=item.question;const old=rows.findIndex(r=>r.id===q.id);if(old>=0)rows.splice(old,1);rows.unshift({id:q.id,topic:item.topic.id,title:item.topic.title,prompt:q.prompt,answer:q.options[item.correct],reason:item.feedback[item.correct],missed:item.choice!==item.correct})}try{sessionStorage.setItem(key,JSON.stringify(rows.slice(0,80)))}catch{}}
-function cardShelf(){const cs=savedCards();if(!cs.length)return '';const wrong=cs.filter(c=>c.missed);return '<section class="panel"><h2>บัตรทบทวนในแท็บนี้</h2><p>ตอบพลาด '+wrong.length+' จาก '+cs.length+' ข้อที่ฝึก · เรียงข้อที่ควรทบทวนก่อน</p>'+[...wrong,...cs.filter(c=>!c.missed)].map(c=>'<details class="rule"><summary>'+clinicalText(c.title)+' · '+clinicalText(c.prompt)+'</summary><b>'+clinicalText(c.answer)+'</b><p>'+clinicalText(c.reason)+'</p></details>').join('')+'</section>'}
+function cardShelf(){const cs=savedCards();if(!cs.length)return '';const wrong=cs.filter(c=>c.missed);return '<section class="panel"><h2>บัตรทบทวนในแท็บนี้</h2><p>ตอบพลาด '+wrong.length+' จาก '+cs.length+' ข้อที่ฝึก · เรียงข้อที่ควรทบทวนก่อน</p>'+[...wrong,...cs.filter(c=>!c.missed)].map(c=>'<details class="rule"><summary>'+clinicalText(topicList?.find(t=>t.id===c.topic)?.title||c.title)+' · '+clinicalText(c.prompt)+'</summary><b>'+clinicalText(c.answer)+'</b><p>'+clinicalText(c.reason)+'</p></details>').join('')+'</section>'}
 function refreshDashboard(){const shelf=main.querySelector('[data-shelf]');if(shelf)shelf.innerHTML=cardShelf();
   const recorded=topicList?.filter(t=>!t.sample&&!t.skillDrill)||[];
   const done=topicList&&progressCounts?recorded.filter(t=>Number(progressCounts[t.id])>0).length:null;
@@ -271,13 +271,13 @@ const featuredArt={
 };
 const directoryTopics={
   'neonatal-care':{title:'การใช้ยาในทารกแรกเกิด',skill:'ติดตามการใช้ยาในหอทารก',tone:'amber',icon:'baby'},
-  'respiratory-care':{title:'โรคปอดอุดกั้นเรื้อรัง (COPD)',skill:'ประเมินการใช้ยาสูดในชีวิตประจำวัน',tone:'mint',icon:'lungs'},
+  'respiratory-care':{skill:'ประเมินการใช้ยาสูดในชีวิตประจำวัน',tone:'mint',icon:'lungs'},
   'neurology-nutrition':{title:'ระบบประสาทและโภชนาการ',skill:'เชื่อมโยงประวัติ อาการ และภาวะโภชนาการ',tone:'violet',icon:'brain'},
-  'infection-care':{title:'การติดเชื้อที่ผิวหนัง',skill:'ให้คำแนะนำและติดตามการใช้ยาปฏิชีวนะ',tone:'coral',icon:'bandage'},
-  'medication-allergy':{title:'การแพ้ยาและอาการไม่พึงประสงค์',skill:'ประเมินอาการหลังเริ่มยาและสื่อสารกับทีมรักษา',tone:'amber',icon:'capsule'},
-  'hypertension':{title:'การประเมินความดันโลหิตสูง',skill:'เปรียบเทียบค่าที่คลินิกกับค่าที่บ้าน',tone:'coral',icon:'heart'},
-  'alcohol-care':{title:'ภาวะถอนสุรา',skill:'ซักประวัติการดื่มและประเมินอาการ',tone:'blue',icon:'pulse'},
-  'medication-safety':{title:'ไบโพลาร์และความปลอดภัยของยา',skill:'ทบทวนรายการยาและอาการระหว่างรักษา',tone:'violet',icon:'shield'}
+  'infection-care':{skill:'ให้คำแนะนำและติดตามการใช้ยาปฏิชีวนะ',tone:'coral',icon:'bandage'},
+  'medication-allergy':{skill:'ประเมินอาการหลังเริ่มยาและสื่อสารกับทีมรักษา',tone:'amber',icon:'capsule'},
+  'hypertension':{skill:'เปรียบเทียบค่าที่คลินิกกับค่าที่บ้าน',tone:'coral',icon:'heart'},
+  'alcohol-care':{skill:'ซักประวัติการดื่มและประเมินอาการ',tone:'blue',icon:'pulse'},
+  'medication-safety':{skill:'ทบทวนรายการยาและอาการระหว่างรักษา',tone:'violet',icon:'shield'}
 };
 const catalogGlyphs={
   search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.6 4.6"/>',
@@ -316,7 +316,7 @@ function drawTopics(){
   const selected=topicList.filter(topic=>{
     if(topicFilter==='sample'&&!topic.sample||topicFilter==='library'&&topic.sample)return false;
     const entry=directoryTopics[topic.id];
-    return [topic.id,topic.title,topic.summary,entry?.title,entry?.skill,featuredArt[topic.id]?.aliases].filter(Boolean).join(' ').toLocaleLowerCase('th-TH').includes(look);
+    return [topic.id,topic.title,topic.summary,...(topic.searchAliases||[]),entry?.title,entry?.skill,featuredArt[topic.id]?.aliases].filter(Boolean).join(' ').toLocaleLowerCase('th-TH').includes(look);
   });
   function group(title,items,classes){
     if(!items.length)return '';

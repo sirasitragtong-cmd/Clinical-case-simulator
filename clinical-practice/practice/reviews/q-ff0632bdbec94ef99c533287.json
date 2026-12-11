@@ -13,16 +13,16 @@
   ],
   "refs": [
     {
-      "label": "NICE CG100 · ข้อบ่งชี้รับผู้ที่ถอนสุราไว้ในโรงพยาบาล",
-      "title": "NICE CG100 · ข้อบ่งชี้รับผู้ที่ถอนสุราไว้ในโรงพยาบาล",
+      "label": "NICE CG100 · ข้อบ่งชี้รับผู้ที่มี alcohol withdrawal ไว้ในโรงพยาบาล",
+      "title": "NICE CG100 · ข้อบ่งชี้รับผู้ที่มี alcohol withdrawal ไว้ในโรงพยาบาล",
       "url": "https://www.nice.org.uk/guidance/cg100/resources/alcoholuse-disorders-diagnosis-and-management-of-physical-complications-35109322251973#page=6",
-      "locator": "ข้อ 1.1.1.1 การรับไว้ดูแลเมื่อมีหรือเสี่ยงสูงต่ออาการชักหรือเพ้อจากการถอนสุรา"
+      "locator": "ข้อ 1.1.1.1 การรับไว้ดูแลเมื่อมีหรือเสี่ยงสูงต่ออาการชักหรือเพ้อจาก alcohol withdrawal"
     },
     {
       "label": "ASAM · Clinical Practice Guideline on Alcohol Withdrawal Management",
       "title": "ASAM · Clinical Practice Guideline on Alcohol Withdrawal Management",
       "url": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline",
-      "locator": "คำแนะนำ II.5 ปัจจัยเสี่ยง รวมถึงประวัติชักหรือเพ้อจากการถอนสุรา"
+      "locator": "คำแนะนำ II.5 ปัจจัยเสี่ยง รวมถึงประวัติชักหรือเพ้อจาก alcohol withdrawal"
     }
   ],
   "sourceId": "cases",

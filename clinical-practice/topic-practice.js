@@ -12,7 +12,7 @@
 
   async function read(path) {
     const url = new URL(path, base);
-    if (path === 'topics.json') url.searchParams.set('v','native-skills-1');
+    url.searchParams.set('v', 'disease-en-1');
     const response = await fetch(url, {credentials: 'same-origin'});
     if (!response.ok) throw new Error('โหลดข้อมูลชุดฝึกไม่ได้');
     return response.json();
