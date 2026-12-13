@@ -105,132 +105,141 @@ try {
     }
   }
   const site = 'https://mcs-public.test/project/clinical-practice/';
-  const catalogue = JSON.parse(await readFile(new URL('../public/case-catalogue.json',import.meta.url),'utf8'));
-  const cases = new Map(catalogue.demonstrations.map(q => [q.id, q]));
-  const types = {html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',json:'application/json',svg:'image/svg+xml'};
+  const catalog = new URL('../portable-demo/practice/', import.meta.url);
+  const readPack = async name => JSON.parse(await readFile(new URL(name, catalog), 'utf8'));
+  const {topics} = await readPack('topics.json');
+  const topic = topics.find(entry => entry.questionCount >= 2);
+  assert.ok(topic && topics.length >= 3, 'expected a two-question training topic and three competition topics');
+  const {questionIds: trainingIds} = await readPack('decks/' + topic.id + '.json');
+  const types = {html:'text/html; charset=utf-8', css:'text/css', js:'text/javascript',
+    json:'application/json', svg:'image/svg+xml', png:'image/png', webp:'image/webp'};
   for (const width of [320, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 880 }, locale: 'th-TH', reducedMotion: 'reduce' });
-    const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    const page = await browser.newPage({viewport:{width,height:880}, locale:'th-TH', reducedMotion:'reduce'});
+    const errors = [], requests = [];
+    page.on('pageerror', err => errors.push(err.message));
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
       if (!url.href.startsWith(site)) return route.abort();
       const name = url.pathname.slice(new URL(site).pathname.length) || 'index.html';
-      const source = name.startsWith('workspace/') ? '../public/'+name.slice(10) : '../portable-demo/'+name;
-      const contentType = types[source.split('.').at(-1)];
-      assert.ok(contentType && !name.includes('..'), 'unknown asset '+name);
-      await route.fulfill({contentType,body:await readFile(new URL(source,import.meta.url))});
+      requests.push(name);
+      const source = name.startsWith('workspace/') ? '../public/' + name.slice(10) : '../portable-demo/' + name;
+      assert.ok(!name.includes('..') && types[name.split('.').at(-1)], 'unexpected local asset ' + name);
+      return route.fulfill({contentType:types[name.split('.').at(-1)], body:await readFile(new URL(source, import.meta.url))});
     });
+    const practiceRequests = (paths, kind) => paths.filter(path => path.startsWith('practice/'+kind+'/'));
+    const submit = page.locator('[data-do=submit-round]');
+    const completed = () => page.evaluate(() => window.finishedCases);
     try {
       await page.addInitScript(() => {
-        window.finishedCases=[];
-        window.addEventListener('mcs:reading-complete',e=>window.finishedCases.push(e.detail));
+        window.finishedCases = [];
+        window.addEventListener('mcs:reading-complete', event => window.finishedCases.push(event.detail));
       });
       await page.goto(site+'#home');
-      await page.getByRole('heading',{name:'พื้นที่ฝึกของคุณ',exact:true}).waitFor();
-      assert.equal(await page.locator('.hero-cta').innerText(),'ฝึกกับเคสผู้ป่วย');
-      assert.equal(await page.locator('.hero-cta').getAttribute('href'),'#training');
-      assert.ok(await page.locator('.hero-art').evaluate(image=>image.complete && image.naturalWidth>0));
-      assert.equal(await page.locator('a[href="./workspace/"]').count(),0);
+      await page.locator('.hero-cta[href="#training"]').waitFor();
+      assert.ok(await page.locator('.hero-art').evaluate(image => image.complete && image.naturalWidth > 0));
       assert.ok(await page.locator(width===320?'.bottom-nav':'.rail').isVisible());
-      const seen = new Set();
-      for (const mode of ['training', 'competition']) {
+      for (const mode of ['training','competition']) {
+        const training = mode === 'training', total = training ? 2 : 3;
+        const from = requests.length;
+        const beforeCount = (await completed()).length;
         await page.locator('.mode-card[data-do='+mode+']').click();
-        const hasVariants = [...cases.values()].every(q=>q.variants?.length);
-        const transitions = mode==='training'
-          ? (hasVariants ? ['parallel-round','start','start'] : ['start','start']) : [];
-        let precedingVariants = new Map();
-        for (let round=0;round<=transitions.length;round++) {
-          const currentVariants = new Map();
-          const decisions = [];
-          const roundCases = new Set();
-          const beforeCount = await page.evaluate(()=>window.finishedCases.length);
-          for (let i=0;i<3;i++) {
-            const stage = page.locator('[data-clinical-case]');
-            await stage.waitFor();
-            const id = await stage.getAttribute('data-clinical-case');
-            const family = cases.get(id);
-            const variant = await stage.getAttribute('data-clinical-variant') || 'base';
-            const q = variant === 'base' ? family : family?.variants?.find(v=>v.variantId===variant);
-            assert.ok(q && !roundCases.has(id),'each decision should use a supplied authored patient form');
-            currentVariants.set(id,variant);
-            if(round===1 && transitions[0]==='parallel-round') {
-              assert.ok(precedingVariants.has(id),'parallel practice reuses the same families');
-              assert.notEqual(variant,precedingVariants.get(id),'parallel practice presents a different clinical decision');
-            }
-            roundCases.add(id);
-            if(mode==='training')seen.add(id);
-            assert.ok((await stage.innerText()).includes(q.title));
-            const normalize = text => text.replace(/\s+/g,' ').trim();
-            assert.ok(normalize(await stage.innerText()).includes(normalize(q.prompt)), 'visible patient case prompt');
-            const choices = stage.locator('label.choice');
-            assert.equal(await choices.count(),q.options.length);
-            const selected = i===1 ? (q.correct+1)%q.options.length : q.correct;
-            decisions.push({q,selected});
-            assert.ok((await choices.nth(selected).innerText()).includes(q.options[selected].text));
-            await choices.nth(selected).click();
-            const commit = stage.locator('[data-do=commit]');
-            await commit.click();
-            if (i===0) {
-              await page.locator('dialog[open] #no').click();
-              assert.ok(await choices.nth(selected).locator('input').isChecked());
-              await commit.click();
-            }
-            await page.locator('dialog[open] #yes').click();
-            if(i<2){
-              await page.waitForFunction(previous => document.querySelector('[data-clinical-case]')?.dataset.clinicalCase!==previous,id);
-              const feedback = page.locator('#main .clinical-feedback');
-              assert.equal(await feedback.count(),0,'case feedback stays sealed until full set submission');
-              assert.equal(await page.evaluate(()=>window.finishedCases.length),beforeCount);
-            }
-          }
-          const submit = page.locator('[data-do=submit-round]');
-          await submit.waitFor();
-          assert.equal(await page.locator('.round-review .clinical-feedback,[data-round-score]').count(),0);
-          assert.equal(await page.evaluate(()=>window.finishedCases.length),beforeCount,'reviewing selections does not save completions');
-          const revise = page.locator('#main [data-revise]');
-          if(mode==='training'){
-            const first = roundCases.values().next().value;
-            await revise.first().click();
-            assert.equal(await page.locator('[data-clinical-case]').getAttribute('data-clinical-case'),first);
-            assert.equal(await page.locator('[data-clinical-case]').getAttribute('data-clinical-variant')||'base',currentVariants.get(first));
-            assert.equal(await page.locator('#main .clinical-feedback').count(),0);
-            const current = page.locator('[data-clinical-case]');
-            const formId = currentVariants.get(first);
-            const family = cases.get(first);
-            const variant = formId==='base' ? family : family.variants.find(v=>v.variantId===formId);
-            await current.locator('label.choice').nth(variant.correct).click();
-            await current.locator('[data-do=commit]').click();
-            await page.locator('dialog[open] #yes').click();
-          }else assert.equal(await revise.count(),0,'competition answers stay locked');
-          await submit.click();
-          await page.locator('dialog[open] #no').click();
-          assert.equal(await page.locator('[data-round-score]').count(),0);
-          assert.equal(await page.evaluate(()=>window.finishedCases.length),beforeCount);
-          await submit.click();
-          await page.locator('dialog[open] #yes').click();
-          assert.equal((await page.locator('[data-round-score]').innerText()).trim(),'2 / 3');
-          const emitted = await page.evaluate(n=>window.finishedCases.slice(n),beforeCount);
-          assert.deepEqual(new Set(emitted.map(e=>e.exerciseId)),roundCases);
-          assert.ok(emitted.every(e=>e.clinicalBankVersion===2));
-          const recaps = page.locator('.round-review .clinical-feedback');
-          assert.equal(await recaps.count(),3);
-          const cards = page.locator('#main .rule');
-          assert.equal(await cards.count(),3,'full submission enables one flashcard per case');
-          for(const [index,{q,selected}] of decisions.entries()){
-            assert.ok((await recaps.nth(index).innerText()).includes(q.options[selected].feedback),'post-submit rationale matches selected authored form');
-            await cards.nth(index).locator('summary').click();
-            assert.ok((await cards.nth(index).innerText()).includes(q.options[q.correct].feedback),'flashcard uses the selected patient variant');
-          }
-          assert.equal(await recaps.locator('.clinical-sources a[href^="https://"]').count()>=3,true);
-          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-          precedingVariants=currentVariants;
-          if(round<transitions.length)await page.locator('[data-do='+transitions[round]+']').click();
+        if (training) {
+          const card = page.locator('[data-topic="'+topic.id+'"]');
+          await card.waitFor();
+          assert.equal(await page.locator('[data-topic]').count(), topics.length);
+          await page.locator('#topic-search').fill(topic.title);
+          await card.click();
+          await page.locator('#set-length').selectOption(String(total));
         }
-        await page.locator('#main a[href="#home"]').last().click();
-        console.log(width+'px clinical '+mode+' completed with references and verified scores');
+        await page.locator('[data-do=start]').waitFor();
+        assert.equal(practiceRequests(requests.slice(from),'questions').length,0);
+        assert.equal(practiceRequests(requests.slice(from),'reviews').length,0);
+        assert.equal(await page.locator('[data-use-case]').count(),0);
+        await page.locator('[data-do=start]').click();
+        const played = [];
+        for (let i=0; i<total; i++) {
+          const stage = page.locator('[data-use-case]');
+          await stage.waitFor();
+          const questions = practiceRequests(requests.slice(from),'questions');
+          assert.equal(questions.length,i+1,'only the currently displayed question is fetched');
+          const filename = questions.at(-1).slice('practice/questions/'.length);
+          const question = await readPack('questions/'+filename);
+          const review = await readPack('reviews/'+filename); // test-side oracle, never a browser request
+          assert.equal(played.some(item => item.question.id===question.id),false);
+          if (training) assert.ok(trainingIds.includes(question.id),'next case belongs to selected topic');
+          else assert.equal(played.some(item => item.review.topicId===review.topicId),false);
+          assert.equal(await stage.locator('h1').innerText(),training ? question.title : 'เคสที่ '+(i+1));
+          assert.equal(await stage.locator('.patient-story').innerText(),question.prompt);
+          const choices = stage.locator('label.choice');
+          assert.deepEqual(await choices.locator('span').allTextContents(),question.options);
+          const commit = stage.locator('[data-do=commit]');
+          assert.ok(await commit.isDisabled());
+          if (!training) assert.equal(await stage.locator('details.rule,a[href^="https://"]').count(),0);
+          assert.equal(await page.locator('.clinical-feedback,[data-round-score]').count(),0);
+          assert.equal(practiceRequests(requests.slice(from),'reviews').length,0);
+          const choice = training || i===1 ? (review.correct+1)%question.options.length : review.correct;
+          await choices.nth(choice).click();
+          await commit.click();
+          if (i===0) {
+            await page.locator('dialog[open] #no').click();
+            assert.ok(await choices.nth(choice).locator('input').isChecked());
+            assert.equal(practiceRequests(requests.slice(from),'questions').length,1);
+            await commit.click();
+          }
+          await page.locator('dialog[open] #yes').click();
+          if (i+1<total) {
+            await page.waitForFunction(previous => {
+              const story = document.querySelector('[data-use-case] .patient-story');
+              return story && story.innerText!==previous;
+            },question.prompt);
+          } else await submit.waitFor();
+          played.push({question,review,choice});
+        }
+        assert.equal((await completed()).length,beforeCount,'answer confirmation is not submission');
+        const revisions = page.locator('#main input[name=revision]');
+        if (training) {
+          assert.equal(await revisions.count(),played[0].question.options.length);
+          await revisions.nth(played[0].review.correct).check();
+          await page.locator('[data-do=next-item]').click();
+          await page.locator('[data-do=previous-item]').click();
+          assert.ok(await revisions.nth(played[0].review.correct).isChecked(),'revised choice persists');
+          played[0].choice=played[0].review.correct;
+        } else {
+          assert.equal(await revisions.count(),0);
+          for (let i=0; i<total; i++) {
+            assert.ok((await page.locator('#main').innerText()).includes(played[i].question.options[played[i].choice]));
+            assert.equal(await page.locator('#main input[type=radio]').count(),0);
+            if (i+1<total) await page.locator('[data-do=next-item]').click();
+          }
+        }
+        await submit.click();
+        await page.locator('dialog[open] #no').click();
+        assert.equal(practiceRequests(requests.slice(from),'reviews').length,0);
+        assert.equal(await page.locator('.clinical-feedback,[data-round-score]').count(),0);
+        assert.equal((await completed()).length,beforeCount);
+        await submit.click();
+        await page.locator('dialog[open] #yes').click();
+        const expected = played.filter(item=>item.choice===item.review.correct).length;
+        assert.equal((await page.locator('[data-round-score]').innerText()).trim(),expected+' / '+total);
+        assert.deepEqual(practiceRequests(requests.slice(from),'reviews').sort(),
+          played.map(item=>'practice/reviews/'+item.question.id+'.json').sort());
+        const emitted = (await completed()).slice(beforeCount);
+        assert.deepEqual(new Set(emitted.map(e=>e.exerciseId)),new Set(played.map(item=>item.review.exerciseId)));
+        assert.ok(emitted.every(e=>e.clinicalBankVersion===2));
+        for (const [index,item] of played.entries()) {
+          const feedback = await page.locator('.clinical-feedback').innerText();
+          assert.ok(feedback.includes(item.review.feedback[item.choice]));
+          const flashcard = page.locator('.study-feedback details.rule').last();
+          await flashcard.locator('summary').click();
+          assert.ok((await flashcard.innerText()).includes(item.review.feedback[item.review.correct]));
+          assert.ok(await page.locator('.study-feedback a[href^="https://"]').count()>0);
+          if (index+1<total) await page.locator('[data-do=next-item]').click();
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth+1));
+        console.log(width+'px topic-first '+mode+' completed '+total+' real questions; edit/lock, review and network boundaries passed');
+        await page.goto(site+'#home');await page.locator('.hero-cta').waitFor();
       }
-      assert.equal(seen.size,cases.size,'all clinical cases reachable from repeated training');
+      assert.ok(!requests.some(path=>path.endsWith('case-catalogue.json')),'learner fetched the retired full catalogue');
       assert.deepEqual(errors,[]);
     } finally { await page.close(); }
   }

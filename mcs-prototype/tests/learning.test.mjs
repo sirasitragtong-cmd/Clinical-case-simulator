@@ -65,7 +65,7 @@ test('review-gated training, editable MCQ, once-only XP and sealed competition w
   const {seed,event,api}=setup(t);
   seed('draft','mcq',c,{state:'draft'});seed('fixture','mcq',c,{synthetic:1});seed('own','mcq',c,{reviewer:'teacher'});
   seed('normal');seed('reserved');event('event1',['reserved']);
-  assert.deepEqual((await api('/api/learn')).catalog.map(i=>i.id),['normal']);
+  assert.deepEqual((await api('/api/learn')).catalog,[{disease:'orientation',skill:'ui',count:1}]);
   const a=await api('/api/attempts',{mode:'training',ids:['normal']});
   const p='/api/attempts/'+a.id;
   await api(p+'/answer',{step:0,optionId:'b'});

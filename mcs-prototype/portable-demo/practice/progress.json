@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "byExerciseId": {
+    "lab-conflicting-fields": "neonatal-care",
+    "ple-identify-evidence": "respiratory-care",
+    "chart-deidentify": "neurology-nutrition",
+    "skills-search": "infection-care",
+    "skills-rash-sequence": "medication-allergy",
+    "ple-clinic-bp-follow-up": "hypertension",
+    "cases-alcohol-clock": "alcohol-care",
+    "lab-two-prescribers": "medication-safety"
+  }
+}
