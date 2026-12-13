@@ -52,7 +52,7 @@
 .aws .numeric label{font-size:1.15rem;font-variant-numeric:tabular-nums}.aws .numeric label span{font-weight:600}
 @media(max-width:760px){.rx-pair{grid-template-columns:1fr}.rx-doc small{min-height:0}.clinical-catalog .catalog-section-head{flex-wrap:wrap}}
 </style>
-<link rel="stylesheet" href="./quest.css?v=q1">
+<link rel="stylesheet" href="./quest.css?v=q2">
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -143,22 +143,126 @@ function metricTile(route,key,icon,tone,label){
   return `<a class="metric" href="#${route}"><span class="metric-icon ${tone}">${svgIcon(icon)}</span><span><b data-dashboard-stat="${key}">—</b><small>${label}</small></span></a>`;
 }
 
-function home(){
-  cleanup();phase='home';
-  main.innerHTML=`${headingBlock('พื้นที่ฝึกของคุณ','ห้องฝึกทักษะสำหรับนักศึกษาเภสัชศาสตร์')}
-    <section class="hero learner-hero" aria-labelledby="room-heading">
-      <div class="hero-copy">
-      <h2 id="room-heading">ฝึกคิดทางคลินิก<br><em>ไปทีละเคส</em></h2>
-      <p>เลือกโรคที่สนใจ ลองตัดสินใจในบทบาทเภสัชกร แล้วทบทวนเหตุผลหลังส่งคำตอบ</p>
-      <div class="actions hero-links"><a class="btn hero-cta" data-do="training" href="#training">${svgIcon('steth')}เลือกหัวข้อฝึก</a></div></div>
-      <img class="hero-art" src="./workspace/clinical-art.svg" alt="" fetchpriority="high">
-    </section><p data-bank-status class="notice" hidden></p>
-    <div class="sec-head"><h2>เลือกโหมด</h2></div>
-    <div class="mode-grid">${modeTile('training','book','tone-green','ฝึกทักษะ','เลือกหัวข้อและทบทวนเหตุผล')}${modeTile('competition','trophy','tone-purple','ซ้อมแข่งขัน','อีเวนต์ยังไม่เปิด / รอบซ้อม')}</div>
-    <div class="sec-head"><h2>ความก้าวหน้าของฉัน</h2><a class="text-link" href="#progress">ดูทั้งหมด ${svgIcon('chev')}</a></div>${metricRow()}`;
-  loadDashboard();focusPage();
+function scout(mood='ready',level=1){
+ const happy=mood==='celebrate',study=mood==='study';
+ const eye=x=>happy?`<path d="M${x-8} 114q8-14 16 0" stroke="#14293d" stroke-width="5" stroke-linecap="round" fill="none"/>`:`<ellipse cx="${x}" cy="${study?117:110}" rx="6.5" ry="9" fill="#14293d"/><circle cx="${x+2}" cy="${study?114:107}" r="2.3" fill="white"/>`;
+ return `<svg class="scout ${mood}" viewBox="0 0 300 238" role="img" aria-label="Medi Scout" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="147" cy="218" rx="88" ry="10" fill="#113e55" opacity=".14"/>
+ <g stroke="#16364b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <g fill="#17394d"><path d="M116 176l-2 31h10l5-32m39-1 5 33h9l-2-35"/><path fill="#f5b942" d="M107 200q-20 1-20 12 0 6 8 6h31v-18zM171 200v18h33q8 0 6-7-4-12-20-11z"/></g>
+ <g class="scout-body">
+ <path d="M89 119Q66 142 46 124M218 108q24 15 32-13" stroke-width="9" fill="none"/>
+ <g fill="#fff"><path d="M52 134q-23 7-26-12-1-9 6-7-1-9 6-9 9 0 11 13 9-8 11 1 0 9-8 14Z"/>
+ <path d="M239 96q-10-14 0-20l5 4q-3-18 5-18 5 0 6 10 7-15 13-7 3 4-4 15 10-6 11 3 0 18-20 21z"/></g>
+ <g transform="rotate(-7 150 115)">
+ <rect x="78" y="37" width="143" height="154" rx="23" fill="#087974"/>
+ <rect x="85" y="32" width="136" height="150" rx="21" fill="#35c9b2"/>
+ <path d="M99 43h97q13 0 13 15v103q0 10-11 10h-99Z" fill="#fffdf4" stroke-width="3"/>
+ <path d="M207 77h17v19h-17" fill="#f5b942" stroke-width="3"/>
+ <path d="M207 103h14v18h-14" fill="#898cf4" stroke-width="3"/>
+ <path d="M86 62h16M86 91h16M86 120h16M86 149h16" stroke-width="7"/>
+ <path d="M125 40v-9q0-7 8-7h8a12 12 0 0124 0h8q8 0 8 7v9q0 6-6 6h-44q-6 0-6-6Z" fill="#ffcf61"/>
+ <path d="M148 23h10m-5-5v10" stroke-width="3"/>
+ <path d="M146 62h14m-7-7v14" stroke="#00877c" stroke-width="6"/>
+ <g stroke="none">${eye(131)}${eye(177)}<g fill="#ffad92"><ellipse cx="121" cy="125" rx="10" ry="5"/><ellipse cx="187" cy="125" rx="10" ry="5"/></g></g>
+ <path d="M144 126q9 11 19 0" fill="none"/>
+ ${level>=2||study?'<g stroke-width="3" fill="none"><circle cx="131" cy="112" r="17"/><circle cx="177" cy="112" r="17"/><path d="M148 112q5-5 12 0"/></g>':''}
+ <path d="m111 159 21 2m38-2h22" stroke-width="3" stroke="#bcdcd4"/>
+ ${level>=3?'<path d="m153 142 5 9 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#f5b942" stroke-width="3"/>':''}
+ </g>
+ ${study?'<path d="M150 167q-30-19-66-11v42q36-6 66 11 30-17 67-11v-42q-37-8-67 11v40" fill="#adaaff"/>':''}
+ </g></g></svg>`;
 }
-
+function landscape(){
+ return `<svg viewBox="0 0 620 285" class="hills" aria-hidden="true" preserveAspectRatio="xMaxYMax slice"><circle cx="450" cy="147" r="110" fill="#fff4bb"/>
+ <g fill="#fff" opacity=".9"><path d="M180 75a16 16 0 0 1 17-16 26 26 0 0 1 50-6 16 16 0 0 1 20 22Z"/><path d="M506 109a20 20 0 0 1 22-19 25 25 0 0 1 49 5 14 14 0 0 1 18 14Z"/></g>
+ <path d="M30 285Q105 122 245 202T620 140v145" fill="#83d3bf"/>
+ <path d="M300 285Q530 151 620 187v98H0" fill="#40ae9e"/>
+ <path d="M33 285Q183 180 341 237T620 225v60" fill="#15867e"/>
+ <path d="M312 285q124-40 242-20l32 20" fill="#a0e3c8"/>
+ <path d="M266 98l5 14 13 5-13 4-5 14-5-14-14-4 14-5Z M545 29l4 11 12 4-12 5-4 11-5-11-11-5 11-4Z" fill="#ffc344" stroke="#795610" stroke-width="2"/>
+ <g fill="none" stroke="#09665e" stroke-width="4" stroke-linecap="round"><path d="M174 112l7 7 7-7m-2-16 7 7 7-7M583 216q-6-39 10-66m-10 46q-30-20-26-30 16 1 26 30Zm0 9q20-35 31-28-6 15-31 28Z"/></g></svg>`
+}
+function glyph(name){
+ const icons={rx:'M6 21V3h7a4 4 0 1 1 0 8H6m4 0 10 10m0-9-9 9',calc:'M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm3 5h8m-8 5h.1m4 0h.1m4 0h.1M8 16h.1m4 0h.1m4 0v2',chat:'M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 6h10M7 13h6',flame:'M12 22c-5 0-9-4-8-10 2 2 3 2 4 2-2-5 3-7 4-12 5 3 7 7 6 11l3-3c2 7-3 12-9 12Zm0 0c-3-1-3-4 0-7 3 3 4 6 0 7Z',time:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2',lock:'M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm2 0V7a4 4 0 0 1 8 0v3m-4 4v3',arrow:'M4 12h16m-7-7 7 7-7 7',cross:'M6 6l12 12M18 6 6 18',warn:'M12 3 2 21h20L12 3Zm0 7v4m0 3v.1',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z'};
+ return icons[name]?`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}"/></svg>`:svgIcon(name);
+}
+function bkkDay(ms=Date.now()){return Math.floor((ms+25200000)/86400000)}
+function journal(change){
+ const key='mcs-quest-day:'+ (identity.subject||'guest');
+ let state,store;
+ try{store=identity.subject?localStorage:sessionStorage;state=JSON.parse(store.getItem(key))}catch{}
+ if(!state||state.day!==bkkDay()||!Array.isArray(state.sets)||!Array.isArray(state.cards))state={day:bkkDay(),sets:[],cards:[]};
+ if(change){change(state);try{store.setItem(key,JSON.stringify(state))}catch{}}
+ return state
+}
+function questStats(stats,list){
+ const day=journal(),done=new Set(stats.items.map(x=>x.topic.id));
+ const today=new Set([...day.sets,...stats.items.filter(x=>bkkDay(x.at.toMillis())===day.day).map(x=>x.topic.id)]);
+ const goals=[];
+ for(const [type,label,icon,tone] of [['quick_drill','Quick Drill','bolt','sun'],['integrated','Clinical Case','steth','leaf']]){
+  const pool=list.filter(t=>t.caseType===type);
+  if(!pool.length)continue;
+  const finished=pool.find(t=>today.has(t.id)),fresh=pool.filter(t=>!done.has(t.id));
+  const pick=finished||fresh[day.day%fresh.length]||pool[day.day%pool.length];
+  const target=type==='quick_drill'?pick.questionCount:1;
+  goals.push({label,icon,tone,target,value:finished?target:0,route:'training/'+pick.id,desc:type==='quick_drill'?`ตอบคำถาม ${target} ข้อ`:pick.title})
+ }
+ const all=stats.items.flatMap(x=>x.clinical.flashcards.map((_,i)=>x.topic.id+'/'+i));
+ const reviewed=all.filter(id=>day.cards.includes(id)).length;
+ if(all.length)goals.push({label:'Flashcard Review',icon:'stack',tone:'iris',target:Math.min(5,all.length),value:Math.min(5,reviewed),route:'training/flashcards',desc:'เปิดบัตรแล้วกดทบทวนแล้ว'});
+ return {goals,reviewed,all,done}
+}
+function levelBar(stats){
+ const {xp,level,next}=stats;
+ return `<div class="q-row q-level"><strong>Level ${level}</strong><b>${xp.toLocaleString('th-TH')} / ${next.toLocaleString('th-TH')} EXP</b></div><div role="progressbar" aria-label="EXP สะสม" aria-valuenow="${xp}" aria-valuemin="0" aria-valuemax="${next}" class="q-meter"><i style="--amount:${Math.min(xp/next,1)}"></i></div><span>อีก ${next-xp} EXP ถึง Level ${level+1}</span>`
+}
+function iconTile(icon,tone='leaf'){return `<span class="q-tile ${tone}">${glyph(icon)}</span>`}
+function questDashboard(stats,list){
+ const {goals,all,done}=questStats(stats,list),e=clinicalText;
+ const met=goals.filter(g=>g.value>=g.target).length;
+ 
+ const unplayed=list.find(t=>!done.has(t.id)&&t.caseType==='integrated')||list.find(t=>!done.has(t.id));
+ const latest=latestBadge(stats);
+ return `<section class="q-card q-goals"><div class="q-row"><h2>ภารกิจวันนี้</h2><span class="q-count"><span class="q-ring" style="--arc:${360*met/Math.max(1,goals.length)}deg"></span>${met}/${goals.length} สำเร็จ</span></div>
+ ${goals.map(g=>`<a class="q-task" href="#${e(g.route)}">${iconTile(g.icon,g.tone)}<span class="q-copy"><b>${g.label}</b><small>${e(g.desc)}</small></span><span class="q-trail ${g.value>=g.target?'complete':''}">${g.value}/${g.target} ${glyph(g.value>=g.target?'check':'chev')}</span></a>`).join('')}
+ ${!all.length?`<a class="q-task" href="#training/flashcards">${iconTile('stack','iris')}<span class="q-copy"><b>Flashcard Review</b><small>จบชุดแรกเพื่อปลดล็อกบัตรทบทวน</small></span>${glyph('lock')}</a>`:''}
+ <small class="q-foot">เริ่มวันใหม่ตอนเที่ยงคืนตามเวลาไทย · บัตรและการฝึกซ้ำนับบนอุปกรณ์นี้</small></section>
+ <div class="q-aside"><section class="q-card q-stats"><div class="q-row"><h2>เส้นทางของฉัน</h2><span class="q-fire">${glyph('flame')} ${stats.streak} วันติดกัน</span></div>${levelBar(stats)}
+ <a href="#progress" class="q-medal">${iconTile('award','sun')}<span class="q-copy"><small>${latest?'เหรียญล่าสุด':'เหรียญแรกของคุณ'}</small><b>${e(latest||'ทำชุดแรกให้จบ')}</b></span>${glyph('chev')}</a></section></div>
+ <section class="q-links"><a class="q-card" href="#training">${iconTile('book')}<span class="q-copy"><b>คลังฝึกทักษะ</b><small>${list.length} ชุด · ${list.reduce((sum,t)=>sum+t.questionCount,0)} ข้อ</small></span>${glyph('chev')}</a>
+ ${unplayed?`<a class="q-card" href="#training/${e(unplayed.id)}">${iconTile('clip','blue')}<span class="q-copy"><small>แนะนำให้ลอง · ${unplayed.minutes} นาที</small><b>${e(unplayed.title)}</b></span>${glyph('chev')}</a>`:`<a class="q-card" href="#training/flashcards">${iconTile('stack','blue')}ทบทวนบัตรทั้งหมด ${all.length} ใบ</a>`}
+ <a class="q-card" href="#competition">${iconTile('trophy','iris')}<span class="q-copy"><b>ซ้อมแข่งขัน</b><small>อีเวนต์ยังไม่เปิด</small></span>${glyph('chev')}</a></section>`
+}
+function latestBadge(stats){
+ let previous=new Set(),latest='';
+ const days=new Set();let seq=0;
+ for(const item of [...stats.items].reverse()){
+  const day=bkkDay(item.at.toMillis());days.add(day);
+  if(!latest)latest='ชุดแรก';
+  if(!previous.has('streak')&&Array.from({length:7},(_,i)=>days.has(day-i)).every(Boolean)){latest='ฝึกต่อเนื่อง 7 วัน';previous.add('streak')}
+  for(const earned of item.earned){seq=earned?seq+1:0;if(seq===10&&!previous.has('ten')){latest='ถูกติดกัน 10 ข้อ';previous.add('ten')}}
+ }
+ return latest
+}
+async function home(){
+ phase='home';main.dataset.day=bkkDay();const stamp=routeVersion,epoch=subjectEpoch;
+ main.innerHTML=`<section class="q-hero"><div class="q-scenery">${landscape()}${scout()}</div><div class="q-welcome"><span class="q-kicker">${glyph('bolt')} DAILY QUEST</span><h1>วันนี้มาฝึก<br>ทักษะเภสัชกัน</h1><a class="btn primary" href="#training" id="nextMission">เลือกชุดฝึก ${glyph('arrow')}</a></div></section>
+ <div class="q-board" aria-busy="true"><div class="q-card q-skeleton" role="status">กำลังโหลดภารกิจวันนี้…</div><div class="q-card q-skeleton" aria-hidden="true"></div></div>`;
+ const board=main.querySelector('.q-board');
+ try{
+  const list=await topics(),stats=await (await service()).history(list);
+  if(epoch!==subjectEpoch||stamp!==routeVersion||!board.isConnected)return;
+  const next=questStats(stats,list).goals.find(g=>g.value<g.target);
+  const cta=main.querySelector('#nextMission');
+  if(next){cta.href='#'+next.route;cta.innerHTML='เริ่มภารกิจ '+glyph('arrow');cta.setAttribute('aria-label','เริ่มภารกิจ '+next.label)}
+  main.querySelector('.q-scenery .scout').outerHTML=scout('ready',stats.level);
+  board.innerHTML=questDashboard(stats,list);
+ }catch{
+  if(!board.isConnected)return;
+  board.innerHTML='<section class="q-card"><p>ยังโหลดภารกิจไม่ได้</p><button type="button" class="btn light" data-do="retry-route">ลองอีกครั้ง</button></section>';
+ }finally{board.setAttribute('aria-busy','false')}
+}
 function voiceText(s){const el=document.getElementById('voiceState');if(el)el.textContent=s}
 function voice(){const host=document.getElementById('voicebox');if(!host)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){host.innerHTML='<p class="notice">เบราว์เซอร์นี้ยังเปิดเครื่องบันทึกไม่ได้ คุณยังเข้าชุดฝึกแบบเลือกคำตอบได้</p>';return}host.innerHTML='<p class="small notice">กดเริ่มเพื่ออนุญาตใช้ไมโครโฟน ตัวอย่างประโยค “ขอทราบรายการยาที่ใช้อยู่และอาการที่เกิดขึ้นค่ะ”</p><p id="voiceState" role="status">พร้อมบันทึก · สูงสุด 30 วินาที</p>'+button('เริ่มบันทึก','record','ghost')+'<button class="btn ghost" data-do="stop" disabled>หยุดบันทึก</button><div id="audioSlot"></div>'}
 async function record(){const rb=main.querySelector('[data-do=record]'),sb=main.querySelector('[data-do=stop]');if(!rb||rb.disabled)return;cleanup();const job=voiceJob;rb.disabled=true;document.getElementById('audioSlot').replaceChildren();voiceText('กำลังขออนุญาตไมโครโฟน…');try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(job!==voiceJob||!rb.isConnected){stream.getTracks().forEach(t=>t.stop());return}voiceStream=stream;const rec=new MediaRecorder(stream),chunks=[];recorder=rec;rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());voiceStream=null;recorder=null;rb.disabled=false;sb.disabled=true;if(job!==voiceJob||!rb.isConnected)return;voiceUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));const audio=document.createElement('audio');audio.controls=true;audio.src=voiceUrl;audio.setAttribute('aria-label','ฟังเสียงที่เพิ่งบันทึก');document.getElementById('audioSlot').replaceChildren(audio);voiceText('บันทึกแล้ว กดเล่นเพื่อตรวจเสียงของคุณ')};rec.start();sb.disabled=false;voiceText('กำลังบันทึก · กดหยุดเมื่อพูดเสร็จ');setTimeout(()=>{if(job===voiceJob&&rec.state==='recording')rec.stop()},30000)}catch{if(job!==voiceJob)return;cleanup();rb.disabled=false;sb.disabled=true;voiceText('เปิดไมโครโฟนไม่สำเร็จ โปรดอนุญาตสิทธิ์แล้วลองอีกครั้ง')}}
@@ -215,7 +319,7 @@ function accountState(data){
   const dataWasReady=identity.ready;
   const changed=identity.ready&&(identity.signedIn!==Boolean(data?.signedIn)||identity.subject!==(data?.subject||null));
   identity={subject:data?.subject||null,ready:Boolean(data?.ready),signedIn:Boolean(data?.signedIn)};
-  if(changed){progressCounts=null;resetRuns()}
+  if(changed){progressCounts=null;resetRuns();if(activeRoute==='home')showRoute(true)}
   const login=document.getElementById('central-login');login.href=identity.signedIn?'#online-account':'#online-login';
   login.querySelector('span').textContent=identity.signedIn?'บัญชีของฉัน':'เข้าสู่ระบบ';
   if(changed || identity.ready && !dataWasReady){
@@ -285,23 +389,19 @@ function catalogCard(t){
  return `<a class="catalog-row" data-topic="${e(t.id)}" href="#training/${e(t.id)}"><span class="catalog-icon" data-tone="${['mint','coral','violet','blue'][t.order%4]||'mint'}">${catalogIcon(['pulse','heart','capsule','lungs','lungs','capsule','shield'][t.order]||'pulse')}</span>
  <div class="catalog-row-copy"><h3>${e(t.title)}</h3><p>${e(t.level)}</p><p>${e(t.minutes)} นาที · ${t.questionCount} ข้อ</p></div><span class="catalog-row-end">${svgIcon('chev')}</span></a>`;
 }
-const drillModes=[
- ['prescription_review','Prescription Review','ตรวจใบสั่งยา','shield','mint'],
- ['quick_drill','Quick Drill','ทบทวนความรู้แบบสั้น','pulse','coral'],
- ['calculation_drill','Calculation Drill','ฝึกคำนวณทางเภสัชกรรม','capsule','blue'],
- ['clinical_skills','Clinical Skills','ฝึกทักษะวิชาชีพ','brain','violet']
-];
+const drillModes=[['prescription_review','Prescription Review','ตรวจใบสั่งยา','rx','leaf'],['quick_drill','Quick Drill','ทบทวนความรู้แบบสั้น','bolt','sun'],['calculation_drill','Calculation Drill','ฝึกคำนวณ','calc','blue'],['clinical_skills','Clinical Skills','ฝึกทักษะวิชาชีพ','chat','iris']];
 function trainingModes(items,look){
  const cards=drillModes.map(([type,name,desc,icon,tone])=>{
-   const sets=items.filter(t=>t.caseType===type);
-   if(!sets.length&&look)return '';
-   const n=sets.reduce((s,t)=>s+t.questionCount,0);
-   const meta=sets.length?sets.length+' ชุด · '+n+' ข้อ'+(sets.every(t=>t.questionCount===sets[0].questionCount)?' · ชุดละ '+sets[0].questionCount+' ข้อ':''):'เร็ว ๆ นี้';
-   const head=`<span class="catalog-icon" data-tone="${tone}">${catalogIcon(icon)}</span><span><b>${name}</b><small>${desc}</small><small>${meta}</small></span>`;
-   return sets.length?`<details class="hub-mode" data-mode="${type}" ${look?'open':''}><summary>${head}${svgIcon('chev')}</summary>${sets.map(catalogCard).join('')}</details>`:`<div class="hub-mode hub-wait">${head}</div>`;
+  const sets=items.filter(t=>t.caseType===type);
+  if(!sets.length&&look)return '';
+  const n=sets.reduce((s,t)=>s+t.questionCount,0),mins=sets.map(t=>t.minutes);
+  const time=mins.length?(new Set(mins).size===1?mins[0]:Math.min(...mins)+'–'+Math.max(...mins)):'';
+  const meta=sets.length?`${sets.length} ชุด · ${n} ข้อ${sets.every(t=>t.questionCount===sets[0].questionCount)?' · ชุดละ '+sets[0].questionCount+' ข้อ':''}`:'เร็ว ๆ นี้';
+  const head=`${iconTile(icon,tone)}<span class="q-copy"><b>${name}</b><small>${desc}${time?' · '+time+' นาที/ชุด':''}</small><small>${meta}</small></span>`;
+  return sets.length?`<details class="q-card q-mode ${tone}" data-mode="${type}" ${look?'open':''}><summary>${head}${glyph('chev')}</summary>${sets.map(catalogCard).join('')}</details>`:`<div class="q-card q-task">${head}</div>`;
  }).join('');
  if(look&&!cards)return '';
- return `<section class="catalog-section"><header class="catalog-section-head"><h2>ฝึกทักษะเพิ่มเติม</h2></header><div class="hub-modes">${cards}${look?'':'<div class="hub-mode"><a href="#training/flashcards"><span class="catalog-icon" data-tone="mint">'+svgIcon('book')+'</span><span><b>Flashcard Review</b><small>ทบทวนบัตรจากทุกชุดที่ทำจบแล้ว</small></span>'+svgIcon('chev')+'</a></div>'}</div></section>`;
+ return `<section class="catalog-section"><header class="catalog-section-head"><h2>ฝึกทักษะเพิ่มเติม</h2></header><div class="q-modes">${cards}</div>${look?'':`<a class="q-card q-task q-allcards" href="#training/flashcards">${iconTile('stack','iris')}<span class="q-copy"><b>Flashcard Review</b><small>ทบทวนบัตรจากทุกชุดที่ทำจบแล้ว</small></span>${glyph('chev')}</a>`}</section>`
 }
 function drawTopics(){
   const grid=main.querySelector('[data-topic-grid]');
@@ -312,7 +412,7 @@ function drawTopics(){
   const selected=(library?integrated:topicList).filter(t=>[t.id,t.title,t.summary,...t.skillTags,...(drillModes.find(m=>m[0]===t.caseType)||[]).slice(1,3)].join(' ').toLowerCase().includes(look));
   function group(title,items,classes){
     if(!items.length)return '';
-    return `<section class="catalog-section"><header class="catalog-section-head"><h2>${title}</h2><span>${items.length} หัวข้อ</span></header>
+    return `<section class="catalog-section"><header class="catalog-section-head"><h2>${glyph("steth")} ${title}</h2><span>${items.length} หัวข้อ</span></header>
       <div class="${classes}">${items.map(catalogCard).join('')}</div></section>`;
   }
   grid.innerHTML=group('Integrated Clinical Case',selected.filter(t=>t.caseType==='integrated'),'catalog-directory')+(library?'':trainingModes(selected,look))||
@@ -350,8 +450,19 @@ function prescriptionView(c){
  return '<div class="rx-pair">'+doc('ใบสั่งยา','ผู้สั่งยา '+e(c.prescription.prescriber)+'<br>วันที่ '+e(c.prescription.date),c.prescription.items,'sig')+doc('รายการที่จัดยา/ฉลาก','ตรวจเทียบกับคำสั่งแพทย์',c.dispensingList.items,'labelSig')+'</div>';
 }
 function flash5(key){
- return `<section class="aws-cards"><h3>${clinicalText(key.caseType&&key.caseType!=='integrated'?key.title:key.topic)} · ${key.flashcards.length} ใบ</h3>${key.flashcards.map(c=>`<details class="rule"><summary>${clinicalText(c.q)}</summary><p>${clinicalText(c.a)}</p></details>`).join('')}</section>`
+ const today=journal().cards;
+ return `<section class="aws-cards"><h3>${clinicalText(key.caseType&&key.caseType!=='integrated'?key.title:key.topic)} · ${key.flashcards.length} ใบ</h3>${key.flashcards.map((c,i)=>{
+ const id=key.id+'/'+i,done=today.includes(id);
+ return `<details class="rule q-flash"><summary>${glyph('stack')}<span>${clinicalText(c.q)}</span>${glyph('chev')}</summary><div><p>${clinicalText(c.a)}</p><button type="button" class="btn light" data-studied="${clinicalText(id)}" ${done?'aria-disabled="true"':''}>${glyph('check')} ${done?'ทบทวนวันนี้แล้ว':'ทบทวนแล้ว'}</button></div></details>`
+ }).join('')}</section>`
 }
+function registerStudy(ev){
+ const b=ev.target.closest('button[data-studied]');if(!b||!b.closest('details[open]')||b.getAttribute('aria-disabled')==='true')return;
+ const id=b.dataset.studied;
+ journal(day=>{if(!day.cards.includes(id))day.cards.push(id)});
+ b.setAttribute('aria-disabled','true');b.innerHTML=glyph('check')+' ทบทวนวันนี้แล้ว';announce('ทบทวนบัตรแล้ว');
+}
+main.addEventListener('click',registerStudy);
 async function play5(caseId){
  const root=document.createElement('section'),esc=clinicalText,epoch=subjectEpoch;
  root.className='panel aws';main.replaceChildren(root);
@@ -386,6 +497,7 @@ async function play5(caseId){
    try{
     const {key,first}=await session.finish(picks);
     if(!live())return;
+    journal(day=>{if(!day.sets.includes(caseId))day.sets.push(caseId)});
     const rows=key.questions.map((q,j)=>q.options.find(o=>o.key===picks[j]));
     const score=rows.filter(o=>o.correct).length,errors=rows.filter(o=>o.critical).length;
     paint(`<h1>Session Review · ${score}/${n}</h1>${rx?'<div class="aws-note"><b>ผลตรวจใบสั่งยา · '+esc(key.errorType)+'</b></div>'+rx:''}<p>${first?'ได้รับ '+(score*10+(n-score)*2)+' EXP':'บันทึกผลครั้งแรกแล้ว · ไม่รับ EXP ซ้ำ'}</p><div class="aws-note" data-risk="${errors}"><b>Safety Feedback</b><p>${errors?'พบข้อผิดพลาดด้านความปลอดภัย '+errors+' จุด':'ไม่พบข้อผิดพลาดด้านความปลอดภัยในตัวเลือกที่ตอบ'}</p>${rows.map((o,j)=>o.critical?`<p>ข้อ ${j+1} · ${esc(o.rationale)}</p>`:'').join('')}<small>ใช้เพื่อทบทวน แยกจากคะแนนและอันดับ</small></div><h2>คะแนนรายด้าน</h2>${key.questions.map((q,j)=>`<p>${esc(q.domain)} · <b>${+rows[j].correct}/1</b></p>`).join('')}<button class="btn primary" id="awsFlash">เปิดบัตรทบทวน ${key.flashcards.length} ใบ</button><h2>ทบทวนการตัดสินใจ</h2>${key.questions.map((q,j)=>`<details class="rule aws-review" ${j===0?'open':''}><summary>ข้อ ${j+1} · ${esc(q.domain)} · ${rows[j].correct?'ถูก':'ผิด'}</summary>${q.newInfo?`<p>${esc(q.newInfo)}</p>`:''}<h3>${esc(q.stem)}</h3>${type==='calculation_drill'?'<h3>วิธีคำนวณ</h3>':''}<p class="method">${esc(q.explanation)}</p>${qs[j].options.map(x=>q.options.find(o=>o.key===x.key)).map((o,index)=>`<div class="aws-answer"><strong>${'ABCD'[index]} ${o.correct?'· คำตอบที่ถูก':'· ไม่ถูกต้อง'} ${o.key===picks[j]?'· คุณเลือก':''} ${o.critical?'· เสี่ยงต่อผู้ป่วย':''}</strong><p>${esc(o.text)}</p>${esc(o.rationale)}</div>`).join('')}<h3>แหล่งอ้างอิง</h3><ol>${q.references.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></details>`).join('')}${flash5(key)}<a href="#progress" class="text-link">ดูความก้าวหน้าของฉัน</a>`);
@@ -484,5 +596,6 @@ main.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if
 document.getElementById('skip-content').addEventListener('click',event=>{event.preventDefault();focusPage(signedRoutes.has(activeRoute)?account:main)});
 window.addEventListener('mcs-online-state',event=>accountState(event.detail));
 window.addEventListener('hashchange',()=>showRoute());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeRoute==='home'&&Number(main.dataset.day)!==bkkDay())showRoute(true)});
 window.addEventListener('pagehide',cleanup);accountState(window.MCSOnlineAccountState);showRoute(true);
 </script></body></html>
