@@ -117,7 +117,7 @@
       <p class="mcs-fb-error" role="alert"></p>
       <button type="submit" class="mcs-fb-btn">${reset?'ส่งลิงก์ตั้งรหัสผ่าน':title}</button>
       </form>${view==='login'?button('google','เข้าสู่ระบบด้วย Google',true):''}<nav class="mcs-fb-links" aria-label="ตัวเลือกบัญชี">
-      ${view==='login'?link('register','สร้างบัญชีผู้เรียน')+link('reset','ลืมรหัสผ่าน')+'<a href="./admin/">ทางเข้าผู้ดูแล</a>':link('login','ทางเข้าผู้เรียน')}</nav>`;
+      ${view==='login'?link('register','สร้างบัญชีผู้เรียน')+link('reset','ลืมรหัสผ่าน'):link('login','ทางเข้าผู้เรียน')}</nav>`;
   }
   function googleWithoutPassword(user){
     const providers=user?.providerData;
@@ -152,6 +152,13 @@
       ${notice?`<p class="mcs-fb-status" role="status">${escape(notice)}</p>`:''}${markup}
       <p class="mcs-fb-foot">บัญชีนี้เชื่อมกับ Firebase ของโครงการ ประวัติการฝึกในพื้นที่ทดลองบนอุปกรณ์นี้เก็บแยกต่างหาก</p></div>`;
   }
+  async function adminLink(uid,valid){
+    await database();
+    const doc=await primary.firestore().collection('admins').doc(uid).get(server);
+    if(doc.metadata?.fromCache||doc.metadata?.hasPendingWrites||!doc.exists||doc.data()?.active!==true)return;
+    const entry=mount.querySelector('[data-mcs-admin]');
+    if(entry&&valid()&&auth.currentUser?.uid===uid)entry.hidden=false;
+  }
   async function refresh(){
     const version=++epoch,view=current();
     mount.hidden=!view;
@@ -170,10 +177,12 @@
         <section class="mcs-fb-notice"><h2>เคสผู้ป่วยที่เคยฝึก</h2><a href="#progress">ความก้าวหน้าและบัตรทบทวน</a> · <a href="#training">เลือกเคส</a></section>
         <div class="mcs-fb-actions">${!user.emailVerified?button('verify','ส่งอีเมลยืนยัน'):''}${button('refresh','ตรวจสถานะบัญชี',true)}${button('signout','ออกจากระบบ',true)}</div>
         ${passwordLinkSection(user)}
-        <div data-mcs-announcement aria-live="polite">กำลังโหลดประกาศ…</div><nav class="mcs-fb-links">${link('reset','ตั้งรหัสผ่านใหม่')}</nav>`);
+        <div data-mcs-announcement aria-live="polite">กำลังโหลดประกาศ…</div><nav class="mcs-fb-links">${link('reset','ตั้งรหัสผ่านใหม่')}<a href="./admin/" data-mcs-admin hidden>เปิดหน้าผู้ดูแลระบบ</a></nav>`);
       const slot=mount.querySelector('[data-mcs-announcement]');
       const linkForm=mount.querySelector('[data-mcs-form="link-password"]');
       if(linkForm)linkSubjects.set(linkForm,{uid:user.uid,email:user.email});
+      // The admin console link is shown only after the server confirms this account is an active admin.
+      if(user.emailVerified)adminLink(uid,valid).catch(()=>{});
 
       if(slot){
         try{const item=await currentNotice();if(valid()&&auth.currentUser?.uid===uid)slot.innerHTML=announcement(item)}

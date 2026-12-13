@@ -9,7 +9,7 @@
 <link rel="preload" href="./fonts/noto-sans-thai-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/noto-sans-thai-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="./locale.js?v=j3"></script>
-<script src="./locale-player.js?v=j1"></script>
+<script src="./locale-player.js?v=i3"></script>
 <link rel="icon" type="image/svg+xml" href="./workspace/mcs-mark.svg">
 <link rel="stylesheet" href="./workspace/theme.css?v=practice-2">
 <style>
@@ -703,7 +703,7 @@ function extraPage(route){
     main.innerHTML=headingBlock('ฝึกตอบด้วยเสียง','ลองอธิบายการดูแลในบทบาทเภสัชกร แล้วฟังเสียงของคุณบนอุปกรณ์นี้')+'<section class="panel"><h2>ทดลองไมโครโฟน</h2><div id="voicebox"></div></section>';voice();
   }else{
     const links=[['library','bookmark','โรคและหัวข้อ'],['guidelines','book','คลังแนวทาง'],['voice','mic','ฝึกตอบด้วยเสียง'],[identity.signedIn?'online-account':'online-login','user','บัญชีของฉัน']];
-    main.innerHTML=headingBlock('เมนูเพิ่มเติม','แหล่งเรียนรู้และบัญชีของโครงการ')+`<nav class="panel dashboard-list" aria-label="เมนูเพิ่มเติม">${links.map(([r,k,title])=>`<a class="nav-link" href="#${r}">${svgIcon(k)}<span>${title}</span></a>`).join('')}<a class="nav-link" href="./admin/">${svgIcon('shield')}<span>สำหรับผู้ดูแลระบบ</span></a></nav>`;
+    main.innerHTML=headingBlock('เมนูเพิ่มเติม','แหล่งเรียนรู้และบัญชีของโครงการ')+`<nav class="panel dashboard-list" aria-label="เมนูเพิ่มเติม">${links.map(([r,k,title])=>`<a class="nav-link" href="#${r}">${svgIcon(k)}<span>${title}</span></a>`).join('')}</nav>`;
   }
 }
 async function setup(stamp){

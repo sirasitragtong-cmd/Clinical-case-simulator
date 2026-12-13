@@ -26,7 +26,6 @@ window.McsLocale?.add('player',{
   more: ["เพิ่มเติม","More"],
   moreMenu: ["เมนูเพิ่มเติม","More options"],
   moreDescription: ["แหล่งเรียนรู้และบัญชีของโครงการ","Learning resources and your account"],
-  adminEntry: ["สำหรับผู้ดูแลระบบ","For administrators"],
   confirmHeading: ["ยืนยันรายการ","Confirm action"],
   back: ["กลับ","Back"],
   confirm: ["ยืนยัน","Confirm"],
