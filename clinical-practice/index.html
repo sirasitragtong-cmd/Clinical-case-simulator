@@ -34,7 +34,25 @@
 .aws label,.aws-answer,.aws-note{display:block;border:1px solid #cbded7;border-radius:15px;padding:15px;margin:12px 0}
 .aws label{display:flex;gap:12px;align-items:baseline;cursor:pointer}.aws input{flex:none;accent-color:#087669}.aws label:has(:checked),.aws-note{background:#e6f5ef;border-color:#087669}.aws-note[data-risk]:not([data-risk="0"]){background:#fff2dc;border-color:#cd842d}
 .aws p{margin:8px 0 14px}.aws li{margin-bottom:8px}.aws .rule,.aws-cards .rule{margin:12px 0}.aws summary,.aws-cards summary{cursor:pointer;font-weight:600}.aws button{white-space:normal;height:auto}
-</style><style>.catalog-directory .catalog-row{min-width:0;overflow-wrap:anywhere}.catalog-directory .catalog-row-copy{min-width:0}.catalog-directory .catalog-row-copy p{margin:3px 0}.rule li{overflow-wrap:anywhere}.catalog-directory{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important}</style></head>
+</style><style>.catalog-directory .catalog-row{min-width:0;overflow-wrap:anywhere}.catalog-directory .catalog-row-copy{min-width:0}.catalog-directory .catalog-row-copy p{margin:3px 0}.rule li{overflow-wrap:anywhere}.catalog-directory{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important}</style><style>
+.hub-modes{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:14px;margin-block:16px}
+.hub-mode,.rx-doc{border:1px solid #cbded7;background:#fff;border-radius:16px;overflow-wrap:anywhere;min-width:0}
+.hub-mode summary,.hub-mode>a,.hub-wait{display:flex;align-items:center;gap:13px;padding:18px;color:#103e39;text-decoration:none}
+.hub-mode summary{list-style:none;cursor:pointer}.hub-mode summary::-webkit-details-marker{display:none}
+.hub-mode summary:hover,.hub-mode>a:hover,.hub-mode[open] summary{background:#eff8f4;border-radius:16px}
+.hub-mode small{display:block;color:#49665f;line-height:1.65}.hub-mode .ico:last-child{margin-left:auto;flex-shrink:0}
+.hub-mode[open] summary>.ico{transform:rotate(90deg)}
+.hub-mode .catalog-row{border:0!important;border-top:1px solid #dfebe6!important;border-radius:0!important;padding:14px}
+.hub-mode .catalog-row h3{font-size:1rem}.hub-mode .catalog-row .catalog-icon{display:none}
+.rx-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0;align-items:start}
+.rx-doc{padding:14px}.aws .rx-doc h2{margin:0;font-size:1.15rem;color:#075d55}.rx-doc small{display:block;min-height:3.8em}
+.rx-doc table{border-collapse:collapse;margin-top:10px}.rx-doc caption{background:#e3f3ed;text-align:left;padding:8px;font-weight:700}
+.rx-doc:nth-child(2) caption{background:#f1edff}.aws .rx-doc th,.aws .rx-doc td{vertical-align:top;font-size:.94rem;padding:7px}
+.aws .method{white-space:pre-line;background:#eef7f3;padding:16px;border-radius:12px;line-height:2}
+.aws .numeric label{font-size:1.15rem;font-variant-numeric:tabular-nums}.aws .numeric label span{font-weight:600}
+@media(max-width:760px){.rx-pair{grid-template-columns:1fr}.rx-doc small{min-height:0}.clinical-catalog .catalog-section-head{flex-wrap:wrap}}
+</style>
+</head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
 <svg xmlns="http://www.w3.org/2000/svg" height="0" width="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs>
@@ -163,7 +181,7 @@ async function topics(){
  if(topicList)return topicList;
  if(!topicsPending)topicsPending=service().then(s=>s.catalog()).then(list=>{
  if(!list.length||list.some(t=>!/^[-A-Za-z0-9_]+$/.test(t.id)||!Number.isInteger(t.questionCount)))throw Error('catalog');
- return topicList=list;
+ return topicList=list.map(t=>({...t,caseType:t.caseType||'integrated',skillTags:Array.isArray(t.skillTags)?t.skillTags:[]}));
  }).finally(()=>topicsPending=null);
  return topicsPending;
 }
@@ -223,7 +241,7 @@ function refreshDashboard(){
   const recorded=topicList||[];
   const done=topicList&&progressCounts?recorded.filter(t=>Number(progressCounts[t.id])>0).length:null;
   const completed=progressCounts?Object.values(progressCounts).reduce((sum,n)=>sum+Number(n||0),0):null;
-  const values={done,topics:topicList?new Set(topicList.map(t=>t.title)).size:null,cases:topicList?.length,completed};
+  const values={done,topics:topicList?topicList.filter(t=>t.caseType==="integrated").length:null,cases:topicList?.length,completed};
   for(const slot of main.querySelectorAll('[data-dashboard-stat]')){
     const n=values[slot.dataset.dashboardStat];slot.textContent=Number.isInteger(n)?n.toLocaleString('th-TH'):'—';
   }
@@ -232,7 +250,7 @@ function refreshDashboard(){
   if(!topicList){detail.textContent='กำลังเปิดหัวข้อฝึก…';return}
   const demos='';
   if(!identity.ready||!progressCounts){detail.innerHTML='<p>ยังตรวจสอบประวัติการฝึกไม่ได้</p><a class="text-link" href="#online-account">ตรวจสถานะบัญชี</a>'+demos;return}
-  detail.innerHTML=`<p>${identity.signedIn?'จากบัญชีของคุณ':'ประวัติในแท็บนี้'} · ฝึกแล้ว ${done} จาก ${recorded.length} หัวข้อ</p>
+  detail.innerHTML=`<p>${identity.signedIn?'จากบัญชีของคุณ':'ประวัติในแท็บนี้'} · ฝึกแล้ว ${done} จาก ${recorded.length} ชุด</p>
     <ul class="topic-progress">${recorded.map(t=>`<li><span>${clinicalText(t.title)}</span><small>${Number(progressCounts[t.id])>0?'ฝึกแล้ว':'ยังไม่ได้ฝึก'}</small></li>`).join('')}</ul>${demos}`;
 }
 function loadDashboard(){
@@ -244,7 +262,7 @@ function loadDashboard(){
 }
 function metricRow(){
   return `<section class="metric-row dashboard-metrics" aria-label="สรุปพื้นที่ฝึก">
-    ${metricTile('training','cases','check','tone-green','เคสที่เปิดฝึก')}${metricTile('progress','done','chart','tone-orange','หัวข้อในประวัติ')}${metricTile('training','topics','book','tone-purple','หัวข้อที่เปิดฝึก')}</section>`;
+    ${metricTile('training','cases','check','tone-green','ชุดฝึกทั้งหมด')}${metricTile('progress','done','chart','tone-orange','ชุดที่ทำจบ')}${metricTile('training','topics','book','tone-purple','เคสหลัก')}</section>`;
 }
 const catalogGlyphs={
   search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.6 4.6"/>',
@@ -266,22 +284,42 @@ function catalogCard(t){
  return `<a class="catalog-row" data-topic="${e(t.id)}" href="#training/${e(t.id)}"><span class="catalog-icon" data-tone="${['mint','coral','violet','blue'][t.order%4]||'mint'}">${catalogIcon(['pulse','heart','capsule','lungs','lungs','capsule','shield'][t.order]||'pulse')}</span>
  <div class="catalog-row-copy"><h3>${e(t.title)}</h3><p>${e(t.level)}</p><p>${e(t.minutes)} นาที · ${t.questionCount} ข้อ</p></div><span class="catalog-row-end">${svgIcon('chev')}</span></a>`;
 }
+const drillModes=[
+ ['prescription_review','Prescription Review','ตรวจใบสั่งยา','shield','mint'],
+ ['quick_drill','Quick Drill','ทบทวนความรู้แบบสั้น','pulse','coral'],
+ ['calculation_drill','Calculation Drill','ฝึกคำนวณทางเภสัชกรรม','capsule','blue'],
+ ['clinical_skills','Clinical Skills','ฝึกทักษะวิชาชีพ','brain','violet']
+];
+function trainingModes(items,look){
+ const cards=drillModes.map(([type,name,desc,icon,tone])=>{
+   const sets=items.filter(t=>t.caseType===type);
+   if(!sets.length&&look)return '';
+   const n=sets.reduce((s,t)=>s+t.questionCount,0);
+   const meta=sets.length?sets.length+' ชุด · '+n+' ข้อ'+(sets.every(t=>t.questionCount===sets[0].questionCount)?' · ชุดละ '+sets[0].questionCount+' ข้อ':''):'เร็ว ๆ นี้';
+   const head=`<span class="catalog-icon" data-tone="${tone}">${catalogIcon(icon)}</span><span><b>${name}</b><small>${desc}</small><small>${meta}</small></span>`;
+   return sets.length?`<details class="hub-mode" data-mode="${type}" ${look?'open':''}><summary>${head}${svgIcon('chev')}</summary>${sets.map(catalogCard).join('')}</details>`:`<div class="hub-mode hub-wait">${head}</div>`;
+ }).join('');
+ if(look&&!cards)return '';
+ return `<section class="catalog-section"><header class="catalog-section-head"><h2>ฝึกทักษะเพิ่มเติม</h2></header><div class="hub-modes">${cards}${look?'':'<div class="hub-mode"><a href="#training/flashcards"><span class="catalog-icon" data-tone="mint">'+svgIcon('book')+'</span><span><b>Flashcard Review</b><small>ทบทวนบัตรจากทุกชุดที่ทำจบแล้ว</small></span>'+svgIcon('chev')+'</a></div>'}</div></section>`;
+}
 function drawTopics(){
   const grid=main.querySelector('[data-topic-grid]');
   if(!grid||!topicList)return;
   const look=topicSearch.trim().toLocaleLowerCase('th-TH');
-  const selected=topicList.filter(t=>[t.id,t.title,t.summary].join(' ').toLowerCase().includes(look));
+  const integrated=topicList.filter(t=>t.caseType==='integrated');
+  const library=activeRoute==='library';
+  const selected=(library?integrated:topicList).filter(t=>[t.id,t.title,t.summary,...t.skillTags,...(drillModes.find(m=>m[0]===t.caseType)||[]).slice(1,3)].join(' ').toLowerCase().includes(look));
   function group(title,items,classes){
     if(!items.length)return '';
     return `<section class="catalog-section"><header class="catalog-section-head"><h2>${title}</h2><span>${items.length} หัวข้อ</span></header>
       <div class="${classes}">${items.map(catalogCard).join('')}</div></section>`;
   }
-  grid.innerHTML=group('Integrated Clinical Case',selected,'catalog-directory')||
+  grid.innerHTML=group('Integrated Clinical Case',selected.filter(t=>t.caseType==='integrated'),'catalog-directory')+(library?'':trainingModes(selected,look))||
     `<section class="catalog-empty">${catalogIcon('search')}<h2>ไม่พบหัวข้อที่ค้นหา</h2><p>ลองเปลี่ยนคำค้นหรือเลือกดูทุกหัวข้อ</p><button type="button" class="btn light" data-catalog-reset>แสดงทุกหัวข้อ</button></section>`;
-  main.querySelector('[data-total-topics]').textContent=new Set(topicList.map(t=>t.title)).size;
-  main.querySelector('[data-total-cases]').textContent=topicList.length;
+  main.querySelector('[data-total-topics]').textContent=library?new Set(integrated.map(t=>t.title)).size:integrated.length;
+  main.querySelector('[data-total-cases]').textContent=library?integrated.length:topicList.length-integrated.length;
   const counter=main.querySelector('[data-topic-count]');
-  counter.textContent=`พบ ${selected.length} หัวข้อ`;
+  counter.textContent=`พบ ${selected.length} รายการ`;
   counter.hidden=!look&&topicFilter==='all';
   main.querySelectorAll('[data-catalog-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.catalogFilter===topicFilter)));
 }
@@ -289,9 +327,9 @@ async function topicPicker(stamp){
   phase='topics';topicSearch='';topicFilter='all';
   const title=activeRoute==='library'?'คลังโรคและหัวข้อ':'เลือกหัวข้อฝึก';
   main.innerHTML=`<div class="clinical-catalog"><header class="catalog-mast">
-    <div class="catalog-intro"><h1>${title}</h1><p>เลือกหัวข้อที่สนใจ แล้วฝึกตัดสินใจในบทบาทเภสัชกรทีละเคส</p></div>
-    <div class="catalog-totals"><div><strong data-total-topics>—</strong><span>หัวข้อ</span></div><div><strong data-total-cases>—</strong><span>เคสฝึก</span></div></div></header>
-    <div class="catalog-controls"><label class="catalog-search" for="topic-search">${catalogIcon('search')}<span class="screen-reader-only">ค้นหาโรคหรือหัวข้อ</span><input id="topic-search" type="search" autocomplete="off" placeholder="ค้นหาชื่อโรค เช่น Asthma"></label>
+    <div class="catalog-intro"><h1>${title}</h1><p>${activeRoute==='library'?'เลือกหัวข้อที่สนใจ แล้วฝึกตัดสินใจในบทบาทเภสัชกรทีละเคส':'เลือกเคสผู้ป่วยหรือชุดฝึกทักษะ แล้วทบทวนคำตอบเมื่อจบชุด'}</p></div>
+    <div class="catalog-totals"><div><strong data-total-topics>—</strong><span>${activeRoute==='library'?'หัวข้อ':'เคสหลัก'}</span></div><div><strong data-total-cases>—</strong><span>${activeRoute==='library'?'เคสฝึก':'ชุดฝึกเพิ่มเติม'}</span></div></div></header>
+    <div class="catalog-controls"><label class="catalog-search" for="topic-search">${catalogIcon('search')}<span class="screen-reader-only">ค้นหาโรคหรือหัวข้อ</span><input id="topic-search" type="search" autocomplete="off" placeholder="ค้นหาโรคหรือชุดฝึก"></label>
     </div>
     <p class="catalog-feedback" data-topic-count aria-live="polite">กำลังเปิดหัวข้อ…</p><div class="catalog-results" data-topic-grid></div></div>`;
   try{await topics();if(stamp===routeVersion)drawTopics()}catch{if(stamp===routeVersion)routeError()}
@@ -301,31 +339,40 @@ async function guidelinePage(stamp){
   try{
     const list=await topics();if(stamp!==routeVersion)return;
     main.innerHTML=headingBlock('คลังแนวทางตามหัวข้อ','เลือกโรคหรือหัวข้อเพื่อเปิดแหล่งอ้างอิงทั่วไป')+
-      `<section class="panel">${list.map(t=>`<details class="rule"><summary>${clinicalText(t.title)}</summary><ol>${t.refs.map(r=>'<li>'+clinicalText(r)+'</li>').join('')}</ol></details>`).join('')}</section>`;
+      `<section class="panel">${list.filter(t=>t.refs?.length).map(t=>`<details class="rule"><summary>${clinicalText(t.title)}</summary><ol>${t.refs.map(r=>'<li>'+clinicalText(r)+'</li>').join('')}</ol></details>`).join('')}</section>`;
   }catch{if(stamp===routeVersion)routeError()}
 }
+function prescriptionView(c){
+ if(c.caseType!=='prescription_review')return '';
+ const e=clinicalText;
+ const doc=(title,info,items,sig)=>`<section class="rx-doc"><h2>${title}</h2><small>${info}</small>${items.map((d,i)=>`<table><caption>${i+1}. ${e(d.drug)}</caption><tbody>${[['ความแรง',d.strength],['รูปแบบยา',d.dosageForm],['วิธีใช้',d[sig]],['จำนวน',d.quantity]].map(([k,v])=>`<tr><th scope="row">${k}</th><td>${e(v)}</td></tr>`).join('')}</tbody></table>`).join('')}</section>`;
+ return '<div class="rx-pair">'+doc('ใบสั่งยา','ผู้สั่งยา '+e(c.prescription.prescriber)+'<br>วันที่ '+e(c.prescription.date),c.prescription.items,'sig')+doc('รายการที่จัดยา/ฉลาก','ตรวจเทียบกับคำสั่งแพทย์',c.dispensingList.items,'labelSig')+'</div>';
+}
 function flash5(key){
- return `<section class="aws-cards"><h3>${clinicalText(key.topic)} · ${key.flashcards.length} ใบ</h3>${key.flashcards.map(c=>`<details class="rule"><summary>${clinicalText(c.q)}</summary><p>${clinicalText(c.a)}</p></details>`).join('')}</section>`
+ return `<section class="aws-cards"><h3>${clinicalText(key.caseType&&key.caseType!=='integrated'?key.title:key.topic)} · ${key.flashcards.length} ใบ</h3>${key.flashcards.map(c=>`<details class="rule"><summary>${clinicalText(c.q)}</summary><p>${clinicalText(c.a)}</p></details>`).join('')}</section>`
 }
 async function play5(caseId){
  const root=document.createElement('section'),esc=clinicalText,epoch=subjectEpoch;
  root.className='panel aws';main.replaceChildren(root);
  const live=()=>root.isConnected&&epoch===subjectEpoch;
- const label='<small>เคสสมมติ · รอการตรวจรับรองทางวิชาการ</small>';
+ const label='<small>สถานการณ์สมมติ · รอการตรวจรับรองทางวิชาการ</small>';
  function paint(body){
    root.innerHTML=label+body;
    const el=root.querySelector('h1');el.tabIndex=-1;el.focus({preventScroll:true});root.scrollIntoView({block:'start'});
  }
- root.innerHTML='<p role="status">กำลังเปิดข้อมูลผู้ป่วย…</p>';
+ root.innerHTML='<p role="status">กำลังเปิดชุดฝึก…</p>';
  try{
  const session=await window.MCSSpark.openCase(caseId),c=session.data,qs=c.questions,n=qs.length,answers=[];
  if(!live())return;
+ const type=c.caseType||"integrated",short=["quick_drill","calculation_drill","clinical_skills"].includes(type),rx=prescriptionView(c);
  const profile=`<p>${esc(c.patientProfile.text)}</p><table><tbody>${c.patientProfile.table.map(x=>`<tr><th scope="row">${esc(x.label)}</th><td>${esc(x.value)}</td></tr>`).join('')}</tbody></table>`;
- paint(`<h1>${esc(c.title)}</h1><p>${esc(c.level)} · ${c.estimatedMinutes} นาที · ${n} ข้อ</p><div class="aws-note"><b>บทบาทของคุณ</b><p>${esc(c.playerRole)}</p></div><h2>ข้อมูลผู้ป่วย</h2>${profile}<h2>เป้าหมายการฝึก</h2><ul>${c.learningObjectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>ยืนยันแล้วจะย้อนกลับไม่ได้ ดูเฉลยเมื่อจบเคส นับ EXP ครั้งแรกเท่านั้น</p><button class="btn primary" id="awsBegin">เริ่มประเมินผู้ป่วย</button>`);
+ if(short){
+  paint(`<h1>${esc(c.title)}</h1><p>${esc(c.level)} · ${c.estimatedMinutes} นาที · ${n} ข้อ</p><div class="aws-note">${esc(c.patientProfile.text)}</div><p>ยืนยันแล้วจะย้อนกลับไม่ได้ ดูเฉลยเมื่อจบชุด นับ EXP ครั้งแรกเท่านั้น</p><button class="btn primary" id="awsBegin">เริ่มทำชุดฝึก</button>`);
+ }else paint(`<h1>${esc(c.title)}</h1><p>${esc(c.level)} · ${c.estimatedMinutes} นาที · ${n} ข้อ</p><div class="aws-note"><b>บทบาทของคุณ</b><p>${esc(c.playerRole)}</p></div><h2>ข้อมูลผู้ป่วย</h2>${profile}${rx}<h2>เป้าหมายการฝึก</h2><ul>${c.learningObjectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>ยืนยันแล้วจะย้อนกลับไม่ได้ ดูเฉลยเมื่อจบเคส นับ EXP ครั้งแรกเท่านั้น</p><button class="btn primary" id="awsBegin">เริ่มประเมินผู้ป่วย</button>`);
  root.querySelector('button').onclick=step;
  function step(){
   const i=answers.length,q=qs[i],last=i===n-1;
-  paint(`<h1>ข้อ ${i+1}/${n} · ${esc(q.domain)}</h1><progress aria-label="ข้อที่กำลังทำ" value="${i+1}" max="${n}"></progress><details class="rule"><summary>ทบทวนข้อมูลผู้ป่วยและบทบาท</summary>${esc(c.playerRole)}${profile}${qs.slice(0,i).map(x=>x.newInfo?`<p>${esc(x.newInfo)}</p>`:'').join('')}</details>${q.newInfo?`<div class="aws-note"><b>ข้อมูลใหม่จากทีมรักษา</b><p>${esc(q.newInfo)}</p></div>`:''}<fieldset><legend>${esc(q.stem)}</legend>${q.options.map((o,index)=>`<label><input type="radio" name="aws" value="${esc(o.key)}"><span><b>${"ABCD"[index]}.</b> ${esc(o.text)}</span></label>`).join('')}</fieldset><p role="alert"></p><button class="btn primary" id="awsNext" disabled>${last?'ส่งทั้งเคสและดูผล':'ยืนยันและไปข้อต่อไป'}</button>`);
+  paint(`<h1>ข้อ ${i+1}/${n} · ${esc(q.domain)}</h1><progress aria-label="ข้อที่กำลังทำ" value="${i+1}" max="${n}"></progress>${short?'':`<details class="rule"><summary>ทบทวนข้อมูลผู้ป่วยและบทบาท</summary>${esc(c.playerRole)}${profile}${qs.slice(0,i).map(x=>x.newInfo?`<p>${esc(x.newInfo)}</p>`:'').join('')}</details>`}${rx}${q.newInfo?`<div class="aws-note"><b>ข้อมูลใหม่จากทีมรักษา</b><p>${esc(q.newInfo)}</p></div>`:''}<fieldset class="${type==='calculation_drill'?'numeric':''}"><legend>${esc(q.stem)}</legend>${q.options.map((o,index)=>`<label><input type="radio" name="aws" value="${esc(o.key)}"><span><b>${"ABCD"[index]}.</b> ${esc(o.text)}</span></label>`).join('')}</fieldset><p role="alert"></p><button class="btn primary" id="awsNext" disabled>${last?'ส่งทั้งชุดและดูผล':'ยืนยันและไปข้อต่อไป'}</button>`);
   const next=root.querySelector('button'),set=root.querySelector('fieldset');
   set.onchange=()=>next.disabled=false;
   next.onclick=async()=>{
@@ -340,7 +387,7 @@ async function play5(caseId){
     if(!live())return;
     const rows=key.questions.map((q,j)=>q.options.find(o=>o.key===picks[j]));
     const score=rows.filter(o=>o.correct).length,errors=rows.filter(o=>o.critical).length;
-    paint(`<h1>Session Review · ${score}/${n}</h1><p>${first?'ได้รับ '+(score*10+(n-score)*2)+' EXP':'บันทึกผลครั้งแรกแล้ว · ไม่รับ EXP ซ้ำ'}</p><div class="aws-note" data-risk="${errors}"><b>Safety Feedback</b><p>${errors?'พบข้อผิดพลาดด้านความปลอดภัย '+errors+' จุด':'ไม่พบข้อผิดพลาดด้านความปลอดภัยในตัวเลือกที่ตอบ'}</p>${rows.map((o,j)=>o.critical?`<p>ข้อ ${j+1} · ${esc(o.rationale)}</p>`:'').join('')}<small>ใช้เพื่อทบทวน แยกจากคะแนนและอันดับ</small></div><h2>คะแนนรายด้าน</h2>${key.questions.map((q,j)=>`<p>${esc(q.domain)} · <b>${+rows[j].correct}/1</b></p>`).join('')}<button class="btn primary" id="awsFlash">เปิดบัตรทบทวน ${key.flashcards.length} ใบ</button><h2>ทบทวนการตัดสินใจ</h2>${key.questions.map((q,j)=>`<details class="rule aws-review" ${j===0?'open':''}><summary>ข้อ ${j+1} · ${esc(q.domain)} · ${rows[j].correct?'ถูก':'ผิด'}</summary>${q.newInfo?`<p>${esc(q.newInfo)}</p>`:''}<h3>${esc(q.stem)}</h3><p>${esc(q.explanation)}</p>${qs[j].options.map(x=>q.options.find(o=>o.key===x.key)).map((o,index)=>`<div class="aws-answer"><strong>${'ABCD'[index]} ${o.correct?'· คำตอบที่ถูก':'· ไม่ถูกต้อง'} ${o.key===picks[j]?'· คุณเลือก':''} ${o.critical?'· เสี่ยงต่อผู้ป่วย':''}</strong><p>${esc(o.text)}</p>${esc(o.rationale)}</div>`).join('')}<h3>แหล่งอ้างอิง</h3><ol>${q.references.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></details>`).join('')}${flash5(key)}<a href="#progress" class="text-link">ดูความก้าวหน้าของฉัน</a>`);
+    paint(`<h1>Session Review · ${score}/${n}</h1>${rx?'<div class="aws-note"><b>ผลตรวจใบสั่งยา · '+esc(key.errorType)+'</b></div>'+rx:''}<p>${first?'ได้รับ '+(score*10+(n-score)*2)+' EXP':'บันทึกผลครั้งแรกแล้ว · ไม่รับ EXP ซ้ำ'}</p><div class="aws-note" data-risk="${errors}"><b>Safety Feedback</b><p>${errors?'พบข้อผิดพลาดด้านความปลอดภัย '+errors+' จุด':'ไม่พบข้อผิดพลาดด้านความปลอดภัยในตัวเลือกที่ตอบ'}</p>${rows.map((o,j)=>o.critical?`<p>ข้อ ${j+1} · ${esc(o.rationale)}</p>`:'').join('')}<small>ใช้เพื่อทบทวน แยกจากคะแนนและอันดับ</small></div><h2>คะแนนรายด้าน</h2>${key.questions.map((q,j)=>`<p>${esc(q.domain)} · <b>${+rows[j].correct}/1</b></p>`).join('')}<button class="btn primary" id="awsFlash">เปิดบัตรทบทวน ${key.flashcards.length} ใบ</button><h2>ทบทวนการตัดสินใจ</h2>${key.questions.map((q,j)=>`<details class="rule aws-review" ${j===0?'open':''}><summary>ข้อ ${j+1} · ${esc(q.domain)} · ${rows[j].correct?'ถูก':'ผิด'}</summary>${q.newInfo?`<p>${esc(q.newInfo)}</p>`:''}<h3>${esc(q.stem)}</h3>${type==='calculation_drill'?'<h3>วิธีคำนวณ</h3>':''}<p class="method">${esc(q.explanation)}</p>${qs[j].options.map(x=>q.options.find(o=>o.key===x.key)).map((o,index)=>`<div class="aws-answer"><strong>${'ABCD'[index]} ${o.correct?'· คำตอบที่ถูก':'· ไม่ถูกต้อง'} ${o.key===picks[j]?'· คุณเลือก':''} ${o.critical?'· เสี่ยงต่อผู้ป่วย':''}</strong><p>${esc(o.text)}</p>${esc(o.rationale)}</div>`).join('')}<h3>แหล่งอ้างอิง</h3><ol>${q.references.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></details>`).join('')}${flash5(key)}<a href="#progress" class="text-link">ดูความก้าวหน้าของฉัน</a>`);
     root.querySelector('#awsFlash').onclick=()=>{root.querySelector('.aws-cards summary').focus();root.querySelector('.aws-cards').scrollIntoView()};
    }catch{next.disabled=set.disabled=false;next.textContent='ลองส่งอีกครั้ง';root.querySelector('[role=alert]').textContent='เชื่อมต่อไม่ได้ ลองส่งอีกครั้งโดยไม่ปิดหน้านี้'}
   }
@@ -361,8 +408,8 @@ async function displayRecords(host){
     const cards=stats.items.map(item=>flash5(item.clinical));
     host.innerHTML='<h2>Level '+stats.level+' · '+stats.xp+' / '+stats.next+' EXP</h2>'+
       '<progress style="width:100%;accent-color:#087669" max="'+stats.next+'" value="'+stats.xp+'"></progress>'+
-      '<p>Streak · '+stats.streak+' วันติดต่อกัน &nbsp; · &nbsp; ฝึกแล้ว '+cards.length+' เคส</p>'+
-      '<p>Achievement · จบ '+cards.length+' / '+list.length+' เคส · '+(stats.awards.join(' · ')||'จบชุดแรกเพื่อรับเหรียญ')+'</p>'+
+      '<p>Streak · '+stats.streak+' วันติดต่อกัน &nbsp; · &nbsp; ฝึกแล้ว '+cards.length+' ชุด</p>'+
+      '<p>Achievement · จบ '+cards.length+' / '+list.length+' ชุด · '+(stats.awards.join(' · ')||'จบชุดแรกเพื่อรับเหรียญ')+'</p>'+
       '<small>นับครั้งแรกต่อข้อ ตอบถูก 10 EXP ตอบผิด 2 EXP · เปลี่ยนวันตามเวลาไทย</small>'+
       '<h2>บัตรทบทวน'+(identity.signedIn?'ของบัญชีนี้':'ของผู้เยี่ยมชม')+'</h2>'+
       (cards.join('')||'<p>เมื่อส่งคำตอบแล้ว บัตรทบทวนจะปรากฏที่นี่</p>')+
@@ -374,7 +421,7 @@ async function displayRecords(host){
 function extraPage(route){
   phase=route;
   if(route==='progress'){
-    main.innerHTML=headingBlock('ความก้าวหน้าของคุณ','ติดตามโรคและหัวข้อที่คุณส่งคำตอบแล้ว')+
+    main.innerHTML=headingBlock('ความก้าวหน้าของคุณ','ติดตามผลจากเคสและชุดฝึกที่คุณส่งคำตอบแล้ว')+
       `<section class="panel" data-records>กำลังโหลดความก้าวหน้า…</section><section class="panel"><h2>โรคและหัวข้อที่ฝึก</h2><div data-progress-detail role="status"></div><div class="actions">${goLink('training','เลือกหัวข้อฝึก','btn primary','steth')}</div></section><p data-bank-status class="notice" hidden></p>`;
     loadDashboard();displayRecords(main.querySelector('[data-records]'));
   }else if(route==='voice'){
@@ -392,6 +439,13 @@ async function setup(stamp){
  try{
  const list=await topics();if(stamp!==routeVersion)return;
  const id=activeTopicId()==='alcohol-care'?'AWS-001':activeTopicId();
+ if(id==='flashcards'){
+   const stats=await (await service()).history(list);
+   if(stamp!==routeVersion)return;
+   const total=stats.items.reduce((sum,item)=>sum+item.clinical.flashcards.length,0);
+   main.innerHTML=headingBlock('Flashcard Review',total+' ใบ · จาก '+stats.items.length+' ชุดที่ทำจบแล้ว')+'<section class="panel">'+(stats.items.map(item=>flash5(item.clinical)).join('')||'<p>ทำชุดฝึกให้จบเพื่อปลดล็อกบัตรทบทวน</p>')+'<a class="btn primary" href="#training">กลับไปเลือกชุดฝึก</a></section>';
+   return;
+ }
  if(!list.some(t=>t.id===id)){main.innerHTML='<section class="panel"><h1>หัวข้อนี้ปิดแล้ว</h1><a href="#training">เลือกเคสใหม่</a></section>';return}
  await play5(id);
  }catch{if(stamp===routeVersion)routeError()}
