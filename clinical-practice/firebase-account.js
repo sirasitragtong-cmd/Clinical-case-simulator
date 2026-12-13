@@ -122,6 +122,11 @@
       await firestoreLoading;
     }
   }
+  window.mcsDatabaseReady = async function () {
+    await ready();
+    await database();
+    return primary;
+  };
   async function serverRole(app,user){
     if(!signed(user))return false;
     await user.reload();

@@ -77,7 +77,7 @@
   async function present(run, index) {
     const step = run.steps[index];
     if (!step.question) {
-      const data = await read('questions/' + step.id + '.json');
+      const data = await window.MCSSpark.question(step.id);
       if (data.id !== step.id || !data.title || !data.prompt ||
           !Array.isArray(data.options) || data.options.length < 2 ||
           !data.options.every(value => typeof value === 'string')) fail();
@@ -143,7 +143,7 @@
   }
 
   async function grade(step) {
-    const r = await read('reviews/' + step.id + '.json');
+    const r = await window.MCSSpark.review(step.id);
     if (r.id !== step.id || !safeId(r.exerciseId) || !Number.isInteger(r.correct) ||
         r.correct < 0 || r.correct >= step.question.options.length ||
         !Array.isArray(r.feedback) || r.feedback.length !== step.question.options.length) fail();
@@ -157,7 +157,7 @@
     if (run.result) return run.result;
     run.sealed = true;
     if (!run.submitting) {
-      run.submitting = Promise.all(run.steps.map(grade)).then(items => {
+      run.submitting = window.MCSSpark.save(run.steps).then(() => Promise.all(run.steps.map(grade))).then(items => {
         const score = items.filter(item => item.choice === item.correct).length;
         run.result = {total:items.length, score, items};
         return run.result;
