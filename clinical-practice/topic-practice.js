@@ -11,7 +11,9 @@
   const fail = () => { throw new Error('ข้อมูลชุดฝึกไม่สมบูรณ์ กรุณาลองอีกครั้ง'); };
 
   async function read(path) {
-    const response = await fetch(new URL(path, base), {credentials: 'same-origin'});
+    const url = new URL(path, base);
+    if (path === 'topics.json') url.searchParams.set('v','learner-design-20261210');
+    const response = await fetch(url, {credentials: 'same-origin'});
     if (!response.ok) throw new Error('โหลดข้อมูลชุดฝึกไม่ได้');
     return response.json();
   }
@@ -79,8 +81,14 @@
       if (data.id !== step.id || !data.title || !data.prompt ||
           !Array.isArray(data.options) || data.options.length < 2 ||
           !data.options.every(value => typeof value === 'string')) fail();
-      step.question = {id:step.id, title:data.title, prompt:data.prompt, options:data.options,
+      const question = {id:step.id, title:data.title, prompt:data.prompt, options:data.options,
         refs:run.mode === 'training' ? data.refs || [] : []};
+      if (step.topic.sample) {
+        const {story, quote, task} = data;
+        if (![story, quote, task].every(value => typeof value === 'string' && value.trim())) fail();
+        Object.assign(question, {story, quote, task});
+      }
+      step.question = question;
       markShown(step.topic.id, step.id, decks.get(step.topic.id));
     }
     return {attemptToken:run.token, total:run.steps.length, index, topic:step.topic, question:step.question};
@@ -94,7 +102,7 @@
       if (!topic || !Number.isInteger(length) || length < 1 || length > topic.questionCount) fail();
       steps = await choose(topic, length);
     } else if (mode === 'competition') {
-      const selected = shuffled(all).slice(0,3);
+      const selected = shuffled(all.filter(topic => !topic.sample)).slice(0,3);
       steps = (await Promise.all(selected.map(topic => choose(topic,1)))).flat();
     } else fail();
     const run = {token:crypto.randomUUID(), mode, steps, index:0, sealed:false};

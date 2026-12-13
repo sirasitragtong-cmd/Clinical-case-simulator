@@ -2,8 +2,38 @@
   "version": 1,
   "clinicalBankVersion": 2,
   "locale": "th-TH",
-  "familyCount": 8,
+  "familyCount": 11,
   "topics": [
+    {
+      "id": "sample-asthma",
+      "title": "โรคหืด",
+      "summary": "การสื่อสารเรื่องยาสูด",
+      "skill": "การสื่อสารเรื่องยาสูด",
+      "sample": true,
+      "familyCount": 1,
+      "questionCount": 1,
+      "refs": []
+    },
+    {
+      "id": "sample-blood-pressure",
+      "title": "ความดันโลหิตสูง",
+      "summary": "การบันทึกค่าความดันที่บ้าน",
+      "skill": "การบันทึกค่าความดันที่บ้าน",
+      "sample": true,
+      "familyCount": 1,
+      "questionCount": 1,
+      "refs": []
+    },
+    {
+      "id": "sample-diabetes",
+      "title": "เบาหวาน",
+      "summary": "การตรวจน้ำตาลด้วยตนเอง",
+      "skill": "การตรวจน้ำตาลด้วยตนเอง",
+      "sample": true,
+      "familyCount": 1,
+      "questionCount": 1,
+      "refs": []
+    },
     {
       "id": "neonatal-care",
       "title": "การใช้ยาในทารกแรกเกิด",
