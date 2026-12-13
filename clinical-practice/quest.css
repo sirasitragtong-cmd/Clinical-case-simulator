@@ -153,3 +153,78 @@ body .catalog-row-copy>p{display:inline;color:var(--muted);font-size:14px}
  body .catalog-section-head{gap:6px;flex-wrap:wrap}
  .catalog-section-head h2 .ico{display:none}
 }
+
+/* Clinical Quest | Player */
+#main .catalog-mast h1{color:white}
+#main .q-player{max-width:1100px;margin-inline:auto;line-height:1.65;padding:clamp(16px,2.5vw,32px);overflow:visible}
+#main .q-player:has(.q-solo),#main .q-player:has(.q-brief):not(:has(.rx-doc)){max-width:840px}
+.q-player>small{display:block;font-size:13px;color:var(--muted)}
+.q-brief{margin:16px 0;padding:24px;background:linear-gradient(110deg,#ddf6ef,#f1fafa);border-radius:18px}
+.q-brief .q-kicker,.q-meta,.q-submit,.q-submit small,.q-chart summary,.q-submit .btn{display:flex;gap:8px;align-items:center}
+.q-meta{flex-wrap:wrap;color:#395567;font-weight:500;font-size:15px}
+.q-meta .ico,.q-submit small .ico{width:18px;height:18px}
+.q-player h1{font-size:clamp(24px,2.2vw,30px);color:var(--ink);margin:8px 0 12px;outline:none}
+.q-player .q-preview{font-size:17px;padding:4px 0 16px}
+.q-step{margin-bottom:20px}
+.q-step progress{display:block;appearance:none;height:8px;border:0;border-radius:10px;overflow:hidden;background:#dce9eb;accent-color:var(--teal)}
+.q-step progress::-webkit-progress-bar{background:#dce9eb}
+.q-step progress::-webkit-progress-value{background:var(--teal);border-radius:10px}
+.q-step progress::-moz-progress-bar{background:var(--teal)}
+.q-chart{background:#f8fbfd;border:1px solid var(--line);border-radius:16px;min-width:0;margin-bottom:16px}
+.q-chart summary{padding:14px 16px;color:var(--teal);list-style:none}
+.q-chart summary::-webkit-details-marker{display:none}
+.q-chart summary .ico:last-child{margin-left:auto;transition:transform 150ms var(--ease)}
+.q-chart[open] summary .ico:last-child{transform:rotate(90deg)}
+.q-chart>div{padding:0 16px 18px}
+.q-chart>ul{padding:0 28px 10px}
+.q-chart h3{font-size:16px;margin:0;color:var(--ink)}
+.q-chart p,.q-work .aws-note p{white-space:pre-line}
+.q-chart table{border-collapse:collapse;background:#fff}
+.q-chart td,.q-chart th,.q-player .rx-doc td,.q-player .rx-doc th{font-size:16px;vertical-align:top}
+.q-chart th,.rx-doc th{color:#41576a;font-weight:600}
+.q-chart th{width:41%}
+.q-chart tr:nth-child(even){background:#edf4f8}
+.q-player .rx-doc{border-color:var(--line);border-top:4px solid var(--teal)}
+.q-player .rx-doc:last-child{border-top-color:var(--indigo)}
+.q-player .rx-doc:last-child h2,.q-player .rx-doc:last-child small{color:#3943a6}
+.rx-doc table caption{overflow-wrap:anywhere}
+.q-work{min-width:0}
+.q-work fieldset{margin:0;min-inline-size:0}
+.q-work legend{padding:0;width:100%;font-weight:600;line-height:1.75;color:var(--ink);font-size:18px}
+.q-options{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:12px;margin:18px 0}
+.q-options label{position:relative;display:grid;grid-template-columns:34px 1fr 20px;gap:12px;align-items:center;min-height:66px;border:1px solid #8699ac;margin:0;padding:14px;background:#fff;color:var(--ink);font-size:16px;line-height:1.6;transition:transform 100ms var(--ease),border-color 150ms,background 150ms}
+.q-options label input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.q-options label b{display:grid;place-content:center;height:34px;border-radius:11px;background:#edf3f7;font-weight:700}
+.q-options label .ico{opacity:0;color:var(--teal);transition:opacity 150ms;width:20px}
+.q-options label:has(:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#edfdf8}
+.q-options label:has(:checked) b{color:white;background:var(--teal)}
+.q-options label:has(:checked) .ico{opacity:1}
+.q-options label:active{transform:scale(.98)}
+.q-options label:has(input:focus-visible){outline:3px solid #343db0;outline-offset:3px}
+.q-submit{justify-content:space-between;position:sticky;bottom:var(--dock);z-index:5;border-top:1px solid var(--line);padding:14px 0;background:white;box-shadow:0 -8px 12px #fff}
+.q-submit .btn{justify-content:center;min-width:190px}
+.q-submit .btn:disabled{opacity:1;background:#e4ebf0;color:#405569;box-shadow:none;cursor:default}
+.q-submit small{font-size:14px;color:var(--muted);font-weight:500}
+.q-work [role=alert]:empty{display:none}
+.q-work [role=alert]{color:var(--danger)}
+@media(hover:hover){.q-options label:hover{border-color:var(--teal);background:#f5fbfa}}
+@media(min-width:1060px){
+ .q-patient{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:24px}
+ .q-patient .q-chart{align-self:start;position:sticky;top:90px;max-height:calc(100dvh - 116px);overflow:auto}
+ .q-patient .q-chart summary{position:sticky;top:0;background:#f8fbfd}
+}
+@media(max-width:640px){
+ .q-brief{padding:16px}.q-player h1{font-size:24px}
+ .q-meta{font-size:14px;gap:5px}
+ .q-work legend{font-size:17px}
+ .q-submit{flex-direction:column;gap:5px;padding:7px 0 12px}
+ .q-submit small{font-size:13px;text-align:center}
+ .q-submit .btn{width:100%}
+ .q-options label{gap:8px;padding:12px 10px;grid-template-columns:28px 1fr 18px}
+ .q-options label b{height:30px;border-radius:9px}
+ .q-chart>div{padding:0 10px 12px}
+ .q-chart th,.q-chart td,.q-player .rx-doc th,.q-player .rx-doc td{padding:6px;font-size:15px}
+ .q-player .rx-doc{padding:12px}.rx-doc small{min-height:auto}
+ .q-chart th{width:42%}
+ .q-options label{scroll-margin-bottom:40px}
+}

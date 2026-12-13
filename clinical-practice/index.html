@@ -52,7 +52,7 @@
 .aws .numeric label{font-size:1.15rem;font-variant-numeric:tabular-nums}.aws .numeric label span{font-weight:600}
 @media(max-width:760px){.rx-pair{grid-template-columns:1fr}.rx-doc small{min-height:0}.clinical-catalog .catalog-section-head{flex-wrap:wrap}}
 </style>
-<link rel="stylesheet" href="./quest.css?v=q2">
+<link rel="stylesheet" href="./quest.css?v=q3">
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -465,7 +465,7 @@ function registerStudy(ev){
 main.addEventListener('click',registerStudy);
 async function play5(caseId){
  const root=document.createElement('section'),esc=clinicalText,epoch=subjectEpoch;
- root.className='panel aws';main.replaceChildren(root);
+ root.className='panel aws q-player';main.replaceChildren(root);
  const live=()=>root.isConnected&&epoch===subjectEpoch;
  const label='<small>เคสสมมติ · รอการตรวจรับรองทางวิชาการ</small>';
  function paint(body){
@@ -478,20 +478,36 @@ async function play5(caseId){
  if(!live())return;
  const type=c.caseType||"integrated",short=["quick_drill","calculation_drill","clinical_skills"].includes(type),rx=prescriptionView(c);
  const profile=`<p>${esc(c.patientProfile.text)}</p><table><tbody>${c.patientProfile.table.map(x=>`<tr><th scope="row">${esc(x.label)}</th><td>${esc(x.value)}</td></tr>`).join('')}</tbody></table>`;
- if(short){
-  paint(`<h1>${esc(c.title)}</h1><p>${esc(c.level)} · ${c.estimatedMinutes} นาที · ${n} ข้อ</p><div class="aws-note">${esc(c.patientProfile.text)}</div><p>ยืนยันแล้วจะย้อนกลับไม่ได้ ดูเฉลยเมื่อจบชุด นับ EXP ครั้งแรกเท่านั้น</p><button class="btn primary" id="awsBegin">เริ่มทำชุดฝึก</button>`);
- }else paint(`<h1>${esc(c.title)}</h1><p>${esc(c.level)} · ${c.estimatedMinutes} นาที · ${n} ข้อ</p><div class="aws-note"><b>บทบาทของคุณ</b><p>${esc(c.playerRole)}</p></div><h2>ข้อมูลผู้ป่วย</h2>${profile}${rx}<h2>เป้าหมายการฝึก</h2><ul>${c.learningObjectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>ยืนยันแล้วจะย้อนกลับไม่ได้ ดูเฉลยเมื่อจบเคส นับ EXP ครั้งแรกเท่านั้น</p><button class="btn primary" id="awsBegin">เริ่มประเมินผู้ป่วย</button>`);
+ const symbol=({prescription_review:'rx',clinical_skills:'chat',calculation_drill:'calc',quick_drill:'bolt'})[type]||'steth';
+ const desktop=window.matchMedia?.('(min-width:1060px)')?.matches;
+ let expanded=desktop&&!rx;
+ const chart=(i,open)=>`<details class="q-chart" ${open?'open':''}><summary>${glyph('clip')} ข้อมูลผู้ป่วย ${glyph('chev')}</summary><div><h3>บทบาทของคุณ</h3><p>${esc(c.playerRole)}</p>${profile}${qs.slice(0,i).map((x,k)=>x.newInfo?`<h3>ข้อมูลจากข้อ ${k+1}</h3><p>${esc(x.newInfo)}</p>`:'').join('')}</div></details>`;
+ paint(`<div class="q-brief"><div class="q-kicker">${glyph(symbol)} ${esc(c.topic||'Integrated Clinical Case')}</div><h1>${esc(c.title)}</h1><div class="q-meta">${glyph('time')} ${c.estimatedMinutes} นาที <span>·</span> ${n} ข้อ <span>·</span> ${esc(c.level)}</div></div>${short?`<p class="q-preview">${esc(c.patientProfile.text)}</p>`:chart(0,true)+rx+`<details class="q-chart"><summary>${glyph('star')} เป้าหมายการฝึก ${glyph('chev')}</summary><ul>${c.learningObjectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`}<div class="q-submit"><small>ยืนยันแล้วกลับไปแก้ไม่ได้ เปิดเฉลยเมื่อส่งทั้งชุด<br>รับ EXP เฉพาะครั้งแรก</small><button class="btn primary" id="awsBegin">${short?'เริ่มทำชุดฝึก':'เริ่มประเมินผู้ป่วย'} ${glyph('arrow')}</button></div>`);
  root.querySelector('button').onclick=step;
  function step(){
   const i=answers.length,q=qs[i],last=i===n-1;
-  paint(`<h1>ข้อ ${i+1}/${n} · ${esc(q.domain)}</h1><progress aria-label="ข้อที่กำลังทำ" value="${i+1}" max="${n}"></progress>${short?'':`<details class="rule"><summary>ทบทวนข้อมูลผู้ป่วยและบทบาท</summary>${esc(c.playerRole)}${profile}${qs.slice(0,i).map(x=>x.newInfo?`<p>${esc(x.newInfo)}</p>`:'').join('')}</details>`}${rx}${q.newInfo?`<div class="aws-note"><b>ข้อมูลใหม่จากทีมรักษา</b><p>${esc(q.newInfo)}</p></div>`:''}<fieldset class="${type==='calculation_drill'?'numeric':''}"><legend>${esc(q.stem)}</legend>${q.options.map((o,index)=>`<label><input type="radio" name="aws" value="${esc(o.key)}"><span><b>${"ABCD"[index]}.</b> ${esc(o.text)}</span></label>`).join('')}</fieldset><p role="alert"></p><button class="btn primary" id="awsNext" disabled>${last?'ส่งทั้งชุดและดูผล':'ยืนยันและไปข้อต่อไป'}</button>`);
+  paint(`<header class="q-step"><h1>ข้อ ${i+1}/${n} · ${esc(q.domain)}</h1><progress aria-label="ข้อที่กำลังทำ" value="${i+1}" max="${n}"></progress></header>
+  <div class="${short?'q-solo':rx?'q-prescription':'q-patient'}">${short?'':chart(i,expanded)}${rx}
+  <div class="q-work">${q.newInfo?`<div class="aws-note"><b>ข้อมูลใหม่จากทีมรักษา</b><p>${esc(q.newInfo)}</p></div>`:''}
+  <fieldset class="${type==='calculation_drill'?'numeric':''}"><legend>${esc(q.stem)}</legend><div class="q-options">${q.options.map((o,index)=>`<label><input type="radio" name="aws" value="${esc(o.key)}"><b>${"ABCD"[index]}</b><span>${esc(o.text)}</span>${glyph('check')}</label>`).join('')}</div></fieldset>
+  <p role="alert"></p><div class="q-submit"><small>${glyph('lock')} ยืนยันแล้วแก้ไขไม่ได้</small><button class="btn primary" id="awsNext" disabled>${last?'ส่งทั้งชุดและดูผล':'ยืนยันและไปข้อต่อไป'} ${glyph(last?'check':'arrow')}</button></div></div></div>`);
+  const details=root.querySelector('.q-chart');
+  if(details)details.ontoggle=()=>{if(details.isConnected)expanded=details.open};
   const next=root.querySelector('button'),set=root.querySelector('fieldset');
   set.onchange=()=>next.disabled=false;
   next.onclick=async()=>{
    const choice=set.querySelector(':checked')?.value;
    if(!choice||next.disabled)return;
    next.disabled=set.disabled=true;
-   if(!last){answers.push(choice);step();return}
+   if(!last){
+    answers.push(choice);
+    if(window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches){
+     next.innerHTML=glyph('check')+' ยืนยันแล้ว';
+     await new Promise(done=>setTimeout(done,150));
+    }
+    if(live())step();
+    return
+   }
    next.textContent='กำลังบันทึก…';
    const picks=[...answers,choice];
    try{
