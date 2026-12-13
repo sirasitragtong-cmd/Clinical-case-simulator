@@ -117,7 +117,7 @@
       <p class="mcs-fb-error" role="alert"></p>
       <button type="submit" class="mcs-fb-btn">${reset?'ส่งลิงก์ตั้งรหัสผ่าน':title}</button>
       </form>${view==='login'?button('google','เข้าสู่ระบบด้วย Google',true):''}<nav class="mcs-fb-links" aria-label="ตัวเลือกบัญชี">
-      ${view==='login'?link('register','สร้างบัญชีผู้เรียน')+link('reset','ลืมรหัสผ่าน'):link('login','ทางเข้าผู้เรียน')}</nav>`;
+      ${view==='login'?link('register','สร้างบัญชีผู้เรียน')+link('reset','ลืมรหัสผ่าน')+'<a href="./admin/">ทางเข้าผู้ดูแล</a>':link('login','ทางเข้าผู้เรียน')}</nav>`;
   }
   function googleWithoutPassword(user){
     const providers=user?.providerData;

@@ -30,6 +30,7 @@
     options: ["ตัวเลือกบัญชี","Account options"],
     forgot: ["ลืมรหัสผ่าน","Forgot your password?"],
     returnLogin: ["ทางเข้าผู้เรียน","Back to learner sign-in"],
+    adminEntry: ["ทางเข้าผู้ดูแล","Administrator sign-in"],
     passwordHeading: ["การเข้าสู่ระบบด้วยรหัสผ่าน MCS","Sign in with an MCS password"],
     passwordHint: ["เพิ่มรหัสผ่านเฉพาะ MCS ให้บัญชี Google ที่คุณใช้ ประวัติการเรียนจะอยู่กับบัญชีเดิม","Add an MCS password to your Google account. Your learning history stays with the same account."],
     setMcs: ["ตั้งรหัสผ่าน MCS","Set an MCS password"],

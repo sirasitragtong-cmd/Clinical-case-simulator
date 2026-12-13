@@ -8,26 +8,28 @@
 <title>MCS · ผู้ดูแลระบบ</title>
 <meta name="description" content="เข้าสู่ระบบ MCS สำหรับผู้ดูแลที่ได้รับอนุญาต">
 <link rel="icon" href="../workspace/mcs-mark.svg">
-<link rel="stylesheet" href="./admin.css?v=i1">
+<link rel="stylesheet" href="./admin.css?v=j1">
 <link rel="stylesheet" href="../locale.css?v=i1">
-<script src="../locale.js?v=i8"></script>
-<script src="./gate-i18n.js?v=i1"></script>
+<script src="../locale.js?v=j3"></script>
+<script src="./gate-i18n.js?v=j1"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script defer src="./gate.js?v=i1"></script>
+<script defer src="./gate.js?v=j1"></script>
 </head>
 <body>
 <header><strong><img width="36" height="36" src="../workspace/mcs-mark.svg" alt=""> MCS <span>ผู้ดูแล</span></strong>
 <div data-locale-switch><small lang="th-TH">ยังเปลี่ยนภาษาไม่ได้</small></div>
 <a href="../#home">กลับหน้าเล่น</a><button id="out" hidden>ออกจากระบบ</button></header>
 <main><section id="gate"><h1 role="status" tabindex="-1">กำลังตรวจสอบสิทธิ์…</h1>
+<p id="hint" hidden></p>
 <button id="retry" hidden>ลองใหม่</button>
-<button id="login" hidden>เข้าสู่ระบบด้วยบัญชีผู้ดูแล</button>
-<form hidden novalidate><label>อีเมล<input translate="no" type="email" autocomplete="username" required></label>
-<label>รหัสผ่าน<input translate="no" type="password" autocomplete="current-password" required></label>
-<button>เข้าสู่ระบบ</button><button type="button" id="google">เข้าสู่ระบบด้วย Google</button>
-<p role="alert"></p></form>
+<form hidden novalidate><label>อีเมล<input translate="no" type="email" autocomplete="username" maxlength="254" autocapitalize="none" spellcheck="false" required></label>
+<label>รหัสผ่าน<input translate="no" type="password" autocomplete="current-password" maxlength="128" required></label>
+<button>เข้าสู่ระบบ</button><button type="button" id="google" class="secondary">เข้าสู่ระบบด้วย Google</button>
+<p role="alert"></p>
+<nav class="gate-links" aria-label="ตัวเลือกบัญชี"><a href="../#online-reset">ลืมรหัสผ่าน</a><a href="../#online-login">ทางเข้าผู้เรียน</a></nav></form>
+<div id="switch" class="gate-actions" hidden><button type="button" id="change">ออกจากระบบเพื่อเปลี่ยนบัญชี</button><a id="verify" href="../#online-account" hidden>เปิดหน้าบัญชีเพื่อยืนยันอีเมล</a></div>
 </section><div id="panel"></div></main>
 <noscript>ต้องเปิด JavaScript เพื่อตรวจสอบสิทธิ์</noscript>
 </body></html>

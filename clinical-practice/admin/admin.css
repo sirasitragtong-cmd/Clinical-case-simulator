@@ -40,6 +40,10 @@ p{color:#526477}strong{color:#006d68}summary{cursor:pointer;min-height:44px;padd
 .table-frame{overflow:auto;max-width:100%;margin:10px 0}
 .table-frame table{min-width:26em;margin:0}
 header [data-locale-switch]{flex-shrink:0}
+#gate h1{margin-bottom:6px}#hint{margin:0 0 4px}#gate h1,#hint{text-wrap:balance}
+.gate-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.gate-links a,.gate-actions a{display:inline-flex;align-items:center;min-height:44px;color:#00615c;font-weight:600;text-underline-offset:4px}
+.gate-actions{display:grid;justify-items:center;gap:8px;margin-top:16px}.gate-actions button{width:100%}
 header strong{font-size:1.25rem}
 @media(max-width:700px){
   #panel{grid-template-columns:1fr}section{padding:16px}

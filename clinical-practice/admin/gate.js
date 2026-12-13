@@ -3,7 +3,7 @@
   'use strict';
   const locale=window.McsLocale;
   if(locale){
-    locale.routes({admingate:'./gate-i18n.js?v=i1',admin:'./admin-i18n.js?v=i1'});
+    locale.routes({admingate:'./gate-i18n.js?v=j1',admin:'./admin-i18n.js?v=i1'});
     void locale.load('admingate');
   }
   const config={
@@ -14,15 +14,26 @@
 };
   const get = id => document.getElementById(id);
   const gate = get('gate'), heading = gate.querySelector('h1'), panel = get('panel');
-  const form = gate.querySelector('form'), error = form.querySelector('p');
+  const form = gate.querySelector('form'), error = form.querySelector('p'), hint = get('hint');
   let auth, db, revision = 0, off, dispose, timer, open = false, stopped = false;
   // Codes drive control state independently of localized text.
-  const checking = 'checking', denied = 'denied', failed = 'failed';
+  const checking = 'checking', denied = 'denied', failed = 'failed', signin = 'signin', unverified = 'unverified';
   const messages = {
-    checking:'กำลังตรวจสอบสิทธิ์…', denied:'ไม่มีสิทธิ์เข้าถึง', failed:'ตรวจสอบสิทธิ์ไม่สำเร็จ',
+    checking:'กำลังตรวจสอบสิทธิ์…', denied:'บัญชีนี้ไม่มีสิทธิ์ผู้ดูแล', failed:'ตรวจสอบสิทธิ์ไม่สำเร็จ',
+    signin:'เข้าสู่ระบบผู้ดูแล', unverified:'ยืนยันอีเมลก่อนเข้าสู่ระบบผู้ดูแล',
     quota:'เกินขีดจำกัดการใช้งาน กรุณาลองใหม่ภายหลัง',
     network:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบเครือข่าย',
-    auth:'ยืนยันบัญชีไม่สำเร็จ กรุณาเข้าสู่ระบบอีกครั้ง'
+    auth:'ยืนยันบัญชีไม่สำเร็จ กรุณาเข้าสู่ระบบอีกครั้ง',
+    credentials:'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+    popup:'หน้าต่าง Google ถูกปิดหรือถูกบล็อก กรุณาลองใหม่'
+  };
+  // Sign-in form errors only; gate states still come from issue().
+  const signInIssue = e => ['auth/invalid-credential','auth/invalid-login-credentials','auth/wrong-password','auth/user-not-found','auth/invalid-email','auth/user-disabled'].includes(e?.code) ? 'credentials'
+    : ['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e?.code) ? 'popup' : issue(e);
+  const hints = {
+    signin:'เฉพาะผู้ดูแลที่ได้รับสิทธิ์ ผู้เรียนใช้ทางเข้าผู้เรียน',
+    denied:'ออกจากระบบ แล้วเข้าสู่ระบบด้วยบัญชีผู้ดูแลที่ได้รับสิทธิ์',
+    unverified:'เปิดลิงก์ในอีเมลยืนยันก่อน แล้วกลับมาเข้าสู่ระบบอีกครั้ง'
   };
   function issue(error){
     const code = error?.code;
@@ -47,11 +58,17 @@
     }
   }
   function message(code, user){
+    const signedIn = !!user && !user.isAnonymous;
     gate.hidden = false;
     heading.textContent = messages[code];
-    get('out').hidden = !user || user.isAnonymous;
-    get('login').hidden = code !== denied || !get('out').hidden;
-    get('retry').hidden = code === checking || code === denied;
+    hint.textContent = hints[code] || '';
+    hint.hidden = !hint.textContent;
+    get('out').hidden = !signedIn;
+    form.hidden = code !== signin;
+    get('switch').hidden = !signedIn || (code !== denied && code !== unverified);
+    get('verify').hidden = code !== unverified;
+    get('retry').hidden = code === checking || code === denied || code === signin || code === unverified;
+    if(code === signin && (document.activeElement === document.body || !document.activeElement)) form.querySelector('input').focus();
   }
   function lock(text){
     clear();
@@ -62,7 +79,8 @@
     if(stopped && user && !user.isAnonymous){ location.reload(); return }
     const token = revision;
     const valid = () => token === revision && auth.currentUser?.uid === user.uid;
-    if(!user || user.isAnonymous || !user.emailVerified){ message(denied,user); return }
+    if(!user || user.isAnonymous){ message(signin,user); return }
+    if(!user.emailVerified){ message(unverified,user); return }
     message(checking,user);
     const fail = e => { if(valid()) lock(issue(e)) };
     timer = setTimeout(()=>fail({code:'deadline-exceeded'}),15000);
@@ -91,9 +109,6 @@
     } catch(e){fail(e)}
   }
   get('retry').onclick = () => location.reload();
-  get('login').onclick = () => {
-    form.hidden = false; get('login').hidden = true; form.querySelector('input').focus();
-  };
   async function login(google){
     const token = revision;
     error.textContent = '';
@@ -104,7 +119,7 @@
       if(google) await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
       else await auth.signInWithEmailAndPassword(email.value.trim(),password.value);
     }catch(e){
-      if(token === revision) error.textContent = messages[issue(e)];
+      if(token === revision) error.textContent = messages[signInIssue(e)];
     }finally{password.value = ''; buttons.forEach(b => b.disabled = false)}
   }
   form.onsubmit = e => {
@@ -115,7 +130,7 @@
     login(false);
   };
   get('google').onclick = () => login(true);
-  get('out').onclick = async () => {
+  get('out').onclick = get('change').onclick = async () => {
     clear();message(checking);
     try{await auth.signOut()}catch{lock(failed)}
   };
