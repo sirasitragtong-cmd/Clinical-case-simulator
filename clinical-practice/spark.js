@@ -57,7 +57,7 @@
     const items=await Promise.all(cards.docs.map(async d=>{
       const record=d.data();
       const [q,r]=await Promise.all([question(d.id),review(d.id)]);
-      return {question:q,topic:{id:r.topicId,title:q.title},...record,...r};
+      return {question:q,topic:{id:r.topicId || d.id.replace(/-\d+$/, ""),title:q.title},...record,...r};
     }));
     items.sort((a,b)=>b.at.toMillis()-a.at.toMillis());
     const xp=items.reduce((n,row)=>n+(row.firstChoice===row.correct?10:2),0);
@@ -143,5 +143,79 @@
     }
     try{await render()}catch{retry()}
   }
-  window.MCSSpark={question,review,save,history,sprint};
+  async function arena(host) {
+    if(!host || !window.MCSOnlineAccountState?.signedIn) return;
+    host.innerHTML='<h2>แข่งขัน 3 สนาม · 100 คะแนน</h2><p>กำลังตรวจสถานะ…</p>';
+    const {db,uid}=await connect();
+    const ref=db.doc('mcs4_arena/'+uid);
+    const rank=db.doc('mcs4_ranking/'+uid);
+    const board=db.collection('mcs4_ranking');
+    let clock;
+    function action(label,fn) {
+      const button=document.createElement('button');
+      button.className='btn primary';button.textContent=label;
+      button.onclick=async()=>{
+        host.querySelectorAll('button').forEach(b=>b.disabled=true);
+        try{await fn();await render()}catch{retry()}
+      };
+      host.append(button);
+    }
+    function retry(){
+      clearInterval(clock);
+      host.innerHTML='<p>ตรวจสถานะรอบอีกครั้งเพื่อทำต่อ หากหมดเวลาจะส่งเพิ่มไม่ได้</p>';
+      action('โหลดสถานะอีกครั้ง',async()=>{});
+    }
+    async function render(){
+      clearInterval(clock);
+      const data=(await ref.get(server)).data();
+      host.innerHTML='<h2>แข่งขัน 3 สนาม · 100 คะแนน</h2>';
+      if(!data){
+        host.insertAdjacentHTML('beforeend','<p>Disease 25% · Skill 25% · Integrated 50%<br>สนามละ 1 ข้อ • 180 วินาที • หนึ่งครั้งต่อบัญชี<br>กดตัวเลือกเพื่อส่งทันที ย้อนกลับไม่ได้ คะแนนเท่ากันได้อันดับร่วม ต้องส่งครบก่อนหมดเวลา</p>');
+        action('เริ่มแข่งขัน 3 สนาม',()=>ref.set({start:stamp(),answers:[],at:stamp()}));
+      }else if(data.answers.length===3){
+        let row=(await rank.get(server)).data();
+        if(!row){
+          // The three choices are already immutable. Only the exact total can be created.
+          for(let score=0;score<=100;score+=25){
+            try{await rank.set({score,at:data.at});break}
+            catch(error){if(error.code!=='permission-denied')throw error}
+          }
+          row=(await rank.get(server)).data();
+          if(!row)throw Error('score');
+        }
+        const higher=await board.where('score','>',row.score).get(server);
+        host.insertAdjacentHTML('beforeend','<p>คุณได้ <b>'+row.score+' / 100</b> · อันดับร่วมที่ '+(higher.size+1)+'</p>');
+      }else{
+        const end=data.start.toMillis()+180000;
+        const tick=()=>{
+          if(!host.isConnected){clearInterval(clock);return}
+          const left=Math.ceil((end-Date.now())/1000);
+          if(left<=0){clearInterval(clock);host.innerHTML='<h2>หมดเวลา</h2><p>ส่งไม่ครบ 3 ข้อ จึงไม่มีอันดับในรอบนี้</p>';return}
+          host.querySelector('output').textContent=left+' วินาที';
+        };
+        host.insertAdjacentHTML('beforeend','<p><b>'+['Disease · 25 คะแนน','Skill · 25 คะแนน','Integrated · 50 คะแนน'][data.answers.length]+'</b> · ข้อ '+(data.answers.length+1)+' / 3 · เหลือ <output></output></p>');
+        tick();
+        if(!host.querySelector('output'))return;
+        clock=setInterval(tick,500);
+        const q=await documentData(db,'mcs4_rounds/arena'+data.answers.length);
+        if(!host.querySelector('output'))return;
+        const p=document.createElement('p');p.textContent=q.prompt;host.append(p);
+        q.options.forEach((option,i)=>action(option,()=>ref.update({answers:[...data.answers,i],at:stamp()})));
+        return;
+      }
+      const top=await board.orderBy('score','desc').limit(20).get(server);
+      const title=document.createElement('h3');title.textContent='อันดับรวม 3 สนาม';host.append(title);
+      let place=0,last=-1;
+      top.docs.forEach((d,i)=>{
+        const score=d.data().score;
+        if(last!==score){last=score;place=i+1}
+        const p=document.createElement('div');
+        p.textContent='#'+place+'  '+(d.id===uid?'คุณ':'ผู้เล่น '+d.id.slice(-4))+' · '+score+' / 100';
+        host.append(p);
+      });
+      if(top.empty)host.insertAdjacentHTML('beforeend','<p>ยังไม่มีผู้ส่งครบชุด</p>');
+    }
+    try{await render()}catch{retry()}
+  }
+  window.MCSSpark={arena,question,review,save,history,sprint};
 })();

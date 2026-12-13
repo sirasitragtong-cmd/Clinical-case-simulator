@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="./firebase-account.css">
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
 <script defer src="./firebase-account.js?v=spark3"></script>
-<script defer src="./spark.js?v=3"></script>
-<script defer src="./topic-practice.js?v=spark3"></script>
+<script defer src="./spark.js?v=4"></script>
+<script defer src="./topic-practice.js?v=spark4"></script>
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -222,16 +222,25 @@ function rememberGuest(event){
 }
 async function updateProgress(){
   const stamp=++progressRevision;
-  const ids=identity.ready?(identity.signedIn?remoteReading:guestIds()):null;
-  if(!ids){progressCounts=null;refreshDashboard();return}
-  if(!ids.length){progressCounts={};refreshDashboard();return}
+  if(!identity.ready){progressCounts=null;refreshDashboard();return}
+  if(activeRoute==='progress')return;
   try{
-    const counts=await (await service()).progress(ids);
+    const ids=identity.signedIn?remoteReading:guestIds();
+    const counts=await (await service()).progress(ids||[]);
+    if(identity.signedIn||main.querySelector('[data-dashboard-stat]')){
+      const stats=await window.MCSSpark.history();
+      mergeTopics(counts,stats);
+    }
     if(stamp===progressRevision){progressCounts=counts||{};refreshDashboard()}
   }catch{if(stamp===progressRevision){progressCounts=null;refreshDashboard()}}
 }
+function mergeTopics(counts,stats){
+  const byTopic={};
+  for(const item of stats.items){const id=item.topic.id;byTopic[id]=(byTopic[id]||0)+1}
+  for(const [id,n] of Object.entries(byTopic))counts[id]=Math.max(n,counts[id]||0);
+}
 function refreshDashboard(){
-  const recorded=topicList?.filter(t=>!t.sample&&!t.skillDrill)||[];
+  const recorded=topicList||[];
   const done=topicList&&progressCounts?recorded.filter(t=>Number(progressCounts[t.id])>0).length:null;
   const completed=progressCounts?Object.values(progressCounts).reduce((sum,n)=>sum+Number(n||0),0):null;
   const values={done,topics:topicList?.length,completed};
@@ -247,8 +256,7 @@ function refreshDashboard(){
   const detail=main.querySelector('[data-progress-detail]');
   if(!detail)return;
   if(!topicList){detail.textContent='กำลังเปิดหัวข้อฝึก…';return}
-  const sampleTopics=topicList.filter(t=>t.sample);
-  const demos=sampleTopics.length?`<h3>เคสตัวอย่างในรอบการใช้งานนี้</h3><ul class="topic-progress">${sampleTopics.map(t=>`<li><span>${clinicalText(t.title)}</span><small>${sampleDone.has(t.id)?'ฝึกแล้ว':'ยังไม่ได้ฝึก'}</small></li>`).join('')}</ul>`:'';
+  const demos='';
   if(!identity.ready||!progressCounts){detail.innerHTML='<p>ยังตรวจสอบประวัติการฝึกไม่ได้</p><a class="text-link" href="#online-account">ตรวจสถานะบัญชี</a>'+demos;return}
   detail.innerHTML=`<p>${identity.signedIn?'จากบัญชีของคุณ':'ประวัติในแท็บนี้'} · ฝึกแล้ว ${done} จาก ${recorded.length} หัวข้อ</p>
     <ul class="topic-progress">${recorded.map(t=>`<li><span>${clinicalText(t.title)}</span><small>${Number(progressCounts[t.id])>0?'ฝึกแล้ว':'ยังไม่ได้ฝึก'}</small></li>`).join('')}</ul>${demos}`;
@@ -270,9 +278,9 @@ const featuredArt={
   'sample-diabetes':{file:'diabetes',accent:'violet',aliases:'diabetes blood glucose น้ำตาลในเลือด'}
 };
 const directoryTopics={
-  'neonatal-care':{title:'การใช้ยาในทารกแรกเกิด',skill:'ติดตามการใช้ยาในหอทารก',tone:'amber',icon:'baby'},
+  'neonatal-care':{title:'Neonatal Pharmacotherapy',skill:'ติดตามการใช้ยาในหอทารก',tone:'amber',icon:'baby'},
   'respiratory-care':{skill:'ประเมินการใช้ยาสูดในชีวิตประจำวัน',tone:'mint',icon:'lungs'},
-  'neurology-nutrition':{title:'ระบบประสาทและโภชนาการ',skill:'เชื่อมโยงประวัติ อาการ และภาวะโภชนาการ',tone:'violet',icon:'brain'},
+  'neurology-nutrition':{title:'Neurology and Nutrition',skill:'เชื่อมโยงประวัติ อาการ และภาวะโภชนาการ',tone:'violet',icon:'brain'},
   'infection-care':{skill:'ให้คำแนะนำและติดตามการใช้ยาปฏิชีวนะ',tone:'coral',icon:'bandage'},
   'medication-allergy':{skill:'ประเมินอาการหลังเริ่มยาและสื่อสารกับทีมรักษา',tone:'amber',icon:'capsule'},
   'hypertension':{skill:'เปรียบเทียบค่าที่คลินิกกับค่าที่บ้าน',tone:'coral',icon:'heart'},
@@ -358,6 +366,11 @@ async function displayRecords(host){
   try {
     const [stats,list]=await Promise.all([window.MCSSpark.history(),topics()]);
     if(!host.isConnected||epoch!==subjectEpoch)return;
+    const counts=await (await service()).progress((identity.signedIn?remoteReading:guestIds())||[]);
+    if(!host.isConnected||epoch!==subjectEpoch)return;
+    mergeTopics(counts,stats);
+    progressCounts=counts;
+    refreshDashboard();
     const cards=stats.items.map(item=>{
       const q=item.question;
       const name=list.find(t=>t.id===item.topic.id)?.title||q.title;
@@ -430,6 +443,12 @@ async function setup(stamp){
       section.className='panel';
       section.style.marginTop='18px';
       section.innerHTML='<h2>แข่งขันจับเวลาและดูอันดับ</h2><a class="btn light" href="#online-login">เข้าสู่ระบบเพื่อแข่งขัน</a>';
+      if(identity.signedIn){
+        const arena=document.createElement('section');
+        arena.className='panel';arena.style.marginTop='18px';
+        main.append(arena);
+        window.MCSSpark.arena(arena).catch(()=>{arena.textContent='โหลดการแข่งขันไม่ได้ กรุณาลองอีกครั้ง'});
+      }
       main.append(section);
       if(identity.signedIn)window.MCSSpark.sprint(section).catch(()=>{section.textContent='เชื่อมต่อการแข่งขันไม่ได้ กรุณาลองอีกครั้ง'});
     }
