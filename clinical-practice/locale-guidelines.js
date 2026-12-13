@@ -1,0 +1,38 @@
+(() => {
+  'use strict';
+  window.McsLocale.add('guidelines',{
+    heading: ["คลังแนวทางตามหัวข้อ","Guidelines by topic"],
+    links: ["ลิงก์ไปเว็บไซต์ภายนอก เปิดในแท็บใหม่ · ตรวจลิงก์ล่าสุด 13 ธ.ค. 2569","External links open in a new tab · Links last checked 13 Dec 2026"],
+    help: ["บางเว็บไซต์อาจขอยืนยันว่าไม่ใช่บอท หรือเปิดเอกสาร PDF","Some sites may ask you to verify you’re human or open a PDF."],
+    counts: ["ทั้งหมด {topics} หัวข้อ · {sources} แหล่ง · {links} ลิงก์","{topics} topics · {sources} sources · {links} links"],
+    count: ["แหล่งข้อมูล {n}","Sources: {n}"],
+    source: ["แหล่งเผยแพร่","Source"],
+    updated: ["ปรับปรุงล่าสุด","Updated"],
+    further: ["อ่านเพิ่มเติม","Further reading"],
+    archive: ["เอกสารย้อนหลัง","Archive"],
+    type_guideline: ["แนวทางเวชปฏิบัติ","Guideline"],
+    type_consensus: ["ฉันทามติ","Consensus"],
+    type_news: ["ข่าว","News"],
+    type_standard: ["มาตรฐาน","Standard"],
+    type_guidance: ["คำแนะนำ","Guidance"],
+    type_article: ["บทความ","Article"],
+    type_dosing: ["ขนาดยา","Dosing"],
+    type_label: ["เอกสารกำกับยา","Drug label"],
+    type_summary: ["บทสรุป","Summary"],
+    type_statement: ["แถลงการณ์","Statement"],
+    link_html: ["อ่านฉบับเต็ม","Read full text"],
+    aria_html: ["อ่านฉบับเต็ม: {title} (เปิดในแท็บใหม่)","Read full text: {title} (opens in a new tab)"],
+    link_pdf: ["เปิดฉบับเต็ม PDF","Open full-text PDF"],
+    aria_pdf: ["เปิดฉบับเต็ม PDF: {title} (เปิดในแท็บใหม่)","Open full-text PDF: {title} (opens in a new tab)"],
+    link_summary: ["อ่านคู่มือสรุป","Read summary guide"],
+    aria_summary: ["อ่านคู่มือสรุป: {title} (เปิดในแท็บใหม่)","Read summary guide: {title} (opens in a new tab)"],
+    link_landing: ["หน้าแนวทางและดาวน์โหลด","Guideline and downloads"],
+    aria_landing: ["หน้าแนวทางและดาวน์โหลด: {title} (เปิดในแท็บใหม่)","Guideline and downloads: {title} (opens in a new tab)"],
+    link_pubmed: ["บทคัดย่อ / ข้อมูลบทความ","Abstract / Article details"],
+    aria_pubmed: ["บทคัดย่อ / ข้อมูลบทความ: {title} (เปิดในแท็บใหม่)","Abstract / Article details: {title} (opens in a new tab)"],
+    link_publisher: ["เว็บไซต์ผู้จัดพิมพ์","Publisher website"],
+    aria_publisher: ["เว็บไซต์ผู้จัดพิมพ์: {title} (เปิดในแท็บใหม่)","Publisher website: {title} (opens in a new tab)"],
+    link_news: ["อ่านประกาศ / ข่าว","Read announcement"],
+    aria_news: ["อ่านประกาศ / ข่าว: {title} (เปิดในแท็บใหม่)","Read announcement: {title} (opens in a new tab)"]
+  });
+})();

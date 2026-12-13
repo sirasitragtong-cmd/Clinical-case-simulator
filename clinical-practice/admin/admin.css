@@ -12,7 +12,7 @@ form{margin-top:16px;text-align:left}
 label{display:block;margin:10px 0}
 button,input,header a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #006d68;border-radius:12px;padding:8px 16px;background:white;color:#00615c;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;max-width:100%}
 input{color:inherit;width:100%;cursor:text;font-weight:400}
-button{background:#006d68;color:white}button:hover{background:#005652}button:disabled{background:#526477}
+button{background:#006d68;color:white;white-space:normal;overflow-wrap:anywhere}button:hover{background:#005652}button:disabled{background:#526477}
 :focus-visible{outline:3px solid #4b55d7;outline-offset:3px}
 form button{width:100%;margin-bottom:12px}
 #panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
@@ -35,6 +35,21 @@ article button,details button{margin:12px 0}
 section article{margin-top:12px;border-top:1px solid #d4e1e5;padding-top:14px}
 p{color:#526477}strong{color:#006d68}summary{cursor:pointer;min-height:44px;padding:10px 0}
 [role=alert]{color:#b42318}
-@media(max-width:700px){#panel{grid-template-columns:1fr}section{padding:16px}header strong{width:100%}}
+.times{display:grid;margin:3px 0 10px;gap:2px;font-size:.92em;line-height:1.55;font-variant-numeric:tabular-nums}
+.times time{display:block}.times time+time{color:#526477;font-weight:400}
+.table-frame{overflow:auto;max-width:100%;margin:10px 0}
+.table-frame table{min-width:26em;margin:0}
+header [data-locale-switch]{flex-shrink:0}
+header strong{font-size:1.25rem}
+@media(max-width:700px){
+  #panel{grid-template-columns:1fr}section{padding:16px}
+  header{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  header strong{gap:6px;font-size:1.05rem}
+  header a,header #out{font-size:.9375rem;padding:8px 10px}
+  header a{justify-self:start}
+  header #out{justify-self:end}
+}
+@media(max-width:360px){header strong{font-size:1rem;gap:4px}}
+
 @media(max-width:520px){#panel form{grid-template-columns:1fr}th,td{padding:8px 4px;font-size:14px}
 article th:first-child{width:18%}article th:nth-child(2){width:34%}}

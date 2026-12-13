@@ -14,6 +14,8 @@
   const actions = items => `<div class="mc-actions">${items}</div>`;
   const note = msg => `<p role="status" class="mc-note">${escape(msg)}</p>`;
   const alert = msg => `<p role="alert" class="mc-alert">${escape(msg)}</p>`;
+  const original = value => `<span translate="no" lang="${/[ก-๙]/.test(value)?'th-TH':'en-US'}">${escape(value)}</span>`;
+  const caseNote='<p class="mc-muted mc-small mcs-en-only" lang="en-US">Case content remains in its original language.</p>';
   const error = code => Object.assign(new Error(code),{code});
   const requireData = condition => { if(!condition) throw error('invalid'); };
   const isText = value => typeof value==='string' && value.trim().length>0;
@@ -29,12 +31,16 @@
   const arenaFields=['weight','questionCount','opensAt','closesAt','bankVersion'];
   const entrantFields=['candidateCode','alias','admitted','shuffleSeed','rosterVersion'];
   const frozenFields=eventFields.slice(0,10).concat('armedAt');
-  const hhmm = timestamp => new Intl.DateTimeFormat('th-TH',{
-    hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Bangkok'
-  }).format(timestamp);
-  const dateTime = timestamp => new Intl.DateTimeFormat('th-TH',{
-    day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'
-  }).format(timestamp)+' เวลา '+hhmm(timestamp)+' น.';
+  // Numeric Gregorian event dates are shared by both locales. Never parse
+  // the rendered values back into the competition clock.
+  const calendar={calendar:'gregory',numberingSystem:'latn',hourCycle:'h23',hour:'2-digit',minute:'2-digit'};
+  const clock=new Intl.DateTimeFormat('th-TH',{...calendar,timeZone:'Asia/Bangkok'});
+  const hhmm = timestamp => clock.format(timestamp);
+  const dateTime = timestamp => ['Asia/Bangkok','Asia/Singapore'].map((timeZone,i)=>{
+    const parts=new Intl.DateTimeFormat('th-TH',{...calendar,timeZone,day:'2-digit',month:'2-digit',year:'numeric'});
+    const p=Object.fromEntries(parts.formatToParts(timestamp).map(x=>[x.type,x.value]));
+    return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} ${i?'SGT (UTC+08:00)':'ICT (UTC+07:00)'}`;
+  }).join(' · ');
   const remaining = ms => {
     const seconds=Math.max(0,Math.ceil(ms/1000));
     return [Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
@@ -92,24 +98,24 @@
     let html='';
     if(profile?.text || profile?.table?.length){
       html+='<h2>ข้อมูลผู้ป่วย</h2>';
-      if(profile.text) html+=`<p class="mc-story">${escape(profile.text)}</p>`;
+      if(profile.text) html+=`<p class="mc-story">${original(profile.text)}</p>`;
       if(profile.table?.length) html+=`<div class="mc-scroll"><table class="mc-chart" aria-label="ข้อมูลผู้ป่วย">
-        <tbody>${profile.table.map(row=>`<tr><th scope="row">${escape(row.label)}</th><td>${escape(row.value)}</td></tr>`).join('')}</tbody>
+        <tbody>${profile.table.map(row=>`<tr><th scope="row">${original(row.label)}</th><td>${original(row.value)}</td></tr>`).join('')}</tbody>
       </table></div>`;
     }
-    if(q.newInfo) html+=`<h2>ข้อมูลเพิ่มเติม</h2><p class="mc-lines mc-note">${escape(q.newInfo)}</p>`;
+    if(q.newInfo) html+=`<h2>ข้อมูลเพิ่มเติม</h2><p class="mc-lines mc-note">${original(q.newInfo)}</p>`;
     for(const [label,doc,sig] of [['ใบสั่งยา',q.prescription,'sig'],['รายการยาที่จัด',q.dispensingList,'labelSig']]){
       if(!doc?.items?.length) continue;
       html+=`<h2>${label}</h2>`;
-      if(doc.prescriber || doc.date) html+=`<p class="mc-muted">${[doc.prescriber,doc.date].filter(Boolean).map(escape).join(' · ')}</p>`;
+      if(doc.prescriber || doc.date) html+=`<p class="mc-muted">${[doc.prescriber,doc.date].filter(Boolean).map(original).join(' · ')}</p>`;
       const sigLabel=sig==='sig'?'วิธีใช้':'ฉลากยา';
       html+=`<div class="mc-scroll">
           <table class="mc-rx" role="table" aria-label="${label}"><thead role="rowgroup"><tr role="row">
             <th scope="col" role="columnheader">ชื่อและรูปแบบยา</th>
             <th scope="col" role="columnheader">${sigLabel}</th><th scope="col" role="columnheader">จำนวน</th></tr></thead>
-            <tbody role="rowgroup">${doc.items.map(row=>`<tr role="row"><th role="rowheader" scope="row">${escape(row.drug)}<small>${[row.strength,row.dosageForm].filter(Boolean).map(escape).join(' · ')}</small></th>
-              <td role="cell"><b class="mc-cell-label" aria-hidden="true">${sigLabel} </b>${escape(row[sig])}</td>
-              <td role="cell"><b class="mc-cell-label" aria-hidden="true">จำนวน </b>${escape(row.quantity)}</td></tr>`).join('')}</tbody>
+            <tbody role="rowgroup">${doc.items.map(row=>`<tr role="row"><th role="rowheader" scope="row">${original(row.drug)}<small>${[row.strength,row.dosageForm].filter(Boolean).map(original).join(' · ')}</small></th>
+              <td role="cell"><b class="mc-cell-label" aria-hidden="true">${sigLabel} </b>${original(row[sig])}</td>
+              <td role="cell"><b class="mc-cell-label" aria-hidden="true">จำนวน </b>${original(row.quantity)}</td></tr>`).join('')}</tbody>
           </table>
         </div>`;
     }
@@ -190,7 +196,6 @@
     const eventPath=(mode==='official'?'competitionEvents/':'practiceEvents/')+eventId;
     const root=document.createElement('section');
     root.className='mcs-comp';
-    root.lang='th-TH';
     root.dataset.mode=mode||'';
     main.replaceChildren(root);
 
@@ -235,11 +240,11 @@
 
     function render(state,title,body='',opts={}){
       if(!live) return;
-      const tags=path?`<div class="mc-tags"><span class="mc-tag">${mode==='practice'?'รอบซ้อม':'รอบแข่งขันจริง'}</span><span>${escape(eventId)}</span></div>`:'';
+      const tags=path?`<div class="mc-tags"><span class="mc-tag">${mode==='practice'?'รอบซ้อม':'รอบแข่งขันจริง'}</span>${original(eventId)}</div>`:'';
       root.dataset.screen=state;
       root.innerHTML=`${opts.bar||''}<div class="mc-card${opts.narrow?' mc-prompt':''}">
         ${tags}<h1 tabindex="-1">${escape(title)}</h1>${opts.bar?'<p class="mc-alert" role="status" data-clock-note></p>':''}
-        <div data-pending-receipts role="status"></div>${body}</div>`;
+        <div data-pending-receipts role="status"></div>${body}${['lobby','question','review'].includes(state)?caseNote:''}</div>`;
       updateEarlier();
       noticeShown=false;
       if(opts.bar) updateTimer();
@@ -264,7 +269,7 @@
       render('entry','เข้าร่วมการแข่งขัน',
         `${invalid?alert('ลิงก์กิจกรรมไม่ถูกต้อง กรุณาตรวจรหัสกับผู้จัด'):''}
         <p class="mc-muted">เลือกรอบและกรอกรหัสที่ได้รับจากผู้จัด ใช้บัญชีเดียวกับที่ลงทะเบียนไว้</p>
-        <form class="mc-entry" autocomplete="off">
+        <form class="mc-entry" autocomplete="off" novalidate>
           <label for="comp-mode">ประเภทกิจกรรม<select id="comp-mode" name="mode">
             <option value="practice">รอบซ้อม</option><option value="official">รอบแข่งขันจริง</option></select></label>
           <label for="comp-id">รหัสกิจกรรม
@@ -617,7 +622,7 @@
         const here=a.id===phase();
         return `<div class="mc-lane" ${here?'aria-current="step"':''}>
           <strong>${a.id}</strong><span><b>${titles[a.id]}</b> · ${a.weight} คะแนน
-          <small>${hhmm(a.opensAt)}–${hhmm(a.closesAt)} น. · 4 ข้อ</small></span>
+          <small>${hhmm(a.opensAt)}–${hhmm(a.closesAt)} ICT · <span>4 ข้อ</span></small></span>
           <b>${here?'กำลังเปิด':now()<a.opensAt?'รอเปิด':'ปิดแล้ว'}</b></div>`;
       }).join('')}</div>`;
     }
@@ -633,7 +638,7 @@
       const warning=anchor.upper-anchor.server>=1000 || anchor.stale ?
         'เวลาอาจคลาดเคลื่อนเพราะการเชื่อมต่อช้า โปรดส่งล่วงหน้า ระบบยึดเวลาที่เซิร์ฟเวอร์รับคำตอบ':'';
       const status=get('[data-clock-note]');
-      if(status && status.textContent!==warning) status.textContent=warning;
+      if(status && Boolean(status.textContent)!==Boolean(warning)) status.textContent=warning;
       const text=remaining(left);
       if(clock.textContent!==text){
         clock.textContent=text;
@@ -673,12 +678,12 @@
       const intro=arena?`เข้าสนาม ${arena.id} · ${titles[arena.id]}`:before?'รอเปิดห้องแข่งขัน':'รอเริ่มการแข่งขัน';
       const label=before?'เปิดห้องใน':arena?'เหลือเวลา':'เริ่มใน';
       const until=before?event.lobbyOpensAt:arena?.closesAt||event.opensAt;
-      const access=before?`เปิดให้เข้าห้อง ${dateTime(event.lobbyOpensAt)}`:
-        `${player.alias} · ${player.candidateCode} มีสิทธิ์เข้าร่วม`;
-      render('lobby',intro,note(access)+
+      const access=before?`<span>เปิดให้เข้าห้อง</span> ${dateTime(event.lobbyOpensAt)}`:
+        `${original(player.alias)} · ${original(player.candidateCode)} <span>มีสิทธิ์เข้าร่วม</span>`;
+      render('lobby',intro,`<p role="status" class="mc-note">${access}</p>`+
         `${arena?actions(button('start','เริ่มหรือกลับเข้าสนาม '+arena.id)):''}
         <h2>กำหนดการแข่งขัน</h2>
-        <p>${dateTime(event.opensAt)} · เวลาไทย (UTC+7)</p>${lanes()}
+        <p>${dateTime(event.opensAt)}</p>${lanes()}
         <h2>กติกา</h2>
         <ul><li>สนามละ 8 นาที รวม 24 นาที ทุกคนใช้เวลาเปิดและปิดเดียวกัน เริ่มช้าไม่มีการทดเวลา</li>
         <li>ทำได้ครั้งเดียว ตอบเรียงข้อ ยืนยันแล้วแก้ไขหรือย้อนกลับไม่ได้ ข้อที่เซิร์ฟเวอร์ไม่ได้รับนับเป็นศูนย์</li>
@@ -693,7 +698,7 @@
       current=choice=null;
       monitoredPhase=arena.id;
       const next=schedule[arenas.indexOf(arena.id)+1];
-      const info=next?`สนาม ${next.id} เปิดเวลา ${hhmm(next.opensAt)} น. ระบบจะเปิดข้อแรกอัตโนมัติเมื่อถึงเวลา`:
+      const info=next?`สนาม ${next.id} เปิดเวลา ${hhmm(next.opensAt)} ICT ระบบจะเปิดข้อแรกอัตโนมัติเมื่อถึงเวลา`:
         'เมื่อปิดการแข่งขันแล้ว โปรดรอผู้จัดประกาศผล';
       render('waiting',`ส่งครบ 4 ข้อในสนาม ${arena.id} แล้ว`,note(confirmation)+`<p>${info}</p>`+
         lanes()+limitNote(!canRefresh())+actions(button('refresh','ตรวจสอบสถานะ',true,!canRefresh())),{
@@ -706,10 +711,10 @@
       const released=canRank();
       const review=canReview();
       const pendingReview=Number.isFinite(event.reviewReleaseAt) && event.reviewReleaseAt>now()?
-        `เปิดเฉลยได้เร็วที่สุด ${dateTime(event.reviewReleaseAt)} ตามเวลาไทย`:'รอผู้จัดเปิดเฉลย';
+        ` <span>เปิดเฉลยได้เร็วที่สุด</span> ${dateTime(event.reviewReleaseAt)}`:'';
       render('closed','ปิดการแข่งขันแล้ว',note(confirmation)+
-        `<p>${released?'ประกาศผลแล้ว':'อยู่ระหว่างตรวจผล กรุณารอประกาศจากผู้จัด'}</p>
-        ${!review?`<p class="mc-muted">${pendingReview}</p>`:''}`+
+        `<p>${released?'ประกาศผลแล้ว':'รอประกาศผล'}</p>
+        ${!review?`<p class="mc-muted"><span>ยังไม่เปิดเฉลย</span>${pendingReview}</p>`:''}`+
         limitNote((released && !canLoadPage(0)) || (review && !canLoadReview()) ||
           reserve<extra('receipts',36) || !canRefresh())+
         actions((released?button('ranking','ดูอันดับและคะแนน',false,!canLoadPage(0)):'')+
@@ -780,13 +785,13 @@
       monitoredPhase=arena.id;
       const optionsHtml=options.map((o,k)=>`<label class="mc-option">
         <input name="answer" type="radio" value="${escape(o.optionId)}" autocomplete="off" ${choice?.value===o.optionId?'checked':''}>
-        <b>${letters[k]}</b><span>${escape(o.text)}</span></label>`).join('');
+        <b>${letters[k]}</b>${original(o.text)}</label>`).join('');
       const count=`ข้อ ${index+1} จาก 4`;
       const progress=questions.map((_,i)=>`<i class="${i<index?'mc-done':i===index?'mc-current':''}"></i>`).join('');
       render('question',`${titles[arena.id]} · ${count}`,`
         <div data-question="${id}" data-arena="${arena.id}">
           <div class="mc-track" aria-hidden="true">${progress}</div>${note(confirmation)}
-          ${patient(q)}<fieldset><legend>${escape(q.stem)}</legend>${optionsHtml}</fieldset>
+          ${patient(q)}<fieldset><legend>${original(q.stem)}</legend>${optionsHtml}</fieldset>
           <p class="mc-muted mc-small">เลือก 1 ข้อ แล้วตรวจสอบก่อนยืนยัน</p>
           ${actions(button('confirm','ตรวจสอบคำตอบ',false,!choice))}
         </div>`,{bar:timer('เหลือเวลา',arena.closesAt,`สนาม ${arena.id} · ${index+1}/4`),
@@ -798,9 +803,9 @@
       const selected=options.findIndex(o=>o.optionId===choice?.value);
       if(selected<0) return;
       render('confirm','ยืนยันคำตอบนี้หรือไม่',
-        `<p class="mc-lines">${escape(q.stem)}</p>
-        <div class="mc-choice"><b>คำตอบ ${letters[selected]}</b>${escape(options[selected].text)}</div>
-        <p>เมื่อเซิร์ฟเวอร์รับคำตอบแล้วจะแก้ไขไม่ได้</p>`+
+        `<p class="mc-lines">${original(q.stem)}</p>
+        <div class="mc-choice"><b>คำตอบ ${letters[selected]}</b>${original(options[selected].text)}</div>
+        <p class="mc-lock-caption">เมื่อเซิร์ฟเวอร์รับคำตอบแล้วจะแก้ไขไม่ได้</p>`+
         actions(button('submit','ล็อกคำตอบและไปต่อ')+button('back','กลับไปแก้ไข',true)),{
           bar:timer('เหลือเวลา',arena.closesAt,`สนาม ${arena.id} · ${index+1}/4`),narrow:true});
     }
@@ -820,7 +825,7 @@
       if(!panel || suspended || !user || ['login','receipts','loading'].includes(screen())) return;
       const list=Array.from(earlier.values());
       const pending=!terminal && reserve>=3 && list.some(item=>item.answer && !item.check && item.checks<3);
-      panel.innerHTML=list.map(item=>note(item.text)).join('')+
+      panel.innerHTML=list.map(item=>note(item.text)+(item.reason?alert(item.reason):'')).join('')+
         (pending?actions(button('check-earlier','ตรวจใบรับสนามก่อนหน้า',true,navigator.onLine===false)):'');
     }
     function stopChecks(){
@@ -834,6 +839,7 @@
       for(const item of earlier.values()){
         if(!item.answer || item.check || item.checks>=(manual?3:1)) continue;
         const checkController=new AbortController();
+        item.reason='';
         item.check=checkController;
         item.checks++;
         resolveEarlier(item,checkController.signal);
@@ -853,8 +859,10 @@
           item.text=`สนาม ${answer.arena.id} ข้อ ${answer.index+1} ยังไม่พบใบรับ ตรวจสอบได้อีกครั้งหลังจบการแข่งขัน`;
         }
       }catch(err){
-        if(!signal.aborted)
-          item.text=`สนาม ${answer.arena.id} ข้อ ${answer.index+1} ยังยืนยันการรับคำตอบไม่ได้ · ${failureMessage(err)}`;
+        if(!signal.aborted){
+          item.text=`สนาม ${answer.arena.id} ข้อ ${answer.index+1} ยังยืนยันการรับคำตอบไม่ได้`;
+          item.reason=failureMessage(err);
+        }
       }finally{
         if(!signal.aborted){item.check=null;updateEarlier();}
       }
@@ -864,7 +872,7 @@
       const canRetry=navigator.onLine!==false && canRefresh();
       clearDeadline();
       monitoredPhase=locked.arena.id;
-      const title=rejected?'เซิร์ฟเวอร์ปฏิเสธคำขอ':'ยังตรวจสอบสถานะไม่ได้';
+      const title=rejected?'เซิร์ฟเวอร์ปฏิเสธคำขอ':'ยังยืนยันการบันทึกคำตอบไม่ได้';
       const text=rejected?'ตรวจสอบการรับคำตอบก่อนลองส่งใหม่':
         'ยังไม่ทราบว่าเซิร์ฟเวอร์ได้รับคำตอบหรือไม่ ระบบจะตรวจสอบก่อนส่งคำตอบเดิมซ้ำ';
       const auth=String(err?.code||'').startsWith('auth/') || err?.code==='unauthenticated';
@@ -903,7 +911,7 @@
       }else{
         monitoredPhase=answer.arena.id;
         const limited=resends>=3 || reserve<3+extra('write:'+answer.arena.id+answer.id,answer.index?5:4);
-        render('unknown','ยังไม่พบใบรับคำตอบ',
+        render('unknown','ยังยืนยันการบันทึกคำตอบไม่ได้',
           `<p>ตรวจสอบแล้ว ยังไม่พบคำตอบข้อ ${answer.index+1} บนเซิร์ฟเวอร์</p>`+limitNote(limited || !canRefresh())+
           actions(button('resend','ลองส่งคำตอบเดิมอีกครั้ง',false,limited)+button('retry','ตรวจสอบอีกครั้ง',true,!canRefresh())),
           {bar:timer('เหลือเวลา',answer.arena.closesAt,'สนาม '+answer.arena.id),narrow:true});
@@ -915,7 +923,7 @@
       const answer=locked;
       if(!answer || latest()>=answer.arena.closesAt) return sync(signal);
       monitorArena(answer.arena);
-      render('pending','กำลังส่งคำตอบ',note('รอการยืนยันจากเซิร์ฟเวอร์ โปรดอย่าปิดหน้านี้'),
+      render('pending','กำลังส่งคำตอบ…',note('รอการยืนยันจากเซิร์ฟเวอร์ โปรดอย่าปิดหน้านี้'),
         {bar:timer('เหลือเวลา',answer.arena.closesAt,'สนาม '+answer.arena.id),narrow:true});
       try{
         await commit(signal,answer);
@@ -954,7 +962,7 @@
         const list=records.slice(i*4,i*4+4);
         const count=receiptSeries(list,a);
         return `<h2>สนาม ${a.id} · รับแล้ว ${count} จาก 4 ข้อ</h2>
-          <ol>${list.map(item=>`<li>${item?'รับแล้ว เวลา '+hhmm(item.submittedAt)+' น.':'ไม่พบใบรับคำตอบ'}</li>`).join('')}</ol>`;
+          <ol>${list.map(item=>`<li>${item?'รับแล้ว เวลา '+hhmm(item.submittedAt)+' ICT':'ไม่พบใบรับคำตอบ'}</li>`).join('')}</ol>`;
       }).join('');
       cancelledPending='';
       stopChecks();
@@ -1035,17 +1043,17 @@
       monitoredPhase='closed';
       const list=pages[page], start=page*rankLimit;
       const myResult=mine?
-        `<div class="mc-note"><p><b>${escape(mine.alias)} · ${escape(mine.candidateCode)}</b></p>
+        `<div class="mc-note"><p><b>${original(mine.alias)} · ${original(mine.candidateCode)}</b></p>
           <div class="mc-detail"><span class="mc-total">${escape(mine.score)} / 100</span>
           <strong>อันดับ ${escape(mine.rank)}</strong></div>
-          <p>จำนวนข้อที่ตอบถูก ${arenas.map(a=>`${a} ${escape(mine[a])}/4`).join(' · ')}</p></div>`:
+          <p><span>จำนวนข้อที่ตอบถูก</span> ${arenas.map(a=>`${a} ${escape(mine[a])}/4`).join(' · ')}</p></div>`:
         note('ไม่ได้เข้าร่วม · ไม่มีอันดับ');
       const table=list.length?`<table class="mc-ranking"><caption>ลำดับแสดงผล ${start+1}–${start+list.length}</caption>
         <thead><tr><th scope="col">อันดับ</th><th scope="col">ผู้แข่งขัน</th><th scope="col">คะแนน</th></tr></thead>
         <tbody>${list.map(r=>{
           const me=r.candidateCode===player.candidateCode;
           return `<tr ${me?'aria-current="true"':''}><td>${escape(r.rank)}</td>
-            <th scope="row">${escape(r.alias)}${me?' (คุณ)':''}<small>${escape(r.candidateCode)}</small></th>
+            <th scope="row">${original(r.alias)}${me?' (คุณ)':''}<small>${original(r.candidateCode)}</small></th>
             <td>${escape(r.score)}</td></tr>`;
         }).join('')}</tbody></table>`:note('ไม่มีรายชื่อเพิ่มเติม');
       const more=page+1<maxPages && list.length===rankLimit && start+list.length<results.actualCount;
@@ -1102,26 +1110,26 @@
       const {c,q,a,j,selected,options}=reviews[reviewIndex];
       const chosen=options.find(o=>o.optionId===selected);
       const status=!chosen?'ไม่มีคำตอบที่รับไว้':chosen.correct?'ตอบถูก':'ตอบไม่ถูก';
-      const safety=chosen?.critical?alert('ข้อควรระวังด้านความปลอดภัย · '+chosen.rationale):'';
+      const safety=chosen?.critical?`<p role="alert" class="mc-alert"><b>ข้อควรระวังด้านความปลอดภัย</b> · ${original(chosen.rationale)}</p>`:'';
       const rationale=options.map((o,k)=>{
         const result=[letters[k],o.optionId===selected?'คุณเลือก':'',o.correct?'คำตอบที่ถูก':'',
-          o.critical?'ข้อควรระวังด้านความปลอดภัย':''].filter(Boolean).join(' · ');
-        return `<div class="mc-choice" data-good="${o.correct===true}"><b>${result}</b>${escape(o.text)}<p>${escape(o.rationale)}</p></div>`;
+          o.critical?'ข้อควรระวังด้านความปลอดภัย':''].filter(Boolean).map(s=>`<span>${s}</span>`).join(' · ');
+        return `<div class="mc-choice" data-good="${o.correct===true}"><b>${result}</b>${original(o.text)}<p>${original(o.rationale)}</p></div>`;
       }).join('');
       const list=(heading,items)=>items?.length?
-        `<h3>${heading}</h3><ul>${items.map(item=>`<li>${escape(item)}</li>`).join('')}</ul>`:'';
+        `<h3>${heading}</h3><ul>${items.map(item=>`<li>${original(item)}</li>`).join('')}</ul>`:'';
       const flashcards=(c.flashcards||[]).map(f=>
-        `<details><summary>${escape(f.q)}</summary><div><p>${escape(f.a)}</p></div></details>`).join('');
+        `<details><summary>${original(f.q)}</summary><div><p>${original(f.a)}</p></div></details>`).join('');
       const nav=actions((reviewIndex?button('previous','ข้อก่อนหน้า',true):'')+
         (reviewIndex<reviews.length-1?button('next','ข้อถัดไป'):'')+
         button('ranking','ดูอันดับ',true,!canLoadPage(0))+button('return','กลับ',true));
       render('review',`ทบทวนสนาม ${a} · ข้อ ${j+1} จาก 4`,
-        `<h2>${escape(c.title)}</h2>${note(status)}${safety}
+        `<h2>${original(c.title)}</h2>${note(status)}${safety}
          <details><summary>ดูข้อมูลผู้ป่วยและบริบท</summary><div>${patient(q)}</div></details>
-         <h2 class="mc-lines">${escape(q.stem)}</h2>${rationale}
-         <h2>คำอธิบาย</h2><p class="mc-lines">${escape(q.explanation)}</p>
+         <h2 class="mc-lines">${original(q.stem)}</h2>${rationale}
+         <h2>คำอธิบาย</h2><p class="mc-lines">${original(q.explanation)}</p>
          ${list('แหล่งอ้างอิง',q.references)}${list('เป้าหมายการเรียนรู้',c.learningObjectives)}
-         ${list('ทักษะ',c.skillTags)}${c.errorType?`<p>ประเภทข้อผิดพลาด · ${escape(c.errorType)}</p>`:''}
+         ${list('ทักษะ',c.skillTags)}${c.errorType?`<p><span>ประเภทข้อผิดพลาด</span> · ${original(c.errorType)}</p>`:''}
          ${flashcards?`<h2>บัตรทบทวนสนาม ${a}</h2>${flashcards}`:''}${nav}`);
     }
 
@@ -1277,7 +1285,6 @@
       stopAuth?.();
       resetSession();
       clearInterval(interval);
-      languageObserver?.disconnect();
       window.removeEventListener('pagehide',suspend);
       window.removeEventListener('pageshow',visible);
       window.removeEventListener('online',online);
@@ -1293,11 +1300,8 @@
     root.addEventListener('change',change);
     root.addEventListener('submit',join);
     const interval=path?setInterval(tick,250):null;
-    const languageObserver=path?new MutationObserver(tick):null;
     if(!path) entry();
     else{
-      // A language attribute change is not a new authorization or a new attempt.
-      languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
       window.addEventListener('pagehide',suspend);
       window.addEventListener('pageshow',visible);
       window.addEventListener('online',online);

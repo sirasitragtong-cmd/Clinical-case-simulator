@@ -3,9 +3,45 @@ const server = {source:'server'};
 const id = x => typeof x === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(x);
 const text = x => typeof x === 'string' && x.trim() ? x : '—';
 const count = n => Number.isSafeInteger(n) && n >= 0 ? n : '—';
-const time = t => t?.toDate ? t.toDate().toLocaleString('th-TH',{
-  timeZone:'Asia/Bangkok', dateStyle:'medium', timeStyle:'medium'
-}) : 'ยังไม่ระบุ';
+// Fixed ISO date order and 24-hour time in both languages. No UI date is parsed.
+const zones = [['Asia/Bangkok','ICT (UTC+07:00)'],['Asia/Singapore','SGT (UTC+08:00)']]
+  .map(([timeZone,label])=>[new Intl.DateTimeFormat('en-US',{
+    timeZone,calendar:'gregory',numberingSystem:'latn',hourCycle:'h23',
+    year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'
+  }),label]);
+function time(parent,t){
+  if(!t?.toDate){add(parent,'span','ยังไม่ระบุ');return;}
+  const date=t.toDate();
+  const group=add(parent,'span');group.className='times';
+  for(const [fmt,zone] of zones){
+    const p=Object.fromEntries(fmt.formatToParts(date).map(x=>[x.type,x.value]));
+    const el=add(group,'time',p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+':'+p.second+' '+zone);
+    el.dateTime=date.toISOString();
+    el.translate=false;
+    el.lang='en-US';
+  }
+}
+// Only leaf values (never labels, errors or views) are exempt from localization.
+function original(value){
+  const el=document.createElement('bdi');
+  el.textContent=text(value);
+  el.translate=false;
+  el.lang=/[\u0E00-\u0E7F]/u.test(el.textContent)?'th-TH':'en-US';
+  return el;
+}
+function parts(parent,...values){
+  for(const value of values){
+    if(value instanceof Node)parent.append(value);
+    else add(parent,'span',value);
+  }
+  return parent;
+}
+const reviewStates=new Map([
+  ['pending','รอการตรวจรับรองทางวิชาการ'],['approved','ผ่านการรับรองทางวิชาการ'],
+  ['reviewed','ตรวจทานแล้ว'],['draft','ร่าง']
+]);
+const reviewLabel=key=>reviewStates.get(key)||'ไม่ระบุสถานะ';
+const quantities=(cases,questions)=>'จำนวนเคส '+count(cases)+' ชุด · คำถาม '+count(questions)+' ข้อ';
 const phases = new Map([
   ['DRAFT','ร่าง'],['VALIDATED','ตรวจข้อมูลแล้ว'],['ARMED','พร้อมแข่งขัน'],
   ['RUNNING','กำลังแข่งขัน'],['CLOSED','ปิดรอบ'],['GRADED','ให้คะแนนแล้ว'],
@@ -24,14 +60,23 @@ function button(parent,label,onClick){
   return el;
 }
 function table(parent,caption,columns){
-  const el = add(parent,'table');
+  const frame=add(parent,'div');
+  frame.className='table-frame';
+  frame.setAttribute('role','region');
+  frame.setAttribute('aria-label',caption);
+  frame.tabIndex=0;
+  const el = add(frame,'table');
   add(el,'caption',caption);
   const header = add(add(el,'thead'),'tr');
   for(const column of columns)add(header,'th',column).scope = 'col';
   const body = add(el,'tbody');
   return (...values) => {
     const row = add(body,'tr');
-    for(const v of values)add(row,'td',v);
+    for(const v of values){
+      const cell=add(row,'td');
+      if(v instanceof Node)cell.append(v);
+      else cell.textContent=v;
+    }
   };
 }
 function confirmed(snap){
@@ -88,6 +133,7 @@ export function mount(panel,db,current,fail){
   const picker = section('ตรวจสถานะอีเวนต์');
   const form = add(picker,'form');
   form.autocomplete = 'off';
+  form.noValidate = true;
   const mode = add(add(form,'label','ประเภท'), 'select');
   add(mode,'option','รอบซ้อม').value = 'practice';
   add(mode,'option','รอบจริง').value = 'official';
@@ -97,7 +143,7 @@ export function mount(panel,db,current,fail){
   input.autocapitalize = 'none';
   input.spellcheck = false;
   input.dir = 'ltr';
-  input.placeholder = 'Event ID';
+  input.placeholder = 'รหัสอีเวนต์';
   const submit = add(form,'button','ดูสถานะ');
   const notice = add(picker,'p');
   notice.setAttribute('role','status');
@@ -120,14 +166,15 @@ export function mount(panel,db,current,fail){
       const items = catalog.docs.map(d=>JSON.parse(d.data().body));
       const m = meta.data() || {};
       bank.replaceChildren();
-      add(bank,'strong',items.length+' ชุด · '+items.reduce((n,i)=>n+Number(i.questionCount||0),0)+' ข้อ');
-      add(bank,'p','เวอร์ชัน '+text(m.version)+' · อัปเดต '+time(m.updatedAt));
+      add(bank,'strong',quantities(items.length,items.reduce((n,i)=>n+Number(i.questionCount||0),0)));
+      const update=parts(add(bank,'p'),'เวอร์ชัน',' ',original(m.version),' · ','อัปเดตเมื่อ');
+      time(update,m.updatedAt);
       const counts = new Map();
       for(const item of items){
-        const state = item.reviewStatus || 'ไม่ระบุสถานะ';
+        const state = item.reviewStatus;
         counts.set(state,(counts.get(state)||0)+1);
       }
-      add(bank,'p',[...counts].map(([k,n])=>k+' '+n+' ชุด').join(' · '));
+      for(const [key,n] of counts)parts(add(bank,'p'),reviewLabel(key),' · ','รวม '+n+' ชุด');
       refresh.disabled = false;
     }catch(e){if(active())fail(e)}
   }
@@ -191,15 +238,20 @@ export function mount(panel,db,current,fail){
           notice.textContent = 'ยังไม่มีสรุปที่ตรงกับเวอร์ชันของรอบนี้';
           return;
         }
-        const heading = (official?'รอบจริง':'รอบซ้อม')+' · '+key;
-        notice.textContent = 'แสดงข้อมูล '+heading;
+        const heading = official?'รอบจริง':'รอบซ้อม';
+        notice.replaceChildren();
+        parts(notice,'แสดงข้อมูล',' ',heading,' · ',original(key));
         report.hidden = false;
-        add(report,'h2',heading);
-        add(report,'strong','สถานะ ณ '+time(status.generatedAt)+' น. เวลาไทย · '+(phases.get(status.phase)||'ยังไม่ระบุ'));
+        parts(add(report,'h2'),heading,' · ',original(key));
+        const stamp=parts(add(report,'strong'),phases.get(status.phase)||'ยังไม่ระบุ',' · ','สถานะ ณ');
+        time(stamp,status.generatedAt);
         add(report,'p','สรุปนี้อัปเดตเมื่อผู้จัดเรียกใช้สคริปต์ กด “อัปเดตสถานะ” เพื่ออ่านสรุปล่าสุด');
-        add(report,'p','เวอร์ชัน '+text(status.bankVersion)+' · '+count(status.caseCount)+' ชุด · '+count(status.questionCount)+' ข้อ · ตรวจทาน '+text(status.reviewStatus));
-        add(report,'p','เปิด '+time(event.opensAt)+' · ปิด '+time(event.closesAt)+' น. เวลาไทย');
-        if(status.runId)add(report,'p','รหัสผล '+text(status.runId)+(event.publishedRunId === status.runId?' · ประกาศแล้ว':' · ยังไม่ประกาศ'));
+        parts(add(report,'p'),'เวอร์ชัน',' ',original(status.bankVersion),' · ',quantities(status.caseCount,status.questionCount));
+        add(report,'p',reviewLabel(status.reviewStatus));
+        time(add(report,'p','เปิดรอบ'),event.opensAt);
+        time(add(report,'p','ปิดรับคำตอบ'),event.closesAt);
+        if(status.runId)parts(add(report,'p'),'รหัสผล',' ',original(status.runId),' · ',
+          event.publishedRunId === status.runId?'ประกาศแล้ว':'ยังไม่ประกาศ');
         const guard = reason => { if(live())fail(reason) };
         schedule(eventRef,event,live,guard);
         roster(eventRef,status,live,guard);
@@ -222,7 +274,11 @@ export function mount(panel,db,current,fail){
         body.replaceChildren();
         for(const [i,snap] of arenas.entries()){
           const a = snap.data();
-          add(body,'p',names[i]+' · '+(a && a.bankVersion === event.bankVersion ? time(a.opensAt)+' – '+time(a.closesAt)+' น.' : 'ยังไม่ระบุ'));
+          const line=parts(add(body,'p'),names[i],' · ');
+          if(a && a.bankVersion===event.bankVersion){
+            parts(line,'เปิดรอบ');time(line,a.opensAt);
+            parts(line,'ปิดรับคำตอบ');time(line,a.closesAt);
+          } else parts(line,'ยังไม่ระบุ');
         }
       }catch(e){guard(e)}
     };
@@ -254,7 +310,7 @@ export function mount(panel,db,current,fail){
           if(!visible())return;
           for(const doc of list.docs){
             const {candidateCode,alias,admitted} = doc.data();
-            row(text(candidateCode),text(alias),admitted === true ? 'ผ่าน':'ไม่ผ่าน');
+            row(original(candidateCode),original(alias),admitted === true ? 'ผ่าน':'ไม่ผ่าน');
             cursor = doc.id;
             ++shown;
           }
@@ -292,7 +348,8 @@ export function mount(panel,db,current,fail){
         open.remove();
         state.textContent = 'ผลสำหรับผู้จัด · '+rows.length+' คน';
         const row = table(slot,'จำนวนข้อถูกและคะแนนรวม',['อันดับ','ผู้เข้าร่วม','D / S / I','คะแนน']);
-        for(const r of rows)row(r.rank,r.code+' · '+r.alias,[r.D,r.S,r.I].join(' / '),r.score);
+        for(const r of rows)row(r.rank,parts(document.createElement('span'),original(r.code),' · ',original(r.alias)),
+          [r.D,r.S,r.I].join(' / '),r.score);
         if(event.publishedRunId !== status.runId)return;
         const download = button(slot,'ดาวน์โหลด CSV',async () => {
           if(!live())return;

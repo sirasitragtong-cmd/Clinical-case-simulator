@@ -141,13 +141,14 @@
       <button type="submit" class="mcs-fb-btn">บันทึกรหัสผ่าน MCS</button></form></section>`;
   }
   function verification(user){
-    return `<div class="mcs-fb-identity"><b>${escape(user.email)}</b><span class="mcs-fb-badge ${user.emailVerified?'verified':''}">${user.emailVerified?'ยืนยันอีเมลแล้ว':'รอยืนยันอีเมล'}</span></div>`;
+    return `<div class="mcs-fb-identity"><b translate="no" lang="en-US">${escape(user.email)}</b><span class="mcs-fb-badge ${user.emailVerified?'verified':''}">${user.emailVerified?'ยืนยันอีเมลแล้ว':'รอยืนยันอีเมล'}</span></div>`;
   }
+  const lang=value=>/[ก-๛]/.test(value)?'th-TH':'en-US';
   function announcement(text){
-    return `<section class="mcs-fb-notice"><h2>ประกาศจากโครงการ</h2>${text?`<h3>${escape(text.title)}</h3><p>${escape(text.body)}</p>`:'<p>ยังไม่มีประกาศ</p>'}</section>`;
+    return `<section class="mcs-fb-notice"><h2>ประกาศจากโครงการ</h2>${text?`<h3 translate="no" lang="${lang(text.title)}">${escape(text.title)}</h3><p translate="no" lang="${lang(text.body)}">${escape(text.body)}</p>`:'<p>ยังไม่มีประกาศ</p>'}</section>`;
   }
   function card(markup){
-    mount.innerHTML=`<div class="mcs-fb-card"><p class="mcs-fb-eyebrow" lang="en-US">MCS · ONLINE ACCOUNT</p>
+    mount.innerHTML=`<div class="mcs-fb-card"><p class="mcs-fb-eyebrow">MCS · บัญชีออนไลน์</p>
       ${notice?`<p class="mcs-fb-status" role="status">${escape(notice)}</p>`:''}${markup}
       <p class="mcs-fb-foot">บัญชีนี้เชื่อมกับ Firebase ของโครงการ ประวัติการฝึกในพื้นที่ทดลองบนอุปกรณ์นี้เก็บแยกต่างหาก</p></div>`;
   }
@@ -248,6 +249,24 @@
       else{notice=safeError(error);await refresh()}
     }finally{busy=false;controls.forEach(b=>b.disabled=false)}
   }
+  // The browser still checks all native constraints. Report only the first invalid
+  // field in the form's existing alert so its message follows the selected language.
+  let reporting=false;
+  mount.addEventListener('invalid',e=>{
+    const field=e.target, form=field.closest('[data-mcs-form]');
+    if(!form)return;
+    const alert=form.querySelector('.mcs-fb-error'), state=field.validity;
+    if(!alert||!state)return;
+    e.preventDefault();
+    if(reporting)return;
+    reporting=true;
+    queueMicrotask(()=>{reporting=false});
+    alert.textContent=state.tooLong?'ข้อความยาวเกินจำนวนอักขระที่กำหนด':
+      state.typeMismatch?'กรุณาตรวจรูปแบบอีเมลอีกครั้ง':
+      state.tooShort?'ใช้รหัสผ่านอย่างน้อย 10 ตัวอักษร':
+      field.name==='email'?'กรุณากรอกอีเมล':field.name==='confirm'?'กรุณายืนยันรหัสผ่าน':'กรุณากรอกรหัสผ่าน';
+    field.focus();
+  },true);
   mount.addEventListener('submit',e=>{
     const form=e.target.closest('[data-mcs-form]');
     if(!form)return;
@@ -290,9 +309,10 @@
         const accountUrl=new URL(location.href);
         accountUrl.search='';
         accountUrl.hash='online-login';
-        const content=['MCS — ข้อมูลเข้าสู่ระบบส่วนตัว','อีเมล: '+subject.email,'รหัสผ่าน MCS ที่สุ่มไว้: '+candidate,'หน้าเข้าสู่ระบบ: '+accountUrl.href,'',
-          'รหัสนี้จะใช้ได้เมื่อคุณกรอกยืนยัน แล้วกด “บันทึกรหัสผ่าน MCS” บนหน้าบัญชีสำเร็จ',
-          'เก็บไฟล์นี้ไว้ในที่ส่วนตัว'].join('\r\n');
+        const text=(key,th)=>window.McsLocale?.t('account.'+key)||th;
+        const content=[text('fileTitle','MCS — ข้อมูลเข้าสู่ระบบส่วนตัว'),text('fileEmail','อีเมล:')+' '+subject.email,text('filePassword','รหัสผ่าน MCS ที่สุ่มไว้:')+' '+candidate,text('fileLogin','หน้าเข้าสู่ระบบ:')+' '+accountUrl.href,'',
+          text('fileHint','รหัสนี้จะใช้ได้เมื่อคุณกรอกยืนยัน แล้วกด “บันทึกรหัสผ่าน MCS” บนหน้าบัญชีสำเร็จ'),
+          text('filePrivacy','เก็บไฟล์นี้ไว้ในที่ส่วนตัว')].join('\r\n');
         const url=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/plain;charset=utf-8'}));
         const download=document.createElement('a');download.href=url;download.download='MCS-account.txt';
         document.body.append(download);download.click();download.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);

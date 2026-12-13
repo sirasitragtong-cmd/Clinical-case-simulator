@@ -1,6 +1,11 @@
 // Public Firebase Web config. Authority is checked again by Rules on every protected read.
 (() => {
   'use strict';
+  const locale=window.McsLocale;
+  if(locale){
+    locale.routes({admingate:'./gate-i18n.js?v=i1',admin:'./admin-i18n.js?v=i1'});
+    void locale.load('admingate');
+  }
   const config={
     "apiKey": "AIzaSyDKCpsjuRfGnrSCbVbLipXZIzmdpoNBDXw",
     "appId": "1:68987375223:web:7defe1fabc83fcdfb9c072",
@@ -11,13 +16,20 @@
   const gate = get('gate'), heading = gate.querySelector('h1'), panel = get('panel');
   const form = gate.querySelector('form'), error = form.querySelector('p');
   let auth, db, revision = 0, off, dispose, timer, open = false, stopped = false;
-  const checking = 'กำลังตรวจสอบสิทธิ์…', denied = 'ไม่มีสิทธิ์เข้าถึง', failed = 'ตรวจสอบสิทธิ์ไม่สำเร็จ';
+  // Codes drive control state independently of localized text.
+  const checking = 'checking', denied = 'denied', failed = 'failed';
+  const messages = {
+    checking:'กำลังตรวจสอบสิทธิ์…', denied:'ไม่มีสิทธิ์เข้าถึง', failed:'ตรวจสอบสิทธิ์ไม่สำเร็จ',
+    quota:'เกินขีดจำกัดการใช้งาน กรุณาลองใหม่ภายหลัง',
+    network:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบเครือข่าย',
+    auth:'ยืนยันบัญชีไม่สำเร็จ กรุณาเข้าสู่ระบบอีกครั้ง'
+  };
   function issue(error){
     const code = error?.code;
     if(code === 'permission-denied') return denied;
-    if(code === 'resource-exhausted' || code === 'auth/too-many-requests') return 'เกินขีดจำกัดการใช้งาน กรุณาลองใหม่ภายหลัง';
-    if(code === 'unavailable' || code === 'deadline-exceeded' || code === 'auth/network-request-failed') return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบเครือข่าย';
-    if(code === 'unauthenticated' || code?.startsWith('auth/')) return 'ยืนยันบัญชีไม่สำเร็จ กรุณาเข้าสู่ระบบอีกครั้ง';
+    if(code === 'resource-exhausted' || code === 'auth/too-many-requests') return 'quota';
+    if(code === 'unavailable' || code === 'deadline-exceeded' || code === 'auth/network-request-failed') return 'network';
+    if(code === 'unauthenticated' || (typeof code==='string' && code.startsWith('auth/'))) return 'auth';
     return failed;
   }
   function clear(){
@@ -34,12 +46,12 @@
       db.terminate().catch(()=>{});
     }
   }
-  function message(text, user){
+  function message(code, user){
     gate.hidden = false;
-    heading.textContent = text;
+    heading.textContent = messages[code];
     get('out').hidden = !user || user.isAnonymous;
-    get('login').hidden = text !== denied || !get('out').hidden;
-    get('retry').hidden = text === checking || text === denied;
+    get('login').hidden = code !== denied || !get('out').hidden;
+    get('retry').hidden = code === checking || code === denied;
   }
   function lock(text){
     clear();
@@ -67,7 +79,9 @@
         if(open)return;
         open = true;
         try{
-          const {mount} = await import('./app.js');
+          const [{mount}] = await Promise.all([
+            import('./app.js?v=i1'),locale?.load('admin')
+          ]);
           if(!valid())return;
           clearTimeout(timer);
           gate.hidden = true;
@@ -90,10 +104,16 @@
       if(google) await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
       else await auth.signInWithEmailAndPassword(email.value.trim(),password.value);
     }catch(e){
-      if(token === revision) error.textContent = issue(e);
+      if(token === revision) error.textContent = messages[issue(e)];
     }finally{password.value = ''; buttons.forEach(b => b.disabled = false)}
   }
-  form.onsubmit = e => {e.preventDefault();login(false)};
+  form.onsubmit = e => {
+    e.preventDefault();
+    const [email,password]=form.querySelectorAll('input');
+    if(!email.validity.valid){ error.textContent='กรอกอีเมลให้ถูกต้อง'; email.focus(); return; }
+    if(!password.validity.valid){ error.textContent='กรอกรหัสผ่าน'; password.focus(); return; }
+    login(false);
+  };
   get('google').onclick = () => login(true);
   get('out').onclick = async () => {
     clear();message(checking);

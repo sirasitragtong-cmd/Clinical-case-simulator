@@ -79,17 +79,23 @@
     if(outcomes.map(Number).join('').includes('1111111111')) awards.push('ถูกติดกัน 10 ข้อ');
     return {items,xp,level,next,streak,awards};
   }
+  function original(node,text) {
+    node.setAttribute('translate','no');
+    node.lang=/[ก-๛]/.test(text)?'th-TH':'en-US';
+  }
   async function sprint(host) {
     if(!host || !window.MCSOnlineAccountState?.signedIn) return;
+    window.McsLocale?.load('status');
     host.innerHTML='<h2>แข่งขันทักษะงานเภสัชกรรม</h2><p>กำลังตรวจสถานะ…</p>';
     const {db,uid}=await connect();
     const ref=db.doc('mcs3_sprint/'+uid);
     const rank=db.doc('mcs3_ranking/'+uid);
     const board=db.collection('mcs3_ranking');
     let clock;
-    function action(label,fn) {
+    function action(label,fn,clinical=false) {
       const button=document.createElement('button');
       button.className='btn primary';button.textContent=label;
+      if(clinical)original(button,label);
       button.onclick=async()=>{
         host.querySelectorAll('button').forEach(b=>b.disabled=true);
         try{await fn();await render()}catch{retry()}
@@ -127,16 +133,16 @@
           if(!host.isConnected){clearInterval(clock);return}
           const left=Math.ceil((end-Date.now())/1000);
           if(left<=0){clearInterval(clock);host.innerHTML='<h2>หมดเวลา</h2><p>ส่งไม่ครบ 3 ข้อ จึงไม่มีอันดับในรอบนี้</p>';return}
-          host.querySelector('output').textContent=left+' วินาที';
+          host.querySelector('output').textContent='เหลือ '+left+' วินาที';
         };
-        host.insertAdjacentHTML('beforeend','<p>ข้อ '+(data.answers.length+1)+' / 3 · เหลือ <output></output></p>');
+        host.insertAdjacentHTML('beforeend','<p>ข้อ '+(data.answers.length+1)+' / 3 · <output aria-live="off"></output></p>');
         tick();
         if(!host.querySelector('output'))return;
         clock=setInterval(tick,500);
         const q=await documentData(db,'mcs3_rounds/sprint'+data.answers.length);
         if(!host.querySelector('output'))return;
-        const p=document.createElement('p');p.textContent=q.prompt;host.append(p);
-        q.options.forEach((option,i)=>action(option,()=>ref.update({answers:[...data.answers,i],at:stamp()})));
+        const p=document.createElement('p');p.textContent=q.prompt;original(p,q.prompt);host.append(p);
+        q.options.forEach((option,i)=>action(option,()=>ref.update({answers:[...data.answers,i],at:stamp()}),true));
         return;
       }
       const top=await board.orderBy('score','desc').limit(20).get(server);
@@ -146,7 +152,12 @@
         const score=d.data().score;
         if(last!==score){last=score;place=i+1}
         const p=document.createElement('div');
-        p.textContent='#'+place+'  '+(d.id===uid?'คุณ':'ผู้เล่น '+d.id.slice(-4))+' · '+score+' / 3';
+        p.append('#'+place+'  ',d.id===uid?'คุณ':'ผู้เล่น ');
+        if(d.id!==uid){
+          const tag=document.createElement('span');
+          tag.textContent=d.id.slice(-4);original(tag,tag.textContent);p.append(tag);
+        }
+        p.append(' · '+score+' / 3');
         host.append(p);
       });
       if(top.empty)host.insertAdjacentHTML('beforeend','<p>ยังไม่มีผู้ส่งครบชุด</p>');
@@ -155,15 +166,17 @@
   }
   async function arena(host) {
     if(!host || !window.MCSOnlineAccountState?.signedIn) return;
+    window.McsLocale?.load('status');
     host.innerHTML='<h2>แข่งขัน 3 สนาม · 100 คะแนน</h2><p>กำลังตรวจสถานะ…</p>';
     const {db,uid}=await connect();
     const ref=db.doc('mcs4_arena/'+uid);
     const rank=db.doc('mcs4_ranking/'+uid);
     const board=db.collection('mcs4_ranking');
     let clock;
-    function action(label,fn) {
+    function action(label,fn,clinical=false) {
       const button=document.createElement('button');
       button.className='btn primary';button.textContent=label;
+      if(clinical)original(button,label);
       button.onclick=async()=>{
         host.querySelectorAll('button').forEach(b=>b.disabled=true);
         try{await fn();await render()}catch{retry()}
@@ -201,16 +214,16 @@
           if(!host.isConnected){clearInterval(clock);return}
           const left=Math.ceil((end-Date.now())/1000);
           if(left<=0){clearInterval(clock);host.innerHTML='<h2>หมดเวลา</h2><p>ส่งไม่ครบ 3 ข้อ จึงไม่มีอันดับในรอบนี้</p>';return}
-          host.querySelector('output').textContent=left+' วินาที';
+          host.querySelector('output').textContent='เหลือ '+left+' วินาที';
         };
-        host.insertAdjacentHTML('beforeend','<p><b>'+['Disease · 25 คะแนน','Skill · 25 คะแนน','Integrated · 50 คะแนน'][data.answers.length]+'</b> · ข้อ '+(data.answers.length+1)+' / 3 · เหลือ <output></output></p>');
+        host.insertAdjacentHTML('beforeend','<p><b>'+['Disease · 25 คะแนน','Skill · 25 คะแนน','Integrated · 50 คะแนน'][data.answers.length]+'</b> · ข้อ '+(data.answers.length+1)+' / 3 · <output aria-live="off"></output></p>');
         tick();
         if(!host.querySelector('output'))return;
         clock=setInterval(tick,500);
         const q=await documentData(db,'mcs4_rounds/arena'+data.answers.length);
         if(!host.querySelector('output'))return;
-        const p=document.createElement('p');p.textContent=q.prompt;host.append(p);
-        q.options.forEach((option,i)=>action(option,()=>ref.update({answers:[...data.answers,i],at:stamp()})));
+        const p=document.createElement('p');p.textContent=q.prompt;original(p,q.prompt);host.append(p);
+        q.options.forEach((option,i)=>action(option,()=>ref.update({answers:[...data.answers,i],at:stamp()}),true));
         return;
       }
       const top=await board.orderBy('score','desc').limit(20).get(server);
@@ -220,7 +233,12 @@
         const score=d.data().score;
         if(last!==score){last=score;place=i+1}
         const p=document.createElement('div');
-        p.textContent='#'+place+'  '+(d.id===uid?'คุณ':'ผู้เล่น '+d.id.slice(-4))+' · '+score+' / 100';
+        p.append('#'+place+'  ',d.id===uid?'คุณ':'ผู้เล่น ');
+        if(d.id!==uid){
+          const tag=document.createElement('span');
+          tag.textContent=d.id.slice(-4);original(tag,tag.textContent);p.append(tag);
+        }
+        p.append(' · '+score+' / 100');
         host.append(p);
       });
       if(top.empty)host.insertAdjacentHTML('beforeend','<p>ยังไม่มีผู้ส่งครบชุด</p>');

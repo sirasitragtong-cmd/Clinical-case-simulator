@@ -1,0 +1,19 @@
+html[lang="th-TH"] .mcs-en-only, html[lang="en-US"] .mcs-th-only, .mcs-languages [hidden]{display:none!important}
+[data-locale-switch]{display:inline-flex;flex:0 0 92px;min-width:92px;min-height:44px;align-items:center}
+.mcs-languages{isolation:isolate;gap:4px;align-items:center;justify-content:center}
+.mcs-languages button[data-locale],.mcs-languages .mcs-lang-error button{display:inline-grid;place-items:center;font:700 14px/1.15 system-ui,sans-serif;letter-spacing:.02em;min-width:44px;min-height:44px;width:44px;border-radius:12px;padding:0;margin:0;cursor:pointer;background:#fff;color:#165952;border:1px solid #628983;box-shadow:none}
+.mcs-languages button[aria-pressed="true"]{background:#00635e;color:white;border-color:#005750;text-decoration:underline;text-underline-offset:4px}
+.mcs-languages button:hover{border-color:#14293d}
+.mcs-languages button:focus-visible{outline:3px solid #39319b;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.mcs-lang-error{position:fixed;top:70px;right:8px;max-width:calc(100vw - 16px);background:#fff5df;border:1px solid #8d6104;color:#583e00;display:flex;align-items:center;gap:12px;padding:6px 12px;z-index:2000;border-radius:12px;white-space:normal;font-size:14px}
+.mcs-languages .mcs-lang-error button{width:auto;padding-inline:10px}
+.mcs-languages[data-locked] button[data-locale]{cursor:not-allowed;opacity:.55}
+@media(forced-colors:active){.mcs-languages button[aria-pressed=true]{border:3px solid ButtonText}}
+/* Reserve the lobby area while checking a round. Keep the footer below it. */
+#main:has(> .mcs-comp), #main:has(> .panel[aria-busy=true]){display:flow-root;min-height:min(35rem,78svh)}
+@media(max-width:480px){
+ #main:has(> .mcs-comp) ~ #landing-footer{min-height:5.5rem}
+ #main .mcs-comp .mc-prompt:has(.mc-entry) > .mc-muted{min-height:5.25em}
+}
+
+html[lang="th-TH"] .mcs-comp[data-screen="question"] .mcs-en-only{display:block!important;visibility:hidden}
