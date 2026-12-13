@@ -223,7 +223,7 @@ function refreshDashboard(){
   const recorded=topicList||[];
   const done=topicList&&progressCounts?recorded.filter(t=>Number(progressCounts[t.id])>0).length:null;
   const completed=progressCounts?Object.values(progressCounts).reduce((sum,n)=>sum+Number(n||0),0):null;
-  const values={done,topics:topicList?.length,completed};
+  const values={done,topics:topicList?new Set(topicList.map(t=>t.title)).size:null,cases:topicList?.length,completed};
   for(const slot of main.querySelectorAll('[data-dashboard-stat]')){
     const n=values[slot.dataset.dashboardStat];slot.textContent=Number.isInteger(n)?n.toLocaleString('th-TH'):'—';
   }
@@ -244,7 +244,7 @@ function loadDashboard(){
 }
 function metricRow(){
   return `<section class="metric-row dashboard-metrics" aria-label="สรุปพื้นที่ฝึก">
-    ${metricTile('training','topics','check','tone-green','เคสที่เปิดฝึก')}${metricTile('progress','done','chart','tone-orange','หัวข้อในประวัติ')}${metricTile('training','topics','book','tone-purple','หัวข้อที่เปิดฝึก')}</section>`;
+    ${metricTile('training','cases','check','tone-green','เคสที่เปิดฝึก')}${metricTile('progress','done','chart','tone-orange','หัวข้อในประวัติ')}${metricTile('training','topics','book','tone-purple','หัวข้อที่เปิดฝึก')}</section>`;
 }
 const catalogGlyphs={
   search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.6 4.6"/>',
@@ -278,8 +278,8 @@ function drawTopics(){
   }
   grid.innerHTML=group('Integrated Clinical Case',selected,'catalog-directory')||
     `<section class="catalog-empty">${catalogIcon('search')}<h2>ไม่พบหัวข้อที่ค้นหา</h2><p>ลองเปลี่ยนคำค้นหรือเลือกดูทุกหัวข้อ</p><button type="button" class="btn light" data-catalog-reset>แสดงทุกหัวข้อ</button></section>`;
-  main.querySelector('[data-total-topics]').textContent=topicList.length;
-  main.querySelector('[data-total-cases]').textContent=topicList.reduce((sum,topic)=>sum+topic.questionCount,0);
+  main.querySelector('[data-total-topics]').textContent=new Set(topicList.map(t=>t.title)).size;
+  main.querySelector('[data-total-cases]').textContent=topicList.length;
   const counter=main.querySelector('[data-topic-count]');
   counter.textContent=`พบ ${selected.length} หัวข้อ`;
   counter.hidden=!look&&topicFilter==='all';
