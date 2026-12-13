@@ -75,6 +75,7 @@
       let first=true;
       auth.onAuthStateChanged(user=>{
         signalIdentity(user);
+        hideAdmin();
         if(first){first=false;resolve();return}
         if(!busy&&current())refresh();
       },reject);
@@ -152,15 +153,25 @@
       ${notice?`<p class="mcs-fb-status" role="status">${escape(notice)}</p>`:''}${markup}
       <p class="mcs-fb-foot">บัญชีนี้เชื่อมกับ Firebase ของโครงการ ประวัติการฝึกในพื้นที่ทดลองบนอุปกรณ์นี้เก็บแยกต่างหาก</p></div>`;
   }
+  // The link is a convenience only (the admin page checks the role itself). Each check asks the server again;
+  // a newer check, an account change or any doubt leaves it hidden.
+  let adminRun=0,recheckAdmin=null;
+  function hideAdmin(){adminRun++;const entry=mount.querySelector('[data-mcs-admin]');if(entry)entry.hidden=true}
   async function adminLink(uid,valid){
-    await database();
-    const doc=await primary.firestore().collection('admins').doc(uid).get(server);
-    if(doc.metadata?.fromCache||doc.metadata?.hasPendingWrites||!doc.exists||doc.data()?.active!==true)return;
-    const entry=mount.querySelector('[data-mcs-admin]');
-    if(entry&&valid()&&auth.currentUser?.uid===uid)entry.hidden=false;
+    const run=++adminRun;let ok=false;
+    try{
+      if(!valid())return;
+      await database();
+      const doc=await primary.firestore().collection('admins').doc(uid).get(server);
+      ok=!doc.metadata?.fromCache&&!doc.metadata?.hasPendingWrites&&doc.exists&&doc.data()?.active===true;
+    }finally{
+      const user=auth.currentUser,entry=mount.querySelector('[data-mcs-admin]');
+      if(run===adminRun&&entry&&valid())entry.hidden=!(ok&&user?.uid===uid&&user.emailVerified===true);
+    }
   }
   async function refresh(){
     const version=++epoch,view=current();
+    recheckAdmin=null;
     mount.hidden=!view;
     if(!view){mount.replaceChildren();return}
     const valid=()=>version===epoch&&view===current();
@@ -182,7 +193,7 @@
       const linkForm=mount.querySelector('[data-mcs-form="link-password"]');
       if(linkForm)linkSubjects.set(linkForm,{uid:user.uid,email:user.email});
       // The admin console link is shown only after the server confirms this account is an active admin.
-      if(user.emailVerified)adminLink(uid,valid).catch(()=>{});
+      if(user.emailVerified){recheckAdmin=()=>adminLink(uid,valid);recheckAdmin().catch(()=>{})}
 
       if(slot){
         try{const item=await currentNotice();if(valid()&&auth.currentUser?.uid===uid)slot.innerHTML=announcement(item)}
@@ -352,6 +363,7 @@
   });
   window.addEventListener('hashchange',()=>{notice=current()==='login'?linkedRouteNotice:'';linkedRouteNotice='';refresh()});
   window.addEventListener('pageshow',e=>{if(e.persisted&&current())refresh()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&recheckAdmin)recheckAdmin().catch(()=>{})});
   publishIdentity(false);
   if(current())refresh();
   else ready().catch(()=>publishIdentity(false));
