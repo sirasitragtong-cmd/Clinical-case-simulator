@@ -115,7 +115,9 @@
 
     let live=true, controller, stopAuth, stopEvent, app, user, owner, prefix;
     let event, player, schedule, opened=false, current, locked, choice, confirmation='';
-    let anchor, monitoredPhase=null, noticeShown=false, hiddenAt=0;
+    let anchor, monitoredPhase=null, noticeShown=false;
+    let suspended=!!document.hidden, terminal=false, watchGeneration=0, cancelledPending='';
+    let playWindow, deadline;
     let results, pages=[], page=0, mine, reviews, reviewIndex=0;
     const get=selector=>root.querySelector(selector);
     const screen=()=>root.dataset.screen;
@@ -125,7 +127,7 @@
       active()?.id || 'closed';
     const ownAnswers=(arena,q)=>`${owner}/arenas/${arena}/answers/${q}`;
     const resultPath=()=>`${eventPath}/resultRuns/${event.publishedRunId}`;
-    const canRank=()=>event?.ready===true && event.cancelled===false && now()>=event.closesAt &&
+    const canRank=()=>!terminal && !suspended && event?.ready===true && event.cancelled===false && now()>=event.closesAt &&
       isText(event.publishedRunId) && ids.test(event.publishedRunId);
     const canReview=()=>canRank() && event.reviewReleased===true && Number.isFinite(event.reviewReleaseAt) &&
       now()>=event.reviewReleaseAt && event.reviewRunId===event.publishedRunId &&
@@ -171,17 +173,47 @@
         </form>`,{narrow:true});
     }
 
+    function forgetContent(){
+      current=results=reviews=mine=null;
+      pages=[];
+      page=reviewIndex=0;
+    }
+    function clearDeadline(){
+      clearTimeout(deadline);
+      playWindow=null;
+    }
+    // Bound active reads, retries and commits to one arena, even while waiting
+    // for a token or server response. Receipt reads remain valid after close.
+    function monitorArena(arena){
+      clearDeadline();
+      playWindow=arena;
+      deadline=setTimeout(function wake(){
+        if(playWindow!==arena || !live || suspended || terminal) return;
+        if(!expireArena()) deadline=setTimeout(wake,Math.max(1,Math.ceil(arena.closesAt-now())));
+      },Math.max(1,Math.ceil(arena.closesAt-now())));
+    }
+    function expireArena(){
+      if(!playWindow || now()<playWindow.closesAt) return false;
+      clearDeadline();
+      current=choice=null;
+      // Aborting a commit cannot determine its outcome. Keep the locked
+      // identity until a fresh read checks its receipt before changing arenas.
+      if(navigator.onLine===false) offline();
+      else run(sync);
+      return true;
+    }
     function startOperation(){
+      clearDeadline();
       controller?.abort();
       controller=new AbortController();
       return controller.signal;
     }
     function check(signal){
-      if(signal.aborted || !live) throw error('aborted');
+      if(signal.aborted || !live || suspended || expireArena()) throw error('aborted');
       if(user && app.auth().currentUser?.uid!==user.uid) throw error('unauthenticated');
     }
     async function run(work){
-      if(!live) return;
+      if(!live || suspended || (terminal && event && work!==receipts)) return;
       const signal=startOperation();
       monitoredPhase=null;
       try { await work(signal); }
@@ -192,6 +224,9 @@
       }
     }
     function showError(err){
+      clearDeadline();
+      forgetContent();
+      if(terminal && event){cancellation(failureMessage(err));return;}
       const auth=String(err?.code||'').startsWith('auth/') || err?.code==='unauthenticated';
       render('error','ยังตรวจสอบสถานะไม่ได้',
         alert(failureMessage(err))+
@@ -248,7 +283,8 @@
     function setAnchor(time){
       const server=Date.parse(time);
       requireData(Number.isFinite(server));
-      anchor={server,local:performance.now()};
+      // A delayed read from this session must not roll the countdown back.
+      anchor={server:anchor?Math.max(now(),server):server,local:performance.now()};
     }
     // Batch responses are unordered. A missing record is distinct from a failed read.
     async function read(signal,paths){
@@ -282,40 +318,50 @@
       // A delayed ACK proves acceptance, but its commit time is not the current time.
     }
 
+    function unwatch(){
+      watchGeneration++;
+      stopEvent?.();
+      stopEvent=null;
+    }
     function watchEvent(){
-      if(stopEvent) return;
-      stopEvent=app.firestore().doc(eventPath).onSnapshot({includeMetadataChanges:true},snap=>{
-        if(!live || !event || snap.metadata?.fromCache || snap.metadata?.hasPendingWrites) return;
+      if(stopEvent || terminal) return;
+      const generation=++watchGeneration;
+      const stop=app.firestore().doc(eventPath).onSnapshot({includeMetadataChanges:true},snap=>{
+        if(!live || terminal || !event || watchGeneration!==generation ||
+           snap.metadata?.fromCache!==false || snap.metadata?.hasPendingWrites!==false) return;
         if(!snap.exists){run(sync);return;}
         const next=snap.data();
         if(next.cancelled===true){
-          if(screen()!=='cancelled'){
-            startOperation();
-            event.cancelled=true;
-            cancellation();
-          }
+          cancellation();
           return;
         }
         const changed=['ready','bankVersion','rosterVersion','scoringVersion','shuffleVersion',
           'publishedRunId','reviewReleased','reviewRunId','reviewBankVersion'];
         if(changed.some(field=>(next[field]??null)!==(event[field]??null))) run(sync);
       },err=>{
-        if(!live) return;
-        stopEvent=null;
+        if(!live || watchGeneration!==generation || terminal) return;
+        unwatch();
         startOperation();
         monitoredPhase=null;
         if(locked) unknown(err);
         else showError(err);
       });
+      if(generation===watchGeneration) stopEvent=stop;
+      else stop();
     }
 
-    function cancellation(){
+    function cancellation(reason=''){
+      terminal=true;
+      event.cancelled=true;
+      unwatch();
+      startOperation();
       monitoredPhase=null;
-      locked=null;
-      current=choice=results=reviews=mine=null;
-      pages=[];
+      if(locked) cancelledPending=`ยังไม่ได้ยืนยันการรับคำตอบสนาม ${locked.arena.id} ข้อ ${locked.index+1} ตรวจสอบใบรับคำตอบได้ด้านล่าง`;
+      locked=choice=null;
+      forgetContent();
       render('cancelled','กิจกรรมถูกยกเลิก',
         alert('ปิดการส่งคำตอบและการดูผลแล้ว โปรดติดตามประกาศจากผู้จัด')+
+        (reason?alert(reason):'')+note(cancelledPending)+
         actions((player?.admitted?button('receipts','ตรวจสอบการรับคำตอบ'):'')+backLink),{narrow:true});
     }
     function validateSchedule(){
@@ -333,6 +379,7 @@
       requireData(schedule[2].closesAt===event.closesAt);
     }
     async function sync(signal){
+      forgetContent();
       if(!user || app.auth().currentUser?.uid!==user.uid){login();return;}
       loading();
       const [meta,entrant,...lanes]=await read(signal,[eventPath,owner,...arenas.map(id=>eventPath+'/arenas/'+id)]);
@@ -340,25 +387,27 @@
       if(!meta || meta.mode!==mode) throw error('permission-denied');
       event=meta;
       player=entrant;
-      results=reviews=mine=null;
-      pages=[];
-      page=reviewIndex=0;
       schedule=lanes.map((lane,i)=>({id:arenas[i],opensAt:lane?.opensAt,closesAt:lane?.closesAt,
         weight:lane?.weight,questionCount:lane?.questionCount,bankVersion:lane?.bankVersion}));
-      if(event.cancelled===true){cancellation();return;}
+      if(terminal || event.cancelled===true){cancellation();return;}
       if(!player || player.admitted!==true){
+        choice=null;
         render('lobby','ไม่พบสิทธิ์เข้าร่วม',
           alert('ตรวจสอบบัญชีกับรายชื่อของผู้จัดก่อนเริ่มกิจกรรม')+
           actions('<a href="#online-login">ตรวจสอบบัญชี</a>'+backLink),{narrow:true});
         return;
       }
       watchEvent();
+      check(signal);
       if(event.ready!==true){
+        choice=null;
         render('lobby','ผู้จัดยังไม่เปิดกิจกรรม',note('พบสิทธิ์เข้าร่วมแล้ว โปรดรอผู้จัดยืนยันกำหนดการ')+
           actions(button('refresh','ตรวจสอบอีกครั้ง')+backLink),{narrow:true});
         return;
       }
       validateSchedule();
+      if(choice && (choice.arena!==active()?.id || choice.bankVersion!==event.bankVersion ||
+          choice.rosterVersion!==event.rosterVersion)) choice=null;
       if(locked){
         requireData(locked.bankVersion===event.bankVersion && locked.path===ownAnswers(locked.arena.id,locked.id));
         if(await reconcile(signal)) return;
@@ -397,7 +446,7 @@
       }
     }
     function tick(){
-      if(!live || !anchor) return;
+      if(!live || suspended || terminal || !anchor || expireArena()) return;
       updateTimer();
       if(!monitoredPhase || navigator.onLine===false) return;
       if(monitoredPhase!==phase()){
@@ -431,6 +480,7 @@
     }
 
     function waiting(arena){
+      clearDeadline();
       current=choice=null;
       monitoredPhase=arena.id;
       const next=schedule[arenas.indexOf(arena.id)+1];
@@ -441,6 +491,7 @@
           bar:timer(next?'เปิดใน':'ปิดใน',arena.closesAt,next?'สนาม '+next.id:'การแข่งขัน')});
     }
     function closed(){
+      clearDeadline();
       monitoredPhase='closed';
       current=choice=null;
       const released=canRank();
@@ -474,6 +525,7 @@
     }
     async function resume(signal,arena,blocked){
       if(!arena || phase()!==arena.id) return sync(signal);
+      monitorArena(arena);
       loading('กำลังตรวจสอบคำตอบที่เซิร์ฟเวอร์ได้รับ');
       const receipts=await read(signal,questions.map(id=>ownAnswers(arena.id,id)));
       check(signal);
@@ -488,6 +540,7 @@
 
     async function question(signal,arena,index,recheck=true){
       if(phase()!==arena.id) return sync(signal);
+      monitorArena(arena);
       loading(confirmation || 'กำลังเปิดคำถาม');
       const id=questions[index];
       let q;
@@ -504,7 +557,7 @@
       const options=await shuffle(q.options,player.shuffleSeed,event.bankVersion,arena.id,id);
       check(signal);
       if(phase()!==arena.id) return sync(signal);
-      if(choice?.arena!==arena.id || choice?.id!==id) choice=null;
+      if(choice?.arena!==arena.id || choice?.id!==id || !options.some(o=>o.optionId===choice.value)) choice=null;
       current={q,arena,index,id,options};
       ask();
     }
@@ -541,6 +594,7 @@
 
     function unknown(err,rejected=false){
       const canRetry=navigator.onLine!==false;
+      clearDeadline();
       monitoredPhase=active()?.id===locked.arena.id?locked.arena.id:null;
       const title=rejected?'เซิร์ฟเวอร์ปฏิเสธคำขอ':'ยังตรวจสอบสถานะไม่ได้';
       const text=rejected?'ตรวจสอบการรับคำตอบก่อนลองส่งใหม่':
@@ -592,6 +646,7 @@
     async function send(signal){
       const answer=locked;
       if(!answer || now()>=answer.arena.closesAt) return sync(signal);
+      monitorArena(answer.arena);
       render('pending','กำลังส่งคำตอบ',note('รอการยืนยันจากเซิร์ฟเวอร์ โปรดอย่าปิดหน้านี้'),
         {bar:timer('เหลือเวลา',answer.arena.closesAt,'สนาม '+answer.arena.id),narrow:true});
       try{
@@ -618,6 +673,7 @@
       if(phase()!==arena.id){run(sync);return;}
       if(!options.some(o=>o.optionId===choice.value)) return;
       locked={arena,id,index,option:choice.value,bankVersion:event.bankVersion,path:ownAnswers(arena.id,id)};
+      current=choice=null;
       run(send);
     }
 
@@ -631,6 +687,7 @@
         return `<h2>สนาม ${a.id} · รับแล้ว ${count} จาก 4 ข้อ</h2>
           <ol>${list.map(item=>`<li>${item?'รับแล้ว เวลา '+hhmm(item.submittedAt)+' น.':'ไม่พบใบรับคำตอบ'}</li>`).join('')}</ol>`;
       }).join('');
+      cancelledPending='';
       render('receipts','สถานะการรับคำตอบ','<p class="mc-muted">เวลาที่เซิร์ฟเวอร์รับคำตอบ แสดงตามเวลาไทย</p>'+
         rows+actions(button('return','กลับ')),{narrow:true});
     }
@@ -773,6 +830,7 @@
     }
 
     function click(e){
+      if(suspended || expireArena()) return;
       const name=e.target.closest('[data-action]')?.dataset.action;
       switch(name){
         case 'start':
@@ -814,8 +872,9 @@
     }
 
     function change(e){
-      if(screen()!=='question' || e.target.name!=='answer') return;
-      choice={arena:current.arena.id,id:current.id,value:e.target.value};
+      if(suspended || terminal || expireArena() || screen()!=='question' || !current || e.target.name!=='answer') return;
+      choice={arena:current.arena.id,id:current.id,value:e.target.value,
+        bankVersion:event.bankVersion,rosterVersion:event.rosterVersion};
       get('[data-action=confirm]').disabled=false;
     }
     function join(e){
@@ -831,13 +890,11 @@
     }
     function resetSession(){
       startOperation();
-      stopEvent?.();
-      stopEvent=null;
+      unwatch();
       user=owner=event=player=schedule=current=locked=choice=anchor=monitoredPhase=null;
-      results=reviews=mine=null;
-      pages=[];
+      forgetContent();
       opened=false;
-      confirmation='';
+      confirmation=cancelledPending='';
     }
 
     function accountChanged(next){
@@ -870,25 +927,36 @@
       }
     }
     function offline(){
-      if(!live || !user || screen()==='cancelled') return;
+      if(!live || !user || suspended || terminal) return;
       startOperation();
       monitoredPhase=null;
       if(locked) unknown(error('offline'));
       else showError(error('offline'));
     }
     function online(){
-      if(!live || screen()==='cancelled') return;
+      if(!live || suspended || terminal) return;
       if(user) run(sync);
       else if(screen()==='error') initialize();
     }
+    function suspend(){
+      if(!live || suspended) return;
+      suspended=true;
+      startOperation();
+      monitoredPhase=null;
+      forgetContent();
+      // Never restore a prior question or released content from a frozen tab.
+      // Only the uncommitted option ID or the locked receipt identity survives.
+      if(user && screen()!=='cancelled') loading();
+    }
     function visible(){
-      if(document.hidden){
-        hiddenAt=performance.now();
-      }else if(user && screen()!=='cancelled'){
-        if(hiddenAt && performance.now()-hiddenAt>15000 && !locked) run(sync);
-        else tick();
-        hiddenAt=0;
-      }
+      if(!live) return;
+      if(document.hidden || document.visibilityState==='hidden'){suspend();return;}
+      if(!suspended){tick();return;}
+      suspended=false;
+      if(!user) return;
+      if(terminal && event){cancellation();return;}
+      if(navigator.onLine===false) offline();
+      else run(sync);
     }
     function leave(){
       if(!live) return;
@@ -896,6 +964,9 @@
       stopAuth?.();
       resetSession();
       clearInterval(interval);
+      languageObserver?.disconnect();
+      window.removeEventListener('pagehide',suspend);
+      window.removeEventListener('pageshow',visible);
       window.removeEventListener('online',online);
       window.removeEventListener('offline',offline);
       document.removeEventListener('visibilitychange',visible);
@@ -909,8 +980,13 @@
     root.addEventListener('change',change);
     root.addEventListener('submit',join);
     const interval=path?setInterval(tick,250):null;
+    const languageObserver=path?new MutationObserver(tick):null;
     if(!path) entry();
     else{
+      // A language attribute change is not a new authorization or a new attempt.
+      languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+      window.addEventListener('pagehide',suspend);
+      window.addEventListener('pageshow',visible);
       window.addEventListener('online',online);
       window.addEventListener('offline',offline);
       document.addEventListener('visibilitychange',visible);
