@@ -159,11 +159,13 @@
             }
 
             const currentUser = AuthService.getCurrentUser();
+            if (!currentUser || !currentUser.uid || currentUser.isAnonymous) return null;
+            if (attemptData.uid && attemptData.uid !== currentUser.uid) return null;
 
             const payload = {
-                uid: (currentUser && currentUser.uid) || attemptData.uid || 'anonymous',
-                userEmail: (currentUser && currentUser.email) || attemptData.userEmail || 'anonymous',
-                displayName: (currentUser && currentUser.displayName) || attemptData.displayName || 'Guest User',
+                uid: currentUser.uid,
+                userEmail: currentUser.email || '',
+                displayName: currentUser.displayName || '',
                 caseId: attemptData.caseId || 'case_001',
                 finalScore: attemptData.finalScore !== undefined ? attemptData.finalScore : 0,
                 maxScore: attemptData.maxScore !== undefined ? attemptData.maxScore : 0,
@@ -204,22 +206,30 @@
             if (!db) return { ok: false, reason: 'offline', rows: [] };
 
             const user = AuthService.getCurrentUser();
-            if (!user) return { ok: false, reason: 'signed-out', rows: [] };
+            if (!user || !user.uid) return { ok: false, reason: 'signed-out', rows: [] };
+            if (user.isAnonymous) return { ok: false, reason: 'guest', rows: [] };
+            const uid = user.uid;
 
             try {
                 const snap = await db.collection('user_attempts')
-                    .where('uid', '==', user.uid)
+                    .where('uid', '==', uid)
                     .limit(200)
                     .get();
 
-                const rows = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+                // A sign-out or account switch can finish before this request.
+                const current = AuthService.getCurrentUser();
+                if (!current || current.isAnonymous || current.uid !== uid) {
+                    return { ok: false, reason: 'account-changed', rows: [] };
+                }
+                const rows = snap.docs
+                    .map(d => Object.assign({ id: d.id }, d.data()))
+                    .filter(row => row.uid === uid);
                 // Sort client-side so no composite index is required.
                 rows.sort((a, b) => {
                     const ta = a.completedAt && a.completedAt.seconds ? a.completedAt.seconds : 0;
                     const tb = b.completedAt && b.completedAt.seconds ? b.completedAt.seconds : 0;
                     return tb - ta;
                 });
-                console.log(`[DB Service] Loaded ${rows.length} attempt(s) for ${user.uid}.`);
                 return { ok: true, reason: null, rows: rows };
             } catch (error) {
                 console.error('[DB Service Error] getMyAttempts failed:', error);
@@ -232,103 +242,14 @@
             }
         },
 
-        /**
-         * Read the global best-score leaderboard.
-         * Requires Firestore rules that permit reading user_attempts.
-         */
-        getLeaderboard: async function(max) {
-            if (!db) return { ok: false, reason: 'offline', rows: [] };
-
-            try {
-                const snap = await db.collection('user_attempts').limit(500).get();
-
-                // Best attempt per user, ranked by accuracy then raw score.
-                const best = {};
-                snap.docs.forEach(d => {
-                    const a = d.data();
-                    if (!a || !a.uid || a.isFatal) return;
-                    const pct = a.maxScore > 0 ? a.finalScore / a.maxScore : 0;
-                    const cur = best[a.uid];
-                    if (!cur || pct > cur.pct || (pct === cur.pct && a.finalScore > cur.finalScore)) {
-                        best[a.uid] = {
-                            uid: a.uid,
-                            displayName: a.displayName || 'Clinician',
-                            finalScore: a.finalScore || 0,
-                            maxScore: a.maxScore || 0,
-                            caseId: a.caseId,
-                            pct: pct
-                        };
-                    }
-                });
-
-                const rows = Object.values(best)
-                    .sort((x, y) => y.pct - x.pct || y.finalScore - x.finalScore)
-                    .slice(0, max || 20);
-
-                console.log(`[DB Service] Leaderboard built from ${snap.size} attempt(s) → ${rows.length} player(s).`);
-                return { ok: true, reason: null, rows: rows };
-            } catch (error) {
-                console.error('[DB Service Error] getLeaderboard failed:', error);
-                return {
-                    ok: false,
-                    reason: error.code === 'permission-denied' ? 'permission-denied' : 'error',
-                    rows: [],
-                    message: error.message
-                };
-            }
+        // Keep the legacy API until a publishable Training summary exists.
+        // Neither rankings nor cohort analytics may read raw attempts.
+        getLeaderboard: async function() {
+            return { ok: false, reason: 'summary-unavailable', rows: [] };
         },
 
-        /**
-         * Read the cohort's attempts for the instructor analytics panel.
-         *
-         * Deliberately unordered: adding .orderBy() here would demand the
-         * composite index in firestore.indexes.json to be live before the
-         * panel works at all. Aggregation is cheap client-side at this
-         * cohort size, so a missing index degrades to "slower", not "broken".
-         *
-         * Identity is dropped on read — faculty see cohort behaviour, not
-         * who made which mistake.
-         */
-        getAllAttempts: async function(max) {
-            if (!db) return { ok: false, reason: 'offline', rows: [] };
-
-            const user = AuthService.getCurrentUser();
-            if (!user) return { ok: false, reason: 'signed-out', rows: [] };
-
-            try {
-                const snap = await db.collection('user_attempts').limit(max || 1000).get();
-
-                const rows = snap.docs.map(d => {
-                    const a = d.data() || {};
-                    return {
-                        // No uid, email or displayName — anonymised at the boundary.
-                        caseId: a.caseId || 'unknown',
-                        finalScore: a.finalScore || 0,
-                        maxScore: a.maxScore || 0,
-                        completedSteps: a.completedSteps || 0,
-                        totalSteps: a.totalSteps || 0,
-                        isFatal: Boolean(a.isFatal),
-                        dtpTag: a.dtpTag != null ? a.dtpTag : null,
-                        dtpCorrect: a.dtpCorrect != null ? a.dtpCorrect : null,
-                        caseVersion: a.caseVersion || null,
-                        mistakeHistory: a.mistakeHistory || {},
-                        completedAt: a.completedAt || null
-                    };
-                });
-
-                console.log(`[DB Service] Instructor analytics: ${rows.length} attempt(s) aggregated.`);
-                return { ok: true, reason: null, rows: rows };
-            } catch (error) {
-                console.error('[DB Service Error] getAllAttempts failed:', error);
-                return {
-                    ok: false,
-                    reason: error.code === 'permission-denied' ? 'permission-denied'
-                          : error.code === 'failed-precondition' ? 'missing-index'
-                          : 'error',
-                    rows: [],
-                    message: error.message
-                };
-            }
+        getAllAttempts: async function() {
+            return { ok: false, reason: 'summary-unavailable', rows: [] };
         }
     };
 
