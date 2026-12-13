@@ -169,6 +169,9 @@ body .q-copy,body .q-log li,body .q-domains{overflow-wrap:anywhere}
 
 <script>
 'use strict';
+// The deferred scripts (spark.js, guidelines.js, competition.js) run just before DOMContentLoaded,
+// while readyState already says 'interactive'. Wait for the event itself, not for readyState.
+const pageReady=new Promise(done=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>done(),{once:true}):done());
 const main=document.getElementById('main'),modal=document.getElementById('confirm'),statusLine=document.getElementById('status');
 let phase='home',confirmAction=null,returnFocus=null,voiceStream=null,recorder=null,voiceUrl=null,voiceJob=0;
 let activeRoute='',routeVersion=0,topicList=null,topicsPending=null,progressRevision=0,subjectEpoch=0;
@@ -337,7 +340,7 @@ function voice(){const host=document.getElementById('voicebox');if(!host)return;
 async function record(){const rb=main.querySelector('[data-do=record]'),sb=main.querySelector('[data-do=stop]');if(!rb||rb.disabled)return;cleanup();const job=voiceJob;rb.disabled=true;document.getElementById('audioSlot').replaceChildren();voiceText('กำลังขออนุญาตไมโครโฟน…');try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(job!==voiceJob||!rb.isConnected){stream.getTracks().forEach(t=>t.stop());return}voiceStream=stream;const rec=new MediaRecorder(stream),chunks=[];recorder=rec;rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());voiceStream=null;recorder=null;rb.disabled=false;sb.disabled=true;if(job!==voiceJob||!rb.isConnected)return;voiceUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));const audio=document.createElement('audio');audio.controls=true;audio.src=voiceUrl;audio.setAttribute('aria-label','ฟังเสียงที่เพิ่งบันทึก');document.getElementById('audioSlot').replaceChildren(audio);if(document.activeElement===document.body)audio.focus();voiceText('บันทึกแล้ว กดเล่นเพื่อตรวจเสียงของคุณ')};rec.start();sb.disabled=false;if(document.activeElement===document.body)sb.focus();voiceText('กำลังบันทึก · กดหยุดเมื่อพูดเสร็จ');setTimeout(()=>{if(job===voiceJob&&rec.state==='recording')rec.stop()},30000)}catch{if(job!==voiceJob)return;cleanup();rb.disabled=false;sb.disabled=true;if(document.activeElement===document.body)rb.focus();voiceText('เปิดไมโครโฟนไม่สำเร็จ โปรดอนุญาตสิทธิ์แล้วลองอีกครั้ง')}}
 
 async function service(){
- if(!window.MCSSpark&&document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
+ if(!window.MCSSpark)await pageReady;
  return window.MCSSpark;
 }
 async function topics(){
@@ -493,8 +496,7 @@ async function topicPicker(stamp){
 async function guidelinePage(stamp){
   phase='guidelines';main.innerHTML=busyMessage('กำลังเปิดแหล่งแนวทาง…');
   try{
-    if(!window.MCSGuides && document.readyState==='loading')
-      await new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true}));
+    if(!window.MCSGuides)await pageReady;
     if(stamp!==routeVersion)return;
     const page=await window.MCSGuides.directory();
     if(stamp===routeVersion)main.replaceChildren(page);
@@ -710,7 +712,7 @@ async function setup(stamp){
  if(activeRoute==='competition'){
    main.innerHTML=busyMessage('กำลังเปิดสนามแข่งขัน…');
    try{
-     if(!window.MCSCompetition&&document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
+     if(!window.MCSCompetition)await pageReady;
      if(stamp===routeVersion)disposeCompetition=window.MCSCompetition.mount(main);
    }catch{if(stamp===routeVersion)routeError('เปิดสนามไม่ได้ กรุณาลองอีกครั้ง')}
    return;
