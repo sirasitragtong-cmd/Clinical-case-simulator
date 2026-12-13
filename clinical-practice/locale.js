@@ -13,6 +13,7 @@
   const paths=new Map(names.map(n=>[n,'./locale-'+n+'.js?v=i1']));
   paths.set('player','./locale-player.js?v=i3');
   paths.set('account','./locale-account.js?v=j1');
+  paths.set('competition','./locale-competition.js?v=k3');
   const site=new URL(doc.currentScript.src,doc.baseURI).pathname.replace(/[^/]*$/,'');
   const isMain=new URL('.',doc.baseURI).pathname===site;
   const words=new Map(), direct=new Map(), templates=[], loaded=new Set(), pending=new Map(), failed=new Set(), held=new Map(), tries=new Map();
