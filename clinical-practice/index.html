@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#064f52">
+<meta name="theme-color" content="#006D68">
 <meta name="description" content="เลือกโรคหรือหัวข้อ ฝึกตัดสินใจในเคสผู้ป่วยจำลองทีละราย หรือซ้อมแข่งขัน 3 ข้อสำหรับนักศึกษาเภสัชศาสตร์">
 <title>MCS · พื้นที่ฝึกทางคลินิก</title>
 <link rel="icon" type="image/svg+xml" href="./workspace/mcs-mark.svg">
@@ -52,6 +52,7 @@
 .aws .numeric label{font-size:1.15rem;font-variant-numeric:tabular-nums}.aws .numeric label span{font-weight:600}
 @media(max-width:760px){.rx-pair{grid-template-columns:1fr}.rx-doc small{min-height:0}.clinical-catalog .catalog-section-head{flex-wrap:wrap}}
 </style>
+<link rel="stylesheet" href="./quest.css?v=q1">
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -80,9 +81,9 @@
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
 </defs></svg>
 <div class="frame">
-  <aside class="rail"><a class="brand" id="brand" href="#home" aria-label="MCS หน้าหลัก"><img src="./workspace/mcs-mark.svg" alt=""><span><b>MCS</b><small lang="en-US">CLINICAL PRACTICE</small></span></a>
+  <aside class="rail"><a class="brand" id="brand" href="#home" aria-label="MCS หน้าหลัก"><img src="./workspace/mcs-mark.svg" alt=""><span><b>MCS</b><small lang="en-US">CLINICAL QUEST</small></span></a>
     <nav aria-label="เมนูหลัก"><p class="nav-group">พื้นที่ฝึกของฉัน</p>
-      <a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><span class="nav-label">หน้าหลัก</span></a>
+      <a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">หน้าหลัก</span></a>
       <a class="nav-link " href="#training" data-route-link="training" aria-label="ฝึกทักษะ" title="ฝึกทักษะ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-steth"/></svg><span class="nav-label">ฝึกทักษะ</span></a>
       <a class="nav-link " href="#competition" data-route-link="competition" aria-label="ซ้อมแข่งขัน" title="ซ้อมแข่งขัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span class="nav-label">ซ้อมแข่งขัน</span></a>
       <a class="nav-link " href="#progress" data-route-link="progress" aria-label="ความก้าวหน้า" title="ความก้าวหน้า"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span class="nav-label">ความก้าวหน้า</span></a>
@@ -92,15 +93,15 @@
     </nav>
     <div class="rail-foot"><a class="nav-link account-admin" href="#online-admin" data-route-link="online-admin" aria-label="ผู้ดูแลระบบ" title="ผู้ดูแลระบบ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span class="nav-label">ผู้ดูแลระบบ</span></a><a class="nav-link " href="#online-account" data-route-link="online-account" aria-label="บัญชีของฉัน" title="บัญชีของฉัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span class="nav-label">บัญชีของฉัน</span></a></div>
   </aside>
-  <div class="desk"><header class="topbar"><a class="brand mobile-brand"  href="#home" aria-label="MCS หน้าหลัก"><img src="./workspace/mcs-mark.svg" alt=""><span><b>MCS</b><small lang="en-US">CLINICAL PRACTICE</small></span></a>
-    <div class="crumb"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><span>MCS</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg><b id="current-page">หน้าหลัก</b></div>
+  <div class="desk"><header class="topbar"><a class="brand mobile-brand"  href="#home" aria-label="MCS หน้าหลัก"><img src="./workspace/mcs-mark.svg" alt=""><span><b>MCS</b><small lang="en-US">CLINICAL QUEST</small></span></a>
+    <div class="crumb"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Clinical Quest</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg><b id="current-page">หน้าหลัก</b></div>
     <div class="top-actions"><a class="btn light account-login" id="central-login" href="#online-login"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span>เข้าสู่ระบบ</span></a></div>
   </header>
   <div class="workspace"><main id="main" tabindex="-1"></main>
     <section id="mcs-online-account" role="main" hidden tabindex="-1"></section>
     <footer id="landing-footer" class="footer-note">สำหรับการศึกษาและฝึกตัดสินใจทางคลินิก · ข้อฝึกอยู่ระหว่างรอการตรวจรับรองทางวิชาการ</footer>
   </div></div>
-</div><nav class="bottom-nav" aria-label="เมนูโทรศัพท์"><a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><span class="nav-label">หน้าหลัก</span></a><a class="nav-link " href="#training" data-route-link="training" aria-label="ฝึกทักษะ" title="ฝึกทักษะ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-steth"/></svg><span class="nav-label">ฝึกทักษะ</span></a><a class="nav-link " href="#competition" data-route-link="competition" aria-label="ซ้อมแข่งขัน" title="ซ้อมแข่งขัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span class="nav-label">ซ้อมแข่งขัน</span></a><a class="nav-link " href="#progress" data-route-link="progress" aria-label="ความก้าวหน้า" title="ความก้าวหน้า"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span class="nav-label">ความก้าวหน้า</span></a><a class="nav-link " href="#more" data-route-link="more" aria-label="เพิ่มเติม" title="เพิ่มเติม"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-more"/></svg><span class="nav-label">เพิ่มเติม</span></a></nav>
+</div><nav class="bottom-nav" aria-label="เมนูโทรศัพท์"><a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">หน้าหลัก</span></a><a class="nav-link " href="#training" data-route-link="training" aria-label="ฝึกทักษะ" title="ฝึกทักษะ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-steth"/></svg><span class="nav-label">ฝึกทักษะ</span></a><a class="nav-link " href="#competition" data-route-link="competition" aria-label="ซ้อมแข่งขัน" title="ซ้อมแข่งขัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span class="nav-label">แข่งขัน</span></a><a class="nav-link " href="#progress" data-route-link="progress" aria-label="ความก้าวหน้า" title="ความก้าวหน้า"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span class="nav-label">สถิติ</span></a><a class="nav-link " href="#more" data-route-link="more" aria-label="เพิ่มเติม" title="เพิ่มเติม"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-more"/></svg><span class="nav-label">เพิ่มเติม</span></a></nav>
 <div class="sr" role="status" aria-live="polite" id="status"></div>
 <dialog id="confirm" aria-labelledby="modalTitle" aria-describedby="modalText"><h2 id="modalTitle">ยืนยันรายการ</h2><p id="modalText"></p><div class="actions"><button type="button" class="btn ghost" id="no">กลับ</button><button type="button" class="btn" id="yes">ยืนยัน</button></div></dialog>
 
@@ -355,7 +356,7 @@ async function play5(caseId){
  const root=document.createElement('section'),esc=clinicalText,epoch=subjectEpoch;
  root.className='panel aws';main.replaceChildren(root);
  const live=()=>root.isConnected&&epoch===subjectEpoch;
- const label='<small>สถานการณ์สมมติ · รอการตรวจรับรองทางวิชาการ</small>';
+ const label='<small>เคสสมมติ · รอการตรวจรับรองทางวิชาการ</small>';
  function paint(body){
    root.innerHTML=label+body;
    const el=root.querySelector('h1');el.tabIndex=-1;el.focus({preventScroll:true});root.scrollIntoView({block:'start'});
