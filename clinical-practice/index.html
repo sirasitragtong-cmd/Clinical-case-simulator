@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#006D68">
-<meta name="description" content="เลือกโรคหรือหัวข้อ ฝึกตัดสินใจในเคสผู้ป่วยจำลองทีละราย หรือซ้อมแข่งขัน 3 ข้อสำหรับนักศึกษาเภสัชศาสตร์">
+<meta name="description" content="เลือกโรคหรือหัวข้อ ฝึกตัดสินใจในเคสผู้ป่วยจำลองทีละราย หรือเข้าร่วมการแข่งขันสำหรับนักศึกษาเภสัชศาสตร์">
 <title>MCS · พื้นที่ฝึกทางคลินิก</title>
 <link rel="preload" href="./fonts/noto-sans-thai-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="./workspace/mcs-mark.svg">
@@ -55,9 +55,11 @@
 
 </style>
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
+<script defer src="./competition.js?v=h1"></script>
 <script defer src="./firebase-account.js?v=player13"></script>
 <script defer src="./guidelines.js?v=2"></script>
 <script defer src="./spark.js?v=integrated6"></script>
+<link rel="stylesheet" href="./competition.css?v=h1">
 
 <style>
 .aws,.aws-cards{overflow-wrap:anywhere;line-height:1.8;max-width:960px;margin:0 auto 20px;scroll-margin-top:90px}
@@ -118,7 +120,7 @@
     <nav aria-label="เมนูหลัก"><p class="nav-group">พื้นที่ฝึกของฉัน</p>
       <a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">หน้าหลัก</span></a>
       <a class="nav-link " href="#training" data-route-link="training" aria-label="ฝึกทักษะ" title="ฝึกทักษะ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-steth"/></svg><span class="nav-label">ฝึกทักษะ</span></a>
-      <a class="nav-link " href="#competition" data-route-link="competition" aria-label="ซ้อมแข่งขัน" title="ซ้อมแข่งขัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span class="nav-label">ซ้อมแข่งขัน</span></a>
+      <a class="nav-link " href="#competition" data-route-link="competition" aria-label="สนามแข่งขัน" title="สนามแข่งขัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span class="nav-label">สนามแข่งขัน</span></a>
       <a class="nav-link " href="#progress" data-route-link="progress" aria-label="ความก้าวหน้า" title="ความก้าวหน้า"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span class="nav-label">ความก้าวหน้า</span></a>
       <p class="nav-group">แหล่งเรียนรู้</p><a class="nav-link " href="#library" data-route-link="library" aria-label="โรคและหัวข้อ" title="โรคและหัวข้อ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bookmark"/></svg><span class="nav-label">โรคและหัวข้อ</span></a>
       <a class="nav-link " href="#guidelines" data-route-link="guidelines" aria-label="คลังแนวทาง" title="คลังแนวทาง"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span class="nav-label">คลังแนวทาง</span></a>
@@ -134,7 +136,7 @@
     <section id="mcs-online-account" role="main" hidden tabindex="-1"></section>
     <footer id="landing-footer" class="footer-note">สำหรับการศึกษาและฝึกตัดสินใจทางคลินิก · ข้อฝึกอยู่ระหว่างรอการตรวจรับรองทางวิชาการ</footer>
   </div></div>
-</div><nav class="bottom-nav" aria-label="เมนูโทรศัพท์"><a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">หน้าหลัก</span></a><a class="nav-link " href="#training" data-route-link="training" aria-label="ฝึกทักษะ" title="ฝึกทักษะ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-steth"/></svg><span class="nav-label">ฝึกทักษะ</span></a><a class="nav-link " href="#competition" data-route-link="competition" aria-label="ซ้อมแข่งขัน" title="ซ้อมแข่งขัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span class="nav-label">แข่งขัน</span></a><a class="nav-link " href="#progress" data-route-link="progress" aria-label="ความก้าวหน้า" title="ความก้าวหน้า"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span class="nav-label">สถิติ</span></a><a class="nav-link " href="#more" data-route-link="more" aria-label="เพิ่มเติม" title="เพิ่มเติม"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-more"/></svg><span class="nav-label">เพิ่มเติม</span></a></nav>
+</div><nav class="bottom-nav" aria-label="เมนูโทรศัพท์"><a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">หน้าหลัก</span></a><a class="nav-link " href="#training" data-route-link="training" aria-label="ฝึกทักษะ" title="ฝึกทักษะ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-steth"/></svg><span class="nav-label">ฝึกทักษะ</span></a><a class="nav-link " href="#competition" data-route-link="competition" aria-label="สนามแข่งขัน" title="สนามแข่งขัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span class="nav-label">แข่งขัน</span></a><a class="nav-link " href="#progress" data-route-link="progress" aria-label="ความก้าวหน้า" title="ความก้าวหน้า"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span class="nav-label">สถิติ</span></a><a class="nav-link " href="#more" data-route-link="more" aria-label="เพิ่มเติม" title="เพิ่มเติม"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-more"/></svg><span class="nav-label">เพิ่มเติม</span></a></nav>
 <div class="sr" role="status" aria-live="polite" id="status"></div>
 <dialog id="confirm" aria-labelledby="modalTitle" aria-describedby="modalText"><h2 id="modalTitle">ยืนยันรายการ</h2><p id="modalText"></p><div class="actions"><button type="button" class="btn ghost" id="no">กลับ</button><button type="button" class="btn" id="yes">ยืนยัน</button></div></dialog>
 
@@ -145,13 +147,14 @@ let phase='home',confirmAction=null,returnFocus=null,voiceStream=null,recorder=n
 let activeRoute='',routeVersion=0,topicList=null,topicsPending=null,progressRevision=0,subjectEpoch=0;
 let identity={ready:false,signedIn:false},remoteReading=null,progressCounts=null,topicSearch='',topicFilter='all',activeSet=null;
 const signedRoutes=new Set(['online-login','online-account','online-register','online-reset']);
-const pageNames={home:'หน้าหลัก',training:'เลือกหัวข้อฝึก',library:'โรคและหัวข้อ',competition:'ซ้อมแข่งขัน',progress:'ความก้าวหน้า',guidelines:'คลังแนวทาง',voice:'ฝึกตอบด้วยเสียง',more:'เพิ่มเติม','online-login':'เข้าสู่ระบบ','online-register':'สร้างบัญชีผู้เรียน','online-account':'บัญชีของฉัน','online-reset':'ตั้งรหัสผ่านใหม่'};
+const pageNames={home:'หน้าหลัก',training:'เลือกหัวข้อฝึก',library:'โรคและหัวข้อ',competition:'สนามแข่งขัน',progress:'ความก้าวหน้า',guidelines:'คลังแนวทาง',voice:'ฝึกตอบด้วยเสียง',more:'เพิ่มเติม','online-login':'เข้าสู่ระบบ','online-register':'สร้างบัญชีผู้เรียน','online-account':'บัญชีของฉัน','online-reset':'ตั้งรหัสผ่านใหม่'};
 const account=document.getElementById('mcs-online-account'),footer=document.getElementById('landing-footer');
 function clinicalText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 const button=(label,action,kind='')=>'<button type="button" class="btn '+kind+'" data-do="'+action+'">'+label+'</button>';
 function announce(s){statusLine.textContent='';setTimeout(()=>{statusLine.textContent=s},10)}
-function cleanup(){voiceJob++;if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;recorder.stop()}recorder=null;if(voiceStream){voiceStream.getTracks().forEach(t=>t.stop());voiceStream=null}if(voiceUrl){URL.revokeObjectURL(voiceUrl);voiceUrl=null}}
+let disposeCompetition=null;
+function cleanup(){disposeCompetition?.();disposeCompetition=null;voiceJob++;if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;recorder.stop()}recorder=null;if(voiceStream){voiceStream.getTracks().forEach(t=>t.stop());voiceStream=null}if(voiceUrl){URL.revokeObjectURL(voiceUrl);voiceUrl=null}}
 function confirmBox(title,text,callback,ok='ยืนยัน'){returnFocus=document.activeElement;document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('yes').textContent=ok;confirmAction=callback;modal.showModal();document.getElementById('no').focus()}
 function cancelConfirm(){confirmAction=null;modal.close();if(returnFocus&&returnFocus.isConnected)returnFocus.focus()}
 document.getElementById('no').onclick=cancelConfirm;modal.addEventListener('cancel',e=>{e.preventDefault();cancelConfirm()});
@@ -260,7 +263,7 @@ function questDashboard(stats,list,summary=questStats(stats,list)){
  <a href="#progress" class="q-medal">${iconTile('award','sun')}<span class="q-copy"><small>${latest?'เหรียญล่าสุด':'เหรียญแรกของคุณ'}</small><b>${e(latest||'ทำชุดแรกให้จบ')}</b></span>${glyph('chev')}</a></section></div>
  <section class="q-links"><a class="q-card" href="#training">${iconTile('book')}<span class="q-copy"><b>คลังฝึกทักษะ</b><small>${list.length} ชุด · ${list.reduce((sum,t)=>sum+t.questionCount,0)} ข้อ</small></span>${glyph('chev')}</a>
  ${unplayed?`<a class="q-card" href="#training/${e(unplayed.id)}">${iconTile('clip','blue')}<span class="q-copy"><small>แนะนำให้ลอง · ${unplayed.minutes} นาที</small><b>${e(unplayed.title)}</b></span>${glyph('chev')}</a>`:`<a class="q-card" href="#training/flashcards">${iconTile('stack','blue')}ทบทวนบัตรทั้งหมด ${all.length} ใบ</a>`}
- <a class="q-card" href="#competition">${iconTile('trophy','iris')}<span class="q-copy"><b>ซ้อมแข่งขัน</b><small>อีเวนต์ยังไม่เปิด</small></span>${glyph('chev')}</a></section>`;
+ <a class="q-card" href="#competition">${iconTile('trophy','iris')}<span class="q-copy"><b>สนามแข่งขัน</b><small>กรอกรหัสรอบซ้อมหรือรอบจริง</small></span>${glyph('chev')}</a></section>`;
  return {missions,more};
 }
 function latestBadge(stats){
@@ -318,6 +321,7 @@ function activeTopicId(){return activeRoute.startsWith('training/')?activeRoute.
 function routeKey(){return activeRoute==='competition'?'competition':activeRoute.startsWith('training/')?activeRoute:null}
 function currentRoute(){
   const name=location.hash.slice(1);
+  if(name.startsWith('competition/'))return 'competition';
   if(['mcs-catalog-entry','case-library','topics'].includes(name))return 'library';
   if(/^training\/[a-z0-9_-]+$/i.test(name))return name;
   return Object.hasOwn(pageNames,name)?name:'home';
@@ -347,7 +351,7 @@ function accountState(data){
   const login=document.getElementById('central-login');login.href=identity.signedIn?'#online-account':'#online-login';
   login.querySelector('span').textContent=identity.signedIn?'บัญชีของฉัน':'เข้าสู่ระบบ';
   if(changed || identity.ready && !dataWasReady){
-    if(activeRoute==='progress'||activeRoute==='competition'||changed&&activeTopicId())showRoute(true);
+    if(activeRoute==='progress'||changed&&activeTopicId())showRoute(true);
   }
   if(activeRoute){updateProgress();highlightRoute()}
 }
@@ -665,7 +669,12 @@ function extraPage(route){
 }
 async function setup(stamp){
  if(activeRoute==='competition'){
- main.innerHTML=headingBlock('ซ้อมแข่งขัน','อีเวนต์ยังไม่เปิด')+'<section class="panel"><h2>รอบซ้อม</h2><p>รอชุดข้อสอบเฉพาะการแข่งขัน ยังไม่เปิดรับคำตอบและจัดอันดับ</p><a class="btn primary" href="#training">ฝึกเคสผู้ป่วย</a></section>';return;
+   main.innerHTML=busyMessage('กำลังเปิดสนามแข่งขัน…');
+   try{
+     if(!window.MCSCompetition&&document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
+     if(stamp===routeVersion)disposeCompetition=window.MCSCompetition.mount(main);
+   }catch{if(stamp===routeVersion)routeError('เปิดสนามไม่ได้ กรุณาลองอีกครั้ง')}
+   return;
  }
  main.innerHTML=busyMessage();
  try{
@@ -684,7 +693,7 @@ async function setup(stamp){
 }
 function showRoute(force=false){
   const next=currentRoute();
-  if(!force&&next===activeRoute)return;
+  if(!force&&next===activeRoute&&next!=='competition')return;
   if(modal.open)cancelConfirm();
   const initial=!activeRoute;
   cleanup();activeSet=null;activeRoute=next;const stamp=++routeVersion;
@@ -726,5 +735,6 @@ document.getElementById('skip-content').addEventListener('click',event=>{event.p
 window.addEventListener('mcs-online-state',event=>accountState(event.detail));
 window.addEventListener('hashchange',()=>showRoute());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeRoute==='home'&&Number(main.dataset.day)!==bkkDay())showRoute(true)});
+window.addEventListener('pageshow',e=>{if(e.persisted&&currentRoute()==='competition')showRoute(true)});
 window.addEventListener('pagehide',cleanup);accountState(window.MCSOnlineAccountState);showRoute(true);
 </script></body></html>

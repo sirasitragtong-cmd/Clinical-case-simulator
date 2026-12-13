@@ -12,6 +12,14 @@
   const form = gate.querySelector('form'), error = form.querySelector('p');
   let auth, db, revision = 0, off, dispose, timer, open = false, stopped = false;
   const checking = 'กำลังตรวจสอบสิทธิ์…', denied = 'ไม่มีสิทธิ์เข้าถึง', failed = 'ตรวจสอบสิทธิ์ไม่สำเร็จ';
+  function issue(error){
+    const code = error?.code;
+    if(code === 'permission-denied') return denied;
+    if(code === 'resource-exhausted' || code === 'auth/too-many-requests') return 'เกินขีดจำกัดการใช้งาน กรุณาลองใหม่ภายหลัง';
+    if(code === 'unavailable' || code === 'deadline-exceeded' || code === 'auth/network-request-failed') return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบเครือข่าย';
+    if(code === 'unauthenticated' || code?.startsWith('auth/')) return 'ยืนยันบัญชีไม่สำเร็จ กรุณาเข้าสู่ระบบอีกครั้ง';
+    return failed;
+  }
   function clear(){
     ++revision;
     clearTimeout(timer);
@@ -31,7 +39,7 @@
     heading.textContent = text;
     get('out').hidden = !user || user.isAnonymous;
     get('login').hidden = text !== denied || !get('out').hidden;
-    get('retry').hidden = text !== failed;
+    get('retry').hidden = text === checking || text === denied;
   }
   function lock(text){
     clear();
@@ -44,15 +52,15 @@
     const valid = () => token === revision && auth.currentUser?.uid === user.uid;
     if(!user || user.isAnonymous || !user.emailVerified){ message(denied,user); return }
     message(checking,user);
-    const fail = e => { if(valid()) lock(e?.code === 'permission-denied' ? denied : failed) };
-    timer = setTimeout(fail,15000);
+    const fail = e => { if(valid()) lock(issue(e)) };
+    timer = setTimeout(()=>fail({code:'deadline-exceeded'}),15000);
     try{
       db = auth.app.firestore();
       // Never unlock on a cache hit or an optimistic local mutation.
       off = db.collection('admins').doc(user.uid).onSnapshot({includeMetadataChanges:true}, async snap => {
         if(!valid())return;
         if(snap.metadata.hasPendingWrites || snap.metadata.fromCache){
-          if(open || snap.metadata.hasPendingWrites)fail();
+          if(open || snap.metadata.hasPendingWrites)fail({code:'unavailable'});
           return;
         }
         if(!snap.exists || snap.data().active !== true){ lock(denied); return }
@@ -81,8 +89,8 @@
     try{
       if(google) await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
       else await auth.signInWithEmailAndPassword(email.value.trim(),password.value);
-    }catch{
-      if(token === revision) error.textContent = 'เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบบัญชีและลองอีกครั้ง';
+    }catch(e){
+      if(token === revision) error.textContent = issue(e);
     }finally{password.value = ''; buttons.forEach(b => b.disabled = false)}
   }
   form.onsubmit = e => {e.preventDefault();login(false)};
@@ -91,13 +99,13 @@
     clear();message(checking);
     try{await auth.signOut()}catch{lock(failed)}
   };
-  window.addEventListener('offline',()=>lock(failed));
+  window.addEventListener('offline',()=>lock(issue({code:'unavailable'})));
   window.addEventListener('pagehide',()=>{clear();message(checking)});
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
   try{
     auth = firebase.initializeApp(config,'mcs-online').auth();
     auth.languageCode = 'th';
     timer = setTimeout(()=>lock(failed),15000);
-    auth.onAuthStateChanged(verify,()=>lock(failed));
+    auth.onAuthStateChanged(verify,e=>lock(issue(e)));
   }catch{lock(failed)}
 })();

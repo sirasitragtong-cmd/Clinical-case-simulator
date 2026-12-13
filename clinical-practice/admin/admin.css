@@ -15,9 +15,26 @@ input{color:inherit;width:100%;cursor:text;font-weight:400}
 button{background:#006d68;color:white}button:hover{background:#005652}button:disabled{background:#526477}
 :focus-visible{outline:3px solid #4b55d7;outline-offset:3px}
 form button{width:100%;margin-bottom:12px}
-#panel{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-#panel>*{min-width:0}#panel>h1,#panel>section:first-of-type{grid-column:1/-1}
+#panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+#panel>*{min-width:0}#panel>h1,#panel>section:last-child{grid-column:1/-1}
+#panel form{display:grid;grid-template-columns:2fr 3fr;gap:12px;margin:0}
+#panel form label{margin:0;min-width:0}
+#panel form button{grid-column:1/-1;margin:0}
+#panel input,#panel select{margin-top:4px;padding:8px 12px;min-height:48px}
+select{display:block;width:100%;border:1px solid #006d68;border-radius:12px;background:white;color:inherit;font:inherit}
+.secondary{background:white;color:#00615c}.secondary:hover{background:#e8f6f4}
+p[role=status]{margin:12px 0 0}p[role=status]:empty{margin:0}
+details{border-top:1px solid #d4e1e5}summary{font-weight:600}
+table{width:100%;border-collapse:collapse;margin:12px 0;table-layout:fixed;text-align:left}
+th,td{border-bottom:1px solid #d4e1e5;padding:10px 8px;vertical-align:top}
+th{background:#eef7f7;color:#005652;font-weight:600}
+td{font-variant-numeric:tabular-nums}
+caption{text-align:left;color:#526477;margin-bottom:8px}
+article th:first-child{width:16%}article th:nth-child(2){width:40%}
+article button,details button{margin:12px 0}
 section article{margin-top:12px;border-top:1px solid #d4e1e5;padding-top:14px}
 p{color:#526477}strong{color:#006d68}summary{cursor:pointer;min-height:44px;padding:10px 0}
 [role=alert]{color:#b42318}
 @media(max-width:700px){#panel{grid-template-columns:1fr}section{padding:16px}header strong{width:100%}}
+@media(max-width:520px){#panel form{grid-template-columns:1fr}th,td{padding:8px 4px;font-size:14px}
+article th:first-child{width:18%}article th:nth-child(2){width:34%}}
