@@ -14,7 +14,7 @@
   paths.set('player','./locale-player.js?v=i3');
   const site=new URL(doc.currentScript.src,doc.baseURI).pathname.replace(/[^/]*$/,'');
   const isMain=new URL('.',doc.baseURI).pathname===site;
-  const words=new Map(), direct=new Map(), templates=[], loaded=new Set(), pending=new Map(), failed=new Set();
+  const words=new Map(), direct=new Map(), templates=[], loaded=new Set(), pending=new Map(), failed=new Set(), held=new Map();
   const source=new WeakMap(), attrs=['title','aria-label','aria-description','placeholder','alt','content','aria-valuetext'];
   const slot=/\{([A-Za-z_][A-Za-z_0-9]*)\}/g;
   const vars=s=>Array.from(s.matchAll(slot),m=>m[1]).sort().join('/');
@@ -25,12 +25,17 @@
     en:['Language','Switch to Thai','English','Language unavailable','Retry','Change language outside Training']
   };
   function add(ns,pack) {
-    if(loaded.has(ns))return;
+    if(loaded.has(ns)||held.has(ns))return;
     const entries=Object.entries(pack);
     for(const [k,pair] of entries) {
       if(!k || !Array.isArray(pair) || pair.length!==2 || !pair.every(s=>typeof s==='string' && s.trim()) ||
          vars(pair[0])!==vars(pair[1]) || words.has(ns+'.'+k)) throw new Error('UI_DICTIONARY_INVALID');
     }
+    // Training text stays as drawn: a pack for another page that arrives there waits until Training is left.
+    if(locked() && ns!=='player' && ns!=='training'){held.set(ns,entries);return}
+    merge(ns,entries);
+  }
+  function merge(ns,entries) {
     for(const [k,[a,b]] of entries) {
       words.set(ns+'.'+k,[a,b]);
       if(!vars(a)){direct.set(a,b);continue}
@@ -101,14 +106,14 @@
     }
   }
   function load(name) {
-    if(loaded.has(name))return Promise.resolve(true);
+    if(loaded.has(name)||held.has(name))return Promise.resolve(true);
     if(pending.has(name))return pending.get(name);
     if(!paths.has(name))return Promise.resolve(false);
     const job=new Promise(resolve=>{
       const tag=doc.createElement('script');
       const finish=()=>{
         tag.onload=tag.onerror=null;tag.remove();pending.delete(name);
-        const ok=loaded.has(name);
+        const ok=loaded.has(name)||held.has(name);
         if(!ok)failed.add(name);
         controls();resolve(ok);
       };
@@ -129,6 +134,7 @@
   function route(){
     if(!isMain)return;
     active=packForRoute();
+    if(!locked())for(const [ns,entries] of held){held.delete(ns);merge(ns,entries)}
     if(active && !failed.has(active))load(active);
     controls();
   }
