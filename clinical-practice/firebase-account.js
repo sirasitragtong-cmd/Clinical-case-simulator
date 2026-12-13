@@ -14,7 +14,7 @@
   const views=new Set(['login','admin','register','reset']);
   let primary,auth,loading,busy=false,epoch=0,notice='';
   let identityRevision=0,progressRevision=0;
-  const exercises=new Set(['lab-conflicting-fields','ple-identify-evidence','chart-deidentify','skills-search','skills-rash-sequence','ple-clinic-bp-follow-up','cases-alcohol-clock','lab-two-prescribers']);
+
   let nextGuard=0;
   let linkedRouteNotice='',requirePasswordFor='';
   const linkSubjects=new WeakMap();
@@ -25,37 +25,21 @@
   const link=(view,label)=>`<a href="#online-${view}">${label}</a>`;
   const announcementRef=app=>app.firestore().collection('mcs_announcements').doc('current');
   const signed=user=>Boolean(user?.uid&&user.email&&!user.isAnonymous);
-  const readingRef=user=>primary.firestore().collection('mcs_profiles').doc(user.uid).collection('clinical_v2');
-  let readingState={completedIds:[],available:false},readingOwner=null;
+
+
   function publishIdentity(available,user=null,isAdmin=false){
     const account={subject:signed(user)?user.uid:null,ready:available,signedIn:signed(user),verified:Boolean(signed(user)&&user.emailVerified),isAdmin:isAdmin===true};
     window.MCSOnlineAccountState=Object.freeze(account);
     window.dispatchEvent(new CustomEvent('mcs-online-state',{detail:account}));
-  }
-  function publishReading(completedIds,available,reset=false){
-    readingState={completedIds:[...completedIds],available};
-    window.dispatchEvent(new CustomEvent('mcs:reading-progress',{detail:{completedIds:[...completedIds],signedIn:signed(auth?.currentUser),available,reset}}));
-    const slot=mount.querySelector('[data-mcs-reading]');
-    if(slot)slot.textContent=available?'เคสฝึกที่บันทึกแล้ว '+completedIds.length+' / '+exercises.size+' เคส':'ยังตรวจสอบประวัติเคสฝึกจากบัญชีไม่ได้';
-  }
-  async function fetchReading(user){
-    const version=++progressRevision;
-    try{
-      await database();
-      const snap=await readingRef(user).get(server);
-      if(snap.metadata?.fromCache||snap.metadata?.hasPendingWrites)throw Error();
-      const ids=snap.docs.filter(doc=>exercises.has(doc.id)).map(doc=>doc.id);
-      if(version===progressRevision&&auth?.currentUser?.uid===user.uid)publishReading(ids,true);
-    }catch{if(version===progressRevision&&auth?.currentUser?.uid===user.uid)publishReading(readingState.completedIds,false)}
   }
   function signalIdentity(user){
     const version=++identityRevision;
     ++progressRevision;
     publishIdentity(true,user);
     const owner=signed(user)?user.uid:null;
-    if(owner!==readingOwner||!owner){readingOwner=owner;publishReading([],false,true)}
+
     if(!signed(user))return;
-    fetchReading(user);
+
     if(user.emailVerified&&current()!=='admin'){
       serverRole(primary,user).then(admin=>{
         if(version===identityRevision&&auth?.currentUser?.uid===user.uid)publishIdentity(true,user,admin);
@@ -232,14 +216,14 @@
       // Render Auth independently from Firestore availability.
       const uid=user.uid;
       paint(`<h1>บัญชีผู้เรียน MCS</h1>${verification(user)}${!user.emailVerified?'<p>กดลิงก์ในอีเมลยืนยัน แล้วกลับมาตรวจสถานะบัญชี</p>':''}
-        <section class="mcs-fb-notice"><h2>เคสผู้ป่วยที่เคยฝึก</h2><p data-mcs-reading aria-live="polite">${readingState.available?'เคสฝึกที่บันทึกแล้ว '+readingState.completedIds.length+' / '+exercises.size+' เคส':'กำลังตรวจสอบประวัติเคสฝึก…'}</p><a href="#training">เริ่มชุดฝึกเคสผู้ป่วย</a> · <a href="#library">เลือกฝึกทีละเคส</a></section>
+        <section class="mcs-fb-notice"><h2>เคสผู้ป่วยที่เคยฝึก</h2><a href="#progress">ความก้าวหน้าและบัตรทบทวน</a> · <a href="#training">เลือกเคส</a></section>
         <div class="mcs-fb-actions">${!user.emailVerified?button('verify','ส่งอีเมลยืนยัน'):''}${button('refresh','ตรวจสถานะบัญชี',true)}${button('signout','ออกจากระบบ',true)}</div>
         ${passwordLinkSection(user)}
         <div data-mcs-announcement aria-live="polite">กำลังโหลดประกาศ…</div><nav class="mcs-fb-links">${link('admin','ทางเข้าผู้ดูแล')}${link('reset','ตั้งรหัสผ่านใหม่')}</nav>`);
       const slot=mount.querySelector('[data-mcs-announcement]');
       const linkForm=mount.querySelector('[data-mcs-form="link-password"]');
       if(linkForm)linkSubjects.set(linkForm,{uid:user.uid,email:user.email});
-      fetchReading(user);
+
       if(slot){
         try{const item=await currentNotice();if(valid()&&auth.currentUser?.uid===uid)slot.innerHTML=announcement(item)}
         catch{if(valid())slot.textContent='ประกาศจากโครงการยังไม่พร้อมใช้งาน'}
@@ -415,30 +399,6 @@
     });
   });
   window.addEventListener('hashchange',()=>{notice=current()==='admin'?linkedRouteNotice:'';linkedRouteNotice='';refresh()});
-  window.addEventListener('mcs:reading-ready',()=>{
-    publishReading(readingState.completedIds,readingState.available);
-  });
-  window.addEventListener('mcs:reading-complete',async event=>{
-    const id=event.detail?.exerciseId;
-    if(event.detail?.clinicalBankVersion!==2||!exercises.has(id))return;
-    if(!window.MCSOnlineAccountState?.ready){try{await ready()}catch{return}}
-    const user=auth?.currentUser;
-    if(!signed(user))return;
-    try{
-      await database();
-      if(auth.currentUser?.uid!==user.uid)return;
-      const ref=readingRef(user).doc(id);
-      await primary.firestore().runTransaction(async tx=>{
-        const snapshot=await tx.get(ref);
-        if(!snapshot.exists)tx.set(ref,{completedAt:window.firebase.firestore.FieldValue.serverTimestamp()});
-      });
-      if(auth.currentUser?.uid===user.uid)await fetchReading(user);
-    }catch{
-      if(auth.currentUser?.uid===user.uid){
-        window.dispatchEvent(new CustomEvent('mcs:reading-sync-error',{detail:{exerciseId:id}}));
-      }
-    }
-  });
   window.addEventListener('pageshow',e=>{if(e.persisted&&current())refresh()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&current()==='admin'&&!busy)refresh()});
   publishIdentity(false);

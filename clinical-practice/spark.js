@@ -24,32 +24,24 @@
     if (!snap.exists) throw Error('ไม่มีข้อมูล');
     return JSON.parse(snap.data().body);
   }
-  async function question(id) {
+  async function catalog(){
     const {db}=await connect();
-    return documentData(db,'mcs3_cases/'+id);
+    const rows=await db.collection('catalog6').get(server);
+    return rows.docs.map(d=>JSON.parse(d.data().body)).sort((a,b)=>a.order-b.order);
   }
-  async function save(steps) {
+  const reviewPath=id=>id==='AWS-001'?'integrated5/AWS-001-review':'reviews6/'+id;
+  async function openCase(id){
     const {db,uid}=await connect();
-    const profile=db.doc('mcs3_users/'+uid);
-    const refs=steps.map(s=>profile.collection('cards').doc(s.id));
-    const daily=profile.collection('days').doc(String(day(Date.now())));
-    await db.runTransaction(async tx=>{
-      const docs=await Promise.all([...refs,daily].map(ref=>tx.get(ref)));
-      refs.forEach((ref,i)=>{
-        const previous=docs[i].data();
-        tx.set(ref,{choice:steps[i].choice,at:stamp(),first:previous?.first??stamp(),firstChoice:previous?.firstChoice??steps[i].choice});
-      });
-      if (!docs.at(-1).exists) tx.set(daily,{at:stamp(),question:steps[0].id});
-    });
-  }
-  async function review(id) {
-    const {db}=await connect();
-    return documentData(db,'mcs3_keys/'+id);
-  }
-  async function openCase(){
-    const {db,uid}=await connect();
-    const ref=db.doc('integratedRuns5/'+uid);
-    const data=await documentData(db,'integrated5/AWS-001');
+    const aws=id==='AWS-001';
+    const ref=db.doc(aws?'integratedRuns5/'+uid:'results6/'+uid+'/completed/'+id);
+    const data=await documentData(db,aws?'integrated5/AWS-001':'cases6/'+id);
+    if(data.id!==id)throw Error('case mismatch');
+    for(const q of data.questions){
+      for(let i=q.options.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [q.options[i],q.options[j]]=[q.options[j],q.options[i]];
+      }
+    }
     return {data, async finish(answers){
       if((await connect()).uid!==uid)throw Error('changed');
       const first=await db.runTransaction(async tx=>{
@@ -58,30 +50,26 @@
         tx.set(ref,{answers,at:stamp()});
         return true;
       });
-      return {first,key:await documentData(db,'integrated5/AWS-001-review')};
+      return {first,key:await documentData(db,reviewPath(id))};
     }};
   }
-  async function history() {
+  async function history(list) {
     const {db,uid}=await connect();
-    const profile=db.doc('mcs3_users/'+uid);
-    const [cards,days,clinical]=await Promise.all([profile.collection('cards').get(server),profile.collection('days').get(server),db.doc('integratedRuns5/'+uid).get(server)]);
-    const dates=new Set(days.docs.map(d=>day(d.data().at.toMillis())));
-    if(clinical.exists)dates.add(day(clinical.data().at.toMillis()));
-    let cursor=day(Date.now()),streak=0;
-    if (!dates.has(cursor)) cursor--;
-    while (dates.has(cursor--)) streak++;
-    const items=await Promise.all(cards.docs.map(async d=>{
-      const record=d.data();
-      const [q,r]=await Promise.all([question(d.id),review(d.id)]);
-      return {question:q,topic:{id:r.topicId || d.id.replace(/-\d+$/, ""),title:q.title},...record,...r};
+    const [aws,rest]=await Promise.all([db.doc('integratedRuns5/'+uid).get(server),db.collection('results6/'+uid+'/completed').get(server)]);
+    const docs=new Map(rest.docs.map(d=>[d.id,d]));
+    if(aws.exists)docs.set('AWS-001',aws);
+    const items=await Promise.all(list.filter(t=>docs.has(t.id)).map(async topic=>{
+      const {answers,at}=docs.get(topic.id).data();
+      const clinical=await documentData(db,reviewPath(topic.id));
+      const earned=clinical.questions.map((q,i)=>q.options.find(o=>o.correct).key===answers[i]);
+      return {topic,clinical,earned,at,first:at};
     }));
-    if(clinical.exists){
-      const {answers,at}=clinical.data(),key=await documentData(db,'integrated5/AWS-001-review');
-      const earned=key.questions.map((q,i)=>q.options.find(o=>o.correct).key===answers[i]);
-      items.push({topic:{id:'alcohol-care'},clinical:key,first:at,at,earned});
-    }
+    const dates=new Set(items.map(i=>day(i.at.toMillis())));
+    let cursor=day(Date.now()),streak=0;
+    if(!dates.has(cursor))cursor--;
+    while(dates.has(cursor--))streak++;
     items.sort((a,b)=>b.at.toMillis()-a.at.toMillis());
-    const outcomes=items.slice().reverse().flatMap(i=>i.earned||[i.firstChoice===i.correct]);
+    const outcomes=items.slice().reverse().flatMap(i=>i.earned);
     const xp=outcomes.reduce((n,ok)=>n+(ok?10:2),0);
     let level=1,next=100;
     while(xp>=next){level++;next+=100+50*(level-1)}
@@ -239,5 +227,5 @@
     }
     try{await render()}catch{retry()}
   }
-  window.MCSSpark={openCase,arena,question,review,save,history,sprint};
+  window.MCSSpark={catalog,openCase,arena,history,sprint};
 })();
