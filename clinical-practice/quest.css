@@ -112,7 +112,7 @@ body :is(a,button,input,select,textarea,summary,[tabindex="0"]):focus-visible,#m
 .q-mode .catalog-row{border:0;border-top:1px solid var(--line)}
 .q-mode .catalog-icon{display:none}
 .q-allcards{margin:16px 0 0;padding:20px}
-body .clinical-catalog{--catalog-muted:var(--muted);--catalog-ink:var(--ink);--catalog-line:var(--line)}
+body .clinical-catalog{font-family:inherit;--catalog-muted:var(--muted);--catalog-ink:var(--ink);--catalog-line:var(--line)}
 body .catalog-search{min-height:50px;border-radius:16px;background:white}
 body .catalog-section-head h2{font-size:clamp(19px,2vw,24px);color:var(--ink)}
 body .catalog-section-head h2 .ico{color:var(--teal);margin-right:4px}
