@@ -29,7 +29,7 @@ body .crumb b{color:var(--ink)}
 body .btn{min-width:44px;min-height:46px;border-radius:14px;font-weight:650;line-height:1.55;padding:10px 18px;transition:transform .15s var(--ease),box-shadow .15s}
 body .btn.primary{background:var(--teal);color:#fff;border:0;box-shadow:0 3px 0 #014c49}
 body .btn.primary:hover{background:#005a57}
-body .btn:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+body .btn:active:not(:disabled):not([aria-disabled=true]){transform:translateY(2px);box-shadow:none}
 body .btn.light{color:var(--teal);border-color:#b2cfcf;background:white}
 body .btn.light:hover{background:#ecf9f6}
 body .panel{border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--shadow)}
@@ -41,7 +41,6 @@ body .ico{stroke-width:2}
 #main .aws legend,#main .aws-review h3{white-space:pre-line}
 #main .aws table{font-variant-numeric:tabular-nums}
 #main .aws td{overflow-wrap:anywhere}
-body :is(a,button,input,select,textarea,summary,[tabindex="0"]):focus-visible,#main label:has(input:focus-visible){outline:3px solid #343db0;outline-offset:3px;box-shadow:0 0 0 3px white}
 @media(min-width:851px){body .frame{grid-template-columns:clamp(208px,17vw,236px) minmax(0,1fr)}}
 @media(min-width:641px) and (max-width:850px){body .rail .nav-link{padding:0;justify-content:center}body .rail .brand{padding-inline:0;justify-content:center}}
 @media(max-width:640px){
@@ -126,7 +125,7 @@ body .catalog-row-copy>p{display:inline;color:var(--muted);font-size:14px}
 .q-flash summary .ico{color:var(--indigo)}
 .q-flash button{margin-top:12px}
 .q-flash button[aria-disabled=true]{color:var(--good);background:var(--mint)}
-@media(hover:hover){
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
  #main .q-links a:hover,#main .q-allcards:hover,.q-mode:not([open]):hover{transform:translateY(-2px);box-shadow:var(--lift)}
  .q-task:hover .q-tile,.q-medal:hover .q-tile{transform:rotate(-5deg)}
  .q-task:hover b,.q-medal:hover b,.q-mode summary:hover b{color:var(--teal)}
@@ -199,8 +198,8 @@ body .catalog-row-copy>p{display:inline;color:var(--muted);font-size:14px}
 .q-options label:has(:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#edfdf8}
 .q-options label:has(:checked) b{color:white;background:var(--teal)}
 .q-options label:has(:checked) .ico{opacity:1}
-.q-options label:active{transform:scale(.98)}
-.q-options label:has(input:focus-visible){outline:3px solid #343db0;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.q-options label:active{transform:scale(.98)}}
+
 .q-submit{justify-content:space-between;position:sticky;bottom:var(--dock);z-index:5;border-top:1px solid var(--line);padding:14px 0;background:white;box-shadow:0 -8px 12px #fff}
 .q-submit .btn{justify-content:center;min-width:190px}
 .q-submit .btn:disabled{opacity:1;background:#e4ebf0;color:#405569;box-shadow:none;cursor:default}
@@ -358,3 +357,34 @@ body .catalog-row-copy>p{display:inline;color:var(--muted);font-size:14px}
 @media(max-width:640px){.q-goals [data-missions]{min-height:256px}}
 .q-welcome #nextMission{min-width:142px;justify-content:center}
 @media(max-width:640px){.q-welcome #nextMission{min-width:124px}}
+/* Keep controls, validation and keyboard position clear on every surface. */
+body .btn.light,body .btn.ghost,body .catalog-search,
+#mcs-online-account :is(input,textarea,.mcs-fb-btn.secondary){border-color:#627b88}
+body .btn.ghost{background:#fff;color:var(--teal)}
+body .btn:disabled,body .btn:disabled:hover,#mcs-online-account .mcs-fb-btn:disabled{
+ opacity:1;color:#374f61;background:#e4ebf0;border-color:#627b88;box-shadow:none;transform:none
+}
+#mcs-online-account .mcs-fb-links a{min-height:44px}
+#mcs-online-account a:visited{color:#4346a0}
+#mcs-online-account :is(input,textarea):user-invalid{border:2px solid var(--danger)}
+#main .q-flash button[aria-disabled=true]{border-color:#377868;cursor:default;transform:none}
+body .skip:focus{top:10px;left:10px;z-index:50;border-radius:8px}
+body :is(a,button,input,select,textarea,audio,summary,[tabindex="0"]):focus-visible,
+#main label:has(input:focus-visible),#mcs-online-account :focus-visible{
+ outline:3px solid #343db0;outline-offset:3px;box-shadow:0 0 0 3px #fff;scroll-margin-block:10px
+}
+#main #topic-search:focus-visible{outline:0;box-shadow:none}
+#main :is(summary,.catalog-row):focus-visible,body .bottom-nav a:focus-visible{
+ outline-offset:-4px;box-shadow:inset 0 0 0 5px #fff
+}
+#main h1:focus-visible,#mcs-online-account h1:focus-visible{
+ outline:3px solid #343db0;outline-offset:3px;border-radius:4px;box-shadow:0 0 0 3px #fff
+}
+#main .catalog-mast h1:focus-visible{outline-color:white;box-shadow:none}
+#main .q-options input{scroll-margin-block:16px}
+@media(prefers-reduced-motion:reduce){
+ body .btn:is(:active,:hover),body .catalog-row:hover,body .mode-card:hover,body .topic-card:hover{transform:none!important}
+}
+@media(forced-colors:active){
+ #main label:has(input:focus-visible),body :focus-visible{outline-color:Highlight!important}
+}

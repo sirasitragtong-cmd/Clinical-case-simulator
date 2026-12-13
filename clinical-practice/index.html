@@ -7,7 +7,6 @@
 <meta name="description" content="เลือกโรคหรือหัวข้อ ฝึกตัดสินใจในเคสผู้ป่วยจำลองทีละราย หรือซ้อมแข่งขัน 3 ข้อสำหรับนักศึกษาเภสัชศาสตร์">
 <title>MCS · พื้นที่ฝึกทางคลินิก</title>
 <link rel="preload" href="./fonts/noto-sans-thai-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./fonts/noto-sans-thai-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="./workspace/mcs-mark.svg">
 <link rel="stylesheet" href="./workspace/theme.css?v=practice-2">
 <style>
@@ -23,7 +22,38 @@
 .topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}.topic-card{display:flex;align-items:center;gap:14px;min-height:76px;padding:15px 17px;text-align:left;color:var(--ink);background:white;border:1px solid var(--line);border-radius:14px;font-weight:660}.topic-card:hover{background:#f0f7f2;border-color:#8eaf9f}.topic-card .ico:last-child{margin-inline-start:auto;color:var(--teal)}.topic-card .metric-icon{flex:none}.topic-picker-note,.server-note{color:var(--muted);margin-top:12px}.topic-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.study-feedback{margin-top:12px}.study-feedback p{margin-top:9px}.study-feedback .ref-links{padding-inline-start:20px;overflow-wrap:anywhere}.topic-search{width:min(100%,34rem);border:1px solid #aec2b6;border-radius:9px;min-height:43px;background:white;padding:8px 12px}.topic-progress{margin:14px 0;padding:0;list-style:none}.topic-progress li{border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0}.topic-resume{margin:9px 0}.topic-result-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.screen-reader-only{position:absolute;overflow:hidden;width:1px;height:1px;clip:rect(0,0,0,0)}[data-use-case]{scroll-margin-top:16px}
 .topic-card{text-decoration:none}.topic-card:hover>span:nth-child(2){text-decoration:underline}
 </style>
-<link rel="stylesheet" href="./firebase-account.css">
+<style>
+#mcs-online-account[hidden],#mcs-online-account [hidden]{display:none!important}
+#mcs-online-account{scroll-margin-top:18px;padding:clamp(15px,4vw,42px) 0;overflow-wrap:anywhere}
+#mcs-online-account .mcs-fb-card{width:min(100%,36rem);margin:0 auto;padding:clamp(20px,4vw,38px);display:grid;gap:16px;border:1px solid #d5e1d9;border-radius:20px;background:#fff;color:#163532;box-shadow:0 10px 26px #163c3010}
+#mcs-online-account h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.25}
+#mcs-online-account h2{font-size:1.14rem}
+#mcs-online-account h3{font-size:1.02rem;margin-top:8px}
+#mcs-online-account p{margin:0}
+#mcs-online-account .mcs-fb-eyebrow{font:700 .72rem/1.4 Arial,sans-serif;letter-spacing:.12em;color:#427264}
+#mcs-online-account .mcs-fb-muted,#mcs-online-account .mcs-fb-foot{color:#536962}
+#mcs-online-account .mcs-fb-foot{font-size:.82rem;border-top:1px solid #dae5dd;padding-top:14px}
+#mcs-online-account form,#mcs-online-account label{display:grid;gap:6px;margin:0}
+#mcs-online-account form{gap:14px}
+#mcs-online-account label{font-weight:650}
+#mcs-online-account input,#mcs-online-account textarea{min-width:0;width:100%;border:1px solid #a6beb2;border-radius:8px;padding:10px 12px;min-height:44px;font:inherit;color:inherit;background:white}
+#mcs-online-account textarea{resize:vertical}
+#mcs-online-account small{color:#536962}
+#mcs-online-account .mcs-fb-btn{border:1px solid #096a5e;border-radius:9px;min-height:44px;padding:9px 15px;background:#096a5e;color:white;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}
+#mcs-online-account .mcs-fb-btn.secondary{background:white;color:#155f52;border-color:#a6beb2}
+#mcs-online-account .mcs-fb-btn:disabled{opacity:.58;cursor:wait}
+#mcs-online-account .mcs-fb-actions,#mcs-online-account .mcs-fb-links,#mcs-online-account .mcs-fb-identity{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px}
+#mcs-online-account .mcs-fb-links a{display:inline-flex;align-items:center;min-height:36px;text-underline-offset:4px}
+#mcs-online-account .mcs-fb-error:empty{display:none}
+#mcs-online-account .mcs-fb-error{background:#fff1ec;border-radius:6px;padding:8px 12px;color:#85351e}
+#mcs-online-account .mcs-fb-status{background:#edf5ee;color:#325d4b;padding:10px 13px;border-radius:8px}
+#mcs-online-account .mcs-fb-badge{padding:4px 8px;border-radius:14px;background:#fff4d6;color:#715522;font-size:.78rem;font-weight:700}
+#mcs-online-account .mcs-fb-badge.verified{color:#166047;background:#e1f2e5}
+#mcs-online-account .mcs-fb-notice{display:grid;gap:7px;padding-top:14px;border-top:1px solid #dae5dd}
+#mcs-online-account .mcs-fb-notice form{margin-top:9px}
+#mcs-online-account .mcs-fb-notice p{white-space:pre-wrap}
+
+</style>
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
 <script defer src="./firebase-account.js?v=integrated6"></script>
 <script defer src="./spark.js?v=integrated6"></script>
@@ -54,7 +84,7 @@
 .aws .numeric label{font-size:1.15rem;font-variant-numeric:tabular-nums}.aws .numeric label span{font-weight:600}
 @media(max-width:760px){.rx-pair{grid-template-columns:1fr}.rx-doc small{min-height:0}.clinical-catalog .catalog-section-head{flex-wrap:wrap}}
 </style>
-<link rel="stylesheet" href="./quest.css?v=q4b">
+<link rel="stylesheet" href="./quest.css?v=q5">
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -131,20 +161,15 @@ const svgIcon = name => '<svg class="ico" aria-hidden="true" focusable="false"><
 const goLink = (route,label,style,icon) => '<a class="' + style + '" href="#' + route + '">' + label + (icon ? svgIcon(icon) : '') + '</a>';
 
 function focusPage(target=main){
- target.focus({preventScroll:true});
+ const heading=target.querySelector('h1');
+ if(heading)heading.tabIndex=-1;
+ (heading||target).focus({preventScroll:true});
  window.scrollTo({top:0,behavior:'instant'});
 }
 
 function headingBlock(thai,copy){
   return `<header class="page-head"><div><h1>${clinicalText(thai)}</h1><p>${clinicalText(copy)}</p></div></header>`;
 }
-function modeTile(route,icon,tone,title,copy){
-  return `<a class="mode-card learner-mode" href="#${route}" data-do="${route}"><span class="tile-icon ${tone}">${svgIcon(icon)}</span><span><strong>${title}</strong><small>${copy}</small></span>${svgIcon('chev')}</a>`;
-}
-function metricTile(route,key,icon,tone,label){
-  return `<a class="metric" href="#${route}"><span class="metric-icon ${tone}">${svgIcon(icon)}</span><span><b data-dashboard-stat="${key}">—</b><small>${label}</small></span></a>`;
-}
-
 function scout(mood='ready',level=1){
  const happy=mood==='celebrate',study=mood==='study';
  const eye=x=>happy?`<path d="M${x-8} 114q8-14 16 0" stroke="#14293d" stroke-width="5" stroke-linecap="round" fill="none"/>`:`<ellipse cx="${x}" cy="${study?117:110}" rx="6.5" ry="9" fill="#14293d"/><circle cx="${x+2}" cy="${study?114:107}" r="2.3" fill="white"/>`;
@@ -274,19 +299,8 @@ async function home(){
 }
 function voiceText(s){const el=document.getElementById('voiceState');if(el)el.textContent=s}
 function voice(){const host=document.getElementById('voicebox');if(!host)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){host.innerHTML='<p class="notice">เบราว์เซอร์นี้ยังเปิดเครื่องบันทึกไม่ได้ คุณยังเข้าชุดฝึกแบบเลือกคำตอบได้</p>';return}host.innerHTML='<p class="small notice">กดเริ่มเพื่ออนุญาตใช้ไมโครโฟน ตัวอย่างประโยค “ขอทราบรายการยาที่ใช้อยู่และอาการที่เกิดขึ้นค่ะ”</p><p id="voiceState" role="status">พร้อมบันทึก · สูงสุด 30 วินาที</p>'+button('เริ่มบันทึก','record','ghost')+'<button class="btn ghost" data-do="stop" disabled>หยุดบันทึก</button><div id="audioSlot"></div>'}
-async function record(){const rb=main.querySelector('[data-do=record]'),sb=main.querySelector('[data-do=stop]');if(!rb||rb.disabled)return;cleanup();const job=voiceJob;rb.disabled=true;document.getElementById('audioSlot').replaceChildren();voiceText('กำลังขออนุญาตไมโครโฟน…');try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(job!==voiceJob||!rb.isConnected){stream.getTracks().forEach(t=>t.stop());return}voiceStream=stream;const rec=new MediaRecorder(stream),chunks=[];recorder=rec;rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());voiceStream=null;recorder=null;rb.disabled=false;sb.disabled=true;if(job!==voiceJob||!rb.isConnected)return;voiceUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));const audio=document.createElement('audio');audio.controls=true;audio.src=voiceUrl;audio.setAttribute('aria-label','ฟังเสียงที่เพิ่งบันทึก');document.getElementById('audioSlot').replaceChildren(audio);voiceText('บันทึกแล้ว กดเล่นเพื่อตรวจเสียงของคุณ')};rec.start();sb.disabled=false;voiceText('กำลังบันทึก · กดหยุดเมื่อพูดเสร็จ');setTimeout(()=>{if(job===voiceJob&&rec.state==='recording')rec.stop()},30000)}catch{if(job!==voiceJob)return;cleanup();rb.disabled=false;sb.disabled=true;voiceText('เปิดไมโครโฟนไม่สำเร็จ โปรดอนุญาตสิทธิ์แล้วลองอีกครั้ง')}}
+async function record(){const rb=main.querySelector('[data-do=record]'),sb=main.querySelector('[data-do=stop]');if(!rb||rb.disabled)return;cleanup();const job=voiceJob;rb.disabled=true;document.getElementById('audioSlot').replaceChildren();voiceText('กำลังขออนุญาตไมโครโฟน…');try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(job!==voiceJob||!rb.isConnected){stream.getTracks().forEach(t=>t.stop());return}voiceStream=stream;const rec=new MediaRecorder(stream),chunks=[];recorder=rec;rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());voiceStream=null;recorder=null;rb.disabled=false;sb.disabled=true;if(job!==voiceJob||!rb.isConnected)return;voiceUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));const audio=document.createElement('audio');audio.controls=true;audio.src=voiceUrl;audio.setAttribute('aria-label','ฟังเสียงที่เพิ่งบันทึก');document.getElementById('audioSlot').replaceChildren(audio);if(document.activeElement===document.body)audio.focus();voiceText('บันทึกแล้ว กดเล่นเพื่อตรวจเสียงของคุณ')};rec.start();sb.disabled=false;if(document.activeElement===document.body)sb.focus();voiceText('กำลังบันทึก · กดหยุดเมื่อพูดเสร็จ');setTimeout(()=>{if(job===voiceJob&&rec.state==='recording')rec.stop()},30000)}catch{if(job!==voiceJob)return;cleanup();rb.disabled=false;sb.disabled=true;if(document.activeElement===document.body)rb.focus();voiceText('เปิดไมโครโฟนไม่สำเร็จ โปรดอนุญาตสิทธิ์แล้วลองอีกครั้ง')}}
 
-function linksOf(refs){
-  const links=[];
-  for(const ref of Array.isArray(refs)?refs:[]){
-    try{
-      const url=new URL(ref.url);
-      if(url.protocol!=='https:'||url.username||url.password)continue;
-      links.push(`<li><a href="${clinicalText(url.href)}" target="_blank" rel="noopener noreferrer">${clinicalText(ref.label||ref.title||url.hostname)}</a></li>`);
-    }catch{}
-  }
-  return links.length?`<ul class="ref-links">${links.join('')}</ul>`:'';
-}
 async function service(){
  if(!window.MCSSpark&&document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
  return window.MCSSpark;
@@ -334,7 +348,7 @@ function accountState(data){
   if(changed || identity.ready && !dataWasReady){
     if(activeRoute==='progress'||activeRoute==='competition'||changed&&activeTopicId())showRoute(true);
   }
-  updateProgress();highlightRoute();
+  if(activeRoute){updateProgress();highlightRoute()}
 }
 async function updateProgress(){
  const stamp=++progressRevision;
@@ -373,10 +387,6 @@ function loadDashboard(){
     const node=main.querySelector('[data-bank-status]');if(node){node.hidden=false;node.innerHTML='ยังโหลดหัวข้อไม่ได้ <button type="button" class="btn light" data-do="retry-route">ลองอีกครั้ง</button>'}
     const detail=main.querySelector('[data-progress-detail]');if(detail)detail.textContent='ยังโหลดหัวข้อไม่ได้';
   });
-}
-function metricRow(){
-  return `<section class="metric-row dashboard-metrics" aria-label="สรุปพื้นที่ฝึก">
-    ${metricTile('training','cases','check','tone-green','ชุดฝึกทั้งหมด')}${metricTile('progress','done','chart','tone-orange','ชุดที่ทำจบ')}${metricTile('training','topics','book','tone-purple','เคสหลัก')}</section>`;
 }
 const catalogGlyphs={
   search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.6 4.6"/>',
@@ -611,7 +621,7 @@ async function play5(caseId){
     paint(reviewScreen(key,qs,picks,rows,first,score,errors,type,rx));
     if(first)void renderReward(root,live,caseId,errors>0);
     root.querySelector('#awsFlash').onclick=()=>{root.querySelector('.aws-cards summary').focus();root.querySelector('.aws-cards').scrollIntoView()};
-   }catch{next.disabled=set.disabled=false;next.textContent='ลองส่งอีกครั้ง';root.querySelector('[role=alert]').textContent='เชื่อมต่อไม่ได้ ลองส่งอีกครั้งโดยไม่ปิดหน้านี้'}
+   }catch{next.disabled=set.disabled=false;next.textContent='ลองส่งอีกครั้ง';if(document.activeElement===document.body)next.focus();root.querySelector('[role=alert]').textContent='เชื่อมต่อไม่ได้ ลองส่งอีกครั้งโดยไม่ปิดหน้านี้'}
   }
  }
  }catch{if(live()){root.innerHTML='<p role="alert">เปิดเคสไม่ได้</p><button class="btn primary">ลองอีกครั้ง</button>';root.querySelector('button').onclick=()=>play5(caseId)}}
@@ -668,6 +678,7 @@ function showRoute(force=false){
   const next=currentRoute();
   if(!force&&next===activeRoute)return;
   if(modal.open)cancelConfirm();
+  const initial=!activeRoute;
   cleanup();activeSet=null;activeRoute=next;const stamp=++routeVersion;
   const isAccount=signedRoutes.has(next);
   main.hidden=isAccount;account.hidden=!isAccount;footer.hidden=isAccount;highlightRoute();
@@ -677,13 +688,22 @@ function showRoute(force=false){
   else if(next==='guidelines')guidelinePage(stamp);
   else if(next==='home')home();
   else extraPage(next);
-  focusPage();
+  if(!initial)focusPage();
 }
 function handleRunAction(action){
  if(action==='retry-route')showRoute(true);
  else if(action==='record')record();
  else if(action==='stop'&&recorder?.state==='recording')recorder.stop();
 }
+// If an async view replaces the loading message, keep keyboard focus in that view.
+const pageHeadings=new MutationObserver(entries=>{
+ for(const {target} of entries){
+  if(target.hidden||document.activeElement!==target)continue;
+  const title=target.querySelector('h1');
+  if(title){title.tabIndex=-1;title.focus({preventScroll:true})}
+ }
+});
+for(const region of [main,account])pageHeadings.observe(region,{childList:true});
 main.addEventListener('input',e=>{if(e.target.id==='topic-search'){topicSearch=e.target.value;drawTopics()}});
 main.addEventListener('click',event=>{
   const reset=event.target.closest('[data-catalog-reset]');
