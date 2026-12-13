@@ -3,7 +3,7 @@
   'use strict';
   const locale=window.McsLocale;
   if(locale){
-    locale.routes({admingate:'./gate-i18n.js?v=j1',admin:'./admin-i18n.js?v=i1'});
+    locale.routes({admingate:'./gate-i18n.js?v=k1',admin:'./admin-i18n.js?v=i1'});
     void locale.load('admingate');
   }
   const config={
@@ -32,7 +32,7 @@
     : ['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e?.code) ? 'popup' : issue(e);
   const hints = {
     signin:'เฉพาะผู้ดูแลที่ได้รับสิทธิ์ ผู้เรียนใช้ทางเข้าผู้เรียน',
-    denied:'ออกจากระบบ แล้วเข้าสู่ระบบด้วยบัญชีผู้ดูแลที่ได้รับสิทธิ์',
+    denied:'ออกจากระบบ แล้วเข้าสู่ระบบด้วยบัญชีผู้ดูแลที่ได้รับสิทธิ์ หน้าผู้เรียนในเบราว์เซอร์นี้จะออกจากระบบด้วย',
     unverified:'เปิดลิงก์ในอีเมลยืนยันก่อน แล้วกลับมาเข้าสู่ระบบอีกครั้ง'
   };
   function issue(error){

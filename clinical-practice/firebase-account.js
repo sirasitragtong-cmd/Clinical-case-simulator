@@ -162,9 +162,11 @@
     // Hidden while the server is asked again; only a fresh confirmation for the same signed-in account shows it.
     const shown=mount.querySelector('[data-mcs-admin]');if(shown)shown.hidden=true;
     try{
-      const now=auth.currentUser;
-      if(!valid()||now?.uid!==uid||now.emailVerified!==true)return;
+      const same=()=>{const now=auth.currentUser;return run===adminRun&&valid()&&now?.uid===uid&&now.emailVerified===true};
+      if(!same())return;
       await database();
+      // The account or the request may have changed while the database script loaded: do not ask for the old account.
+      if(!same())return;
       const doc=await primary.firestore().collection('admins').doc(uid).get(server);
       ok=!doc.metadata?.fromCache&&!doc.metadata?.hasPendingWrites&&doc.exists&&doc.data()?.active===true;
     }finally{

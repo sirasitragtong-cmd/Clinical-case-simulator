@@ -15,7 +15,7 @@
   paths.set('account','./locale-account.js?v=j1');
   const site=new URL(doc.currentScript.src,doc.baseURI).pathname.replace(/[^/]*$/,'');
   const isMain=new URL('.',doc.baseURI).pathname===site;
-  const words=new Map(), direct=new Map(), templates=[], loaded=new Set(), pending=new Map(), failed=new Set(), held=new Map();
+  const words=new Map(), direct=new Map(), templates=[], loaded=new Set(), pending=new Map(), failed=new Set(), held=new Map(), tries=new Map();
   const source=new WeakMap(), attrs=['title','aria-label','aria-description','placeholder','alt','content','aria-valuetext'];
   const slot=/\{([A-Za-z_][A-Za-z_0-9]*)\}/g;
   const vars=s=>Array.from(s.matchAll(slot),m=>m[1]).sort().join('/');
@@ -112,13 +112,18 @@
     if(!paths.has(name))return Promise.resolve(false);
     const job=new Promise(resolve=>{
       const tag=doc.createElement('script');
+      // A pack that never reports load or error counts as failed after 15 s, so Retry appears instead of waiting forever.
+      const guard=setTimeout(()=>finish(),15000);
       const finish=()=>{
+        clearTimeout(guard);
         tag.onload=tag.onerror=null;tag.remove();pending.delete(name);
         const ok=loaded.has(name)||held.has(name);
         if(!ok)failed.add(name);
         controls();resolve(ok);
       };
-      tag.src=paths.get(name);tag.onload=tag.onerror=finish;doc.head.appendChild(tag);
+      // A retry asks with a new address: the browser would otherwise wait on the earlier, still-stuck request.
+      const n=tries.get(name)||0;tries.set(name,n+1);
+      tag.src=paths.get(name)+(n?'&retry='+n:'');tag.onload=tag.onerror=finish;doc.head.appendChild(tag);
     });
     pending.set(name,job);return job;
   }
