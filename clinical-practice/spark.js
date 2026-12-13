@@ -46,11 +46,27 @@
     const {db}=await connect();
     return documentData(db,'mcs3_keys/'+id);
   }
+  async function openCase(){
+    const {db,uid}=await connect();
+    const ref=db.doc('integratedRuns5/'+uid);
+    const data=await documentData(db,'integrated5/AWS-001');
+    return {data, async finish(answers){
+      if((await connect()).uid!==uid)throw Error('changed');
+      const first=await db.runTransaction(async tx=>{
+        const prev=await tx.get(ref);
+        if(prev.exists)return false;
+        tx.set(ref,{answers,at:stamp()});
+        return true;
+      });
+      return {first,key:await documentData(db,'integrated5/AWS-001-review')};
+    }};
+  }
   async function history() {
     const {db,uid}=await connect();
     const profile=db.doc('mcs3_users/'+uid);
-    const [cards,days]=await Promise.all([profile.collection('cards').get(server),profile.collection('days').get(server)]);
+    const [cards,days,clinical]=await Promise.all([profile.collection('cards').get(server),profile.collection('days').get(server),db.doc('integratedRuns5/'+uid).get(server)]);
     const dates=new Set(days.docs.map(d=>day(d.data().at.toMillis())));
+    if(clinical.exists)dates.add(day(clinical.data().at.toMillis()));
     let cursor=day(Date.now()),streak=0;
     if (!dates.has(cursor)) cursor--;
     while (dates.has(cursor--)) streak++;
@@ -59,14 +75,20 @@
       const [q,r]=await Promise.all([question(d.id),review(d.id)]);
       return {question:q,topic:{id:r.topicId || d.id.replace(/-\d+$/, ""),title:q.title},...record,...r};
     }));
+    if(clinical.exists){
+      const {answers,at}=clinical.data(),key=await documentData(db,'integrated5/AWS-001-review');
+      const earned=key.questions.map((q,i)=>q.options.find(o=>o.correct).key===answers[i]);
+      items.push({topic:{id:'alcohol-care'},clinical:key,first:at,at,earned});
+    }
     items.sort((a,b)=>b.at.toMillis()-a.at.toMillis());
-    const xp=items.reduce((n,row)=>n+(row.firstChoice===row.correct?10:2),0);
+    const outcomes=items.slice().reverse().flatMap(i=>i.earned||[i.firstChoice===i.correct]);
+    const xp=outcomes.reduce((n,ok)=>n+(ok?10:2),0);
     let level=1,next=100;
     while(xp>=next){level++;next+=100+50*(level-1)}
     const awards=[];
     if(items.length) awards.push('ชุดแรก');
     if(streak>=7) awards.push('ฝึกต่อเนื่อง 7 วัน');
-    if(items.length>=10 && items.slice().sort((a,b)=>a.first.toMillis()-b.first.toMillis()).map(i=>i.firstChoice===i.correct?'1':'0').join('').includes('1111111111')) awards.push('ถูกติดกัน 10 ข้อ');
+    if(outcomes.map(Number).join('').includes('1111111111')) awards.push('ถูกติดกัน 10 ข้อ');
     return {items,xp,level,next,streak,awards};
   }
   async function sprint(host) {
@@ -217,5 +239,5 @@
     }
     try{await render()}catch{retry()}
   }
-  window.MCSSpark={arena,question,review,save,history,sprint};
+  window.MCSSpark={openCase,arena,question,review,save,history,sprint};
 })();

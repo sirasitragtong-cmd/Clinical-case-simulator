@@ -24,9 +24,17 @@
 <link rel="stylesheet" href="./firebase-account.css">
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
 <script defer src="./firebase-account.js?v=spark3"></script>
-<script defer src="./spark.js?v=4"></script>
+<script defer src="./spark.js?v=aws5"></script>
 <script defer src="./topic-practice.js?v=spark4"></script>
-</head>
+<style>
+.aws,.aws-cards{overflow-wrap:anywhere;line-height:1.8;max-width:960px;margin:0 auto 20px;scroll-margin-top:90px}
+.aws h1{font-size:clamp(22px,3vw,34px);line-height:1.45;margin:10px 0}.aws h2,.aws h3{margin-top:18px}.aws small{color:#14635a;font-weight:600}
+.aws table,.aws progress{width:100%;accent-color:#087669;table-layout:fixed}.aws th,.aws td{padding:9px;text-align:left;border-bottom:1px solid #d4e4db}.aws th{width:39%}
+.aws fieldset{min-width:0;border:0;padding:0;margin:18px 0}.aws legend{font-weight:700;font-size:1.1rem;max-width:100%}
+.aws label,.aws-answer,.aws-note{display:block;border:1px solid #cbded7;border-radius:15px;padding:15px;margin:12px 0}
+.aws label{display:flex;gap:12px;align-items:baseline;cursor:pointer}.aws input{flex:none;accent-color:#087669}.aws label:has(:checked),.aws-note{background:#e6f5ef;border-color:#087669}.aws-note[data-risk]:not([data-risk="0"]){background:#fff2dc;border-color:#cd842d}
+.aws p{margin:8px 0 14px}.aws li{margin-bottom:8px}.aws .rule,.aws-cards .rule{margin:12px 0}.aws summary,.aws-cards summary{cursor:pointer;font-weight:600}.aws button{white-space:normal;height:auto}
+</style></head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
 <svg xmlns="http://www.w3.org/2000/svg" height="0" width="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs>
@@ -360,6 +368,49 @@ async function guidelinePage(stamp){
       `<section class="panel">${list.filter(t=>!t.sample||t.refs?.length).map(t=>`<details class="rule"><summary>${clinicalText(t.title)}</summary>${linksOf(t.refs)||'<p>ยังไม่มีแนวทางทั่วไปสำหรับหัวข้อนี้</p>'}</details>`).join('')}</section>`;
   }catch{if(stamp===routeVersion)routeError()}
 }
+function flash5(key){
+ return `<section class="aws-cards"><h3>${clinicalText(key.topic)} · ${key.flashcards.length} ใบ</h3>${key.flashcards.map(c=>`<details class="rule"><summary>${clinicalText(c.q)}</summary><p>${clinicalText(c.a)}</p></details>`).join('')}</section>`
+}
+async function play5(){
+ const root=document.createElement('section'),esc=clinicalText,epoch=subjectEpoch;
+ root.className='panel aws';main.replaceChildren(root);
+ const live=()=>root.isConnected&&epoch===subjectEpoch;
+ const label='<small>เคสสมมติ · รอการตรวจรับรองทางวิชาการ</small>';
+ function paint(body){
+   root.innerHTML=label+body;
+   const el=root.querySelector('h1');el.tabIndex=-1;el.focus({preventScroll:true});root.scrollIntoView({block:'start'});
+ }
+ root.innerHTML='<p role="status">กำลังเปิดข้อมูลผู้ป่วย…</p>';
+ try{
+ const session=await window.MCSSpark.openCase(),c=session.data,qs=c.questions,n=qs.length,answers=[];
+ if(!live())return;
+ const profile=`<p>${esc(c.patientProfile.text)}</p><table><tbody>${c.patientProfile.table.map(x=>`<tr><th scope="row">${esc(x.label)}</th><td>${esc(x.value)}</td></tr>`).join('')}</tbody></table>`;
+ paint(`<h1>${esc(c.title)}</h1><p>${esc(c.level)} · ${c.estimatedMinutes} นาที · ${n} ข้อ</p><div class="aws-note"><b>บทบาทของคุณ</b><p>${esc(c.playerRole)}</p></div><h2>ข้อมูลผู้ป่วย</h2>${profile}<h2>เป้าหมายการฝึก</h2><ul>${c.learningObjectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>ยืนยันแล้วจะย้อนกลับไม่ได้ ดูเฉลยเมื่อจบเคส นับ EXP ครั้งแรกเท่านั้น</p><button class="btn primary" id="awsBegin">เริ่มประเมินผู้ป่วย</button>`);
+ root.querySelector('button').onclick=step;
+ function step(){
+  const i=answers.length,q=qs[i],last=i===n-1;
+  paint(`<h1>ข้อ ${i+1}/${n} · ${esc(q.domain)}</h1><progress aria-label="ข้อที่กำลังทำ" value="${i+1}" max="${n}"></progress><details class="rule"><summary>ทบทวนข้อมูลผู้ป่วยและบทบาท</summary>${esc(c.playerRole)}${profile}${qs.slice(0,i).map(x=>x.newInfo?`<p>${esc(x.newInfo)}</p>`:'').join('')}</details>${q.newInfo?`<div class="aws-note"><b>ข้อมูลใหม่จากทีมรักษา</b><p>${esc(q.newInfo)}</p></div>`:''}<fieldset><legend>${esc(q.stem)}</legend>${q.options.map(o=>`<label><input type="radio" name="aws" value="${esc(o.key)}"><span><b>${esc(o.key)}.</b> ${esc(o.text)}</span></label>`).join('')}</fieldset><p role="alert"></p><button class="btn primary" id="awsNext" disabled>${last?'ส่งทั้งเคสและดูผล':'ยืนยันและไปข้อต่อไป'}</button>`);
+  const next=root.querySelector('button'),set=root.querySelector('fieldset');
+  set.onchange=()=>next.disabled=false;
+  next.onclick=async()=>{
+   const choice=set.querySelector(':checked')?.value;
+   if(!choice||next.disabled)return;
+   next.disabled=set.disabled=true;
+   if(!last){answers.push(choice);step();return}
+   next.textContent='กำลังบันทึก…';
+   const picks=[...answers,choice];
+   try{
+    const {key,first}=await session.finish(picks);
+    if(!live())return;
+    const rows=key.questions.map((q,j)=>q.options.find(o=>o.key===picks[j]));
+    const score=rows.filter(o=>o.correct).length,errors=rows.filter(o=>o.critical).length;
+    paint(`<h1>Session Review · ${score}/${n}</h1><p>${first?'ได้รับ '+(score*10+(n-score)*2)+' EXP':'บันทึกผลครั้งแรกแล้ว · ไม่รับ EXP ซ้ำ'}</p><div class="aws-note" data-risk="${errors}"><b>Safety Feedback</b><p>${errors?'พบข้อผิดพลาดด้านความปลอดภัย '+errors+' จุด':'ไม่พบข้อผิดพลาดด้านความปลอดภัยในตัวเลือกที่ตอบ'}</p>${rows.map((o,j)=>o.critical?`<p>ข้อ ${j+1} · ${esc(o.rationale)}</p>`:'').join('')}<small>ใช้เพื่อทบทวน แยกจากคะแนนและอันดับ</small></div><h2>คะแนนรายด้าน</h2>${key.questions.map((q,j)=>`<p>${esc(q.domain)} · <b>${+rows[j].correct}/1</b></p>`).join('')}<button class="btn primary" id="awsFlash">เปิดบัตรทบทวน ${key.flashcards.length} ใบ</button><h2>ทบทวนการตัดสินใจ</h2>${key.questions.map((q,j)=>`<details class="rule aws-review" ${j===0?'open':''}><summary>ข้อ ${j+1} · ${esc(q.domain)} · ${rows[j].correct?'ถูก':'ผิด'}</summary>${q.newInfo?`<p>${esc(q.newInfo)}</p>`:''}<h3>${esc(q.stem)}</h3><p>${esc(q.explanation)}</p>${q.options.map(o=>`<div class="aws-answer"><strong>${esc(o.key)} ${o.correct?'· คำตอบที่ถูก':'· ไม่ถูกต้อง'} ${o.key===picks[j]?'· คุณเลือก':''} ${o.critical?'· เสี่ยงต่อผู้ป่วย':''}</strong><p>${esc(o.text)}</p>${esc(o.rationale)}</div>`).join('')}<h3>แหล่งอ้างอิง</h3><ol>${q.references.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></details>`).join('')}${flash5(key)}<a href="#progress" class="text-link">ดูความก้าวหน้าของฉัน</a>`);
+    root.querySelector('#awsFlash').onclick=()=>{root.querySelector('.aws-cards summary').focus();root.querySelector('.aws-cards').scrollIntoView()};
+   }catch{next.disabled=set.disabled=false;next.textContent='ลองส่งอีกครั้ง';root.querySelector('[role=alert]').textContent='เชื่อมต่อไม่ได้ ลองส่งอีกครั้งโดยไม่ปิดหน้านี้'}
+  }
+ }
+ }catch{if(live()){root.innerHTML='<p role="alert">เปิดเคสไม่ได้</p><button class="btn primary">ลองอีกครั้ง</button>';root.querySelector('button').onclick=play5}}
+}
 async function displayRecords(host){
   if(!identity.ready || !host)return;
   const epoch=subjectEpoch;
@@ -372,6 +423,7 @@ async function displayRecords(host){
     progressCounts=counts;
     refreshDashboard();
     const cards=stats.items.map(item=>{
+      if(item.clinical)return flash5(item.clinical);
       const q=item.question;
       const name=list.find(t=>t.id===item.topic.id)?.title||q.title;
       return '<details class="rule"><summary>'+clinicalText(name)+' · '+clinicalText(q.prompt)+'</summary><b>'+clinicalText(q.options[item.correct])+'</b><p>'+clinicalText(item.feedback[item.correct])+'</p></details>';
@@ -380,7 +432,7 @@ async function displayRecords(host){
       '<progress style="width:100%;accent-color:#087669" max="'+stats.next+'" value="'+stats.xp+'"></progress>'+
       '<p>Streak · '+stats.streak+' วันติดต่อกัน &nbsp; · &nbsp; ฝึกแล้ว '+cards.length+' เคส</p>'+
       '<p>Achievement · '+(stats.awards.join(' · ')||'จบชุดแรกเพื่อรับเหรียญ')+'</p>'+
-      '<small>นับครั้งแรกต่อเคส ตอบถูก 10 EXP ตอบผิด 2 EXP · เปลี่ยนวันตามเวลาไทย</small>'+
+      '<small>นับครั้งแรกต่อข้อ ตอบถูก 10 EXP ตอบผิด 2 EXP · เปลี่ยนวันตามเวลาไทย</small>'+
       '<h2>บัตรทบทวน'+(identity.signedIn?'ของบัญชีนี้':'ของผู้เยี่ยมชม')+'</h2>'+
       (cards.join('')||'<p>เมื่อส่งคำตอบแล้ว บัตรทบทวนจะปรากฏที่นี่</p>')+
       '<a class="text-link" href="#competition">ดูอันดับการแข่งขัน</a>';
@@ -438,6 +490,13 @@ async function setup(stamp){
     <p role="alert" class="notice error" data-run-error hidden></p>
     <div class="actions"><button type="button" class="btn primary" data-do="${pending?'resume':'start'}">${pending?'ทำต่อจากเดิม':training?'เริ่มฝึก':'เริ่มซ้อม'}</button>
     ${pending?'<button type="button" class="btn light" data-do="restart">เริ่มรอบใหม่</button>':''}${goLink(training?'training':'home',training?'เลือกหัวข้ออื่น':'กลับหน้าหลัก','btn light')}</div></section>`;
+    if(id==='alcohol-care'){
+      const block=document.createElement('section');
+      block.className='panel aws';
+      block.innerHTML='<small>Integrated Case · AWS-001 · 7 นาที</small><h2>Alcohol Withdrawal Syndrome</h2><p>ติดตามผู้ป่วยหนึ่งรายผ่านการตัดสินใจ 4 ขั้น ดูผลและทบทวนเมื่อจบเคส</p><p>เคสสมมติ · รอการตรวจรับรองทางวิชาการ</p><button class="btn primary" id="awsOpen">เปิดเคสต่อเนื่อง</button>';
+      block.querySelector('button').onclick=play5;
+      main.querySelector('#set-length').closest('section').before(block);
+    }
     if(!training){
       const section=document.createElement('section');
       section.className='panel';
