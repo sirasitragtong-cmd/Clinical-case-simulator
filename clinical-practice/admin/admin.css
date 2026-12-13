@@ -1,0 +1,23 @@
+@font-face{font-family:"Noto Sans Thai";font-weight:100 900;font-display:swap;src:url("../fonts/noto-sans-thai-thai-wght-normal.woff2") format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Sans Thai";font-weight:100 900;font-display:swap;src:url("../fonts/noto-sans-thai-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#f3f7fa;color:#14293d;font:16px/1.65 "Noto Sans Thai",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main{max-width:1100px;margin:auto;padding:16px}
+header,header strong{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #d2dfe5}header strong{margin-right:auto;font-size:21px}header span{color:#006d68}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(22px,4vw,30px)}h2{font-size:20px}h3{font-size:17px}
+#gate{margin:8vh auto;max-width:490px;text-align:center;padding:32px 20px}
+section{padding:22px;border-radius:20px;background:#fff;min-width:0;box-shadow:0 4px 16px #14293d0f}
+form{margin-top:16px;text-align:left}
+label{display:block;margin:10px 0}
+button,input,header a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #006d68;border-radius:12px;padding:8px 16px;background:white;color:#00615c;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;max-width:100%}
+input{color:inherit;width:100%;cursor:text;font-weight:400}
+button{background:#006d68;color:white}button:hover{background:#005652}button:disabled{background:#526477}
+:focus-visible{outline:3px solid #4b55d7;outline-offset:3px}
+form button{width:100%;margin-bottom:12px}
+#panel{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#panel>*{min-width:0}#panel>h1,#panel>section:first-of-type{grid-column:1/-1}
+section article{margin-top:12px;border-top:1px solid #d4e1e5;padding-top:14px}
+p{color:#526477}strong{color:#006d68}summary{cursor:pointer;min-height:44px;padding:10px 0}
+[role=alert]{color:#b42318}
+@media(max-width:700px){#panel{grid-template-columns:1fr}section{padding:16px}header strong{width:100%}}

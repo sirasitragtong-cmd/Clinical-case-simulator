@@ -11,12 +11,9 @@
     "authDomain": "web-soap-a7b43.firebaseapp.com"
 };
   const sdkBase='https://www.gstatic.com/firebasejs/10.12.0/';
-  const views=new Set(['login','admin','register','reset']);
+  const views=new Set(['login','register','reset']);
   let primary,auth,loading,busy=false,epoch=0,notice='';
-  let identityRevision=0,progressRevision=0;
-
-  let nextGuard=0;
-  let linkedRouteNotice='',requirePasswordFor='';
+  let linkedRouteNotice='';
   const linkSubjects=new WeakMap();
   const server={source:'server'};
   const current=()=>{if(location.hash==='#online-account')return 'login';const view=location.hash.replace(/^#online-/,'');return location.hash.startsWith('#online-')&&views.has(view)?view:null};
@@ -27,24 +24,13 @@
   const signed=user=>Boolean(user?.uid&&user.email&&!user.isAnonymous);
 
 
-  function publishIdentity(available,user=null,isAdmin=false){
-    const account={subject:signed(user)?user.uid:null,ready:available,signedIn:signed(user),verified:Boolean(signed(user)&&user.emailVerified),isAdmin:isAdmin===true};
+  function publishIdentity(available,user=null){
+    const account={subject:signed(user)?user.uid:null,ready:available,signedIn:signed(user),verified:Boolean(signed(user)&&user.emailVerified)};
     window.MCSOnlineAccountState=Object.freeze(account);
     window.dispatchEvent(new CustomEvent('mcs-online-state',{detail:account}));
   }
   function signalIdentity(user){
-    const version=++identityRevision;
-    ++progressRevision;
     publishIdentity(true,user);
-    const owner=signed(user)?user.uid:null;
-
-    if(!signed(user))return;
-
-    if(user.emailVerified&&current()!=='admin'){
-      serverRole(primary,user).then(admin=>{
-        if(version===identityRevision&&auth?.currentUser?.uid===user.uid)publishIdentity(true,user,admin);
-      }).catch(()=>{});
-    }
   }
 
   function safeError(error){
@@ -57,11 +43,10 @@
     if(code==='auth/weak-password'||code==='auth/password-does-not-meet-requirements')return 'รหัสผ่านยังไม่ตรงตามข้อกำหนดของโครงการ ลองเพิ่มความยาวและใช้ตัวอักษรหลายรูปแบบ';
     if(code==='auth/invalid-email')return 'กรุณาตรวจรูปแบบอีเมลอีกครั้ง';
     if(['auth/invalid-credential','auth/invalid-login-credentials','auth/wrong-password','auth/user-not-found','auth/user-disabled'].includes(code))return 'เข้าสู่ระบบไม่ได้ กรุณาตรวจอีเมลและรหัสผ่านอีกครั้ง';
-    if(code==='auth/operation-not-allowed'||code==='auth/unauthorized-domain'||code==='auth/invalid-api-key'||code==='auth/app-not-authorized')return 'ทางเข้าอีเมลของโครงการยังไม่พร้อม กรุณาติดต่อผู้ดูแลระบบ';
+    if(code==='auth/operation-not-allowed'||code==='auth/unauthorized-domain'||code==='auth/invalid-api-key'||code==='auth/app-not-authorized')return 'ทางเข้าอีเมลของโครงการยังไม่พร้อม กรุณาลองอีกครั้งภายหลัง';
     if(code==='auth/network-request-failed'||code==='unavailable'||code==='mcs/offline')return 'ติดต่อ Firebase ไม่ได้ กรุณาตรวจการเชื่อมต่อแล้วลองอีกครั้ง';
     if(code==='auth/popup-blocked')return 'เบราว์เซอร์ปิดกั้นหน้าต่าง Google กรุณาอนุญาตหน้าต่างป๊อปอัปของเว็บไซต์นี้แล้วลองอีกครั้ง';
     if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request')return 'ยังไม่ได้เข้าสู่ระบบด้วย Google คุณสามารถลองอีกครั้งหรือใช้อีเมลและรหัสผ่าน';
-    if(code==='permission-denied'||code==='mcs/denied')return 'ยืนยันสิทธิ์ผู้ดูแลสำหรับบัญชีนี้ไม่ได้ คุณยังใช้ทางเข้าผู้เรียนได้';
     if(code==='auth/web-storage-unsupported')return 'เบราว์เซอร์ไม่อนุญาตให้จดจำการเข้าสู่ระบบ กรุณาเปิดพื้นที่จัดเก็บสำหรับเว็บไซต์นี้';
     return 'ทำรายการไม่สำเร็จ กรุณาตรวจข้อมูลแล้วลองอีกครั้ง';
   }
@@ -111,21 +96,6 @@
     await database();
     return primary;
   };
-  async function serverRole(app,user){
-    if(!signed(user))return false;
-    await user.reload();
-    const token=await user.getIdTokenResult(true);
-    if(!user.emailVerified||token.claims.email_verified!==true||token.claims.firebase?.sign_in_provider!=='password')return false;
-    if(token.claims.mcsAdmin===true)return true;
-    await database();
-    try{
-      const grant=await app.firestore().collection('mcs_roles').doc(user.uid).get(server);
-      return !grant.metadata?.fromCache&&!grant.metadata?.hasPendingWrites&&grant.exists&&grant.data()?.role==='admin';
-    }catch(error){
-      if(error?.code==='permission-denied')return false;
-      throw error;
-    }
-  }
   async function currentNotice(){
     await database();
     const doc=await announcementRef(primary).get(server);
@@ -136,18 +106,18 @@
   }
 
   function loginForm(view){
-    const admin=view==='admin',reg=view==='register',reset=view==='reset';
-    const title=admin?'เข้าสู่ระบบผู้ดูแล':reg?'สร้างบัญชีผู้เรียน':reset?'ขออีเมลตั้งรหัสผ่านใหม่':'เข้าสู่ระบบผู้เรียน';
-    const desc=admin?'ใช้อีเมลที่ยืนยันแล้วและได้รับสิทธิ์ผู้ดูแลจากโครงการ':reg?'ใช้อีเมลที่เปิดอ่านได้ เพื่อรับลิงก์ยืนยันบัญชี':reset?'กรอกอีเมลที่ใช้สมัคร ระบบจะส่งวิธีตั้งรหัสผ่านใหม่ให้หากบัญชีรองรับ':'ใช้บัญชีเดียวกันเข้าสู่ MCS ได้จากอุปกรณ์ของคุณ';
+    const reg=view==='register',reset=view==='reset';
+    const title=reg?'สร้างบัญชีผู้เรียน':reset?'ขออีเมลตั้งรหัสผ่านใหม่':'เข้าสู่ระบบผู้เรียน';
+    const desc=reg?'ใช้อีเมลที่เปิดอ่านได้ เพื่อรับลิงก์ยืนยันบัญชี':reset?'กรอกอีเมลที่ใช้สมัคร ระบบจะส่งวิธีตั้งรหัสผ่านใหม่ให้หากบัญชีรองรับ':'ใช้บัญชีเดียวกันเข้าสู่ MCS ได้จากอุปกรณ์ของคุณ';
     return `<h1>${title}</h1><p class="mcs-fb-muted">${desc}</p>
       <form method="post" data-mcs-form="${view}">
-      <label>อีเมล<input type="email" name="email" maxlength="254" required autocomplete="section-${admin?'staff':'learner'} username" autocapitalize="none" spellcheck="false"></label>
-      ${reset?'':`<label>${reg?'ตั้งรหัสผ่าน':'รหัสผ่าน'}<input type="password" name="password" ${reg?'minlength="10" aria-describedby="mcs-fb-passhint"':''} required maxlength="128" autocomplete="section-${admin?'staff':'learner'} ${reg?'new-password':'current-password'}"></label>`}
+      <label>อีเมล<input type="email" name="email" maxlength="254" required autocomplete="section-learner username" autocapitalize="none" spellcheck="false"></label>
+      ${reset?'':`<label>${reg?'ตั้งรหัสผ่าน':'รหัสผ่าน'}<input type="password" name="password" ${reg?'minlength="10" aria-describedby="mcs-fb-passhint"':''} required maxlength="128" autocomplete="section-learner ${reg?'new-password':'current-password'}"></label>`}
       ${reg?'<small id="mcs-fb-passhint">ใช้รหัสผ่านอย่างน้อย 10 ตัวอักษร</small>':''}
       <p class="mcs-fb-error" role="alert"></p>
       <button type="submit" class="mcs-fb-btn">${reset?'ส่งลิงก์ตั้งรหัสผ่าน':title}</button>
       </form>${view==='login'?button('google','เข้าสู่ระบบด้วย Google',true):''}<nav class="mcs-fb-links" aria-label="ตัวเลือกบัญชี">
-      ${view==='login'?link('register','สร้างบัญชีผู้เรียน')+link('reset','ลืมรหัสผ่าน')+link('admin','ทางเข้าผู้ดูแล'):link('login',admin?'ใช้บัญชี Google เดิมเพื่อตั้งรหัสผ่าน MCS':'ทางเข้าผู้เรียน')+(admin?link('reset','ลืมรหัสผ่าน'):'')}</nav>`;
+      ${view==='login'?link('register','สร้างบัญชีผู้เรียน')+link('reset','ลืมรหัสผ่าน'):link('login','ทางเข้าผู้เรียน')}</nav>`;
   }
   function googleWithoutPassword(user){
     const providers=user?.providerData;
@@ -166,7 +136,7 @@
       <div class="mcs-fb-actions">${button('copy-password','คัดลอกรหัส',true)}${button('download-password','บันทึกรหัสลงเครื่อง',true)}</div>
       <small>ไฟล์มีรหัสผ่าน เก็บไว้ในเครื่องที่คุณควบคุม จากนั้นกรอกรหัสยืนยันและกด “บันทึกรหัสผ่าน MCS” เพื่อเปิดใช้งาน</small><p data-mcs-copy-status role="status"></p></div>
       <label>ยืนยันรหัสผ่าน MCS อีกครั้ง<input type="password" name="confirm" minlength="10" maxlength="128" autocomplete="section-link new-password" required></label>
-      <p class="mcs-fb-muted">บันทึกรหัสในที่ปลอดภัย เมื่อตั้งสำเร็จ ระบบจะออกจากบัญชีเพื่อให้คุณเข้าทางผู้ดูแลด้วยรหัสที่ตั้งเอง</p>
+      <p class="mcs-fb-muted">บันทึกรหัสในที่ปลอดภัย เมื่อตั้งสำเร็จ ระบบจะออกจากบัญชีเพื่อให้คุณเข้าสู่ระบบด้วยรหัสที่ตั้งเอง</p>
       <p class="mcs-fb-error" role="alert"></p><button type="button" class="mcs-fb-btn secondary" data-mcs-action="reauth-google" hidden>ยืนยันบัญชี Google เดิมอีกครั้ง</button>
       <button type="submit" class="mcs-fb-btn">บันทึกรหัสผ่าน MCS</button></form></section>`;
   }
@@ -175,12 +145,6 @@
   }
   function announcement(text){
     return `<section class="mcs-fb-notice"><h2>ประกาศจากโครงการ</h2>${text?`<h3>${escape(text.title)}</h3><p>${escape(text.body)}</p>`:'<p>ยังไม่มีประกาศ</p>'}</section>`;
-  }
-  function editor(text){
-    return `<section class="mcs-fb-notice"><h2>ประกาศถึงผู้เรียน</h2><p>ประกาศที่เผยแพร่จะแสดงแก่ผู้เรียนที่เข้าสู่ระบบ</p>
-      <form method="post" data-mcs-form="announce"><label>หัวข้อประกาศ<input name="title" maxlength="120" required value="${escape(text?.title)}"></label>
-      <label>ข้อความประกาศ<textarea name="body" maxlength="2000" required rows="4">${escape(text?.body)}</textarea></label><p class="mcs-fb-error" role="alert"></p>
-      <button type="submit" class="mcs-fb-btn">เผยแพร่ประกาศ</button></form></section>`;
   }
   function card(markup){
     mount.innerHTML=`<div class="mcs-fb-card"><p class="mcs-fb-eyebrow" lang="en-US">MCS · ONLINE ACCOUNT</p>
@@ -199,27 +163,13 @@
       if(!valid())return;
       const user=auth.currentUser;
       if(view==='reset'||!signed(user)){paint(loginForm(view));return}
-      if(view==='admin'){
-        let allowed;
-        try{allowed=requirePasswordFor!==user.uid&&await serverRole(primary,user)}catch(error){paint(`<h1>พื้นที่ผู้ดูแล</h1>${verification(user)}<p role="alert">${escape(safeError(error))}</p>${button('refresh','ลองอีกครั้ง')}${link('login','กลับบัญชีผู้เรียน')}`);return}
-        if(!valid()||auth.currentUser?.uid!==user.uid)return;
-        publishIdentity(true,user,allowed);
-        if(!allowed){
-          paint(`${verification(user)}<p class="mcs-fb-status">กรุณายืนยันด้วยอีเมลและรหัสผ่าน Firebase ของบัญชีที่โครงการให้สิทธิ์ผู้ดูแล</p>${loginForm(view)}`);
-          return;
-        }
-        let tools;
-        try{tools=editor(await currentNotice())}catch{tools='<p class="mcs-fb-status">พื้นที่ประกาศยังไม่พร้อม กรุณาให้เจ้าของโครงการตรวจการเชื่อมต่อและสิทธิ์ของ Firestore</p>'}
-        paint(`<h1>พื้นที่ผู้ดูแล MCS</h1>${verification(user)}<p class="mcs-fb-muted">ตรวจสอบสิทธิ์ผู้ดูแลกับโครงการแล้ว</p>${tools}<div class="mcs-fb-actions">${button('refresh','ตรวจสิทธิ์อีกครั้ง',true)}${button('signout','ออกจากระบบ',true)}</div>`);
-        return;
-      }
       // Render Auth independently from Firestore availability.
       const uid=user.uid;
       paint(`<h1>บัญชีผู้เรียน MCS</h1>${verification(user)}${!user.emailVerified?'<p>กดลิงก์ในอีเมลยืนยัน แล้วกลับมาตรวจสถานะบัญชี</p>':''}
         <section class="mcs-fb-notice"><h2>เคสผู้ป่วยที่เคยฝึก</h2><a href="#progress">ความก้าวหน้าและบัตรทบทวน</a> · <a href="#training">เลือกเคส</a></section>
         <div class="mcs-fb-actions">${!user.emailVerified?button('verify','ส่งอีเมลยืนยัน'):''}${button('refresh','ตรวจสถานะบัญชี',true)}${button('signout','ออกจากระบบ',true)}</div>
         ${passwordLinkSection(user)}
-        <div data-mcs-announcement aria-live="polite">กำลังโหลดประกาศ…</div><nav class="mcs-fb-links">${link('admin','ทางเข้าผู้ดูแล')}${link('reset','ตั้งรหัสผ่านใหม่')}</nav>`);
+        <div data-mcs-announcement aria-live="polite">กำลังโหลดประกาศ…</div><nav class="mcs-fb-links">${link('reset','ตั้งรหัสผ่านใหม่')}</nav>`);
       const slot=mount.querySelector('[data-mcs-announcement]');
       const linkForm=mount.querySelector('[data-mcs-form="link-password"]');
       if(linkForm)linkSubjects.set(linkForm,{uid:user.uid,email:user.email});
@@ -231,21 +181,6 @@
     }catch(error){paint(`<h1>บัญชีออนไลน์ MCS</h1><p role="alert">${escape(safeError(error))}</p>${button('refresh','ลองเชื่อมต่อใหม่')}`)}
   }
 
-  async function adminSignIn(email,password){
-    // A failed privileged sign-in must not replace an existing learner session.
-    const probe=window.firebase.initializeApp(config,'mcs-access-check-'+(++nextGuard));
-    const probeAuth=probe.auth();
-    try{
-      await probeAuth.setPersistence(window.firebase.auth.Auth.Persistence.NONE);
-      const {user}=await probeAuth.signInWithEmailAndPassword(email,password);
-      if(!await serverRole(probe,user))throw Object.assign(Error(),{code:'mcs/denied'});
-      await auth.updateCurrentUser(user);
-      requirePasswordFor='';
-    }finally{
-      await probeAuth.signOut().catch(()=>{});
-      await probe.delete().catch(()=>{});
-    }
-  }
   async function addPassword(form,data){
     const password=String(data.get('password')||'');
     if(password.length<10||password.length>128||password!==data.get('confirm')){
@@ -266,25 +201,14 @@
     const result=await user.linkWithCredential(credential);
     if(!same()||result.user?.uid!==subject.uid)throw changed();
     form.reset();
-    requirePasswordFor=subject.uid;
     await auth.signOut();
-    linkedRouteNotice='ตั้งรหัสผ่าน MCS แล้ว กรุณาเข้าสู่ระบบผู้ดูแลด้วยอีเมลเดิมและรหัสผ่านที่เพิ่งตั้ง';
-    location.hash='online-admin';
+    linkedRouteNotice='ตั้งรหัสผ่าน MCS แล้ว กรุณาเข้าสู่ระบบด้วยอีเมลเดิมและรหัสผ่านที่เพิ่งตั้ง';
+    location.hash='online-login';
   }
   async function submit(form){
     const operation=form.dataset.mcsForm;
     const data=new FormData(form);
     if(operation==='link-password')return addPassword(form,data);
-    if(operation==='announce'){
-      const user=auth.currentUser;
-      if(!signed(user)||!await serverRole(primary,user))throw Object.assign(Error(),{code:'mcs/denied'});
-      const title=String(data.get('title')||'').trim(),body=String(data.get('body')||'').trim();
-      if(!title||!body){form.querySelector('.mcs-fb-error').textContent='กรุณากรอกหัวข้อและข้อความประกาศ';return false}
-      await database();
-      await announcementRef(primary).set({title,body,authorUid:user.uid,updatedAt:window.firebase.firestore.FieldValue.serverTimestamp()});
-      notice='เผยแพร่ประกาศแล้ว';
-      return;
-    }
     const email=String(data.get('email')||'').trim();
     if(operation==='reset'){
       try{await auth.sendPasswordResetEmail(email)}
@@ -299,8 +223,7 @@
       catch{notice='สร้างบัญชีแล้ว คุณกดส่งอีเมลยืนยันอีกครั้งด้านล่างได้'}
       return;
     }
-    if(operation==='admin')await adminSignIn(email,password);
-    else await auth.signInWithEmailAndPassword(email,password);
+    await auth.signInWithEmailAndPassword(email,password);
     notice='';
   }
   async function operate(element,task){
@@ -364,12 +287,12 @@
         if(form.elements.confirm.value&&form.elements.confirm.value!==candidate){
           status.textContent='กรุณาตรวจรหัสในช่องยืนยันให้ตรงกับรหัสที่สุ่มไว้';form.elements.confirm.focus();return;
         }
-        const adminUrl=new URL(location.href);
-        adminUrl.search='';
-        adminUrl.hash='online-admin';
-        const content=['MCS — ข้อมูลเข้าสู่ระบบส่วนตัว','อีเมล: '+subject.email,'รหัสผ่าน MCS ที่สุ่มไว้: '+candidate,'หน้าผู้ดูแล: '+adminUrl.href,'',
+        const accountUrl=new URL(location.href);
+        accountUrl.search='';
+        accountUrl.hash='online-login';
+        const content=['MCS — ข้อมูลเข้าสู่ระบบส่วนตัว','อีเมล: '+subject.email,'รหัสผ่าน MCS ที่สุ่มไว้: '+candidate,'หน้าเข้าสู่ระบบ: '+accountUrl.href,'',
           'รหัสนี้จะใช้ได้เมื่อคุณกรอกยืนยัน แล้วกด “บันทึกรหัสผ่าน MCS” บนหน้าบัญชีสำเร็จ',
-          'เก็บไฟล์นี้ไว้ในที่ส่วนตัว สิทธิ์ผู้ดูแลเป็นไปตามบัญชีที่โครงการกำหนด'].join('\r\n');
+          'เก็บไฟล์นี้ไว้ในที่ส่วนตัว'].join('\r\n');
         const url=URL.createObjectURL(new Blob(['\uFEFF',content],{type:'text/plain;charset=utf-8'}));
         const download=document.createElement('a');download.href=url;download.download='MCS-account.txt';
         document.body.append(download);download.click();download.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -398,9 +321,8 @@
       else if(action==='refresh'&&signed(auth.currentUser)){await auth.currentUser.reload();await auth.currentUser.getIdToken(true);signalIdentity(auth.currentUser)}
     });
   });
-  window.addEventListener('hashchange',()=>{notice=current()==='admin'?linkedRouteNotice:'';linkedRouteNotice='';refresh()});
+  window.addEventListener('hashchange',()=>{notice=current()==='login'?linkedRouteNotice:'';linkedRouteNotice='';refresh()});
   window.addEventListener('pageshow',e=>{if(e.persisted&&current())refresh()});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&current()==='admin'&&!busy)refresh()});
   publishIdentity(false);
   if(current())refresh();
   else ready().catch(()=>publishIdentity(false));

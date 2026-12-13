@@ -55,7 +55,7 @@
 
 </style>
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
-<script defer src="./firebase-account.js?v=integrated6"></script>
+<script defer src="./firebase-account.js?v=player13"></script>
 <script defer src="./spark.js?v=integrated6"></script>
 
 <style>
@@ -123,7 +123,7 @@
       <a class="nav-link " href="#guidelines" data-route-link="guidelines" aria-label="คลังแนวทาง" title="คลังแนวทาง"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span class="nav-label">คลังแนวทาง</span></a>
       <a class="nav-link " href="#voice" data-route-link="voice" aria-label="ฝึกตอบด้วยเสียง" title="ฝึกตอบด้วยเสียง"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span class="nav-label">ฝึกตอบด้วยเสียง</span></a>
     </nav>
-    <div class="rail-foot"><a class="nav-link account-admin" href="#online-admin" data-route-link="online-admin" aria-label="ผู้ดูแลระบบ" title="ผู้ดูแลระบบ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span class="nav-label">ผู้ดูแลระบบ</span></a><a class="nav-link " href="#online-account" data-route-link="online-account" aria-label="บัญชีของฉัน" title="บัญชีของฉัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span class="nav-label">บัญชีของฉัน</span></a></div>
+    <div class="rail-foot"><a class="nav-link " href="#online-account" data-route-link="online-account" aria-label="บัญชีของฉัน" title="บัญชีของฉัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span class="nav-label">บัญชีของฉัน</span></a></div>
   </aside>
   <div class="desk"><header class="topbar"><a class="brand mobile-brand"  href="#home" aria-label="MCS หน้าหลัก"><img src="./workspace/mcs-mark.svg" alt=""><span><b>MCS</b><small lang="en-US">CLINICAL QUEST</small></span></a>
     <div class="crumb"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Clinical Quest</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg><b id="current-page">หน้าหลัก</b></div>
@@ -143,8 +143,8 @@ const main=document.getElementById('main'),modal=document.getElementById('confir
 let phase='home',confirmAction=null,returnFocus=null,voiceStream=null,recorder=null,voiceUrl=null,voiceJob=0;
 let activeRoute='',routeVersion=0,topicList=null,topicsPending=null,progressRevision=0,subjectEpoch=0;
 let identity={ready:false,signedIn:false},remoteReading=null,progressCounts=null,topicSearch='',topicFilter='all',activeSet=null;
-const signedRoutes=new Set(['online-login','online-account','online-admin','online-register','online-reset']);
-const pageNames={home:'หน้าหลัก',training:'เลือกหัวข้อฝึก',library:'โรคและหัวข้อ',competition:'ซ้อมแข่งขัน',progress:'ความก้าวหน้า',guidelines:'คลังแนวทาง',voice:'ฝึกตอบด้วยเสียง',more:'เพิ่มเติม','online-login':'เข้าสู่ระบบ','online-register':'สร้างบัญชีผู้เรียน','online-account':'บัญชีของฉัน','online-admin':'ผู้ดูแลระบบ','online-reset':'ตั้งรหัสผ่านใหม่'};
+const signedRoutes=new Set(['online-login','online-account','online-register','online-reset']);
+const pageNames={home:'หน้าหลัก',training:'เลือกหัวข้อฝึก',library:'โรคและหัวข้อ',competition:'ซ้อมแข่งขัน',progress:'ความก้าวหน้า',guidelines:'คลังแนวทาง',voice:'ฝึกตอบด้วยเสียง',more:'เพิ่มเติม','online-login':'เข้าสู่ระบบ','online-register':'สร้างบัญชีผู้เรียน','online-account':'บัญชีของฉัน','online-reset':'ตั้งรหัสผ่านใหม่'};
 const account=document.getElementById('mcs-online-account'),footer=document.getElementById('landing-footer');
 function clinicalText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
@@ -651,7 +651,7 @@ function extraPage(route){
   }else if(route==='voice'){
     main.innerHTML=headingBlock('ฝึกตอบด้วยเสียง','ลองอธิบายการดูแลในบทบาทเภสัชกร แล้วฟังเสียงของคุณบนอุปกรณ์นี้')+'<section class="panel"><h2>ทดลองไมโครโฟน</h2><div id="voicebox"></div></section>';voice();
   }else{
-    const links=[['library','bookmark','โรคและหัวข้อ'],['guidelines','book','คลังแนวทาง'],['voice','mic','ฝึกตอบด้วยเสียง'],[identity.signedIn?'online-account':'online-login','user','บัญชีของฉัน'],['online-admin','shield','ผู้ดูแลระบบ']];
+    const links=[['library','bookmark','โรคและหัวข้อ'],['guidelines','book','คลังแนวทาง'],['voice','mic','ฝึกตอบด้วยเสียง'],[identity.signedIn?'online-account':'online-login','user','บัญชีของฉัน']];
     main.innerHTML=headingBlock('เมนูเพิ่มเติม','แหล่งเรียนรู้และบัญชีของโครงการ')+`<nav class="panel dashboard-list" aria-label="เมนูเพิ่มเติม">${links.map(([r,k,title])=>`<a class="nav-link" href="#${r}">${svgIcon(k)}<span>${title}</span></a>`).join('')}</nav>`;
   }
 }

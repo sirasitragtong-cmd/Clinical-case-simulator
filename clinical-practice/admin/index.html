@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="th-TH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>MCS · ผู้ดูแลระบบ</title>
+<link rel="icon" href="../workspace/mcs-mark.svg">
+<link rel="stylesheet" href="./admin.css">
+<script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script defer src="./gate.js"></script>
+</head>
+<body>
+<header><strong><img width="36" height="36" src="../workspace/mcs-mark.svg" alt=""> MCS <span lang="en-US">Admin</span></strong>
+<a href="../#home">กลับหน้าเล่น</a><button id="out" hidden>ออกจากระบบ</button></header>
+<main><section id="gate"><h1 role="status" tabindex="-1">กำลังตรวจสอบสิทธิ์…</h1>
+<button id="retry" hidden>ลองใหม่</button>
+<button id="login" hidden>เข้าสู่ระบบด้วยบัญชีผู้ดูแล</button>
+<form hidden><label>อีเมล<input type="email" autocomplete="username" required></label>
+<label>รหัสผ่าน<input type="password" autocomplete="current-password" required></label>
+<button>เข้าสู่ระบบ</button><button type="button" id="google">เข้าสู่ระบบด้วย Google</button>
+<p role="alert"></p></form>
+</section><div id="panel"></div></main>
+<noscript>ต้องเปิด JavaScript เพื่อตรวจสอบสิทธิ์</noscript>
+</body></html>
