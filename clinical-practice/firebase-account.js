@@ -156,11 +156,14 @@
   // The link is a convenience only (the admin page checks the role itself). Each check asks the server again;
   // a newer check, an account change or any doubt leaves it hidden.
   let adminRun=0,recheckAdmin=null;
-  function hideAdmin(){adminRun++;const entry=mount.querySelector('[data-mcs-admin]');if(entry)entry.hidden=true}
+  function hideAdmin(){adminRun++;recheckAdmin=null;const entry=mount.querySelector('[data-mcs-admin]');if(entry)entry.hidden=true}
   async function adminLink(uid,valid){
     const run=++adminRun;let ok=false;
+    // Hidden while the server is asked again; only a fresh confirmation for the same signed-in account shows it.
+    const shown=mount.querySelector('[data-mcs-admin]');if(shown)shown.hidden=true;
     try{
-      if(!valid())return;
+      const now=auth.currentUser;
+      if(!valid()||now?.uid!==uid||now.emailVerified!==true)return;
       await database();
       const doc=await primary.firestore().collection('admins').doc(uid).get(server);
       ok=!doc.metadata?.fromCache&&!doc.metadata?.hasPendingWrites&&doc.exists&&doc.data()?.active===true;
