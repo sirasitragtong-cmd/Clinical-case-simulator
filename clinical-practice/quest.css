@@ -388,3 +388,30 @@ body :is(a,button,input,select,textarea,audio,summary,[tabindex="0"]):focus-visi
 @media(forced-colors:active){
  #main label:has(input:focus-visible),body :focus-visible{outline-color:Highlight!important}
 }
+
+/* Topic library and post-session citations */
+.guide-head p{margin:4px 0}
+.guide-count{display:block;color:#006460;margin-top:10px}
+.guide-list{display:grid;gap:12px;max-width:960px}
+.guide-topic{min-width:0;overflow-wrap:anywhere;background:#fff;border-radius:20px;box-shadow:0 4px 16px #14293d0f;border:1px solid #d5e2e8}
+.guide-topic summary{display:flex;align-items:center;gap:12px;padding:18px 20px;cursor:pointer;font-size:18px;font-weight:700;list-style:none}
+.guide-topic summary::-webkit-details-marker{display:none}
+.guide-topic summary small{margin-left:auto;white-space:nowrap;color:#526477;font-size:14px}
+.guide-topic summary:after{content:"+";font-size:22px;color:#006d68}
+.guide-topic[open] summary:after{content:"−"}
+.guide-topic h2{font-size:18px;margin:0;padding:14px 20px;background:#edf1ff;color:#3440ad}
+.guide-source{padding:20px;border-top:1px solid #d5e2e8}
+.guide-source:last-child{border-radius:0 0 20px 20px}
+.guide-source.tier-archive{background:#f4f7fa;color:#465a70}
+.guide-meta,.guide-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.guide-meta span{font-size:13px;font-weight:600;border-radius:8px;padding:3px 8px;background:#ddf6f1;color:#005d58}
+.guide-meta small,.guide-source p{color:#526477}
+.guide-source h3{margin:12px 0 6px;font-size:17px;line-height:1.6}
+.guide-source p{margin:4px 0;font-size:15px}
+.guide-actions{margin-top:14px}
+#main .guide-link{display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none;min-height:46px;min-width:44px;max-width:100%;border:1px solid #006d68;border-radius:12px;padding:8px 14px;background:#fff;color:#00625e;font-weight:600;overflow-wrap:anywhere}
+#main .guide-link:visited{color:#4145a0}
+#main .guide-link:hover{background:#e6f7f5;text-decoration:underline}
+#main .q-reason .guide-link{display:inline-block;vertical-align:middle;padding:8px;margin:4px 0;text-decoration:underline}
+.guide-link span{margin-left:4px}
+@media(max-width:520px){.guide-topic summary,.guide-topic h2,.guide-source{padding:16px}.guide-topic summary{font-size:16px;gap:8px}.guide-actions .guide-link{flex:1 1 100%}}

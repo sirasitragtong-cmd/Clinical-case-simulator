@@ -1,0 +1,1003 @@
+{
+  "schema": "mcs-guideline-library/2",
+  "version": "2026-12-13.2",
+  "checkedAt": "2026-12-13",
+  "note": "Public citation library only. No case IDs, questions, options, answers, flags or rationales. Static order. checkedAt = date the link was opened and checked; edition/updated = dates stated by the publisher.",
+  "labels": {
+    "sourceField": {
+      "th": "แหล่งเผยแพร่",
+      "en": "Source"
+    },
+    "headerNote": {
+      "th": "ลิงก์ไปเว็บไซต์ภายนอก เปิดในแท็บใหม่ · ตรวจลิงก์ล่าสุด 13 ธ.ค. 2569",
+      "en": "External links open in a new tab · Links last checked 13 Dec 2026"
+    },
+    "kinds": {
+      "html": {
+        "th": "อ่านฉบับเต็ม",
+        "en": "Read full text"
+      },
+      "pdf": {
+        "th": "เปิดฉบับเต็ม PDF",
+        "en": "Open full-text PDF"
+      },
+      "summary": {
+        "th": "อ่านคู่มือสรุป",
+        "en": "Read summary guide"
+      },
+      "landing": {
+        "th": "หน้าแนวทางและดาวน์โหลด",
+        "en": "Guideline and downloads"
+      },
+      "pubmed": {
+        "th": "บทคัดย่อ / ข้อมูลบทความ",
+        "en": "Abstract / Article details"
+      },
+      "publisher": {
+        "th": "เว็บไซต์ผู้จัดพิมพ์",
+        "en": "Publisher website"
+      },
+      "news": {
+        "th": "อ่านประกาศ / ข่าว",
+        "en": "Read announcement"
+      }
+    },
+    "tiers": {
+      "primary": {
+        "th": "แหล่งหลัก",
+        "en": "Core source"
+      },
+      "further": {
+        "th": "อ่านเพิ่มเติม",
+        "en": "Further reading"
+      },
+      "archive": {
+        "th": "เอกสารย้อนหลัง",
+        "en": "Archive"
+      }
+    }
+  },
+  "topics": [
+    {
+      "id": "alcohol-withdrawal",
+      "topic": "Alcohol Withdrawal Syndrome",
+      "sourceIds": [
+        "asam-aws-2020"
+      ]
+    },
+    {
+      "id": "hypertension",
+      "topic": "Hypertension",
+      "sourceIds": [
+        "thai-htn-2024",
+        "aha-acc-htn-2025",
+        "kdigo-ckd-2024",
+        "ukka-hyperk"
+      ]
+    },
+    {
+      "id": "t2dm",
+      "topic": "Type 2 Diabetes Mellitus",
+      "sourceIds": [
+        "ada-soc-2026-s6",
+        "ada-soc-2026-s9",
+        "ada-soc-2026-s11",
+        "ada-kdigo-dkd-2022",
+        "hyperglycemic-crises-2024",
+        "kdigo-ckd-2024"
+      ]
+    },
+    {
+      "id": "asthma",
+      "topic": "Asthma",
+      "sourceIds": [
+        "gina-2026-report",
+        "gina-2026-summary",
+        "gina-2026-exec-news"
+      ]
+    },
+    {
+      "id": "copd",
+      "topic": "COPD",
+      "sourceIds": [
+        "gold-2027",
+        "ers-ats-niv-2017",
+        "acsqhc-copd-ccs-2024"
+      ]
+    },
+    {
+      "id": "cellulitis",
+      "topic": "Cellulitis",
+      "sourceIds": [
+        "idsa-ssti-2014",
+        "nice-ng141",
+        "cdc-gas-cellulitis",
+        "ofid-local-abx-guide-2020"
+      ]
+    },
+    {
+      "id": "drug-allergy-adr",
+      "topic": "Drug Allergy & ADR",
+      "sourceIds": [
+        "nice-cg183",
+        "wao-anaphylaxis-2020",
+        "resus-uk-anaphylaxis-2021",
+        "nice-ng258",
+        "cdc-gas-pharyngitis"
+      ]
+    },
+    {
+      "id": "bipolar",
+      "topic": "Bipolar Disorder",
+      "sourceIds": [
+        "nice-cg185",
+        "sps-lithium-monitoring",
+        "austprescr-lithium-2020",
+        "extrip-lithium-2015"
+      ]
+    },
+    {
+      "id": "neonatal-sepsis",
+      "topic": "Neonatal Sepsis",
+      "sourceIds": [
+        "aap-eos-preterm-2018",
+        "who-sbi-infants-2024",
+        "nice-ng195",
+        "ucsf-neonatal-dosing",
+        "dailymed-gentamicin",
+        "jcih-2019"
+      ]
+    },
+    {
+      "id": "epilepsy",
+      "topic": "Epilepsy",
+      "sourceIds": [
+        "ggc-phenytoin-calc",
+        "dailymed-dilantin",
+        "fda-depakote-2025",
+        "aan-aes-smfm-asm-pregnancy-2024",
+        "aes-cse-2016",
+        "aes-asm-summary-2024",
+        "nhsaaa-phenytoin-calc",
+        "perucca-pht-vpa-1980"
+      ]
+    },
+    {
+      "id": "renal-iv-calc",
+      "topic": "Renal Dose Adjustment & IV Calculation",
+      "sourceIds": [
+        "sps-kidney-function",
+        "ggc-crcl-manual",
+        "dailymed-levofloxacin-inj",
+        "idsa-cuti-2025",
+        "aha-tdp-2010",
+        "cockcroft-gault-1976",
+        "fda-levaquin-2014"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "asam-aws-2020",
+      "title": "The ASAM Clinical Practice Guideline on Alcohol Withdrawal Management",
+      "org": "American Society of Addiction Medicine (ASAM)",
+      "edition": "2020",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline",
+          "kind": "landing"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32511109/",
+          "kind": "pubmed"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "thai-htn-2024",
+      "title": "2024 Thai Guidelines on the Treatment of Hypertension",
+      "org": "Thai Hypertension Society",
+      "edition": "2024 (published 2025)",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12919385/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "aha-acc-htn-2025",
+      "title": "2025 AHA/ACC Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults",
+      "org": "AHA / ACC",
+      "edition": "2025",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://doi.org/10.1016/j.jacc.2025.05.007",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "kdigo-ckd-2024",
+      "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "org": "KDIGO",
+      "edition": "2024",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ukka-hyperk",
+      "title": "UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults",
+      "org": "UK Kidney Association",
+      "edition": "",
+      "updated": "July 2026",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://guidelines.ukkidney.org/hyperkalaemia/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ada-soc-2026-s6",
+      "title": "Standards of Care in Diabetes—2026. Section 6: Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises",
+      "org": "American Diabetes Association",
+      "edition": "2026",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://doi.org/10.2337/dc26-S006",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ada-soc-2026-s9",
+      "title": "Standards of Care in Diabetes—2026. Section 9: Pharmacologic Approaches to Glycemic Treatment",
+      "org": "American Diabetes Association",
+      "edition": "2026",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://doi.org/10.2337/dc26-S009",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ada-soc-2026-s11",
+      "title": "Standards of Care in Diabetes—2026. Section 11: Chronic Kidney Disease and Risk Management",
+      "org": "American Diabetes Association",
+      "edition": "2026",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://doi.org/10.2337/dc26-S011",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ada-kdigo-dkd-2022",
+      "title": "Diabetes Management in Chronic Kidney Disease: A Consensus Report",
+      "org": "ADA & KDIGO",
+      "edition": "2022",
+      "type": "consensus",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870667/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "hyperglycemic-crises-2024",
+      "title": "Hyperglycemic Crises in Adults With Diabetes: A Consensus Report (Umpierrez GE, et al.)",
+      "org": "ADA / EASD / JBDS / AACE / DTS",
+      "journal": "Diabetes Care",
+      "edition": "2024",
+      "type": "consensus",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+          "kind": "html"
+        },
+        {
+          "url": "https://doi.org/10.2337/dci24-0032",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "gina-2026-report",
+      "title": "Global Strategy for Asthma Management and Prevention (GINA Strategy Report)",
+      "org": "Global Initiative for Asthma (GINA)",
+      "edition": "2026",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "gina-2026-summary",
+      "title": "Summary Guide for Asthma Management and Prevention",
+      "org": "Global Initiative for Asthma (GINA)",
+      "edition": "2026",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://ginasthma.org/2026-gina-summary-guide/",
+          "kind": "summary"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "gina-2026-exec-news",
+      "title": "2026 GINA Strategy Report: Executive Summary and Key Changes",
+      "org": "Global Initiative for Asthma (GINA)",
+      "edition": "2026",
+      "type": "news",
+      "tier": "further",
+      "links": [
+        {
+          "url": "https://ginasthma.org/2026-gina-strategy-report-executive-summary-published/",
+          "kind": "news"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "gold-2027",
+      "title": "Global Strategy for Prevention, Diagnosis and Management of COPD (2027 Report) and Pocket Guide",
+      "org": "Global Initiative for Chronic Obstructive Lung Disease (GOLD)",
+      "edition": "2027",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://goldcopd.org/2027-gold-report-and-pocket-guide/",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ers-ats-niv-2017",
+      "title": "Official ERS/ATS Clinical Practice Guidelines: Noninvasive Ventilation for Acute Respiratory Failure (Rochwerg B, et al.)",
+      "org": "ERS / ATS",
+      "journal": "European Respiratory Journal",
+      "edition": "2017",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://doi.org/10.1183/13993003.02426-2016",
+          "kind": "publisher"
+        },
+        {
+          "url": "https://www.thoracic.org/statements/resources/cc/niv-guidelines.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "acsqhc-copd-ccs-2024",
+      "title": "Chronic Obstructive Pulmonary Disease Clinical Care Standard (2024)",
+      "org": "Australian Commission on Safety and Quality in Health Care",
+      "edition": "2024",
+      "type": "standard",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.safetyandquality.gov.au/resources/chronic-obstructive-pulmonary-disease-clinical-care-standard-2024",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "idsa-ssti-2014",
+      "title": "Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections: 2014 Update",
+      "org": "Infectious Diseases Society of America (IDSA)",
+      "edition": "2014",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "nice-ng141",
+      "title": "Cellulitis and erysipelas: antimicrobial prescribing (NG141)",
+      "org": "NICE",
+      "edition": "2019",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nice.org.uk/guidance/ng141/chapter/Recommendations",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "cdc-gas-cellulitis",
+      "title": "Clinical Guidance for Group A Streptococcal Cellulitis",
+      "org": "CDC",
+      "edition": "",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/cellulitis.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ofid-local-abx-guide-2020",
+      "title": "Effectiveness of Implementing a Locally Developed Antibiotic Use Guideline for Community-Acquired Cellulitis at a Large Tertiary Care University Hospital in Thailand (Sirijatuphat R, et al.)",
+      "org": "",
+      "journal": "Open Forum Infectious Diseases",
+      "edition": "2020",
+      "type": "article",
+      "tier": "further",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7585325/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "nice-cg183",
+      "title": "Drug allergy: diagnosis and management (CG183)",
+      "org": "NICE",
+      "edition": "2014",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nice.org.uk/guidance/cg183/chapter/recommendations",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "wao-anaphylaxis-2020",
+      "title": "World Allergy Organization Anaphylaxis Guidance 2020 (Cardona V, et al.)",
+      "org": "World Allergy Organization (WAO)",
+      "journal": "World Allergy Organization Journal",
+      "edition": "2020",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7607509/",
+          "kind": "html"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.waojou.2020.100472",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "resus-uk-anaphylaxis-2021",
+      "title": "Emergency Treatment of Anaphylaxis: Guidelines for Healthcare Providers",
+      "org": "Resuscitation Council UK",
+      "edition": "2021",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment-anaphylactic-reactions",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "nice-ng258",
+      "title": "Anaphylaxis: assessment and referral after emergency treatment (NG258)",
+      "org": "NICE",
+      "edition": "2026",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nice.org.uk/guidance/ng258",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "cdc-gas-pharyngitis",
+      "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+      "org": "CDC",
+      "edition": "",
+      "type": "guidance",
+      "tier": "further",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "nice-cg185",
+      "title": "Bipolar disorder: assessment and management (CG185)",
+      "org": "NICE",
+      "edition": "2014",
+      "updated": "2025",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nice.org.uk/guidance/cg185/chapter/Recommendations",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "sps-lithium-monitoring",
+      "title": "Lithium monitoring",
+      "org": "NHS Specialist Pharmacy Service",
+      "edition": "2024",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.sps.nhs.uk/monitorings/lithium-monitoring/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "austprescr-lithium-2020",
+      "title": "Lithium therapy and its interactions (Malhi GS, et al.)",
+      "org": "Australian Prescriber",
+      "edition": "2020",
+      "type": "article",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://australianprescriber.tg.org.au/articles/lithium-therapy-and-its-interactions.html",
+          "kind": "html"
+        },
+        {
+          "url": "https://doi.org/10.18773/austprescr.2020.024",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "extrip-lithium-2015",
+      "title": "Extracorporeal Treatment for Lithium Poisoning: Systematic Review and Recommendations from the EXTRIP Workgroup (Decker BS, et al.)",
+      "org": "EXTRIP Workgroup",
+      "journal": "Clinical Journal of the American Society of Nephrology",
+      "edition": "2015",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4422246/",
+          "kind": "html"
+        },
+        {
+          "url": "https://www.extrip-workgroup.org/lithium",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "aap-eos-preterm-2018",
+      "title": "Management of Neonates Born at ≤34 6/7 Weeks' Gestation With Suspected or Proven Early-Onset Bacterial Sepsis (Puopolo KM, et al.)",
+      "org": "American Academy of Pediatrics (AAP)",
+      "journal": "Pediatrics",
+      "edition": "2018",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://publications.aap.org/pediatrics/article/142/6/e20182896/37519",
+          "kind": "publisher"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30455344/",
+          "kind": "pubmed"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "who-sbi-infants-2024",
+      "title": "WHO recommendations for management of serious bacterial infections in infants aged 0–59 days",
+      "org": "World Health Organization",
+      "edition": "2024",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.who.int/publications/i/item/9789240102903",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "nice-ng195",
+      "title": "Neonatal infection: antibiotics for prevention and treatment (NG195)",
+      "org": "NICE",
+      "edition": "2021",
+      "updated": "2026",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nice.org.uk/guidance/ng195",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ucsf-neonatal-dosing",
+      "title": "Neonatal Antimicrobial Dosing at Benioff Children's Hospitals",
+      "org": "UCSF Infectious Diseases Management Program",
+      "edition": "",
+      "type": "dosing",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://idmp.ucsf.edu/neonatal-antimicrobial-dosing-benioff-childrens-hospitals",
+          "kind": "html"
+        },
+        {
+          "url": "https://idmp.ucsf.edu/sites/g/files/tkssra17776/files/wysiwyg/Neonatal%20Dose%20Card%202025.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "dailymed-gentamicin",
+      "title": "Gentamicin Injection, USP: prescribing information",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=84f6eb1c-a287-489a-8c3e-aa5954cf1992",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "jcih-2019",
+      "title": "Year 2019 Position Statement: Principles and Guidelines for Early Hearing Detection and Intervention Programs",
+      "org": "Joint Committee on Infant Hearing",
+      "edition": "2019",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://digitalcommons.usu.edu/jehdi/vol4/iss2/1/",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ggc-phenytoin-calc",
+      "title": "Guideline for Phenytoin Dose Calculations",
+      "org": "GGC Medicines (NHS Greater Glasgow and Clyde)",
+      "edition": "",
+      "updated": "reviewed May 2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://handbook.ggcmedicines.org.uk/guidelines/central-nervous-system/guideline-for-phenytoin-dose-calculations/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "nhsaaa-phenytoin-calc",
+      "title": "Guideline for Phenytoin Dose Calculations",
+      "org": "NHS Ayrshire & Arran",
+      "edition": "",
+      "updated": "reviewed August 2023",
+      "type": "guidance",
+      "tier": "further",
+      "links": [
+        {
+          "url": "https://aaamedicines.org.uk/guidelines/central-nervous-system/guideline-for-phenytoin-dose-calculations/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "dailymed-dilantin",
+      "title": "DILANTIN (extended phenytoin sodium capsules): prescribing information",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d41925-3be0-42a8-86f8-181569399c5b",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "fda-depakote-2025",
+      "title": "DEPAKOTE / DEPAKOTE ER / DEPAKOTE Sprinkle (divalproex sodium): U.S. prescribing information",
+      "org": "U.S. Food and Drug Administration",
+      "edition": "2025",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/018723s070lbl.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "aan-aes-smfm-asm-pregnancy-2024",
+      "title": "Teratogenesis, Perinatal, and Neurodevelopmental Outcomes After In Utero Exposure to Antiseizure Medication: Practice Guideline",
+      "org": "AAN / AES / SMFM",
+      "edition": "2024",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://publications.smfm.org/publications/556-teratogenesis-perinatal-and-neurodevelopmental-outcomes-after-in-utero/",
+          "kind": "landing"
+        },
+        {
+          "url": "https://assets.noviams.com/novi-file-uploads/smfm/Publications_and_Guidelines/Joint_Documents/Epilepsy_Final_to_Post.pdf",
+          "kind": "pdf"
+        },
+        {
+          "url": "https://www.aan.com/PressRoom/Home/PressRelease/5170",
+          "kind": "news"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "aes-cse-2016",
+      "title": "Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus in Children and Adults (Glauser T, et al.)",
+      "org": "American Epilepsy Society",
+      "journal": "Epilepsy Currents",
+      "edition": "2016",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/",
+          "kind": "html"
+        },
+        {
+          "url": "https://doi.org/10.5698/1535-7597-16.1.48",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "aes-asm-summary-2024",
+      "title": "A Summary of Antiseizure Medications Available in the United States, 4th Edition",
+      "org": "American Epilepsy Society",
+      "edition": "2024",
+      "type": "summary",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://aesnet.org/docs/default-source/pdfs-clinical/42981132_aes_summary_of_antiseizure_medications_available_in_the_united_states_4th_edition_april_2024.pdf?sfvrsn=65016203_1",
+          "kind": "pdf"
+        },
+        {
+          "url": "https://aesnet.org/clinical-care/treatments",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "perucca-pht-vpa-1980",
+      "title": "Interaction between phenytoin and valproic acid: plasma protein binding and metabolic effects (Perucca E, et al.)",
+      "org": "",
+      "journal": "Clinical Pharmacology & Therapeutics",
+      "edition": "1980",
+      "type": "article",
+      "tier": "further",
+      "links": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6777108/",
+          "kind": "pubmed"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "sps-kidney-function",
+      "title": "Calculating kidney function",
+      "org": "NHS Specialist Pharmacy Service",
+      "edition": "2022",
+      "updated": "2024",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.sps.nhs.uk/articles/calculating-kidney-function/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "ggc-crcl-manual",
+      "title": "Manual Calculation of Creatinine Clearance",
+      "org": "GGC Medicines (NHS Greater Glasgow and Clyde)",
+      "edition": "",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://handbook.ggcmedicines.org.uk/guidelines/infections/manual-calculation-of-creatinine-clearance/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "dailymed-levofloxacin-inj",
+      "title": "Levofloxacin Injection: prescribing information",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c87464-1806-480a-8ebd-3f02987ff436",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "idsa-cuti-2025",
+      "title": "2025 Guideline Update on Complicated Urinary Tract Infections",
+      "org": "Infectious Diseases Society of America (IDSA)",
+      "edition": "2025",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "aha-tdp-2010",
+      "title": "Prevention of Torsade de Pointes in Hospital Settings: AHA/ACCF Scientific Statement (Drew BJ, et al.)",
+      "org": "AHA / ACCF",
+      "journal": "Circulation",
+      "edition": "2010",
+      "type": "statement",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3056123/",
+          "kind": "html"
+        },
+        {
+          "url": "https://doi.org/10.1161/CIRCULATIONAHA.109.192704",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "cockcroft-gault-1976",
+      "title": "Prediction of creatinine clearance from serum creatinine (Cockcroft DW, Gault MH)",
+      "org": "",
+      "journal": "Nephron",
+      "edition": "1976",
+      "type": "article",
+      "tier": "further",
+      "links": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1244564/",
+          "kind": "pubmed"
+        },
+        {
+          "url": "https://doi.org/10.1159/000180580",
+          "kind": "publisher"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "fda-levaquin-2014",
+      "title": "LEVAQUIN prescribing information (historical formulation reference)",
+      "org": "U.S. Food and Drug Administration",
+      "edition": "2014",
+      "type": "label",
+      "tier": "archive",
+      "links": [
+        {
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/020634s066%2C020635s072%2C021721s033lbl.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-13"
+    }
+  ]
+}

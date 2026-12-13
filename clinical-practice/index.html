@@ -56,6 +56,7 @@
 </style>
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
 <script defer src="./firebase-account.js?v=player13"></script>
+<script defer src="./guidelines.js?v=2"></script>
 <script defer src="./spark.js?v=integrated6"></script>
 
 <style>
@@ -84,7 +85,7 @@
 .aws .numeric label{font-size:1.15rem;font-variant-numeric:tabular-nums}.aws .numeric label span{font-weight:600}
 @media(max-width:760px){.rx-pair{grid-template-columns:1fr}.rx-doc small{min-height:0}.clinical-catalog .catalog-section-head{flex-wrap:wrap}}
 </style>
-<link rel="stylesheet" href="./quest.css?v=q5">
+<link rel="stylesheet" href="./quest.css?v=q5e">
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -457,9 +458,11 @@ async function topicPicker(stamp){
 async function guidelinePage(stamp){
   phase='guidelines';main.innerHTML=busyMessage('กำลังเปิดแหล่งแนวทาง…');
   try{
-    const list=await topics();if(stamp!==routeVersion)return;
-    main.innerHTML=headingBlock('คลังแนวทางตามหัวข้อ','เลือกโรคหรือหัวข้อเพื่อเปิดแหล่งอ้างอิงทั่วไป')+
-      `<section class="panel">${list.filter(t=>t.refs?.length).map(t=>`<details class="rule"><summary>${clinicalText(t.title)}</summary><ol>${t.refs.map(r=>'<li>'+clinicalText(r)+'</li>').join('')}</ol></details>`).join('')}</section>`;
+    if(!window.MCSGuides && document.readyState==='loading')
+      await new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true}));
+    if(stamp!==routeVersion)return;
+    const page=await window.MCSGuides.directory();
+    if(stamp===routeVersion)main.replaceChildren(page);
   }catch{if(stamp===routeVersion)routeError()}
 }
 function prescriptionView(c){
@@ -504,7 +507,7 @@ function reviewScreen(key,qs,picks,rows,first,score,errors,type,rx){
   <h3 class="q-insight">${glyph(type==='calculation_drill'?'calc':'book')} ${type==='calculation_drill'?'วิธีคำนวณ':'Clinical Reasoning'}</h3>
   <p class="method">${e(q.explanation)}</p>
   ${options.map((o,index)=>`<div class="aws-answer ${o.correct?'q-yes':o.critical?'q-risk':''}"><strong>${glyph(o.critical?'warn':o.correct?'check':'cross')} ${'ABCD'[index]} ${o.correct?'· คำตอบที่ถูก':'· ไม่ถูกต้อง'} ${o.key===picks[j]?'· คุณเลือก':''} ${o.critical?'· เสี่ยงต่อผู้ป่วย':''}</strong><p>${e(o.text)}</p>${e(o.rationale)}</div>`).join('')}
-  <h3>แหล่งอ้างอิง</h3><ol>${q.references.map(r=>`<li>${e(String(r).replace(/\[(https?:\/\/[^\]]+)\]\(\1\)/g,'$1'))}</li>`).join('')}</ol></div></details>`
+  <h3>แหล่งอ้างอิง</h3><ol data-refs></ol></div></details>`
  }).join('');
  return `<div class="q-recap ${errors?'q-serious':''}"><div><h1>Session Review · ${score}/${n}</h1><strong class="${first&&!errors?'q-gain':''}">${first?'ได้รับ '+amount+' EXP':'บันทึกผลครั้งแรกแล้ว · ไม่รับ EXP ซ้ำ'}</strong></div>
  ${scout(!errors&&score===n?'celebrate':'study')}</div>
@@ -619,6 +622,11 @@ async function play5(caseId){
     const rows=key.questions.map((q,j)=>q.options.find(o=>o.key===picks[j]));
     const score=rows.filter(o=>o.correct).length,errors=rows.filter(o=>o.critical).length;
     paint(reviewScreen(key,qs,picks,rows,first,score,errors,type,rx));
+    root.querySelectorAll?.('[data-refs]').forEach((list,i)=>{
+      const refs=key.questions[i].references||[];
+      if(window.MCSGuides)window.MCSGuides.references(list,refs);
+      else list.textContent=refs.join(' · ');
+    });
     if(first)void renderReward(root,live,caseId,errors>0);
     root.querySelector('#awsFlash').onclick=()=>{root.querySelector('.aws-cards summary').focus();root.querySelector('.aws-cards').scrollIntoView()};
    }catch{next.disabled=set.disabled=false;next.textContent='ลองส่งอีกครั้ง';if(document.activeElement===document.body)next.focus();root.querySelector('[role=alert]').textContent='เชื่อมต่อไม่ได้ ลองส่งอีกครั้งโดยไม่ปิดหน้านี้'}
