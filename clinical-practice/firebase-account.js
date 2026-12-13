@@ -28,7 +28,7 @@
   const readingRef=user=>primary.firestore().collection('mcs_profiles').doc(user.uid).collection('clinical_v2');
   let readingState={completedIds:[],available:false},readingOwner=null;
   function publishIdentity(available,user=null,isAdmin=false){
-    const account={ready:available,signedIn:signed(user),verified:Boolean(signed(user)&&user.emailVerified),isAdmin:isAdmin===true};
+    const account={subject:signed(user)?user.uid:null,ready:available,signedIn:signed(user),verified:Boolean(signed(user)&&user.emailVerified),isAdmin:isAdmin===true};
     window.MCSOnlineAccountState=Object.freeze(account);
     window.dispatchEvent(new CustomEvent('mcs-online-state',{detail:account}));
   }

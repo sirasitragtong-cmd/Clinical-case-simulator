@@ -23,8 +23,8 @@
 </style>
 <link rel="stylesheet" href="./firebase-account.css">
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
-<script defer src="./firebase-account.js?v=clinical-2"></script>
-<script defer src="./topic-practice.js?v=practice-2"></script>
+<script defer src="./firebase-account.js?v=subject-1"></script>
+<script defer src="./topic-practice.js?v=native-skills-1"></script>
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -124,7 +124,7 @@ function home(){
       <div class="hero-copy">
       <h2 id="room-heading">ฝึกคิดทางคลินิก<br><em>ไปทีละเคส</em></h2>
       <p>เลือกโรคที่สนใจ ลองตัดสินใจในบทบาทเภสัชกร แล้วทบทวนเหตุผลหลังส่งคำตอบ</p>
-      <div class="actions hero-links"><a class="btn hero-cta" data-do="training" href="#training">${svgIcon('steth')}เลือกหัวข้อฝึก</a><a href="./v3-preview/" style="color:white;text-decoration:underline;text-underline-offset:4px">ลองเล่น V3</a></div></div>
+      <div class="actions hero-links"><a class="btn hero-cta" data-do="training" href="#training">${svgIcon('steth')}เลือกหัวข้อฝึก</a></div></div>
       <img class="hero-art" src="./workspace/clinical-art.svg" alt="" fetchpriority="high">
     </section><section class="home-samples" data-home-samples aria-labelledby="sample-title" hidden><h2 id="sample-title">ลองเคสตัวอย่าง</h2><div class="sample-shortcuts"></div></section>
     <p data-bank-status class="notice" hidden></p>
@@ -193,8 +193,8 @@ function highlightRoute(){
 }
 function resetRuns(){subjectEpoch++;activeSet=null;for(const run of runs.values())window.MCSTopicPractice?.discard?.(run.token);runs.clear();if(modal.open)cancelConfirm()}
 function accountState(data){
-  const changed=identity.ready&&identity.signedIn!==Boolean(data?.signedIn);
-  identity={ready:Boolean(data?.ready),signedIn:Boolean(data?.signedIn)};
+  const changed=identity.ready&&(identity.signedIn!==Boolean(data?.signedIn)||identity.subject!==(data?.subject||null));
+  identity={subject:data?.subject||null,ready:Boolean(data?.ready),signedIn:Boolean(data?.signedIn)};
   if(changed){remoteReading=null;progressCounts=null;sampleDone.clear();resetRuns()}
   const login=document.getElementById('central-login');login.href=identity.signedIn?'#online-account':'#online-login';
   login.querySelector('span').textContent=identity.signedIn?'บัญชีของฉัน':'เข้าสู่ระบบ';
@@ -226,8 +226,12 @@ async function updateProgress(){
     if(stamp===progressRevision){progressCounts=counts||{};refreshDashboard()}
   }catch{if(stamp===progressRevision){progressCounts=null;refreshDashboard()}}
 }
-function refreshDashboard(){
-  const recorded=topicList?.filter(t=>!t.sample)||[];
+function cardKey(){return identity.signedIn?(identity.subject?'mcs.cards.1.'+identity.subject:null):'mcs.cards.guest.1'}
+function savedCards(){try{const rows=JSON.parse(sessionStorage.getItem(cardKey())||'[]');return Array.isArray(rows)?rows:[]}catch{return []}}
+function rememberCards(result){const key=cardKey();if(!key)return;const rows=savedCards();for(const item of result.items){const q=item.question;const old=rows.findIndex(r=>r.id===q.id);if(old>=0)rows.splice(old,1);rows.unshift({id:q.id,topic:item.topic.id,title:item.topic.title,prompt:q.prompt,answer:q.options[item.correct],reason:item.feedback[item.correct],missed:item.choice!==item.correct})}try{sessionStorage.setItem(key,JSON.stringify(rows.slice(0,80)))}catch{}}
+function cardShelf(){const cs=savedCards();if(!cs.length)return '';const wrong=cs.filter(c=>c.missed);return '<section class="panel"><h2>บัตรทบทวนในแท็บนี้</h2><p>ตอบพลาด '+wrong.length+' จาก '+cs.length+' ข้อที่ฝึก · เรียงข้อที่ควรทบทวนก่อน</p>'+[...wrong,...cs.filter(c=>!c.missed)].map(c=>'<details class="rule"><summary>'+clinicalText(c.title)+' · '+clinicalText(c.prompt)+'</summary><b>'+clinicalText(c.answer)+'</b><p>'+clinicalText(c.reason)+'</p></details>').join('')+'</section>'}
+function refreshDashboard(){const shelf=main.querySelector('[data-shelf]');if(shelf)shelf.innerHTML=cardShelf();
+  const recorded=topicList?.filter(t=>!t.sample&&!t.skillDrill)||[];
   const done=topicList&&progressCounts?recorded.filter(t=>Number(progressCounts[t.id])>0).length:null;
   const completed=progressCounts?Object.values(progressCounts).reduce((sum,n)=>sum+Number(n||0),0):null;
   const values={done,topics:topicList?.length,completed};
@@ -320,7 +324,7 @@ function drawTopics(){
       <div class="${classes}">${items.map(catalogCard).join('')}</div></section>`;
   }
   grid.innerHTML=group('ลองเคสตัวอย่าง',selected.filter(t=>t.sample),'catalog-feature-grid')+
-    group('ชุดฝึกตามหัวข้อ',selected.filter(t=>!t.sample),'catalog-directory')||
+    group('ทักษะงานเภสัชกรรม',selected.filter(t=>t.skillDrill),'catalog-directory')+group('ชุดฝึกตามหัวข้อ',selected.filter(t=>!t.sample&&!t.skillDrill),'catalog-directory')||
     `<section class="catalog-empty">${catalogIcon('search')}<h2>ไม่พบหัวข้อที่ค้นหา</h2><p>ลองเปลี่ยนคำค้นหรือเลือกดูทุกหัวข้อ</p><button type="button" class="btn light" data-catalog-reset>แสดงทุกหัวข้อ</button></section>`;
   main.querySelector('[data-total-topics]').textContent=topicList.length;
   main.querySelector('[data-total-cases]').textContent=topicList.reduce((sum,topic)=>sum+topic.questionCount,0);
@@ -352,7 +356,7 @@ function extraPage(route){
   phase=route;
   if(route==='progress'){
     main.innerHTML=headingBlock('ความก้าวหน้าของคุณ','ติดตามโรคและหัวข้อที่คุณส่งคำตอบแล้ว')+
-      `<section class="panel"><h2>โรคและหัวข้อที่ฝึก</h2><div data-progress-detail role="status"></div><div class="actions">${goLink('training','เลือกหัวข้อฝึก','btn primary','steth')}</div></section><p data-bank-status class="notice" hidden></p>`;
+      `<section class="panel"><h2>โรคและหัวข้อที่ฝึก</h2><div data-shelf></div><div data-progress-detail role="status"></div><div class="actions">${goLink('training','เลือกหัวข้อฝึก','btn primary','steth')}</div></section><p data-bank-status class="notice" hidden></p>`;
     loadDashboard();window.dispatchEvent(new Event('mcs:reading-ready'));
   }else if(route==='voice'){
     main.innerHTML=headingBlock('ฝึกตอบด้วยเสียง','ลองอธิบายการดูแลในบทบาทเภสัชกร แล้วฟังเสียงของคุณบนอุปกรณ์นี้')+'<section class="panel"><h2>ทดลองไมโครโฟน</h2><div id="voicebox"></div></section>';voice();
@@ -393,7 +397,7 @@ async function setup(stamp){
     main.innerHTML=headingBlock(training?t.title:'ซ้อมแข่งขัน',training?'เริ่มเมื่อพร้อม ระบบจะเปิดเคสในหัวข้อนี้ทีละราย':'ตอบคำถามทีละข้อจาก 3 หัวข้อ แล้วดูเหตุผลหลังส่งครบชุด')+
     `<section class="panel"><h2>${pending?'กลับไปยังรอบที่กำลังทำ':training?'ตั้งค่าชุดฝึก':'รอบซ้อม 3 ข้อ'}</h2>
     ${pending?`<p class="server-note">เก็บคำตอบแล้ว ${previous.rows.length} จาก ${previous.total} ข้อ</p>`:
-      training?`<label class="field topic-controls">จำนวนเคสในชุดนี้ <select id="set-length" aria-label="จำนวนเคสในชุดนี้">${Array.from({length:t.questionCount},(_,i)=>`<option value="${i+1}">${i+1} เคส</option>`).join('')}</select></label><p class="server-note">ชุด 1 เคสดูเหตุผลหลังส่งคำตอบได้ทันที ชุดหลายเคสดูผลหลังส่งครบชุด</p>`:
+      training?`<label class="field topic-controls">จำนวนเคสในชุดนี้ <select id="set-length" aria-label="จำนวนเคสในชุดนี้">${Array.from({length:t.questionCount},(_,i)=>`<option value="${i+1}" ${t.skillDrill&&i+1===t.questionCount?'selected':''}>${i+1} เคส</option>`).join('')}</select></label><p class="server-note">ชุด 1 เคสดูเหตุผลหลังส่งคำตอบได้ทันที ชุดหลายเคสดูผลหลังส่งครบชุด</p>`:
       '<p class="server-note">คำตอบแต่ละข้อจะล็อกเมื่อยืนยัน คะแนนรอบซ้อมใช้ทบทวนส่วนบุคคล</p>'}
     <p role="alert" class="notice error" data-run-error hidden></p>
     <div class="actions"><button type="button" class="btn primary" data-do="${pending?'resume':'start'}">${pending?'ทำต่อจากเดิม':training?'เริ่มฝึก':'เริ่มซ้อม'}</button>
@@ -479,8 +483,9 @@ async function submitSet(run){
     if(runs.get(run.key)!==run)return;
     if(!Array.isArray(result?.items)||result.items.length!==run.total||!Number.isInteger(result.score)||result.items.some(i=>run.training&&i.topic?.id!==run.target))throw Error('invalid report');
     run.result=result;run.stage='result';run.cursor=0;
+    if(run.training)rememberCards(result);
     for(const item of result.items){if(item.topic.sample)sampleDone.add(item.topic.id)}
-    for(const id of new Set(result.items.filter(item=>!item.topic.sample).map(item=>item.exerciseId)))window.dispatchEvent(new CustomEvent('mcs:reading-complete',{detail:{exerciseId:id,clinicalBankVersion:2}}));
+    for(const id of new Set(result.items.filter(item=>!item.topic.sample&&!item.topic.skillDrill).map(item=>item.exerciseId)))window.dispatchEvent(new CustomEvent('mcs:reading-complete',{detail:{exerciseId:id,clinicalBankVersion:2}}));
     refreshDashboard();
   }catch{run.notice='ยังเปิดผลคำตอบไม่ได้ กดส่งอีกครั้งเมื่อพร้อม'}
   finally{run.busy=false;renderRun(run)}
@@ -489,7 +494,7 @@ function resultView(run){
   const result=run.result,row=result.items[run.cursor],q=row.question,right=row.choice===row.correct;
   main.innerHTML=`<div class="mainline clinical-run">${headingBlock(run.training?'ผลการฝึก':'ผลรอบซ้อมแข่งขัน',run.training?row.topic.title:'ผลสำหรับทบทวนส่วนบุคคล')}
     <section class="result-panel"><div class="result-summary"><div><h2>${run.training?'ชุดฝึกเสร็จแล้ว':'จบรอบซ้อมแล้ว'}</h2><p>${row.topic.sample?'เคสตัวอย่าง · สถานะการฝึกเก็บเฉพาะรอบการใช้งานนี้':'ตอบครบ '+result.total+' เคส'}</p></div><div><div class="display" data-round-score>${result.score} / ${result.total}</div><small>ตอบถูก</small></div></div>
-      <div class="actions"><button class="btn primary" type="button" data-do="next-topic-case">${row.topic.sample?'ลองเคสนี้อีกครั้ง':run.training?'ฝึกต่อในหัวข้อนี้':'เริ่มซ้อมรอบใหม่'}</button>${goLink('training','เปลี่ยนหัวข้อ','btn light')}</div>
+      <div class="actions"><button class="btn primary" type="button" data-do="next-topic-case">${row.topic.sample?'ลองเคสนี้อีกครั้ง':run.training?'ฝึกต่อในหัวข้อนี้':'เริ่มซ้อมรอบใหม่'}</button>${goLink('training','เปลี่ยนหัวข้อ','btn light')}${run.training?goLink('progress','บัตรทบทวนของฉัน','btn light'):''}</div>
       <p class="notice error" role="alert" data-run-error hidden></p></section>
     <section class="box study-feedback" aria-labelledby="review-title"><h2 id="review-title">ทบทวนคำตอบ${result.total>1?'ทีละข้อ':''}</h2>
       ${result.total>1?pageButtons(run):''}<p class="case-setting">${clinicalText(row.topic.title)}</p><h3>${clinicalText(q.title)}</h3>

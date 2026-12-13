@@ -141,6 +141,24 @@
           "url": "https://www.nice.org.uk/guidance/cg185"
         }
       ]
+    },
+    {
+      "id": "label-check",
+      "title": "ตรวจฉลากยา",
+      "summary": "เทียบเลขล็อตและตรวจข้อมูลก่อนจ่าย",
+      "questionCount": 2,
+      "familyCount": 1,
+      "skillDrill": true,
+      "refs": []
+    },
+    {
+      "id": "unit-check",
+      "title": "ตรวจหน่วยบนใบเบิก",
+      "summary": "แปลงจำนวนระหว่างแผงและเม็ด",
+      "questionCount": 2,
+      "familyCount": 1,
+      "skillDrill": true,
+      "refs": []
     }
   ]
 }
