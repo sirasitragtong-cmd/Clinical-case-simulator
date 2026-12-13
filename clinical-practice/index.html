@@ -8,7 +8,7 @@
 <title>MCS · พื้นที่ฝึกทางคลินิก</title>
 <link rel="preload" href="./fonts/noto-sans-thai-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/noto-sans-thai-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script src="./locale.js?v=i6"></script>
+<script src="./locale.js?v=i7"></script>
 <script src="./locale-player.js?v=i3"></script>
 <link rel="icon" type="image/svg+xml" href="./workspace/mcs-mark.svg">
 <link rel="stylesheet" href="./workspace/theme.css?v=practice-2">
@@ -739,13 +739,23 @@ function showRoute(force=false){
   const isAccount=signedRoutes.has(next);
   main.hidden=isAccount;account.hidden=!isAccount;footer.hidden=isAccount;highlightRoute();
   if(isAccount){phase='account';main.replaceChildren();focusPage(account);return}
+  // Training opens only after its interface text is ready in the chosen language (never mid-session).
+  const ready=window.McsLocale?.ready?.()??true;
+  if(ready===true)drawRoute(next,stamp);
+  else{
+    main.innerHTML=busyMessage('Preparing the English interface…');
+    ready.then(ok=>{if(stamp!==routeVersion)return;if(ok)drawRoute(next,stamp);else main.innerHTML=packError()});
+  }
+  if(!initial)focusPage();
+}
+function drawRoute(next,stamp){
   if(next==='training'||next==='library')topicPicker(stamp);
   else if(routeKey())setup(stamp);
   else if(next==='guidelines')guidelinePage(stamp);
   else if(next==='home')home();
   else extraPage(next);
-  if(!initial)focusPage();
 }
+function packError(){return '<section class="panel"><h1>English text is not ready</h1><p class="server-note" role="alert">Training starts only after its English text loads. Check your connection and retry, or go Home and choose Thai.</p><div class="actions"><button type="button" class="btn primary" data-do="retry-route">Retry</button><a class="btn light" href="#home">Home</a></div></section>'}
 function handleRunAction(action){
  if(action==='retry-route')showRoute(true);
  else if(action==='record')record();

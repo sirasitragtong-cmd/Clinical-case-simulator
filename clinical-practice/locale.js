@@ -132,15 +132,23 @@
     if(active && !failed.has(active))load(active);
     controls();
   }
+  // Training's interface text must be complete in the chosen language before a view starts there.
+  // Returns true when ready now, otherwise a promise of the outcome. Thai is the source text.
+  function ready() {
+    if(!locked() || locale===th)return true;
+    const need=['player','training'].filter(n=>!loaded.has(n));
+    if(!need.length)return true;
+    return Promise.all(need.map(n=>{failed.delete(n);return load(n)})).then(r=>{controls();return r.every(Boolean)});
+  }
   function change(next,retry=false) {
     if(next!==th && next!==en)return;
-    if(locked() && next!==locale){controls();return}
+    if(locked()){controls();return}
     const run=++sequence;wanted=next;
     const pathsToLoad=[...new Set([...relevant(),...(active?[active]:[]),...pending.keys()])];
     if(!retry && relevant().length){controls();return}
     const finish=()=>{
       if(run!==sequence || relevant().length)return;
-      if(locked() && next!==locale){wanted=locale;controls();return}
+      if(locked()){wanted=locale;controls();return}
       if(active && !loaded.has(active)){if(pending.has(active))pending.get(active).then(finish);return}
       locale=next;
       doc.documentElement.lang=next;
@@ -175,10 +183,10 @@
       });
       const note=host.lastElementChild;
       note.hidden=!relevant().length;
-      note.firstChild.data=text[3];note.lastChild.textContent=text[4]
+      note.firstChild.data=text[3];note.lastChild.textContent=text[4];note.lastChild.hidden=lock
     }
   }
-  window.McsLocale=Object.freeze({add,routes,t,load,get locale(){return locale},get packs(){return Array.from(loaded)}});
+  window.McsLocale=Object.freeze({add,routes,t,load,ready,get locale(){return locale},get packs(){return Array.from(loaded)}});
   window.addEventListener('hashchange',route);
   doc.addEventListener('DOMContentLoaded',()=>{
     if(isMain && !loaded.has('player'))failed.add('player');
