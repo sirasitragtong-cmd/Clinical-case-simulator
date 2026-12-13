@@ -415,3 +415,5 @@ body :is(a,button,input,select,textarea,audio,summary,[tabindex="0"]):focus-visi
 #main .q-reason .guide-link{display:inline-block;vertical-align:middle;padding:8px;margin:4px 0;text-decoration:underline}
 .guide-link span{margin-left:4px}
 @media(max-width:520px){.guide-topic summary,.guide-topic h2,.guide-source{padding:16px}.guide-topic summary{font-size:16px;gap:8px}.guide-actions .guide-link{flex:1 1 100%}}
+
+.catalog-row-copy .q-unit{white-space:nowrap}

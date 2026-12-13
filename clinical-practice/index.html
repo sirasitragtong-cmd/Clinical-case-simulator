@@ -85,7 +85,7 @@
 .aws .numeric label{font-size:1.15rem;font-variant-numeric:tabular-nums}.aws .numeric label span{font-weight:600}
 @media(max-width:760px){.rx-pair{grid-template-columns:1fr}.rx-doc small{min-height:0}.clinical-catalog .catalog-section-head{flex-wrap:wrap}}
 </style>
-<link rel="stylesheet" href="./quest.css?v=q5e">
+<link rel="stylesheet" href="./quest.css?v=q5g">
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -407,7 +407,7 @@ function catalogIcon(name){
 function catalogCard(t){
  const e=clinicalText;
  return `<a class="catalog-row" data-topic="${e(t.id)}" href="#training/${e(t.id)}"><span class="catalog-icon" data-tone="${['mint','coral','violet','blue'][t.order%4]||'mint'}">${catalogIcon(['pulse','heart','capsule','lungs','lungs','capsule','shield'][t.order]||'pulse')}</span>
- <div class="catalog-row-copy"><h3>${e(t.title)}</h3><p>${e(t.level)}</p><p>${e(t.minutes)} นาที · ${t.questionCount} ข้อ</p></div><span class="catalog-row-end">${svgIcon('chev')}</span></a>`;
+ <div class="catalog-row-copy"><h3>${e(t.title)}</h3><p>${e(t.level)}</p><p><span class="q-unit">${e(t.minutes)} นาที</span> <span class="q-unit">· ${t.questionCount} ข้อ</span></p></div><span class="catalog-row-end">${svgIcon('chev')}</span></a>`;
 }
 const drillModes=[['prescription_review','Prescription Review','ตรวจใบสั่งยา','rx','leaf'],['quick_drill','Quick Drill','ทบทวนความรู้แบบสั้น','bolt','sun'],['calculation_drill','Calculation Drill','ฝึกคำนวณ','calc','blue'],['clinical_skills','Clinical Skills','ฝึกทักษะวิชาชีพ','chat','iris']];
 function trainingModes(items,look){
