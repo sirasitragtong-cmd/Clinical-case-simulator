@@ -6,7 +6,7 @@ import worker from '../src/worker.js';
 import { caseDrafts } from '../src/case-drafts.js';
 import { initializedD1,testClient } from './d1-fixture.mjs';
 
-const catalogue=JSON.parse(readFileSync(new URL('../public/case-catalogue.json',import.meta.url),'utf8'));
+const publicCatalogue=JSON.parse(readFileSync(new URL('../public/case-catalogue.json',import.meta.url),'utf8'));
 const protectedFields=new Set(['answer','answers','correct','answerKey','rationale','options','prompt','clinicalNote','owner_id','reviewer_id','content_json']);
 function checkPublicFields(object){
   if (!object || typeof object!=='object') return;
@@ -24,7 +24,13 @@ function setup(t) {
   return {env,password,api:()=>testClient(worker,env)};
 }
 
-test('four source inventories resolve to independently written drafts; public metadata omits clinical answer content',()=>{
+test('public library contains only training topics; complete source inventories and case drafts are instructor-only',async t=>{
+  const room=setup(t),owner=room.api();
+  ok(await owner('/api/auth/login',{login:room.env.ADMIN_LOGIN,password:room.password}));
+  const catalogue=ok(await owner('/api/staff/source-cases'));
+  const primary=JSON.parse(readFileSync(new URL('../portable-demo/practice/topics.json',import.meta.url),'utf8'));
+  assert.deepEqual(publicCatalogue,{version:1,locale:'th-TH',topics:primary.topics.map(({id,title})=>({id,title}))});
+  assert.equal(new Set(publicCatalogue.topics.map(t=>t.id)).size,8);
   const sourceIds=new Set(catalogue.sources.map(source=>source.id));
   assert.equal(sourceIds.size,4);
   assert.equal(catalogue.sources.length,sourceIds.size);
@@ -46,10 +52,7 @@ test('four source inventories resolve to independently written drafts; public me
     assert.ok(chapter.count>0&&chapter.rows.length>0);
     assert.ok(chapter.rows.every(row=>/\d/.test(row.page)&&row.items?.trim()));
   }
-  assert.equal(catalogue.clinicalBankVersion,2);
-  const demonstrations=catalogue.demonstrations;
-  const sourceCases=JSON.parse(readFileSync(new URL('../src/reading-exercises.json',import.meta.url),'utf8'));
-  assert.deepEqual(demonstrations,sourceCases);
+  const demonstrations=JSON.parse(readFileSync(new URL('../src/reading-exercises.json',import.meta.url),'utf8'));
   assert.equal(demonstrations?.length,8);
   assert.equal(new Set(demonstrations.map(d=>d.id)).size,demonstrations.length);
   for(const sourceId of sourceIds)assert.equal(demonstrations.filter(d=>d.sourceId===sourceId).length,2);
@@ -94,7 +97,7 @@ test('public inventory visibility, source-detail authorization, idempotent priva
   ok(await owner('/api/staff/roles',{id:T.id,role:'teacher',reason:'QA source library author'}));
   assert.equal((await student(staffPath)).status,403);
   const list=ok(await teacher(staffPath)).cases;
-  assert.equal(list.length,catalogue.cases.length);checkPublicFields(list);
+  assert.equal(list.length,Object.keys(caseDrafts).length);checkPublicFields(list);
   const chosen=list.find(x=>x.verification==='supported')||list[0];
   const endpoint=staffPath+'/'+encodeURIComponent(chosen.id);
   const detail=ok(await teacher(endpoint)).case;
@@ -145,7 +148,7 @@ test('public inventory visibility, source-detail authorization, idempotent priva
       assert.ok(blocked.status>=400&&blocked.status<500,'published public-practice item cannot be reserved for '+scope);
     }
   }
-  assert.ok(ok(await student('/api/learn')).catalog.some(item=>item.id===imported.id||item.id===child));
+  assert.ok(ok(await student('/api/learn')).catalog.some(group=>group.skill===draft.skill && group.count===2));
 });
 
 test('topic briefs produce fresh private questions with preserved attribution and independent review',async t=>{
@@ -184,7 +187,7 @@ test('topic briefs produce fresh private questions with preserved attribution an
   ok(await author('/api/staff/questions',{...draft,id:first,content:{...edited,designSource:{id:'forged'}}}));
   assert.deepEqual((await fetchQuestion()).content.designSource,brief);
   ok(await submit());assert.equal((await fetchQuestion()).state,'review');
-  assert.ok(!ok(await student('/api/learn')).catalog.some(i=>i.id===first));
+  assert.deepEqual(ok(await student('/api/learn')).catalog,[]);
   const decision={id:first,decision:'approve',reason:'Independent review in an isolated test database',qualified:true,checked:true};
   assert.equal((await author('/api/staff/review',decision)).status,403);
   ok(await peer('/api/staff/review',decision));assert.equal((await fetchQuestion()).state,'published');

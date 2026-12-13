@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "clinicalBankVersion": 2,
+  "locale": "th-TH",
+  "familyCount": 8,
+  "topics": [
+    {
+      "id": "neonatal-care",
+      "title": "การใช้ยาในทารกแรกเกิด",
+      "summary": "ทบทวนการใช้ยาและการแปลข้อมูลติดตามในหอทารก",
+      "familyCount": 1,
+      "questionCount": 2,
+      "refs": [
+        {
+          "label": "NICE · การดูแลทารกที่อาจมีการติดเชื้อ",
+          "url": "https://www.nice.org.uk/guidance/ng195"
+        }
+      ]
+    },
+    {
+      "id": "respiratory-care",
+      "title": "โรคปอดอุดกั้นเรื้อรัง (COPD)",
+      "summary": "ฝึกประเมินการใช้ยาสูดในชีวิตประจำวันของผู้ป่วย",
+      "familyCount": 1,
+      "questionCount": 2,
+      "refs": [
+        {
+          "label": "NICE · โรคปอดอุดกั้นเรื้อรังในผู้ใหญ่",
+          "url": "https://www.nice.org.uk/guidance/ng115"
+        }
+      ]
+    },
+    {
+      "id": "neurology-nutrition",
+      "title": "ระบบประสาทและภาวะโภชนาการ",
+      "summary": "พิจารณาประวัติ อาการทางระบบประสาท และบริบททางโภชนาการในหอผู้ป่วย",
+      "familyCount": 1,
+      "questionCount": 2,
+      "refs": [
+        {
+          "label": "NICE · ภาวะแทรกซ้อนทางกายที่เกี่ยวข้องกับการดื่มสุรา",
+          "url": "https://www.nice.org.uk/guidance/cg100"
+        }
+      ]
+    },
+    {
+      "id": "infection-care",
+      "title": "โรคติดเชื้อผิวหนังและการใช้ยาปฏิชีวนะ",
+      "summary": "ฝึกให้คำแนะนำเรื่องการใช้ยาและติดตามอาการหลังเริ่มรักษา",
+      "familyCount": 1,
+      "questionCount": 2,
+      "refs": [
+        {
+          "label": "NICE · การดูแลผู้ป่วยติดเชื้อผิวหนัง",
+          "url": "https://www.nice.org.uk/guidance/ng141"
+        },
+        {
+          "label": "อย. · เอกสารกำกับยาสำหรับประชาชน",
+          "url": "https://ndi.fda.moph.go.th/uploads/drug_doc/f1f833884e6f9a76eb91c0365062f342.pdf"
+        }
+      ]
+    },
+    {
+      "id": "medication-allergy",
+      "title": "การแพ้ยาและอาการไม่พึงประสงค์",
+      "summary": "ประเมินข้อมูลอาการหลังเริ่มใช้ยาและการสื่อสารกับทีมรักษา",
+      "familyCount": 1,
+      "questionCount": 2,
+      "refs": [
+        {
+          "label": "NICE · การประเมินและดูแลผู้ป่วยที่สงสัยแพ้ยา",
+          "url": "https://www.nice.org.uk/guidance/cg183"
+        }
+      ]
+    },
+    {
+      "id": "hypertension",
+      "title": "การประเมินความดันโลหิตสูง",
+      "summary": "ฝึกพิจารณาค่าความดันที่คลินิกและข้อมูลที่ผู้ป่วยเก็บที่บ้าน",
+      "familyCount": 1,
+      "questionCount": 2,
+      "refs": [
+        {
+          "label": "NICE · ความดันโลหิตสูงในผู้ใหญ่",
+          "url": "https://www.nice.org.uk/guidance/ng136"
+        }
+      ]
+    },
+    {
+      "id": "alcohol-care",
+      "title": "ภาวะถอนสุรา",
+      "summary": "ทบทวนประวัติการดื่ม อาการปัจจุบัน และข้อมูลประกอบการประเมิน",
+      "familyCount": 1,
+      "questionCount": 2,
+      "refs": [
+        {
+          "label": "NICE · ภาวะแทรกซ้อนทางกายที่เกี่ยวข้องกับการดื่มสุรา",
+          "url": "https://www.nice.org.uk/guidance/cg100"
+        }
+      ]
+    },
+    {
+      "id": "medication-safety",
+      "title": "โรคไบโพลาร์และความปลอดภัยของยา",
+      "summary": "ฝึกประเมินรายการยาและอาการที่ผู้ป่วยสังเกตระหว่างการรักษา",
+      "familyCount": 1,
+      "questionCount": 2,
+      "refs": [
+        {
+          "label": "NICE · การประเมินและดูแลผู้ป่วยโรคไบโพลาร์",
+          "url": "https://www.nice.org.uk/guidance/cg185"
+        }
+      ]
+    }
+  ]
+}

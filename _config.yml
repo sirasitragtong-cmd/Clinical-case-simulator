@@ -1,0 +1,3 @@
+# The application is served from clinical-practice/. Repository source is not a web asset.
+exclude:
+  - mcs-prototype
