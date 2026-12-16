@@ -82,7 +82,8 @@ module.exports = [
  skillTags: ['Symptom Classification', 'Intranasal Corticosteroid', 'Antihistamine', 'Device Technique'],
  refs: [
   'Bousquet J, Schünemann HJ, Togias A, et al. Next-generation Allergic Rhinitis and Its Impact on Asthma (ARIA) guidelines for allergic rhinitis based on GRADE and real-world evidence. J Allergy Clin Immunol. 2020;145(1):70-80.e3.',
-  'Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767.'
+  'Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767.',
+  'MedlinePlus. Oxymetazoline Nasal Spray. How should this medicine be used?'
  ],
  playerRole: role,
  profile: 'ผู้ป่วยชายไทยอายุ 30 ปี ทำงานออฟฟิศและขับรถไปทำงานทุกวัน มีอาการจามติดกัน คัดจมูก น้ำมูกใส คันจมูกและคันตา เกือบทุกวันมา 2 เดือน อาการทำให้นอนไม่สนิทและรบกวนการทำงาน ซื้อยาพ่นจมูก Oxymetazoline มาใช้เองวันละ 3 ครั้งต่อเนื่อง 10 วัน รู้สึกว่าหยุดยาแล้วคัดจมูกมากกว่าเดิม มีโรคความดันโลหิตสูงที่ควบคุมได้ด้วย Amlodipine',
@@ -101,8 +102,8 @@ module.exports = [
     ] },
   { domain: 'Problem Identification and Risk Assessment', newInfo: '',
     stem: 'ปัญหาจากการใช้ยาข้อใดอธิบายอาการคัดจมูกที่แย่ลงเมื่อหยุดยาพ่นได้ดีที่สุด',
-    explanation: 'การใช้ยาพ่นลดบวมกลุ่ม Alpha-agonist เช่น Oxymetazoline ต่อเนื่องเกิน 3–5 วัน ทำให้เกิด Rebound congestion หรือ Rhinitis medicamentosa จึงควรค่อย ๆ หยุดยาและใช้ Intranasal corticosteroid แทน ส่วน Amlodipine ไม่ใช่สาเหตุหลักและไม่ควรหยุดยาลดความดันเอง',
-    refs: [1],
+    explanation: 'MedlinePlus ระบุว่าไม่ควรใช้ Oxymetazoline ชนิดพ่นจมูกนานเกิน 3 วัน เพราะอาการคัดจมูกอาจกลับมาหรือแย่ลงได้ ผู้ป่วยในโจทย์ใช้ต่อเนื่อง 10 วันและคัดจมูกมากขึ้นเมื่อเว้นยา จึงควรนึกถึงภาวะคัดจมูกจากการใช้ยาพ่นนานเกินไป (Rhinitis medicamentosa)',
+    refs: [2, 1],
     options: [
      ['ใช้ยาพ่นลดบวมน้อยเกินไป ควรเพิ่มเป็นวันละ 6 ครั้ง', 'การเพิ่มความถี่ยิ่งทำให้ Rebound congestion แย่ลง', ''],
      ['คัดจมูกเกิดจาก Amlodipine จึงควรหยุดยาความดันเอง', 'การหยุดยาลดความดันเองเสี่ยงความดันสูงขึ้น และไม่ใช่สาเหตุที่เข้ากับประวัติ', '!'],
@@ -142,7 +143,7 @@ module.exports = [
  ],
  flashcards: [
   ['ยาหลักของ Persistent allergic rhinitis คืออะไร', 'Intranasal corticosteroid เช่น Mometasone, Fluticasone หรือ Budesonide'],
-  ['ยาพ่นลดบวมไม่ควรใช้ต่อเนื่องเกินกี่วัน', 'ประมาณ 3–5 วัน เพื่อป้องกัน Rhinitis medicamentosa'],
+  ['ตามข้อมูล MedlinePlus ยาพ่นจมูก Oxymetazoline ไม่ควรใช้ติดต่อกันเกินกี่วัน', 'ไม่เกิน 3 วัน เพราะอาการคัดจมูกอาจกลับมาหรือแย่ลง'],
   ['ยาแก้แพ้ที่เหมาะกับผู้ขับรถ', 'Second-generation antihistamine โดยเฉพาะ Fexofenadine ที่ง่วงน้อยที่สุด']
  ]
 },

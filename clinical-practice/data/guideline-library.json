@@ -1,16 +1,16 @@
 {
   "schema": "mcs-guideline-library/2",
-  "version": "2026-12-13.2",
-  "checkedAt": "2026-12-13",
-  "note": "Public citation library only. No case IDs, questions, options, answers, flags or rationales. Static order. checkedAt = date the link was opened and checked; edition/updated = dates stated by the publisher.",
+  "version": "2026-12-16.1",
+  "checkedAt": "2026-12-16",
+  "note": "Public reading list, independent of attempts. See each source for its link check date. Edition and update dates are those of the publication.",
   "labels": {
     "sourceField": {
       "th": "แหล่งเผยแพร่",
       "en": "Source"
     },
     "headerNote": {
-      "th": "ลิงก์ไปเว็บไซต์ภายนอก เปิดในแท็บใหม่ · ตรวจลิงก์ล่าสุด 13 ธ.ค. 2569",
-      "en": "External links open in a new tab · Links last checked 13 Dec 2026"
+      "th": "ลิงก์เอกสารเปิดในแท็บใหม่",
+      "en": "Documents open in a new tab"
     },
     "kinds": {
       "html": {
@@ -59,33 +59,61 @@
   },
   "topics": [
     {
+      "id": "acute-diarrhea",
+      "topic": "Acute Diarrhea",
+      "th": "ท้องเสียเฉียบพลัน",
+      "sourceIds": [
+        "set-idsa-diarrhea",
+        "set-thai-fda-ors",
+        "set-niddk-diarrhea",
+        "set-niddk-diarrhea-diet"
+      ],
+      "group": "care",
+      "icon": "shield",
+      "tone": "mint",
+      "aliases": "DIAR ท้องร่วง ท้องเสีย ORS ถ่ายเหลว เกลือแร่ ผงเกลือแร่ การชดเชยน้ำ ขาดน้ำ ลอเพอราไมด์ loperamide"
+    },
+    {
       "id": "alcohol-withdrawal",
       "topic": "Alcohol Withdrawal Syndrome",
       "sourceIds": [
         "asam-aws-2020"
-      ]
+      ],
+      "th": "ภาวะถอนสุรา",
+      "group": "care",
+      "icon": "brain",
+      "tone": "violet",
+      "aliases": "AWS alcohol ภาวะถอนแอลกอฮอล์ ถอนพิษสุรา ถอนเหล้า เลิกเหล้า เบนโซไดอะซีปีน benzodiazepines CIWA"
     },
     {
-      "id": "hypertension",
-      "topic": "Hypertension",
+      "id": "allergic-rhinitis",
+      "topic": "Allergic Rhinitis",
+      "th": "จมูกอักเสบจากภูมิแพ้",
       "sourceIds": [
-        "thai-htn-2024",
-        "aha-acc-htn-2025",
-        "kdigo-ckd-2024",
-        "ukka-hyperk"
-      ]
+        "set-aria-nasal",
+        "set-rhinitis-types",
+        "set-oxymetazoline",
+        "set-nasal-spray",
+        "set-antihistamines"
+      ],
+      "group": "care",
+      "icon": "lungs",
+      "tone": "coral",
+      "aliases": "AR ภูมิแพ้ แพ้อากาศ จมูกอักเสบ ARIA ยาพ่นจมูก น้ำมูก คัดจมูก สเปรย์จมูก แอนติฮิสตามีน ออกซีเมทาโซลีน"
     },
     {
-      "id": "t2dm",
-      "topic": "Type 2 Diabetes Mellitus",
+      "id": "analgesic-safety",
+      "topic": "Analgesic Safety",
+      "th": "การใช้ยาแก้ปวดอย่างปลอดภัย",
       "sourceIds": [
-        "ada-soc-2026-s6",
-        "ada-soc-2026-s9",
-        "ada-soc-2026-s11",
-        "ada-kdigo-dkd-2022",
-        "hyperglycemic-crises-2024",
-        "kdigo-ckd-2024"
-      ]
+        "set-nice-oa",
+        "set-fda-acetaminophen",
+        "set-ibuprofen"
+      ],
+      "group": "care",
+      "icon": "capsule",
+      "tone": "blue",
+      "aliases": "PAIN แก้ปวด พาราเซตามอล paracetamol NSAIDs พารา ไอบูโพรเฟน ปวดเข่า ข้อเข่าเสื่อม acetaminophen ibuprofen"
     },
     {
       "id": "asthma",
@@ -94,16 +122,40 @@
         "gina-2026-report",
         "gina-2026-summary",
         "gina-2026-exec-news"
-      ]
+      ],
+      "th": "โรคหืด",
+      "group": "care",
+      "icon": "lungs",
+      "tone": "gold",
+      "aliases": "ASTH หอบหืด asthma GINA หืดหอบ ยาพ่น พ่นยา FEV1 PEF MART ICS"
     },
     {
-      "id": "copd",
-      "topic": "COPD",
+      "id": "atrial-fibrillation",
+      "topic": "Atrial Fibrillation",
+      "th": "ภาวะหัวใจห้องบนสั่นพลิ้ว",
       "sourceIds": [
-        "gold-2027",
-        "ers-ats-niv-2017",
-        "acsqhc-copd-ccs-2024"
-      ]
+        "set-acc-af",
+        "set-apixaban"
+      ],
+      "group": "care",
+      "icon": "heart",
+      "tone": "mint",
+      "aliases": "AF หัวใจห้องบนสั่นพลิ้ว หัวใจเต้นผิดจังหวะ ยาต้านการแข็งตัวของเลือด อะพิซาแบน apixaban CHA2DS2 VASc"
+    },
+    {
+      "id": "bipolar",
+      "topic": "Bipolar Disorder",
+      "sourceIds": [
+        "nice-cg185",
+        "sps-lithium-monitoring",
+        "austprescr-lithium-2020",
+        "extrip-lithium-2015"
+      ],
+      "th": "โรคอารมณ์สองขั้วและการใช้ลิเทียม",
+      "group": "care",
+      "icon": "brain",
+      "tone": "violet",
+      "aliases": "BIP ไบโพลาร์ ลิเทียม ลิเธียม พิษจากลิเทียม lithium"
     },
     {
       "id": "cellulitis",
@@ -113,7 +165,40 @@
         "nice-ng141",
         "cdc-gas-cellulitis",
         "ofid-local-abx-guide-2020"
-      ]
+      ],
+      "th": "ผิวหนังและเนื้อเยื่อใต้ผิวหนังอักเสบ",
+      "group": "care",
+      "icon": "bandage",
+      "tone": "coral",
+      "aliases": "CELL เซลลูไลติส ผิวหนัง ติดเชื้อผิวหนัง ผิวหนังอักเสบ เซลลูไลทิส"
+    },
+    {
+      "id": "copd",
+      "topic": "COPD",
+      "sourceIds": [
+        "gold-2027",
+        "ers-ats-niv-2017",
+        "acsqhc-copd-ccs-2024"
+      ],
+      "th": "โรคปอดอุดกั้นเรื้อรัง",
+      "group": "care",
+      "icon": "lungs",
+      "tone": "blue",
+      "aliases": "COPD ถุงลมโป่งพอง GOLD ยาพ่น กำเริบ FEV1 FVC NIV"
+    },
+    {
+      "id": "dengue",
+      "topic": "Dengue",
+      "th": "ไข้เลือดออกเดงกี",
+      "sourceIds": [
+        "set-cdc-dengue-care",
+        "set-cdc-dengue-features",
+        "set-cdc-dengue-prevention"
+      ],
+      "group": "care",
+      "icon": "pulse",
+      "tone": "gold",
+      "aliases": "DENG ไข้เลือดออก เดงกี เดงกี่ ยุงลาย ไข้สูง เกล็ดเลือด"
     },
     {
       "id": "drug-allergy-adr",
@@ -124,29 +209,12 @@
         "resus-uk-anaphylaxis-2021",
         "nice-ng258",
         "cdc-gas-pharyngitis"
-      ]
-    },
-    {
-      "id": "bipolar",
-      "topic": "Bipolar Disorder",
-      "sourceIds": [
-        "nice-cg185",
-        "sps-lithium-monitoring",
-        "austprescr-lithium-2020",
-        "extrip-lithium-2015"
-      ]
-    },
-    {
-      "id": "neonatal-sepsis",
-      "topic": "Neonatal Sepsis",
-      "sourceIds": [
-        "aap-eos-preterm-2018",
-        "who-sbi-infants-2024",
-        "nice-ng195",
-        "ucsf-neonatal-dosing",
-        "dailymed-gentamicin",
-        "jcih-2019"
-      ]
+      ],
+      "th": "การแพ้ยาและอาการไม่พึงประสงค์จากยา",
+      "group": "care",
+      "icon": "shield",
+      "tone": "mint",
+      "aliases": "ADR แพ้ยา แพ้รุนแรง อะนาไฟแล็กซิส anaphylaxis อะดรีนาลีน เอพิเนฟริน adrenaline epinephrine"
     },
     {
       "id": "epilepsy",
@@ -159,8 +227,109 @@
         "aes-cse-2016",
         "aes-asm-summary-2024",
         "nhsaaa-phenytoin-calc",
-        "perucca-pht-vpa-1980"
-      ]
+        "perucca-pht-vpa-1980",
+        "core-aes-cse-chart"
+      ],
+      "th": "โรคลมชักและยากันชัก",
+      "group": "care",
+      "icon": "brain",
+      "tone": "violet",
+      "aliases": "EPI ลมชัก ยากันชัก ชัก วาลโพรเอต วาลโปรเอต ฟีนิโทอิน อัลบูมิน phenytoin valproate"
+    },
+    {
+      "id": "gout",
+      "topic": "Gout",
+      "th": "โรคเกาต์",
+      "sourceIds": [
+        "set-acr-gout",
+        "set-cpic-allopurinol"
+      ],
+      "group": "care",
+      "icon": "bandage",
+      "tone": "coral",
+      "aliases": "GOUT เกาต์ เก๊าท์ เก๊าต์ กรดยูริก ข้ออักเสบ ยูริก อัลโลพูรินอล โคลชิซีน colchicine HLA B 58 01"
+    },
+    {
+      "id": "heart-failure",
+      "topic": "Heart Failure",
+      "th": "ภาวะหัวใจล้มเหลว",
+      "sourceIds": [
+        "set-aha-hf",
+        "set-entresto",
+        "set-spironolactone",
+        "set-dapagliflozin"
+      ],
+      "group": "care",
+      "icon": "heart",
+      "tone": "blue",
+      "aliases": "HF HFrEF หัวใจล้มเหลว เอ็นเทรสโต ยาขับปัสสาวะ SGLT2 ARNI MRA ACEI ACE inhibitor spironolactone"
+    },
+    {
+      "id": "h-pylori",
+      "topic": "Helicobacter pylori",
+      "th": "การกำจัดเชื้อเอชไพโลไรในกระเพาะอาหาร",
+      "sourceIds": [
+        "set-acg-hp",
+        "set-acg-hp-commentary",
+        "set-tetracycline",
+        "set-h-pylori-combination",
+        "set-dark-stools",
+        "set-metronidazole"
+      ],
+      "group": "care",
+      "icon": "capsule",
+      "tone": "gold",
+      "aliases": "HP เอชไพโลไร เอชไพโลรี แผลในกระเพาะ กระเพาะอาหาร H pylori กระเพาะอักเสบ กำจัดเชื้อ ยาลดกรด เตตราไซคลีน เมโทรนิดาโซล PPI bismuth"
+    },
+    {
+      "id": "hypertension",
+      "topic": "Hypertension",
+      "sourceIds": [
+        "core-thai-htn-th",
+        "thai-htn-2024",
+        "aha-acc-htn-2025",
+        "kdigo-ckd-2024",
+        "ukka-hyperk",
+        "core-nkf-bp"
+      ],
+      "th": "ความดันโลหิตสูง",
+      "group": "care",
+      "icon": "heart",
+      "tone": "mint",
+      "aliases": "HTN high blood pressure ความดัน ไต CKD ความดันสูง โพแทสเซียม HBPM ACEI ARB NSAID"
+    },
+    {
+      "id": "neonatal-sepsis",
+      "topic": "Neonatal Sepsis",
+      "sourceIds": [
+        "aap-eos-preterm-2018",
+        "who-sbi-infants-2024",
+        "nice-ng195",
+        "ucsf-neonatal-dosing",
+        "dailymed-gentamicin",
+        "jcih-2019"
+      ],
+      "th": "ภาวะติดเชื้อในทารกแรกเกิด",
+      "group": "care",
+      "icon": "baby",
+      "tone": "violet",
+      "aliases": "NEO เด็กแรกเกิด ทารก sepsis ทารกแรกเกิด ติดเชื้อในกระแสเลือด ยาปฏิชีวนะ เจนตามัยซิน PMA PNA"
+    },
+    {
+      "id": "pregnancy",
+      "topic": "Pregnancy",
+      "th": "การใช้ยาระหว่างตั้งครรภ์",
+      "sourceIds": [
+        "set-nice-pregnancy",
+        "set-uspstf-folate",
+        "set-nhs-headache",
+        "set-acog-aspirin",
+        "set-uspstf-aspirin"
+      ],
+      "group": "care",
+      "icon": "baby",
+      "tone": "coral",
+      "aliases": "PREG ตั้งครรภ์ ยาในหญิงตั้งครรภ์ คนท้อง หญิงมีครรภ์ แอสไพริน กรดโฟลิก ปวดศีรษะ ความดันสูง ครรภ์เป็นพิษ folic acid"
     },
     {
       "id": "renal-iv-calc",
@@ -173,7 +342,244 @@
         "aha-tdp-2010",
         "cockcroft-gault-1976",
         "fda-levaquin-2014"
-      ]
+      ],
+      "th": "ปรับยาตามการทำงานของไตและคำนวณยาฉีด",
+      "group": "care",
+      "icon": "pulse",
+      "tone": "blue",
+      "aliases": "CALC ไต คำนวณยา ปรับขนาดยา IV ครีอะตินิน ไตเสื่อม ปริมาณยาฉีด เจือจาง CrCl Cockcroft Gault QTc eGFR"
+    },
+    {
+      "id": "smoking-cessation",
+      "topic": "Smoking Cessation",
+      "th": "การเลิกบุหรี่",
+      "sourceIds": [
+        "set-cdc-smoking",
+        "set-smokefree-quiz",
+        "set-cdc-varenicline",
+        "set-cdc-withdrawal"
+      ],
+      "group": "care",
+      "icon": "lungs",
+      "tone": "gold",
+      "aliases": "SMK สูบบุหรี่ เลิกบุหรี่ นิโคติน บุหรี่ อาการถอน วาเรนิคลีน คาเฟอีน caffeine"
+    },
+    {
+      "id": "tuberculosis",
+      "topic": "Tuberculosis",
+      "th": "วัณโรคปอดและการติดตามการใช้ยา",
+      "sourceIds": [
+        "set-who-tb-2025",
+        "set-cdc-tb-treatment",
+        "set-cdc-tb-adverse",
+        "set-ats-tb",
+        "set-cdc-tb-core"
+      ],
+      "group": "care",
+      "icon": "lungs",
+      "tone": "mint",
+      "aliases": "TB วัณโรค ปอด ยาวัณโรค ตับอักเสบ 4FDC HRZE rifampicin isoniazid"
+    },
+    {
+      "id": "t2dm",
+      "topic": "Type 2 Diabetes Mellitus",
+      "sourceIds": [
+        "ada-soc-2026-s6",
+        "ada-soc-2026-s9",
+        "ada-soc-2026-s11",
+        "ada-kdigo-dkd-2022",
+        "hyperglycemic-crises-2024",
+        "kdigo-ckd-2024",
+        "core-niddk-uacr"
+      ],
+      "th": "เบาหวานชนิดที่ 2",
+      "group": "care",
+      "icon": "pulse",
+      "tone": "violet",
+      "aliases": "DM T2DM diabetes น้ำตาล เบาหวาน ไต น้ำตาลต่ำ น้ำตาลสูง คีโตน อินซูลิน เมตฟอร์มิน insulin metformin CKD SGLT2 eGFR UACR DKA"
+    },
+    {
+      "id": "urinary-tract-infection",
+      "topic": "Urinary Tract Infection",
+      "th": "การติดเชื้อทางเดินปัสสาวะ",
+      "sourceIds": [
+        "set-eau-uti",
+        "set-kidney-infection",
+        "set-nitrofurantoin",
+        "set-cdc-contraception"
+      ],
+      "group": "care",
+      "icon": "shield",
+      "tone": "coral",
+      "aliases": "UTI กระเพาะปัสสาวะอักเสบ ปัสสาวะอักเสบ ปัสสาวะแสบขัด กรวยไตอักเสบ ยาคุมกำเนิด ไนโตรฟูแรนโทอิน cystitis"
+    },
+    {
+      "id": "reporting-and-referral",
+      "topic": "ADR Reporting, Drug Information & Referral",
+      "th": "รายงานเหตุการณ์ไม่พึงประสงค์ ค้นข้อมูลยา และส่งต่อ",
+      "sourceIds": [
+        "skill-hpvc",
+        "skill-rivaroxaban",
+        "skill-stroke-fast",
+        "skill-stroke-antithrombotic"
+      ],
+      "group": "skills",
+      "icon": "shield",
+      "tone": "blue",
+      "aliases": "CS ทักษะวิชาชีพ ทักษะทางคลินิก Clinical Skills โรคหลอดเลือดสมอง สโตรก การรายงาน ADR HPVC ป้อนยาทางสาย"
+    },
+    {
+      "id": "applied-pharmacy",
+      "topic": "Applied Pharmacy",
+      "th": "เภสัชพันธุศาสตร์และความปลอดภัยในการใช้ยา",
+      "sourceIds": [
+        "set-cpic-allopurinol",
+        "skill-sildenafil",
+        "skill-xalatan",
+        "skill-andrographis",
+        "skill-andrographis-dtam",
+        "skill-metoclopramide"
+      ],
+      "group": "skills",
+      "icon": "brain",
+      "tone": "gold",
+      "aliases": "QD ฝึกทักษะ เภสัชวิทยา Quick Drill ฟ้าทะลายโจร ยาหยอดตา ซิลเดนาฟิล อัลโลพูรินอล HLA B 58 01"
+    },
+    {
+      "id": "community-pharmacy",
+      "topic": "Community Pharmacy & Therapeutic Decisions",
+      "th": "คัดกรองและให้คำแนะนำในร้านยา",
+      "sourceIds": [
+        "skill-hypericum",
+        "skill-herb-drug-interactions",
+        "skill-acute-cough",
+        "skill-paracetamol",
+        "skill-loperamide",
+        "skill-doxycycline"
+      ],
+      "group": "skills",
+      "icon": "brain",
+      "tone": "mint",
+      "aliases": "QD ฝึกทักษะ เภสัชวิทยา Quick Drill สมุนไพร ยาแก้ไอ พาราเซตามอล ยาแก้ท้องเสีย พิษจากยา"
+    },
+    {
+      "id": "dose-calculations",
+      "topic": "Dose, Infusion & Dilution",
+      "th": "คำนวณขนาดยา อัตราหยด และการเจือจาง",
+      "sourceIds": [
+        "skill-amoxicillin-clavulanate",
+        "skill-iv-drip",
+        "skill-dilution"
+      ],
+      "group": "skills",
+      "icon": "pulse",
+      "tone": "violet",
+      "aliases": "CD คำนวณยา คณิตศาสตร์ คำนวณหยด หยดต่อนาที สารน้ำ เจือจาง ยาน้ำ"
+    },
+    {
+      "id": "drug-related-problems",
+      "topic": "Drug-Related Problems",
+      "th": "จัดลำดับปัญหาจากการใช้ยา",
+      "sourceIds": [
+        "ukka-hyperk",
+        "skill-metformin",
+        "skill-apixaban"
+      ],
+      "group": "skills",
+      "icon": "shield",
+      "tone": "coral",
+      "aliases": "CS ทักษะวิชาชีพ ทักษะทางคลินิก Clinical Skills ปัญหาการใช้ยา โพแทสเซียม เมตฟอร์มิน เลือดออก eGFR"
+    },
+    {
+      "id": "therapeutic-dosing",
+      "topic": "Electrolytes & Therapeutic Dosing",
+      "th": "คำนวณเกลือแร่และขนาดยาตามน้ำหนัก",
+      "sourceIds": [
+        "skill-potassium-chloride",
+        "skill-vancomycin"
+      ],
+      "group": "skills",
+      "icon": "pulse",
+      "tone": "blue",
+      "aliases": "CD คำนวณยา คณิตศาสตร์ ขนาดยาสำหรับเด็ก โพแทสเซียม แวนโคมัยซิน"
+    },
+    {
+      "id": "medication-reconciliation",
+      "topic": "Medication Reconciliation & ADR Assessment",
+      "th": "ทบทวนรายการยาและประเมินอาการไม่พึงประสงค์",
+      "sourceIds": [
+        "skill-medicines-history",
+        "skill-methotrexate",
+        "skill-medicines-reconciliation",
+        "skill-naranjo"
+      ],
+      "group": "skills",
+      "icon": "shield",
+      "tone": "gold",
+      "aliases": "CS ทักษะวิชาชีพ ทักษะทางคลินิก Clinical Skills ประสานรายการยา แพ้ยา ประเมินอาการไม่พึงประสงค์ ADR MTX"
+    },
+    {
+      "id": "patient-counseling",
+      "topic": "Patient Counseling",
+      "th": "สอนผู้ป่วยใช้ยาและอุปกรณ์",
+      "sourceIds": [
+        "skill-inhaler",
+        "skill-missed-pills",
+        "skill-eye-drops"
+      ],
+      "group": "skills",
+      "icon": "shield",
+      "tone": "mint",
+      "aliases": "CS ทักษะวิชาชีพ ทักษะทางคลินิก Clinical Skills ยาพ่น ยาคุมกำเนิด ลืมยา ยาหยอดตา วิธีพ่นยา"
+    },
+    {
+      "id": "clinical-pharmacology",
+      "topic": "Pharmacology & Medication Safety",
+      "th": "กลไกยาและการใช้ยาอย่างปลอดภัย",
+      "sourceIds": [
+        "skill-ezetimibe",
+        "skill-montelukast",
+        "skill-tizanidine",
+        "skill-gabapentin",
+        "skill-insulin-glargine"
+      ],
+      "group": "skills",
+      "icon": "brain",
+      "tone": "violet",
+      "aliases": "QD ฝึกทักษะ เภสัชวิทยา Quick Drill อินซูลิน ปากกาฉีดยา ยาลดไขมัน กาบาเพนติน LANTUS SoloStar"
+    },
+    {
+      "id": "pharmacy-essentials",
+      "topic": "Pharmacy Essentials",
+      "th": "พื้นฐานเภสัชกรรมและวิธีใช้ยา",
+      "sourceIds": [
+        "skill-tamsulosin",
+        "skill-omeprazole",
+        "skill-alendronate",
+        "skill-lactation-nsaids",
+        "skill-fda-opioids",
+        "skill-iv-steady-state"
+      ],
+      "group": "skills",
+      "icon": "brain",
+      "tone": "coral",
+      "aliases": "QD ฝึกทักษะ เภสัชวิทยา Quick Drill เลี้ยงลูกด้วยนมแม่ ให้นมบุตร ครึ่งชีวิต กระดูกพรุน ต่อมลูกหมากโต"
+    },
+    {
+      "id": "prescription-review",
+      "topic": "Prescription Review",
+      "th": "ตรวจใบสั่งยาและรายการยาที่จัด",
+      "sourceIds": [
+        "skill-posaconazole",
+        "skill-levothyroxine",
+        "skill-methotrexate",
+        "skill-folic-acid",
+        "skill-macrolides-statins"
+      ],
+      "group": "skills",
+      "icon": "capsule",
+      "tone": "blue",
+      "aliases": "RXR ตรวจใบสั่งยา ฉลาก ตรวจยา ตรวจสอบใบสั่งยา ยาไทรอยด์ ยาลดไขมัน เมโธเทรกเซต MTX"
     }
   ],
   "sources": [
@@ -186,6 +592,10 @@
       "tier": "primary",
       "links": [
         {
+          "url": "https://downloads.asam.org/sitefinity-production-blobs/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf",
+          "kind": "pdf"
+        },
+        {
           "url": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline",
           "kind": "landing"
         },
@@ -194,7 +604,7 @@
           "kind": "pubmed"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "thai-htn-2024",
@@ -235,11 +645,15 @@
       "tier": "primary",
       "links": [
         {
+          "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+          "kind": "pdf"
+        },
+        {
           "url": "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
           "kind": "landing"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "ukka-hyperk",
@@ -266,11 +680,15 @@
       "tier": "primary",
       "links": [
         {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/",
+          "kind": "html"
+        },
+        {
           "url": "https://doi.org/10.2337/dc26-S006",
           "kind": "publisher"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "ada-soc-2026-s9",
@@ -281,11 +699,15 @@
       "tier": "primary",
       "links": [
         {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690185/",
+          "kind": "html"
+        },
+        {
           "url": "https://doi.org/10.2337/dc26-S009",
           "kind": "publisher"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "ada-soc-2026-s11",
@@ -296,11 +718,15 @@
       "tier": "primary",
       "links": [
         {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690176/",
+          "kind": "html"
+        },
+        {
           "url": "https://doi.org/10.2337/dc26-S011",
           "kind": "publisher"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "ada-kdigo-dkd-2022",
@@ -407,15 +833,15 @@
       "tier": "primary",
       "links": [
         {
-          "url": "https://doi.org/10.1183/13993003.02426-2016",
-          "kind": "publisher"
-        },
-        {
           "url": "https://www.thoracic.org/statements/resources/cc/niv-guidelines.pdf",
           "kind": "pdf"
+        },
+        {
+          "url": "https://doi.org/10.1183/13993003.02426-2016",
+          "kind": "publisher"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "acsqhc-copd-ccs-2024",
@@ -426,11 +852,15 @@
       "tier": "primary",
       "links": [
         {
+          "kind": "pdf",
+          "url": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/chronic-obstructive-pulmonary-disease-clinical-care-standard-2024.pdf"
+        },
+        {
           "url": "https://www.safetyandquality.gov.au/resources/chronic-obstructive-pulmonary-disease-clinical-care-standard-2024",
           "kind": "landing"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "idsa-ssti-2014",
@@ -537,11 +967,15 @@
       "tier": "primary",
       "links": [
         {
+          "url": "https://www.resus.org.uk/sites/default/files/2021-05/Emergency%20Treatment%20of%20Anaphylaxis%20May%202021_0.pdf",
+          "kind": "pdf"
+        },
+        {
           "url": "https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment-anaphylactic-reactions",
-          "kind": "html"
+          "kind": "landing"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "nice-ng258",
@@ -674,9 +1108,13 @@
         {
           "url": "https://www.who.int/publications/i/item/9789240102903",
           "kind": "landing"
+        },
+        {
+          "url": "https://iris.who.int/server/api/core/bitstreams/3ae5bd43-7196-43d2-8c77-be8725e21823/content",
+          "kind": "pdf"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "nice-ng195",
@@ -814,19 +1252,19 @@
       "tier": "primary",
       "links": [
         {
-          "url": "https://publications.smfm.org/publications/556-teratogenesis-perinatal-and-neurodevelopmental-outcomes-after-in-utero/",
-          "kind": "landing"
-        },
-        {
           "url": "https://assets.noviams.com/novi-file-uploads/smfm/Publications_and_Guidelines/Joint_Documents/Epilepsy_Final_to_Post.pdf",
           "kind": "pdf"
+        },
+        {
+          "url": "https://publications.smfm.org/publications/556-teratogenesis-perinatal-and-neurodevelopmental-outcomes-after-in-utero/",
+          "kind": "landing"
         },
         {
           "url": "https://www.aan.com/PressRoom/Home/PressRelease/5170",
           "kind": "news"
         }
       ],
-      "checkedAt": "2026-12-13"
+      "checkedAt": "2026-12-16"
     },
     {
       "sourceId": "aes-cse-2016",
@@ -998,6 +1436,1440 @@
         }
       ],
       "checkedAt": "2026-12-13"
+    },
+    {
+      "sourceId": "core-thai-htn-th",
+      "title": "แนวทางการรักษาโรคความดันโลหิตสูงในเวชปฏิบัติทั่วไป พ.ศ. 2567",
+      "org": "สมาคมความดันโลหิตสูงแห่งประเทศไทย",
+      "edition": "2567 (2024)",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://webportal.bangkok.go.th/user_files/289/591007866978324e994036.62154714.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "core-nkf-bp",
+      "title": "High Blood Pressure and Your Kidneys",
+      "org": "National Kidney Foundation",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "further",
+      "links": [
+        {
+          "url": "https://www.kidney.org/kidney-topics/high-blood-pressure-and-your-kidneys",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "core-niddk-uacr",
+      "title": "Assess Urine Albumin",
+      "org": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+      "edition": "2012",
+      "type": "guidance",
+      "tier": "further",
+      "links": [
+        {
+          "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd/assess-urine-albumin",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "core-aes-cse-chart",
+      "title": "Proposed Algorithm for Convulsive Status Epilepticus",
+      "org": "American Epilepsy Society (AES)",
+      "edition": "2016",
+      "type": "summary",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://cms.aesnet.org/docs/default-source/press-releases-assets/cse-treatment-chart-final_rerelease.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-idsa-diarrhea",
+      "title": "Diagnosis and Management of Infectious Diarrhea",
+      "org": "Infectious Diseases Society of America (IDSA)",
+      "edition": "2017",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-thai-fda-ors",
+      "title": "ท้องเสีย โรคฮิตของนักเดินทาง",
+      "org": "สำนักงานคณะกรรมการอาหารและยา (อย.)",
+      "edition": "2567",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dis.fda.moph.go.th/detail-infoGraphic?id=2270",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-niddk-diarrhea",
+      "title": "Symptoms & Causes of Diarrhea",
+      "org": "NIDDK, National Institutes of Health",
+      "edition": "2024",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/diarrhea/symptoms-causes",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-niddk-diarrhea-diet",
+      "title": "Eating, Diet, & Nutrition for Diarrhea",
+      "org": "NIDDK, National Institutes of Health",
+      "edition": "2024",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/diarrhea/eating-diet-nutrition",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-aria-nasal",
+      "title": "Allergic Rhinitis Guidelines, Part I: Intranasal Treatments",
+      "org": "ARIA & EAACI",
+      "edition": "2024–2025",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://aria.med.up.pt/wp-content/uploads/sites/1077/2026/03/Allergy-2025-Sousa%E2%80%90Pinto-Allergic-Rhinitis-and-Its-Impact-on-Asthma-ARIA-%E2%80%90EAACI-Guidelines-2024-2025-Revision-Part-1.pdf",
+          "kind": "pdf"
+        },
+        {
+          "url": "https://aria.med.up.pt/recommendations-in-plain-language-nasal-treatments",
+          "kind": "summary"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-rhinitis-types",
+      "title": "แนวทางเวชปฏิบัติสำหรับโรคจมูกอักเสบภูมิแพ้ในคนไทย",
+      "org": "ราชวิทยาลัยโสต ศอ นาสิกแพทย์แห่งประเทศไทย",
+      "edition": "2565",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.rcot.org/2021/download/23/%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A7%E0%B8%8A%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%AA%E0%B8%B3%E0%B8%AB%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B9%82%E0%B8%A3%E0%B8%84%E0%B8%88%E0%B8%A1%E0%B8%B9%E0%B8%81%E0%B8%AD%E0%B8%B1%E0%B8%81%E0%B9%80%E0%B8%AA%E0%B8%9A%E0%B8%A0%E0%B8%B9%E0%B8%A1%E0%B8%B4%E0%B9%81%E0%B8%9E%E0%B9%89%E0%B9%83%E0%B8%99%E0%B8%84%E0%B8%99%E0%B9%84%E0%B8%97%E0%B8%A2%28%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9B%E0%B8%A3%E0%B8%B8%E0%B8%87%20%E0%B8%9E.%E0%B8%A8.2565%29.pdf#page=47",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-oxymetazoline",
+      "title": "Oxymetazoline Nasal Spray",
+      "org": "MedlinePlus, U.S. National Library of Medicine",
+      "edition": "2016",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://medlineplus.gov/druginfo/meds/a608026.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-nasal-spray",
+      "title": "Nasal Sprays: How to Use a Nasal Spray",
+      "org": "West Suffolk NHS Foundation Trust",
+      "edition": "2022",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.wsh.nhs.uk/CMS-Documents/Patient-leaflets/ENT/6788-2-Nasal-sprays-how-to-use-a-nasal-spray.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-antihistamines",
+      "title": "Antihistamines",
+      "org": "NHS",
+      "edition": "2023",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nhs.uk/medicines/antihistamines/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-dengue-care",
+      "title": "Clinical Care of Dengue",
+      "org": "CDC",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/dengue/hcp/clinical-care/index.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-dengue-features",
+      "title": "Clinical Features of Dengue",
+      "org": "CDC",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/dengue/hcp/clinical-signs/index.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-dengue-prevention",
+      "title": "Preventing Dengue",
+      "org": "CDC",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/dengue/prevention/index.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-nice-oa",
+      "title": "Osteoarthritis in Over 16s: Diagnosis and Management (NG226)",
+      "org": "NICE",
+      "edition": "2022",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nice.org.uk/guidance/ng226/chapter/Recommendations",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-fda-acetaminophen",
+      "title": "Acetaminophen (Paracetamol)",
+      "org": "U.S. Food and Drug Administration (FDA)",
+      "edition": "2025",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.fda.gov/drugs/safe-use-over-counter-pain-relievers-and-fever-reducers/acetaminophen",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-ibuprofen",
+      "title": "Ibuprofen",
+      "org": "MedlinePlus, U.S. National Library of Medicine",
+      "edition": "2023",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://medlineplus.gov/druginfo/meds/a682159.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-eau-uti",
+      "title": "EAU Guidelines on Urological Infections",
+      "org": "European Association of Urology (EAU)",
+      "edition": "2026",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-kidney-infection",
+      "title": "Symptoms & Causes of Kidney Infection (Pyelonephritis)",
+      "org": "NIDDK, National Institutes of Health",
+      "edition": "2024",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-infection-pyelonephritis/symptoms-causes",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-nitrofurantoin",
+      "title": "Nitrofurantoin",
+      "org": "NHS",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nhs.uk/medicines/nitrofurantoin/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-contraception",
+      "title": "U.S. MEC, Appendix D: Classifications for Combined Hormonal Contraceptives",
+      "org": "CDC",
+      "edition": "2024",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/contraception/hcp/usmec/combined-hormonal-contraceptives.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-smoking",
+      "title": "Clinical Interventions to Treat Tobacco Use and Dependence Among Adults",
+      "org": "CDC",
+      "edition": "2024",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/tobacco/hcp/patient-care-settings/clinical.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-smokefree-quiz",
+      "title": "How Strong Is Your Nicotine Addiction?",
+      "org": "Smokefree.gov, National Cancer Institute",
+      "edition": "",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://smokefree.gov/challenges-when-quitting/withdrawal/nicotine-addiction-quiz",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-varenicline",
+      "title": "How to Use Varenicline",
+      "org": "CDC",
+      "edition": "2024",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/quit-smoking-medications/how-to-use-quit-smoking-medicines/how-to-use-varenicline.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-withdrawal",
+      "title": "7 Common Withdrawal Symptoms",
+      "org": "CDC",
+      "edition": "2024",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/7-common-withdrawal-symptoms/index.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-acr-gout",
+      "title": "Guideline for the Management of Gout",
+      "org": "American College of Rheumatology (ACR)",
+      "edition": "2020",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://rheumatology.org/api/asset/blt04d52e3b6ff5112f",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cpic-allopurinol",
+      "title": "HLA-B Genotype and Allopurinol Dosing",
+      "org": "Clinical Pharmacogenetics Implementation Consortium (CPIC)",
+      "edition": "2013, Table 2",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://files.cpicpgx.org/data/guideline/publication/allopurinol/2013/23232549.pdf#page=4",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-nice-pregnancy",
+      "title": "Hypertension in Pregnancy: Diagnosis and Management (NG133)",
+      "org": "NICE",
+      "edition": "2019",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16",
+      "updated": "2023"
+    },
+    {
+      "sourceId": "set-uspstf-folate",
+      "title": "Folic Acid Supplementation to Prevent Neural Tube Defects",
+      "org": "U.S. Preventive Services Task Force",
+      "edition": "2023",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/folic-acid-for-the-prevention-of-neural-tube-defects-preventive-medication",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-nhs-headache",
+      "title": "Headaches in Pregnancy",
+      "org": "NHS",
+      "edition": "2025",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nhs.uk/pregnancy/common-symptoms/headaches/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-acog-aspirin",
+      "title": "Practice Advisory on Low-Dose Aspirin for Preeclampsia Prevention",
+      "org": "ACOG & Society for Maternal-Fetal Medicine",
+      "edition": "2021",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://publications.smfm.org/publications/433-acog-smfm-practice-advisory-low-dose-aspirin-use/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-uspstf-aspirin",
+      "title": "Aspirin Use to Prevent Preeclampsia and Related Morbidity and Mortality",
+      "org": "U.S. Preventive Services Task Force",
+      "edition": "2021",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-acg-hp",
+      "title": "Treatment of Helicobacter pylori Infection: Guideline Highlights",
+      "org": "American College of Gastroenterology (ACG)",
+      "edition": "2024",
+      "type": "summary",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://webfiles.gi.org/links/journals/ACG-Hpylori-Guidelines-Highlights-2024-FINAL.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-acg-hp-commentary",
+      "title": "ACG Guideline on Treatment of Helicobacter pylori: New Recommendations… Will Practice Change?",
+      "org": "American College of Gastroenterology (ACG)",
+      "edition": "2024",
+      "type": "article",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://gi.org/journals-publications/ebgi/schoenfeld_sep2024/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-tetracycline",
+      "title": "Tetracycline",
+      "org": "MedlinePlus, U.S. National Library of Medicine",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://medlineplus.gov/druginfo/meds/a682098.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-h-pylori-combination",
+      "title": "Bismuth, Metronidazole, and Tetracycline",
+      "org": "MedlinePlus, U.S. National Library of Medicine",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://medlineplus.gov/druginfo/meds/a601028.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-dark-stools",
+      "title": "Black or Tarry Stools",
+      "org": "MedlinePlus, U.S. National Library of Medicine",
+      "edition": "2026",
+      "type": "article",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://medlineplus.gov/ency/article/003130.htm",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-metronidazole",
+      "title": "Side Effects of Metronidazole",
+      "org": "NHS",
+      "edition": "2025",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nhs.uk/medicines/metronidazole/side-effects-of-metronidazole/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-who-tb-2025",
+      "title": "WHO Operational Handbook on Tuberculosis, Module 4: Treatment and Care (Annex 4, Table A4.1)",
+      "org": "World Health Organization (WHO)",
+      "edition": "2025",
+      "type": "dosing",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://iris.who.int/server/api/core/bitstreams/3556af0b-860f-432d-a50d-8349ef636309/content#page=387",
+          "kind": "pdf"
+        },
+        {
+          "url": "https://www.who.int/publications/i/item/9789240108141",
+          "kind": "landing"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-tb-treatment",
+      "title": "Treatment for Drug-Susceptible Tuberculosis Disease",
+      "org": "CDC",
+      "edition": "2025",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-tb-adverse",
+      "title": "Adverse Events During TB Treatment",
+      "org": "CDC",
+      "edition": "2025",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.cdc.gov/tb/hcp/treatment/adverse-events.html",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-ats-tb",
+      "title": "Treatment of Drug-Susceptible Tuberculosis",
+      "org": "ATS, CDC & IDSA",
+      "edition": "2016",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.idsociety.org/practice-guideline/treatment-of-drug-susceptible-tb/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-cdc-tb-core",
+      "title": "Core Curriculum on Tuberculosis: What the Clinician Should Know, 7th Edition",
+      "org": "CDC",
+      "edition": "2021",
+      "type": "guidance",
+      "tier": "further",
+      "links": [
+        {
+          "url": "https://stacks.cdc.gov/view/cdc/104503/cdc_104503_DS1.pdf#page=121",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-acc-af",
+      "title": "Guideline for the Diagnosis and Management of Atrial Fibrillation",
+      "org": "ACC, AHA, ACCP & HRS",
+      "edition": "2023",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://professional.heart.org/-/media/Files/Professional/Quality-Improvement/Get-With-the-Guidelines/Get-With-The-Guidelines-AFIB/AFib-Month/joglaretal20232023areportofaccahaaccphrsguidelineforthediagnosisandmanagementofatrialfibrillation.pdf#page=30",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-apixaban",
+      "title": "ELIQUIS (apixaban): U.S. Prescribing Information",
+      "org": "Bristol Myers Squibb & Pfizer",
+      "edition": "2026",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://packageinserts.bms.com/pi/pi_eliquis.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-aha-hf",
+      "title": "Guideline for the Management of Heart Failure: Official Slide Set",
+      "org": "AHA, ACC & HFSA",
+      "edition": "2022",
+      "type": "summary",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://professional.heart.org/en/science-news/-/media/PHD-Files-2/Science-News/2/2022/2022-Heart-Failure-Guideline-Slide-Set.pdf#page=5",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-entresto",
+      "title": "ENTRESTO (sacubitril/valsartan): U.S. Prescribing Information",
+      "org": "Novartis",
+      "edition": "2026",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.novartis.com/us-en/sites/novartis_us/files/entresto.pdf",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-spironolactone",
+      "title": "Spironolactone Monitoring",
+      "org": "NHS Specialist Pharmacy Service",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://sps.nhs.uk/monitorings/spironolactone-monitoring/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "set-dapagliflozin",
+      "title": "FARXIGA (dapagliflozin): U.S. Prescribing Information",
+      "org": "DailyMed, U.S. National Library of Medicine",
+      "edition": "2026",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef9e9c8c-5460-4193-952a-0c249dd071bd",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-posaconazole",
+      "title": "NOXAFIL (posaconazole) • Dosage forms and substitution",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b073b082-7b57-4423-8c06-4fd4263d6f84",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-levothyroxine",
+      "title": "SYNTHROID (levothyroxine) • Administration and drug interactions",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e11ad30-1041-4520-10b0-8f9d30d30fcc",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-methotrexate",
+      "title": "Methotrexate for autoimmune diseases • Preventing dosing errors",
+      "org": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+      "edition": "2020",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.gov.uk/drug-safety-update/methotrexate-once-weekly-for-autoimmune-diseases-new-measures-to-reduce-risk-of-fatal-overdose-due-to-inadvertent-daily-instead-of-weekly-dosing",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-folic-acid",
+      "title": "Using folic acid with methotrexate in rheumatoid arthritis",
+      "org": "NHS Specialist Pharmacy Service",
+      "edition": "2023",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.sps.nhs.uk/articles/using-folic-acid-with-methotrexate-in-rheumatoid-arthritis/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-macrolides-statins",
+      "title": "Managing interactions between macrolides and statins",
+      "org": "NHS Specialist Pharmacy Service",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.sps.nhs.uk/articles/managing-interactions-between-macrolides-and-statins/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-tamsulosin",
+      "title": "Tamsulosin hydrochloride capsules • Mechanism of action",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00097e78-9c04-4e62-8260-ddb50e9a6a93",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-omeprazole",
+      "title": "Omeprazole delayed-release capsules • Administration instructions",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6c22be1-659d-4e71-b292-701e27da201b",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-alendronate",
+      "title": "FOSAMAX (alendronate) • Important administration instructions",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14e931fd-2c5f-4d90-b7db-5980706f4a56",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-lactation-nsaids",
+      "title": "Using NSAIDs during breastfeeding",
+      "org": "NHS Specialist Pharmacy Service",
+      "edition": "2024",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.sps.nhs.uk/articles/using-nsaids-during-breastfeeding/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-fda-opioids",
+      "title": "Codeine Information • Safety communications on breastfeeding",
+      "org": "U.S. Food and Drug Administration",
+      "edition": "",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/codeine-information",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-iv-steady-state",
+      "title": "Basic pharmacokinetics • Intravenous infusion and steady state",
+      "org": "S. Dhillon & K. Gill (Florida State University course materials)",
+      "edition": "Chapter 1, Table 1.2",
+      "type": "book",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://people.sc.fsu.edu/~jburkardt/classes/xsede_2016/drug_pharmacokinetics.pdf#page=18",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-sildenafil",
+      "title": "VIAGRA (sildenafil) • Contraindications and clinical pharmacology",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d905dc8d-917f-4ea3-a4ee-a1ecf6967d4e",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-xalatan",
+      "title": "XALATAN (latanoprost 0.005%) • Storage and handling",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a98595b3-9f47-48e0-b18d-550a2095f264",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-andrographis",
+      "title": "การใช้ยาสมุนไพรในเวชปฏิบัติ • ฟ้าทะลายโจร",
+      "org": "กองวิชาการแพทย์ กรมการแพทย์",
+      "edition": "PDF หน้า 9",
+      "type": "manual",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.dms.go.th/backend/Content/Content_File/Publication/Attach/25680912163028PM_%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%A2%E0%B8%B2%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%99%E0%B9%84%E0%B8%9E%E0%B8%A3-%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B8%81.pdf#page=9",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-andrographis-dtam",
+      "title": "ฟ้าทะลายโจรกับอาการหวัดและข้อห้ามใช้",
+      "org": "กรมการแพทย์แผนไทยและการแพทย์ทางเลือก",
+      "edition": "",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.dtam.moph.go.th/wp-content/uploads/dtam-pamphlet/TPD/2561/dtam-enew-05.pdf#page=1",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-metoclopramide",
+      "title": "REGLAN (metoclopramide) • Extrapyramidal symptoms",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de55c133-eb08-4a35-91a2-5dc093027397",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-ezetimibe",
+      "title": "ZETIA (ezetimibe) • Mechanism of action",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=174e45e0-45bb-48b7-9e60-8f6cfc1d22bb",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-montelukast",
+      "title": "SINGULAIR (montelukast) • Boxed warning and counselling",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-tizanidine",
+      "title": "ZANAFLEX (tizanidine) • Drug interactions",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9833a1b8-f530-4a06-bc77-7d11b6e94c65",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-gabapentin",
+      "title": "NEURONTIN (gabapentin) • Dosage adjustment in renal impairment",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-insulin-glargine",
+      "title": "LANTUS and LANTUS SoloStar (insulin glargine U-100) • Storage",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5e07a0c-7e14-4756-9152-9fea485d654a",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-hypericum",
+      "title": "European Union herbal monograph on Hypericum perforatum L., herba • Interactions",
+      "org": "European Medicines Agency (EMA)",
+      "edition": "Revision 1, p. 9",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-hypericum-perforatum-l-herba-revision-1_en.pdf#page=9",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-herb-drug-interactions",
+      "title": "Herb-Drug Interactions • What the Science Says",
+      "org": "National Center for Complementary and Integrative Health (NCCIH)",
+      "edition": "",
+      "type": "article",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nccih.nih.gov/health/providers/digest/herb-drug-interactions-science",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-acute-cough",
+      "title": "Acute cough / bronchitis in adults",
+      "org": "Health Service Executive (Ireland)",
+      "edition": "2.1 (2024)",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://assets.hse.ie/media/documents/Acute_cough_or_bronchitis_adults_guideline.pdf#page=1",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-paracetamol",
+      "title": "Acetaminophen (paracetamol) poisoning",
+      "org": "MSD Manual Professional Edition",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/acetaminophen-poisoning",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-loperamide",
+      "title": "IMODIUM A-D (loperamide hydrochloride) • OTC Drug Facts",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01da76d0-1979-4c45-9d39-c72ae4e4ffe2",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-doxycycline",
+      "title": "Doxycycline • How and when to take it",
+      "org": "NHS",
+      "edition": "2025",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nhs.uk/medicines/doxycycline/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-amoxicillin-clavulanate",
+      "title": "AUGMENTIN (amoxicillin and clavulanate) • Paediatric dosing",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-iv-drip",
+      "title": "Pharmacological Math Computation Skills • IV fluid and medication calculations",
+      "org": "Bergen Community College",
+      "edition": "2023, p. 20",
+      "type": "manual",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://bergen.edu/wp-content/uploads/Pharmacological-Math-Computation-Skills-revised-2023.pdf#page=20",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-dilution",
+      "title": "Chemistry: Atoms First • Dilution of solutions",
+      "org": "OpenStax",
+      "edition": "Section 6.3",
+      "type": "book",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://openstax.org/books/chemistry-atoms-first/pages/6-3-molarity",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-potassium-chloride",
+      "title": "Potassium chloride for injection concentrate • Strength and dilution",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-vancomycin",
+      "title": "Vancomycin monitoring for serious MRSA infections • Recommendations 12 and 17",
+      "org": "ASHP, IDSA, PIDS & SIDP",
+      "edition": "2020",
+      "type": "consensus",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7358040/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-metformin",
+      "title": "Metformin hydrochloride tablets • Renal function and contraindications",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=498ac5fc-14be-d36a-e063-6394a90a3012",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-apixaban",
+      "title": "ELIQUIS (apixaban) • Bleeding risk and drug interactions",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a454cd24-0c6d-46e8-b1e4-197388606175",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-inhaler",
+      "title": "How to use an inhaler without a spacer",
+      "org": "MedlinePlus (U.S. National Library of Medicine)",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://medlineplus.gov/ency/patientinstructions/000041.htm",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-missed-pills",
+      "title": "Missed oral contraceptive advice • Decision flowchart",
+      "org": "Sexual Health Victoria",
+      "edition": "June 2022, p. 2",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.shvic.org.au/wp-content/uploads/2026/03/SHV_MissedPill_Flowchart.pdf#page=2",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-eye-drops",
+      "title": "Latanoprost • How to use eye drops",
+      "org": "NHS",
+      "edition": "2026",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nhs.uk/medicines/latanoprost/",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-medicines-history",
+      "title": "Achieving continuity in medication management • Best possible medication history",
+      "org": "Australian Government Department of Health and Aged Care",
+      "edition": "2022",
+      "type": "manual",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.health.gov.au/sites/default/files/2022-11/guiding-principles-to-achieve-continuity-in-medication-management.pdf#page=28",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-medicines-reconciliation",
+      "title": "Medicines optimisation (NG5) • Transfer of care and medicines reconciliation",
+      "org": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "NG5, sections 1.2–1.3",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.nice.org.uk/guidance/NG5/chapter/recommendations",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-naranjo",
+      "title": "มาตรฐานงานเภสัชกรรม ศูนย์บริการสาธารณสุข • แบบประเมิน Naranjo",
+      "org": "สำนักอนามัย กรุงเทพมหานคร",
+      "edition": "PDF หน้า 133",
+      "type": "manual",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://webportal.bangkok.go.th/user_files/276/74552302467c7f933120430.33436538.pdf#page=133",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-hpvc",
+      "title": "แนวทางการบันทึกรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ",
+      "org": "ศูนย์เฝ้าระวังความปลอดภัยด้านผลิตภัณฑ์สุขภาพ (HPVC) สำนักงานคณะกรรมการอาหารและยา",
+      "edition": "PDF หน้า 1 และ 10",
+      "type": "manual",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://faire.fda.moph.go.th/AEREPT/Content/manual/%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B6%E0%B8%81%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%95%E0%B8%B8%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9E%E0%B8%B6%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%A0%E0%B8%B1%E0%B8%93%E0%B8%91%E0%B9%8C%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%A0%E0%B8%B2%E0%B8%9E.pdf#page=10",
+          "kind": "pdf"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-rivaroxaban",
+      "title": "XARELTO (rivaroxaban) • Administration by feeding tube",
+      "org": "DailyMed (U.S. National Library of Medicine)",
+      "edition": "",
+      "type": "label",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0e105f6-28f3-45ee-83bd-7d458835242b",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-stroke-fast",
+      "title": "สัญญาณเตือนโรคหลอดเลือดสมองตามหลัก B.E.F.A.S.T.",
+      "org": "สำนักงานป้องกันควบคุมโรคที่ 9 นครราชสีมา กรมควบคุมโรค",
+      "edition": "2569",
+      "type": "guidance",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://ddc.moph.go.th/odpc9/news.php?deptcode=odpc9&news=61177",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "sourceId": "skill-stroke-antithrombotic",
+      "title": "Acute Antithrombotic Therapy • Canadian Stroke Best Practices",
+      "org": "Heart and Stroke Foundation of Canada",
+      "edition": "Section 6",
+      "type": "guideline",
+      "tier": "primary",
+      "links": [
+        {
+          "url": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/acute-antithrombotic-therapy",
+          "kind": "html"
+        }
+      ],
+      "checkedAt": "2026-12-16"
     }
   ]
 }

@@ -128,11 +128,11 @@
   {
    "id": "TB-001-Q2",
    "domain": "Calculation",
-   "stem": "ผู้ป่วยหนัก 52 kg ควรได้รับ 4FDC วันละกี่เม็ดในระยะเข้มข้น",
+   "stem": "สำหรับผู้ป่วยน้ำหนัก 52 kg ตาราง A4.1 ในคู่มือ WHO ปี 2025 ระบุให้ใช้ยาเม็ดรวม 4FDC (HRZE) วันละกี่เม็ดในระยะเข้มข้น",
    "newInfo": "โรงพยาบาลใช้ยาเม็ดรวม 4FDC ที่มี Isoniazid 75 mg, Rifampicin 150 mg, Pyrazinamide 400 mg และ Ethambutol 275 mg ต่อเม็ด",
-   "explanation": "ตารางขนาดยาตามช่วงน้ำหนักของ WHO ให้ 4FDC 3 เม็ดต่อวันสำหรับน้ำหนัก 52 kg ตรวจสอบด้วยการคำนวณ: Isoniazid 225 mg (4.3 mg/kg), Rifampicin 450 mg (8.7 mg/kg), Pyrazinamide 1,200 mg (23 mg/kg) และ Ethambutol 825 mg (15.9 mg/kg) อยู่ในช่วงเป้าหมาย H 4–6, R 8–12, Z 20–30 และ E 15–20 mg/kg ส่วน 4 เม็ดทำให้ Ethambutol เกิน 20 mg/kg",
+   "explanation": "ตาราง A4.1 ในภาคผนวก 4 ของคู่มือ WHO ปี 2025 แยกยาเม็ดรวมออกจากยาแยกเม็ด น้ำหนัก 52 kg อยู่ในคอลัมน์ตั้งแต่ 50 ถึงน้อยกว่า 65 kg เมื่อตัดกับแถว FDC (HRZE) ความแรง 75/150/400/275 mg จะได้ 4 เม็ด ข้อนี้ฝึกอ่านตารางฉบับที่ระบุ เกณฑ์ในคู่มือฉบับอื่นอาจต่างกัน",
    "references": [
-    "World Health Organization. WHO consolidated guidelines on tuberculosis. Module 4: treatment: drug-susceptible tuberculosis treatment. Geneva: WHO; 2022."
+    "World Health Organization. WHO consolidated operational handbook on tuberculosis. Module 4: treatment and care. 2025. Annex 4, Table A4.1, p. 371."
    ],
    "options": [
     {
@@ -140,28 +140,28 @@
      "text": "2 เม็ดต่อวัน",
      "correct": false,
      "critical": false,
-     "rationale": "Rifampicin 300 mg (5.8 mg/kg) ต่ำกว่าช่วงเป้าหมาย"
+     "rationale": "ในแถวนี้ 2 เม็ดอยู่ในช่วงน้ำหนักตั้งแต่ 25 ถึงน้อยกว่า 30 kg"
     },
     {
      "key": "B",
-     "text": "3 เม็ดต่อวัน",
+     "text": "4 เม็ดต่อวัน",
      "correct": true,
      "critical": false,
-     "rationale": "ถูกต้อง ยาทุกตัวอยู่ในช่วงขนาดเป้าหมายตามน้ำหนัก"
+     "rationale": "ตรงกับคอลัมน์น้ำหนักตั้งแต่ 50 ถึงน้อยกว่า 65 kg ของตารางที่กำหนด"
     },
     {
      "key": "C",
-     "text": "4 เม็ดต่อวัน",
+     "text": "3 เม็ดต่อวัน",
      "correct": false,
-     "critical": true,
-     "rationale": "Ethambutol 1,100 mg (21 mg/kg) สูงกว่าช่วงเป้าหมาย เสี่ยงพิษต่อเส้นประสาทตา"
+     "critical": false,
+     "rationale": "ในตาราง WHO ฉบับนี้ 3 เม็ดอยู่ในคอลัมน์ตั้งแต่ 30 ถึงน้อยกว่า 35 kg"
     },
     {
      "key": "D",
      "text": "5 เม็ดต่อวัน",
      "correct": false,
      "critical": true,
-     "rationale": "เกินขนาดสำหรับน้ำหนักนี้ เสี่ยงพิษต่อตับและตา"
+     "rationale": "5 เม็ดอยู่ในคอลัมน์น้ำหนักตั้งแต่ 65 kg จึงสูงกว่าจำนวนในตารางสำหรับเคสนี้"
     }
    ]
   },

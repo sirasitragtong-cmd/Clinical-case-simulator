@@ -11,7 +11,8 @@ module.exports = [
  refs: [
   'World Health Organization. WHO consolidated guidelines on tuberculosis. Module 4: treatment: drug-susceptible tuberculosis treatment. Geneva: WHO; 2022.',
   'Nahid P, Dorman SE, Alipanah N, et al. Official American Thoracic Society/Centers for Disease Control and Prevention/Infectious Diseases Society of America Clinical Practice Guidelines: Treatment of Drug-Susceptible Tuberculosis. Clin Infect Dis. 2016;63(7):e147-e195.',
-  'Saukkonen JJ, Cohn DL, Jasmer RM, et al. An official ATS statement: hepatotoxicity of antituberculosis therapy. Am J Respir Crit Care Med. 2006;174(8):935-952.'
+  'Saukkonen JJ, Cohn DL, Jasmer RM, et al. An official ATS statement: hepatotoxicity of antituberculosis therapy. Am J Respir Crit Care Med. 2006;174(8):935-952.',
+  'World Health Organization. WHO consolidated operational handbook on tuberculosis. Module 4: treatment and care. 2025. Annex 4, Table A4.1, p. 371.'
  ],
  playerRole: role,
  profile: 'ผู้ป่วยชายไทยอายุ 48 ปี ไอมีเสมหะนาน 4 สัปดาห์ น้ำหนักลด 4 kg และมีไข้ต่ำ ๆ ช่วงเย็น ตรวจเสมหะพบ AFB positive และ Xpert MTB/RIF ตรวจพบเชื้อวัณโรคโดยไม่พบการดื้อ Rifampicin ผล HIV เป็นลบ มีโรคเบาหวานชนิดที่ 2 และดื่มสุราเกือบทุกวัน ค่าการทำงานของตับก่อนเริ่มยาอยู่ในเกณฑ์ปกติ',
@@ -29,14 +30,14 @@ module.exports = [
      ['2HRZE/4HR แต่รับประทานเฉพาะวันที่ยังมีอาการไอ', 'การรับประทานไม่สม่ำเสมอทำให้รักษาล้มเหลว', '']
     ] },
   { domain: 'Calculation', newInfo: 'โรงพยาบาลใช้ยาเม็ดรวม 4FDC ที่มี Isoniazid 75 mg, Rifampicin 150 mg, Pyrazinamide 400 mg และ Ethambutol 275 mg ต่อเม็ด',
-    stem: 'ผู้ป่วยหนัก 52 kg ควรได้รับ 4FDC วันละกี่เม็ดในระยะเข้มข้น',
-    explanation: 'ตารางขนาดยาตามช่วงน้ำหนักของ WHO ให้ 4FDC 3 เม็ดต่อวันสำหรับน้ำหนัก 52 kg ตรวจสอบด้วยการคำนวณ: Isoniazid 225 mg (4.3 mg/kg), Rifampicin 450 mg (8.7 mg/kg), Pyrazinamide 1,200 mg (23 mg/kg) และ Ethambutol 825 mg (15.9 mg/kg) อยู่ในช่วงเป้าหมาย H 4–6, R 8–12, Z 20–30 และ E 15–20 mg/kg ส่วน 4 เม็ดทำให้ Ethambutol เกิน 20 mg/kg',
-    refs: [0],
+    stem: 'สำหรับผู้ป่วยน้ำหนัก 52 kg ตาราง A4.1 ในคู่มือ WHO ปี 2025 ระบุให้ใช้ยาเม็ดรวม 4FDC (HRZE) วันละกี่เม็ดในระยะเข้มข้น',
+    explanation: 'ตาราง A4.1 ในภาคผนวก 4 ของคู่มือ WHO ปี 2025 แยกยาเม็ดรวมออกจากยาแยกเม็ด น้ำหนัก 52 kg อยู่ในคอลัมน์ตั้งแต่ 50 ถึงน้อยกว่า 65 kg เมื่อตัดกับแถว FDC (HRZE) ความแรง 75/150/400/275 mg จะได้ 4 เม็ด ข้อนี้ฝึกอ่านตารางฉบับที่ระบุ เกณฑ์ในคู่มือฉบับอื่นอาจต่างกัน',
+    refs: [3],
     options: [
-     ['2 เม็ดต่อวัน', 'Rifampicin 300 mg (5.8 mg/kg) ต่ำกว่าช่วงเป้าหมาย', ''],
-     ['3 เม็ดต่อวัน', 'ถูกต้อง ยาทุกตัวอยู่ในช่วงขนาดเป้าหมายตามน้ำหนัก', '*'],
-     ['4 เม็ดต่อวัน', 'Ethambutol 1,100 mg (21 mg/kg) สูงกว่าช่วงเป้าหมาย เสี่ยงพิษต่อเส้นประสาทตา', '!'],
-     ['5 เม็ดต่อวัน', 'เกินขนาดสำหรับน้ำหนักนี้ เสี่ยงพิษต่อตับและตา', '!']
+     ['2 เม็ดต่อวัน', 'ในแถวนี้ 2 เม็ดอยู่ในช่วงน้ำหนักตั้งแต่ 25 ถึงน้อยกว่า 30 kg', ''],
+     ['4 เม็ดต่อวัน', 'ตรงกับคอลัมน์น้ำหนักตั้งแต่ 50 ถึงน้อยกว่า 65 kg ของตารางที่กำหนด', '*'],
+     ['3 เม็ดต่อวัน', 'ในตาราง WHO ฉบับนี้ 3 เม็ดอยู่ในคอลัมน์ตั้งแต่ 30 ถึงน้อยกว่า 35 kg', ''],
+     ['5 เม็ดต่อวัน', '5 เม็ดอยู่ในคอลัมน์น้ำหนักตั้งแต่ 65 kg จึงสูงกว่าจำนวนในตารางสำหรับเคสนี้', '!']
     ] },
   { domain: 'Drug Interaction', newInfo: '',
     stem: 'ยาประจำตัวใดที่ต้องติดตามใกล้ชิดหลังเริ่ม Rifampicin และเพราะเหตุใด',

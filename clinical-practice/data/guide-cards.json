@@ -1,0 +1,1551 @@
+{
+  "schema": "mcs-practice-guides/1",
+  "version": "2026-12-16.1",
+  "reviewStatus": "pending",
+  "practice": {
+    "hypertension": [
+      {
+        "id": "HTN-001",
+        "title": "Hypertension with Albuminuric Chronic Kidney Disease and Antihypertensive Medication Safety"
+      }
+    ],
+    "t2dm": [
+      {
+        "id": "DM-001",
+        "title": "Type 2 Diabetes Mellitus with Chronic Kidney Disease, Hypoglycemia and SGLT2 Inhibitor Safety"
+      }
+    ],
+    "asthma": [
+      {
+        "id": "ASTH-001",
+        "title": "Uncontrolled Asthma with SABA Overuse and Acute Exacerbation"
+      }
+    ],
+    "copd": [
+      {
+        "id": "COPD-001",
+        "title": "COPD with High Exacerbation Risk and Acute Hypercapnic Respiratory Failure"
+      }
+    ],
+    "cellulitis": [
+      {
+        "id": "CELL-001",
+        "title": "Community-acquired Nonpurulent Cellulitis: Antibiotic Stewardship and Recognition of Necrotizing Soft Tissue Infection"
+      }
+    ],
+    "drug-allergy-adr": [
+      {
+        "id": "ADR-001",
+        "title": "Immediate Amoxicillin-associated Anaphylaxis: Allergy Assessment, Epinephrine Calculation and Medication Safety"
+      }
+    ],
+    "bipolar": [
+      {
+        "id": "BIP-001",
+        "title": "Bipolar I Disorder: Lithium Therapeutic Drug Monitoring, Drug Interactions and Lithium Toxicity"
+      }
+    ],
+    "neonatal-sepsis": [
+      {
+        "id": "NEO-001",
+        "title": "Neonatal Sepsis in a Preterm Infant"
+      }
+    ],
+    "epilepsy": [
+      {
+        "id": "EPI-001",
+        "title": "Epilepsy: Phenytoin Nonlinear Pharmacokinetics, Valproate Interaction, Reproductive Safety and Convulsive Status Epilepticus"
+      }
+    ],
+    "renal-iv-calc": [
+      {
+        "id": "CALC-001",
+        "title": "Renal Dose Adjustment and Intravenous Infusion Calculation in Complicated Urinary Tract Infection"
+      }
+    ],
+    "prescription-review": [
+      {
+        "id": "RXR-001",
+        "title": "Antifungal Prophylaxis in Hematology"
+      },
+      {
+        "id": "RXR-002",
+        "title": "Thyroid Hormone Replacement Follow-up"
+      },
+      {
+        "id": "RXR-003",
+        "title": "Long-term Medication Supply in Rheumatology"
+      },
+      {
+        "id": "RXR-004",
+        "title": "Lipid-lowering Therapy and Concurrent Medication"
+      }
+    ],
+    "pharmacy-essentials": [
+      {
+        "id": "QD-001",
+        "title": "Pharmacy Essentials: Mechanisms, Dosage Forms and Safe Medication Use"
+      }
+    ],
+    "applied-pharmacy": [
+      {
+        "id": "QD-002",
+        "title": "Applied Pharmacy: Pharmacogenomics, Interactions and Medication Safety"
+      }
+    ],
+    "dose-calculations": [
+      {
+        "id": "CD-001",
+        "title": "Dose, Infusion & Dilution"
+      }
+    ],
+    "therapeutic-dosing": [
+      {
+        "id": "CD-002",
+        "title": "Electrolytes & Therapeutic Dosing"
+      }
+    ],
+    "drug-related-problems": [
+      {
+        "id": "CS-001",
+        "title": "Drug-Related Problems"
+      }
+    ],
+    "patient-counseling": [
+      {
+        "id": "CS-002",
+        "title": "Patient Counseling"
+      }
+    ],
+    "medication-reconciliation": [
+      {
+        "id": "CS-003",
+        "title": "Medication Reconciliation & ADR Assessment"
+      }
+    ],
+    "reporting-and-referral": [
+      {
+        "id": "CS-004",
+        "title": "ADR Reporting, Drug Information & Referral"
+      }
+    ],
+    "clinical-pharmacology": [
+      {
+        "id": "QD-003",
+        "title": "Pharmacology & Medication Safety"
+      }
+    ],
+    "community-pharmacy": [
+      {
+        "id": "QD-004",
+        "title": "Community Pharmacy & Therapeutic Decisions"
+      }
+    ],
+    "alcohol-withdrawal": [
+      {
+        "id": "AWS-001",
+        "title": "Alcohol Withdrawal Syndrome in a Patient with Liver Cirrhosis"
+      }
+    ],
+    "acute-diarrhea": [
+      {
+        "id": "DIAR-001",
+        "title": "Acute Watery Diarrhea in an Adult: Rehydration and Safe Symptom Relief"
+      }
+    ],
+    "allergic-rhinitis": [
+      {
+        "id": "AR-001",
+        "title": "Persistent Allergic Rhinitis with Decongestant Overuse"
+      }
+    ],
+    "dengue": [
+      {
+        "id": "DENG-001",
+        "title": "Dengue Fever: Safe Antipyretic Choice and Warning Signs"
+      }
+    ],
+    "analgesic-safety": [
+      {
+        "id": "PAIN-001",
+        "title": "Knee Osteoarthritis Pain: Hidden Paracetamol Duplication and NSAID Risk"
+      }
+    ],
+    "urinary-tract-infection": [
+      {
+        "id": "UTI-001",
+        "title": "Acute Uncomplicated Cystitis in a Woman with Sulfonamide Allergy"
+      }
+    ],
+    "smoking-cessation": [
+      {
+        "id": "SMK-001",
+        "title": "Smoking Cessation with Varenicline in a Highly Dependent Smoker"
+      }
+    ],
+    "gout": [
+      {
+        "id": "GOUT-001",
+        "title": "Recurrent Gout: Flare Treatment, HLA-B*58:01 and Urate-lowering Therapy"
+      }
+    ],
+    "pregnancy": [
+      {
+        "id": "PREG-001",
+        "title": "Chronic Hypertension in Early Pregnancy: Medication Safety Review"
+      }
+    ],
+    "h-pylori": [
+      {
+        "id": "HP-001",
+        "title": "Helicobacter pylori Eradication with Bismuth Quadruple Therapy"
+      }
+    ],
+    "tuberculosis": [
+      {
+        "id": "TB-001",
+        "title": "Drug-susceptible Pulmonary Tuberculosis with Diabetes: Dosing, Interactions and Hepatotoxicity"
+      }
+    ],
+    "atrial-fibrillation": [
+      {
+        "id": "AF-001",
+        "title": "Atrial Fibrillation in an Older Adult: Stroke Prevention and Apixaban Dosing"
+      }
+    ],
+    "heart-failure": [
+      {
+        "id": "HF-001",
+        "title": "Heart Failure with Reduced Ejection Fraction: Optimizing Guideline-directed Therapy"
+      }
+    ]
+  },
+  "hints": {
+    "AWS-001-Q1": {
+      "topic": "alcohol-withdrawal",
+      "refs": [
+        "asam-aws-2020"
+      ],
+      "th": "เทียบเวลาที่เริ่มมีอาการกับช่วงที่ลดปริมาณการดื่ม ผลเลือดครั้งเดียวบอกได้ไหมว่าระดับแอลกอฮอล์ลดลงเร็วแค่ไหน",
+      "en": "Line up symptom onset with the reduction in drinking. Can one blood alcohol result tell you how fast the level has fallen?"
+    },
+    "AWS-001-Q2": {
+      "topic": "alcohol-withdrawal",
+      "refs": [
+        "asam-aws-2020"
+      ],
+      "th": "แยกความรุนแรงตอนนี้ออกจากความเสี่ยงที่จะทรุด ลองดูประวัติชักจากการถอนสุรา โรคตับ และสัญญาณชีพก่อนเลือกระดับการเฝ้าระวัง",
+      "en": "Separate current severity from the risk of worsening. Use past withdrawal seizures, liver disease and vital signs to judge how closely to monitor."
+    },
+    "AWS-001-Q3": {
+      "topic": "alcohol-withdrawal",
+      "refs": [
+        "asam-aws-2020"
+      ],
+      "th": "ตับที่ทำงานลดลงอาจทำให้ยาบางชนิดสะสม ลองเทียบว่ายาแต่ละตัวถูกเปลี่ยนรูปที่ตับอย่างไร และสารที่เกิดขึ้นยังออกฤทธิ์อยู่ไหม",
+      "en": "With impaired liver function, compare how much each drug depends on hepatic metabolism and whether active metabolites can build up."
+    },
+    "AWS-001-Q4": {
+      "topic": "alcohol-withdrawal",
+      "refs": [
+        "asam-aws-2020"
+      ],
+      "th": "เทียบระดับความรู้สึกตัว อัตราหายใจ และ SpO₂ ก่อนกับหลังให้ยา สัญญาณใดต้องรีบประเมินก่อนให้คะแนนอาการถอนสุรารอบถัดไป",
+      "en": "Compare alertness, breathing rate and SpO₂ before and after medication. Which change needs attention before the next withdrawal score?"
+    },
+    "HTN-001-Q1": {
+      "topic": "hypertension",
+      "refs": [
+        "core-thai-htn-th",
+        "thai-htn-2024"
+      ],
+      "th": "หาค่าเฉลี่ยความดันตัวบนและตัวล่างแยกกันตามวันที่โจทย์กำหนด แล้วเทียบค่าที่บ้านและที่คลินิกกับเกณฑ์ของแต่ละสถานที่",
+      "en": "Average systolic and diastolic readings separately over the specified days. Compare the home and clinic readings with their respective thresholds."
+    },
+    "HTN-001-Q2": {
+      "topic": "hypertension",
+      "refs": [
+        "core-nkf-bp",
+        "kdigo-ckd-2024"
+      ],
+      "th": "มองหายาที่ซื้อใช้เองด้วย ลองดูว่ายาแก้ปวดกลุ่ม NSAIDs มีผลอย่างไรต่อความดันและเลือดที่ไปเลี้ยงไตในคนที่มีโรคไตเรื้อรัง",
+      "en": "Include over-the-counter medicines. How might NSAID pain relievers affect blood pressure and kidney blood flow in someone with chronic kidney disease?"
+    },
+    "HTN-001-Q3": {
+      "topic": "hypertension",
+      "refs": [
+        "kdigo-ckd-2024",
+        "core-thai-htn-th"
+      ],
+      "th": "เปิดหัวข้อ 3.6 ของ KDIGO ดูว่าอัลบูมินในปัสสาวะระดับ A3 มีผลต่อการเลือกยาอย่างไร แล้วเช็กว่ามียาคู่ใดที่ยับยั้งระบบฮอร์โมนเดียวกันซ้ำซ้อน",
+      "en": "In KDIGO section 3.6, check how A3 albuminuria affects drug choice. Which combination would block the same hormonal pathway twice?"
+    },
+    "HTN-001-Q4": {
+      "topic": "hypertension",
+      "refs": [
+        "ukka-hyperk",
+        "kdigo-ckd-2024"
+      ],
+      "th": "ร้อยละที่เพิ่มขึ้นคิดจาก (ค่าใหม่ − ค่าเดิม) ÷ ค่าเดิม × 100 จากนั้นเทียบโพแทสเซียมกับเกณฑ์เร่งด่วนโดยดูอาการใจสั่นร่วมด้วย",
+      "en": "For the percentage rise, use (new − baseline) ÷ baseline × 100. Then check potassium against the urgent assessment threshold alongside the palpitations."
+    },
+    "DM-001-Q1": {
+      "topic": "t2dm",
+      "refs": [
+        "core-niddk-uacr",
+        "kdigo-ckd-2024"
+      ],
+      "th": "หารอัลบูมินในปัสสาวะ (mg/L) ด้วยครีอะตินินในปัสสาวะ (g/L) จากนั้นใช้ eGFR ดูระดับ G และใช้ UACR ดูระดับ A ในตารางโรคไต",
+      "en": "Divide urine albumin (mg/L) by urine creatinine (g/L). On the kidney chart, use eGFR for the G category and UACR for the A category."
+    },
+    "DM-001-Q2": {
+      "topic": "t2dm",
+      "refs": [
+        "ada-soc-2026-s6"
+      ],
+      "th": "เช็กว่าผู้ป่วยรู้สึกตัวและกลืนได้ไหม แล้วเทียบว่าคาร์โบไฮเดรตแต่ละชนิดช่วยให้น้ำตาลขึ้นเร็วแค่ไหน และควรตรวจซ้ำเมื่อใด",
+      "en": "Check alertness and ability to swallow. Compare how quickly each carbohydrate works and when glucose should be rechecked."
+    },
+    "DM-001-Q3": {
+      "topic": "t2dm",
+      "refs": [
+        "ada-soc-2026-s9",
+        "ada-kdigo-dkd-2022"
+      ],
+      "th": "ยาใดเพิ่มโอกาสน้ำตาลต่ำเมื่อข้ามมื้อ ลองดูด้วยว่ายาใดช่วยชะลอโรคไต และขนาดยาที่เสนอเหมาะกับ eGFR นี้ไหม",
+      "en": "Which drug raises the risk of low glucose when meals are missed? Compare kidney benefits and check whether the proposed doses fit this eGFR."
+    },
+    "DM-001-Q4": {
+      "topic": "t2dm",
+      "refs": [
+        "hyperglycemic-crises-2024",
+        "ada-soc-2026-s6"
+      ],
+      "th": "อ่านค่าคีโตนร่วมกับ pH และไบคาร์บอเนต แล้วคิดว่ายากลุ่มยับยั้ง SGLT2 กับการกินได้น้อยอาจทำให้ระดับน้ำตาลที่เห็นต่างจากที่คาดอย่างไร",
+      "en": "Read ketones alongside pH and bicarbonate. How might an SGLT2 inhibitor and poor food intake change the glucose level you expect?"
+    },
+    "ASTH-001-Q1": {
+      "topic": "asthma",
+      "refs": [
+        "gina-2026-summary",
+        "gina-2026-report"
+      ],
+      "th": "นำค่า FEV₁ หลังพ่นยาลบด้วยค่าก่อนพ่นยา แล้วแปลงผลต่างเป็น mL เมื่อคิดร้อยละ ให้ดูว่าเกณฑ์ผู้ใหญ่ของ GINA ใช้ค่าใดเป็นฐาน",
+      "en": "Subtract the pre-bronchodilator FEV₁ from the post-bronchodilator value and convert the change to mL. Which baseline does GINA use for the percentage change in adults?"
+    },
+    "ASTH-001-Q2": {
+      "topic": "asthma",
+      "refs": [
+        "gina-2026-summary",
+        "gina-2026-report"
+      ],
+      "th": "ประเมินอาการใน 4 สัปดาห์แยกจากความเสี่ยงกำเริบในอนาคต แล้วดูจำนวนกระบอกยาบรรเทาในหนึ่งปี ยาควบคุมที่ได้รับ และวิธีพ่นยา",
+      "en": "Assess four weeks of symptoms separately from future flare-up risk. Check annual reliever use, controller treatment and inhaler technique."
+    },
+    "ASTH-001-Q3": {
+      "topic": "asthma",
+      "refs": [
+        "gina-2026-summary",
+        "gina-2026-report"
+      ],
+      "th": "เปิดตารางเริ่มรักษาผู้ใหญ่ใน GINA Track 1 ดูจำนวนวันที่มีอาการ การตื่นกลางคืน และสมรรถภาพปอด เพื่อแยกว่าเมื่อใดควรพ่นยาประจำเพิ่มจากการพ่นเมื่อมีอาการ",
+      "en": "In GINA Track 1 for adults, use symptom days, waking at night and lung function to decide when maintenance doses are needed alongside as-needed use."
+    },
+    "ASTH-001-Q4": {
+      "topic": "asthma",
+      "refs": [
+        "gina-2026-summary",
+        "gina-2026-report"
+      ],
+      "th": "นำ PEF ปัจจุบันหารด้วยค่าสูงสุดส่วนตัวแล้วคูณ 100 เทียบกับการพูด การใช้กล้ามเนื้อช่วยหายใจ และ SpO₂ โดยให้ความสำคัญกับสัญญาณที่รุนแรงที่สุด",
+      "en": "Divide current PEF by personal best and multiply by 100. Check speech, extra breathing effort and SpO₂, giving weight to the most severe sign."
+    },
+    "COPD-001-Q1": {
+      "topic": "copd",
+      "refs": [
+        "gold-2027"
+      ],
+      "th": "ใช้ค่าหลังพ่นยาทั้งสองขั้น เทียบ FEV₁ กับ FVC เพื่อประเมินการอุดกั้น แล้วเทียบ FEV₁ กับค่าคาดหมายเป็นร้อยละเพื่อจัดระดับ",
+      "en": "Use post-bronchodilator values in both steps. Compare FEV₁ with FVC to assess obstruction, then express FEV₁ as a percentage of predicted to grade it."
+    },
+    "COPD-001-Q2": {
+      "topic": "copd",
+      "refs": [
+        "gold-2027"
+      ],
+      "th": "ดูประวัติกำเริบในรอบปีควบคู่กับคะแนนอาการในตาราง ABE แล้วแยกบทบาทของยาบรรเทาอาการออกจากยาที่ใช้ควบคุมระยะยาว",
+      "en": "On the ABE chart, consider treated exacerbations over the past year alongside symptom scores. Distinguish rescue treatment from long-term maintenance."
+    },
+    "COPD-001-Q3": {
+      "topic": "copd",
+      "refs": [
+        "gold-2027"
+      ],
+      "th": "เปิดตารางเริ่มยาสำหรับกลุ่ม E แล้วดูว่าโรคหืดร่วมและจำนวนอีโอซิโนฟิลในเลือดมีผลต่อการพิจารณาเพิ่มสเตียรอยด์ชนิดสูดอย่างไร",
+      "en": "Use the initial treatment chart for group E. How do coexisting asthma and the blood eosinophil count affect the case for adding an inhaled corticosteroid?"
+    },
+    "COPD-001-Q4": {
+      "topic": "copd",
+      "refs": [
+        "ers-ats-niv-2017",
+        "gold-2027"
+      ],
+      "th": "SpO₂ บอกความอิ่มตัวของออกซิเจน ส่วนการระบายคาร์บอนไดออกไซด์ให้ดู PaCO₂ ร่วมกับ pH ลองเทียบผลหลังรักษาเบื้องต้นกับเกณฑ์ช่วยหายใจ",
+      "en": "SpO₂ reflects oxygenation. Read PaCO₂ with pH to assess ventilation and compare the findings after initial treatment with criteria for breathing support."
+    },
+    "CELL-001-Q1": {
+      "topic": "cellulitis",
+      "refs": [
+        "idsa-ssti-2014",
+        "cdc-gas-cellulitis"
+      ],
+      "th": "ดูขอบรอยแดงว่าชัดหรือนูนไหม มีหนองหรือก้อนนิ่มคล้ายมีของเหลวข้างในหรือไม่ แล้วใช้สัญญาณชีพช่วยประเมินความรุนแรง",
+      "en": "Check whether the edge is raised or sharply defined and whether there is pus or a soft fluid pocket. Use vital signs to judge severity."
+    },
+    "CELL-001-Q2": {
+      "topic": "cellulitis",
+      "refs": [
+        "idsa-ssti-2014",
+        "cdc-gas-cellulitis"
+      ],
+      "th": "แยกสาเหตุของรอยแตกที่ซอกนิ้วออกจากเชื้อที่อาจเข้าทางรอยแตกนั้น ประวัติใดจะทำให้ต้องคิดถึงเชื้อที่ต่างจากปกติ",
+      "en": "Separate the cause of the toe-web cracks from the organisms that might enter through them. Which exposures would suggest less typical organisms?"
+    },
+    "CELL-001-Q3": {
+      "topic": "cellulitis",
+      "refs": [
+        "idsa-ssti-2014",
+        "cdc-gas-cellulitis"
+      ],
+      "th": "เทียบว่ายาครอบคลุมเชื้อที่คาดไว้ไหม แล้วคูณจำนวนแคปซูลต่อครั้งด้วยจำนวนครั้งต่อวันและจำนวนวันตามแผนเริ่มต้นของเคส",
+      "en": "Match the drug’s coverage to likely organisms. Multiply capsules per dose by doses per day and by the initial number of days in the case."
+    },
+    "CELL-001-Q4": {
+      "topic": "cellulitis",
+      "refs": [
+        "idsa-ssti-2014",
+        "nice-ng141"
+      ],
+      "th": "เทียบความปวดกับสิ่งที่เห็นบนผิวหนัง ดูความเร็วที่รอยแดงลาม ตุ่มพอง และสัญญาณชีพ แล้วถามว่าการรอผลตรวจอาจทำให้การประเมินใดล่าช้า",
+      "en": "Compare pain with the visible skin changes. Given the rapid spread, blisters and vital signs, which assessment could be delayed by waiting for test results?"
+    },
+    "ADR-001-Q1": {
+      "topic": "drug-allergy-adr",
+      "refs": [
+        "nice-cg183"
+      ],
+      "th": "ดูว่าอาการจำกัดอยู่ที่ทางเดินอาหารหรือมีระบบอื่นร่วมด้วย ลองแยกสิ่งที่ผู้ป่วยเล่าได้ชัดเจนออกจากข้อสันนิษฐานก่อนบันทึกประวัติแพ้ยา",
+      "en": "Were symptoms limited to the digestive system or were other systems involved? Separate reported facts from assumptions before recording an allergy."
+    },
+    "ADR-001-Q2": {
+      "topic": "drug-allergy-adr",
+      "refs": [
+        "wao-anaphylaxis-2020",
+        "resus-uk-anaphylaxis-2021"
+      ],
+      "th": "เรียงเวลาหลังรับยา แล้วจัดอาการเป็นกลุ่มผิวหนังหรือเยื่อบุ การหายใจ และการไหลเวียนเลือด ดูว่ากลุ่มใดเกิดพร้อมกันตามเกณฑ์ WAO",
+      "en": "Trace the timing after the dose and group findings by skin or mucosa, breathing and circulation. Which combinations meet the WAO criteria?"
+    },
+    "ADR-001-Q3": {
+      "topic": "drug-allergy-adr",
+      "refs": [
+        "wao-anaphylaxis-2020"
+      ],
+      "th": "คำนวณขนาดตามน้ำหนักแล้วตรวจเพดานต่อครั้งก่อนหารด้วยความเข้มข้น (mg/mL) สุดท้ายตรวจทางให้ยาสำหรับการรักษาเริ่มต้นในตารางที่ 6",
+      "en": "Calculate the weight-based dose and check the single-dose limit before dividing by the concentration (mg/mL). Check the initial route in WAO Table 6."
+    },
+    "ADR-001-Q4": {
+      "topic": "drug-allergy-adr",
+      "refs": [
+        "resus-uk-anaphylaxis-2021",
+        "nice-cg183"
+      ],
+      "th": "จำนวนครั้งที่ต้องให้ยาและความรุนแรงช่วงแรกมีผลต่อระยะสังเกตอาการอย่างไร แล้วเช็กว่าบันทึกระบุยาที่สงสัยกับลักษณะอาการได้ชัดแค่ไหน",
+      "en": "How do initial severity and the number of doses needed affect observation time? Check whether the record clearly identifies the suspected drug and the reaction."
+    },
+    "BIP-001-Q1": {
+      "topic": "bipolar",
+      "refs": [
+        "sps-lithium-monitoring"
+      ],
+      "th": "รวมขนาดยาทุกมื้อในหนึ่งวัน แล้วนับเวลาข้ามเที่ยงคืนจากมื้อสุดท้ายถึงเจาะเลือด เช็กว่าเป็นช่วงที่เหมาะจะเทียบกับเป้าหมายของเคสหรือไม่",
+      "en": "Add up a day’s doses, then count the hours across midnight from the last dose to the blood draw. Was the timing right to compare with the case target?"
+    },
+    "BIP-001-Q2": {
+      "topic": "bipolar",
+      "refs": [
+        "austprescr-lithium-2020",
+        "sps-lithium-monitoring"
+      ],
+      "th": "ไตเป็นทางหลักที่ขับลิเทียม ลองดูผลของยาลดความดันแต่ละตัวและยาแก้ปวดที่ซื้อเองต่อการขับลิเทียม แล้วประเมินผลเมื่อใช้ร่วมกัน",
+      "en": "The kidneys clear lithium. Check how each proposed blood pressure medicine and the over-the-counter pain reliever could affect clearance when combined."
+    },
+    "BIP-001-Q3": {
+      "topic": "bipolar",
+      "refs": [
+        "sps-lithium-monitoring",
+        "extrip-lithium-2015"
+      ],
+      "th": "ดูความสับสนและการเดินเซร่วมกับการสูญเสียน้ำ ครีอะตินิน และระดับลิเทียม เหตุใดความเร่งด่วนจึงอาจต่างจากการตรวจระดับยาตามนัด",
+      "en": "Consider confusion and unsteadiness alongside fluid loss, creatinine and lithium levels. How does the urgency differ from a routine level check?"
+    },
+    "BIP-001-Q4": {
+      "topic": "bipolar",
+      "refs": [
+        "sps-lithium-monitoring",
+        "nice-cg185"
+      ],
+      "th": "ลองหาว่าแผนใดคำนึงถึงทั้งความเสี่ยงที่อารมณ์จะกำเริบและการเกิดพิษซ้ำ ตรวจเรื่องยาร่วม การติดตามไตและระดับยา รวมถึงแผนเมื่ออาเจียนหรือท้องเสีย",
+      "en": "Weigh relapse risk against repeat toxicity. Look for a review of interacting medicines, kidney and drug-level checks, and a plan for vomiting or diarrhoea."
+    },
+    "NEO-001-Q1": {
+      "topic": "neonatal-sepsis",
+      "refs": [
+        "nice-ng195",
+        "aap-eos-preterm-2018"
+      ],
+      "th": "เทียบเวลาเริ่มอาการกับเวลาคลอด ดูประวัติไข้ของแม่และระยะเวลาที่ถุงน้ำคร่ำแตก แล้วหาว่าอาการใดของทารกเป็นสัญญาณอันตรายแม้ค่า CRP ครั้งแรกยังต่ำ",
+      "en": "Relate symptom onset to birth, maternal fever and the duration of ruptured membranes. Which neonatal sign is a red flag even with a low initial CRP?"
+    },
+    "NEO-001-Q2": {
+      "topic": "neonatal-sepsis",
+      "refs": [
+        "who-sbi-infants-2024",
+        "aap-eos-preterm-2018"
+      ],
+      "th": "เปิดหัวข้อผู้ป่วยในของ WHO ที่ตรงกับอายุและตำแหน่งที่สงสัยว่าติดเชื้อ ผลประเมินเยื่อหุ้มสมองอักเสบและความเสี่ยงเชื้อดื้อยามีผลต่อการเลือกยาอย่างไร",
+      "en": "Find the WHO inpatient section matching age and suspected infection site. How do the meningitis assessment and resistance risk affect the coverage needed?"
+    },
+    "NEO-001-Q3": {
+      "topic": "neonatal-sepsis",
+      "refs": [
+        "ucsf-neonatal-dosing"
+      ],
+      "th": "เลือกแถวของยาแต่ละตัวในตาราง UCSF จาก PMA (อายุครรภ์เมื่อคลอดบวกอายุหลังคลอด) และ PNA (อายุหลังคลอด) คูณ mg/kg ต่อครั้งด้วยน้ำหนักเป็น kg แล้วอ่านช่วงห่าง",
+      "en": "For each drug in the UCSF table, match postmenstrual age (PMA) and postnatal age (PNA). Multiply mg/kg per dose by weight in kg and read each dosing interval separately."
+    },
+    "NEO-001-Q4": {
+      "topic": "neonatal-sepsis",
+      "refs": [
+        "dailymed-gentamicin",
+        "nice-ng195"
+      ],
+      "th": "ระดับยาก่อนให้ครั้งถัดไปสะท้อนความเข้มข้นของยาที่ยังค้างในเลือด ลองดูคู่กับแนวโน้มครีอะตินินและปริมาณปัสสาวะ ช่วงห่างเดิมยังเหมาะไหม",
+      "en": "A trough level shows the blood concentration just before the next dose. Does the original interval still fit the creatinine and urine output trends?"
+    },
+    "EPI-001-Q1": {
+      "topic": "epilepsy",
+      "refs": [
+        "ggc-phenytoin-calc",
+        "dailymed-dilantin"
+      ],
+      "th": "เช็กว่าอัลบูมินมีหน่วย g/L แล้วคำนวณตัวหารทั้งวงเล็บก่อน ค่าที่ปรับแล้วควรเทียบกับช่วงอ้างอิงของระดับยารวมหรือระดับยาอิสระ",
+      "en": "Use albumin in g/L and evaluate the full denominator before dividing the measured level by it. Does the adjusted result estimate total or free drug?"
+    },
+    "EPI-001-Q2": {
+      "topic": "epilepsy",
+      "refs": [
+        "dailymed-dilantin",
+        "fda-depakote-2025"
+      ],
+      "th": "เมื่ออัลบูมินต่ำและเพิ่งเพิ่มวาลโพรเอต ลองดูการจับโปรตีนของฟีนิโทอิน ระดับยารวมหรือระดับยาอิสระสอดคล้องกับอาการทางระบบประสาทมากกว่ากัน",
+      "en": "With low albumin and newly added valproate, consider phenytoin’s protein binding. Which level, total or free, better matches the neurological signs?"
+    },
+    "EPI-001-Q3": {
+      "topic": "epilepsy",
+      "refs": [
+        "aan-aes-smfm-asm-pregnancy-2024",
+        "fda-depakote-2025"
+      ],
+      "th": "ใช้ช่วงก่อนตั้งครรภ์ชั่งความเสี่ยงของยาต่อทารกกับความเสี่ยงจากการชัก ลองเช็กเรื่องเวลาปรับยากับแพทย์และบทบาทของกรดโฟลิกในแต่ละแผน",
+      "en": "Before conception, weigh fetal medication risks against seizure risks. Check the timing of any specialist-led changes and the role of folic acid."
+    },
+    "EPI-001-Q4": {
+      "topic": "epilepsy",
+      "refs": [
+        "core-aes-cse-chart",
+        "aes-cse-2016"
+      ],
+      "th": "เทียบเวลาที่ชักกับช่วงในแผนผัง AES ตรวจขนาดยาตามน้ำหนักกับขนาดสูงสุดต่อครั้งก่อนแปลงจาก mg เป็น mL ด้วยความเข้มข้นที่โจทย์ให้",
+      "en": "Match seizure duration to the AES treatment phase. Compare the weight-based dose with the single-dose ceiling before converting mg to mL using the stated concentration."
+    },
+    "CALC-001-Q1": {
+      "topic": "renal-iv-calc",
+      "refs": [
+        "ggc-crcl-manual",
+        "sps-kidney-function"
+      ],
+      "th": "ใช้สูตร Cockcroft–Gault ที่โจทย์ให้สำหรับครีอะตินินหน่วย mg/dL เช็กน้ำหนัก เพศ และหน่วยให้ครบก่อนแทนค่า เพราะสูตรในคู่มือ GGC ใช้ µmol/L",
+      "en": "Use the case’s Cockcroft–Gault formula for creatinine in mg/dL. Check weight, sex and units before substituting values, as the GGC guide uses µmol/L."
+    },
+    "CALC-001-Q2": {
+      "topic": "renal-iv-calc",
+      "refs": [
+        "dailymed-levofloxacin-inj"
+      ],
+      "th": "เปิดตารางที่ 3 ในเอกสารกำกับยา เริ่มจากแถวขนาดยาปกติในเคส แล้วหาคอลัมน์ที่ตรงกับช่วง CrCl ตรวจทั้งขนาดต่อครั้งและระยะห่าง",
+      "en": "In Table 3 of the label, start with the case’s usual regimen and locate the column for the patient’s CrCl range. Check both the dose and interval."
+    },
+    "CALC-001-Q3": {
+      "topic": "renal-iv-calc",
+      "refs": [
+        "dailymed-levofloxacin-inj"
+      ],
+      "th": "หารขนาดยาด้วยความเข้มข้นเพื่อหาปริมาตรก่อนและหลังเจือจาง ผลต่างคือปริมาตรที่เติม ส่วนอัตราปั๊มใช้ปริมาตรสุดท้ายหารด้วยเวลาเป็นชั่วโมง",
+      "en": "Divide the dose by each concentration to find stock and final volumes. Their difference gives the diluent volume, and final volume divided by hours gives the pump rate."
+    },
+    "CALC-001-Q4": {
+      "topic": "renal-iv-calc",
+      "refs": [
+        "dailymed-levofloxacin-inj",
+        "aha-tdp-2010"
+      ],
+      "th": "เทียบ QTc ล่าสุดกับค่าเดิม แล้วดูโพแทสเซียม แมกนีเซียม และยาที่อาจยืด QT ร่วมกัน การปรับขนาดยาตามไตเพียงอย่างเดียวลดความเสี่ยงนี้ได้แค่ไหน",
+      "en": "Compare the latest QTc with baseline, then consider potassium, magnesium and other QT-prolonging drugs together. How much of that risk is addressed by renal dose adjustment?"
+    },
+    "DIAR-001-Q1": {
+      "topic": "acute-diarrhea",
+      "refs": [
+        "set-idsa-diarrhea",
+        "set-thai-fda-ors"
+      ],
+      "th": "ลองเทียบลักษณะอุจจาระกับอุณหภูมิร่างกาย อาการคู่ใดชวนสงสัยว่าลำไส้อักเสบมากกว่าการถ่ายเป็นน้ำทั่วไป",
+      "en": "Compare stool appearance with body temperature. Which combination suggests inflammation beyond uncomplicated watery diarrhea?"
+    },
+    "DIAR-001-Q2": {
+      "topic": "acute-diarrhea",
+      "refs": [
+        "set-idsa-diarrhea"
+      ],
+      "th": "เริ่มจากการชดเชยน้ำและเกลือแร่ แล้วดูว่าอายุ ไข้ และลักษณะอุจจาระมีผลต่อการเลือกยาที่ชะลอการบีบตัวของลำไส้อย่างไร",
+      "en": "Start with fluid and electrolyte replacement. How do age, fever and stool appearance affect whether a drug that slows the bowel is suitable?"
+    },
+    "DIAR-001-Q3": {
+      "topic": "acute-diarrhea",
+      "refs": [
+        "set-thai-fda-ors"
+      ],
+      "th": "น้ำมากหรือน้อยเกินไปทำให้ความเข้มข้นของเกลือแร่เปลี่ยน ลองดูปริมาตรน้ำบนซองและนับเวลาเก็บตั้งแต่ตอนผสม",
+      "en": "Too much or too little water changes the salt concentration. Check the water volume on the packet and count storage time from mixing."
+    },
+    "DIAR-001-Q4": {
+      "topic": "acute-diarrhea",
+      "refs": [
+        "set-niddk-diarrhea"
+      ],
+      "th": "เทียบปริมาณปัสสาวะและอาการตอนเปลี่ยนท่ากับตอนมาร้านยา อะไรบอกว่าร่างกายอาจเสียน้ำมากกว่าที่ดื่มชดเชยได้",
+      "en": "Compare urine output and symptoms on standing with the first visit. What suggests fluid loss may be outpacing intake?"
+    },
+    "DIAR-001-Q5": {
+      "topic": "acute-diarrhea",
+      "refs": [
+        "set-niddk-diarrhea-diet",
+        "set-idsa-diarrhea"
+      ],
+      "th": "ผู้ป่วยยังดื่มน้ำและกินอาหารได้ ลองเทียบผลของการอดอาหารกับการเลือกอาหารที่กินไหว และดูว่าเครื่องดื่มน้ำตาลสูงมีผลต่อการถ่ายอย่างไร",
+      "en": "This patient can still eat and drink. Compare fasting with eating as tolerated, and consider how sugary drinks can affect stools."
+    },
+    "AR-001-Q1": {
+      "topic": "allergic-rhinitis",
+      "refs": [
+        "set-rhinitis-types"
+      ],
+      "th": "ดูหน้า 47–48 ของไฟล์ PDF นับวันที่มีอาการต่อสัปดาห์และจำนวนสัปดาห์ที่เป็น แล้วใช้ผลต่อการนอนและการทำงานประเมินความรุนแรง",
+      "en": "On PDF pages 47–48, check days per week and weeks of symptoms. Judge severity separately by the effect on sleep and work."
+    },
+    "AR-001-Q2": {
+      "topic": "allergic-rhinitis",
+      "refs": [
+        "set-oxymetazoline"
+      ],
+      "th": "ลองเรียงเวลาตั้งแต่เริ่มใช้ยาพ่นจนถึงตอนเว้นยา แล้วเทียบจำนวนวันที่ใช้จริงกับระยะเวลาที่ฉลากแนะนำ",
+      "en": "Trace congestion from the first spray to a missed dose. Compare actual days of use with the recommended limit on the label."
+    },
+    "AR-001-Q3": {
+      "topic": "allergic-rhinitis",
+      "refs": [
+        "set-aria-nasal"
+      ],
+      "th": "แยกยาที่ช่วยให้จมูกโล่งชั่วคราวออกจากยาที่คุมการอักเสบ มองหาวิธีที่คุมอาการได้หลายอย่างโดยคำนึงถึงความดันและการขับรถ",
+      "en": "Separate quick relief of congestion from sustained control of inflammation. Look for relief across symptoms while considering blood pressure and driving."
+    },
+    "AR-001-Q4": {
+      "topic": "allergic-rhinitis",
+      "refs": [
+        "set-nasal-spray"
+      ],
+      "th": "ลองนึกถึงตำแหน่งของผนังกั้นจมูกที่ระคายเคืองและเลือดออกง่าย ควรเล็งหัวพ่นไปทางไหน และยาควบคุมอาการต้องใช้สม่ำเสมอแค่ไหน",
+      "en": "The nasal septum is prone to irritation and bleeding. Where should the nozzle point, and how consistently should a controller spray be used?"
+    },
+    "AR-001-Q5": {
+      "topic": "allergic-rhinitis",
+      "refs": [
+        "set-antihistamines"
+      ],
+      "th": "ผู้ป่วยต้องขับรถทุกวัน ลองเทียบผลของยาแต่ละตัวต่อความตื่นตัวและความเร็วในการตอบสนอง แม้ยาที่ระบุว่าง่วงน้อยก็ยังต้องสังเกตอาการ",
+      "en": "The patient drives daily. Compare the effects on drowsiness and reaction time. Even less sedating medicines can cause sleepiness."
+    },
+    "DENG-001-Q1": {
+      "topic": "dengue",
+      "refs": [
+        "set-cdc-dengue-care"
+      ],
+      "th": "พิจารณาว่ายาลดไข้ชนิดใดเพิ่มความเสี่ยงเลือดออก จากนั้นตรวจทั้งช่วงห่างระหว่างมื้อยาและปริมาณรวมในหนึ่งวัน",
+      "en": "Consider which fever medicines increase bleeding risk. Then check both the interval between doses and the total taken in a day."
+    },
+    "DENG-001-Q2": {
+      "topic": "dengue",
+      "refs": [
+        "set-cdc-dengue-features",
+        "set-cdc-dengue-care"
+      ],
+      "th": "วางระยะไข้ ระยะวิกฤต และระยะฟื้นตัวลงบนเส้นเวลา ช่วงที่อุณหภูมิเปลี่ยนไปสัมพันธ์กับการรั่วของพลาสมาอย่างไร",
+      "en": "Map the febrile, critical and recovery phases. How does the change in temperature relate to the risk of plasma leakage?"
+    },
+    "DENG-001-Q3": {
+      "topic": "dengue",
+      "refs": [
+        "set-cdc-dengue-care"
+      ],
+      "th": "แยกอาการที่พบบ่อยตอนมีไข้ออกจากสัญญาณเตือน โดยดูความรุนแรงของอาการทางท้อง ความต่อเนื่อง และอาการที่เยื่อบุ",
+      "en": "Distinguish typical fever symptoms from warning signs. Check the severity and persistence of abdominal symptoms and look for changes at mucosal sites."
+    },
+    "DENG-001-Q4": {
+      "topic": "dengue",
+      "refs": [
+        "set-cdc-dengue-care"
+      ],
+      "th": "การดูแลที่บ้านต้องประเมินทั้งน้ำที่ดื่มได้และน้ำที่ร่างกายขับออก ลองหาตัวชี้วัดที่คนในบ้านสังเกตซ้ำได้",
+      "en": "Home monitoring considers both fluid intake and output. Look for a sign the household can check repeatedly to assess hydration."
+    },
+    "DENG-001-Q5": {
+      "topic": "dengue",
+      "refs": [
+        "set-cdc-dengue-prevention"
+      ],
+      "th": "ลองไล่เส้นทางจากผู้ป่วยไปสู่คนในบ้าน พาหะต้องผ่านขั้นตอนไหนบ้าง และจะลดโอกาสสัมผัสพาหะได้อย่างไร",
+      "en": "Trace the route from the patient to another household member. What role does the vector play, and how could the family reduce exposure?"
+    },
+    "PAIN-001-Q1": {
+      "topic": "analgesic-safety",
+      "refs": [
+        "set-fda-acetaminophen"
+      ],
+      "th": "คิดทีละผลิตภัณฑ์ โดยคูณมิลลิกรัมต่อเม็ดด้วยจำนวนเม็ดต่อครั้งและจำนวนครั้งต่อวัน รวมตัวยาเดียวกันจากยาแก้หวัดก่อนเทียบกับขนาดสูงสุด",
+      "en": "For each product, multiply mg per tablet by tablets per dose and doses per day. Include the cold medicine’s contribution before comparing with the daily limit."
+    },
+    "PAIN-001-Q2": {
+      "topic": "analgesic-safety",
+      "refs": [
+        "set-ibuprofen",
+        "set-nice-oa"
+      ],
+      "th": "ดูอายุ ประวัติแผลในกระเพาะ และระยะเวลาที่จะใช้ยา ปัจจัยเหล่านี้เพิ่มความเสี่ยงของอาการไม่พึงประสงค์ใดร่วมกัน",
+      "en": "Consider age, prior stomach ulcers and planned treatment duration. Which adverse effect becomes more likely when these risk factors coincide?"
+    },
+    "PAIN-001-Q3": {
+      "topic": "analgesic-safety",
+      "refs": [
+        "set-nice-oa"
+      ],
+      "th": "อาการปวดอยู่ที่ข้อเข่า ลองดูข้อ 1.4.2–1.4.3 แล้วเทียบการใช้ยาเฉพาะจุดกับยากินในคนที่เคยมีแผลในกระเพาะ",
+      "en": "Pain is localized to the knees. Compare topical and oral options in sections 1.4.2–1.4.3 for someone with a previous stomach ulcer."
+    },
+    "PAIN-001-Q4": {
+      "topic": "analgesic-safety",
+      "refs": [
+        "set-nice-oa"
+      ],
+      "th": "ถ้าจำเป็นต้องใช้ยากิน ให้เทียบทั้งขนาดยา ระยะเวลา และหลักฐานเรื่องการป้องกันแผล ยาที่บรรเทาอาการแสบท้องทุกชนิดป้องกันแผลได้เหมือนกันหรือไม่",
+      "en": "If oral treatment is necessary, compare dose, duration and evidence for ulcer prevention. Does every medicine that relieves heartburn also prevent ulcers?"
+    },
+    "PAIN-001-Q5": {
+      "topic": "analgesic-safety",
+      "refs": [
+        "set-fda-acetaminophen"
+      ],
+      "th": "ยาแก้หวัดกับยาแก้ปวดอาจมีตัวยาเดียวกันแม้ชื่อการค้าต่างกัน ชื่อสามัญของยาตัวนี้ในสหรัฐฯ ต่างจากที่ใช้ในไทยอย่างไร",
+      "en": "Cold and pain remedies can share an ingredient despite different brand names. How does its U.S. generic name differ from the name used in Thailand?"
+    },
+    "UTI-001-Q1": {
+      "topic": "urinary-tract-infection",
+      "refs": [
+        "set-kidney-infection",
+        "set-eau-uti"
+      ],
+      "th": "แยกอาการเฉพาะเวลาปัสสาวะออกจากอาการที่เกิดทั่วร่างกาย แล้วดูว่าตำแหน่งที่ปวดหรือกดเจ็บสัมพันธ์กับอวัยวะใด",
+      "en": "Separate symptoms during urination from signs of systemic illness. Which organ corresponds to the site of pain or tenderness?"
+    },
+    "UTI-001-Q2": {
+      "topic": "urinary-tract-infection",
+      "refs": [
+        "set-eau-uti"
+      ],
+      "th": "เริ่มที่ตารางยาสำหรับกระเพาะปัสสาวะอักเสบในผู้หญิง ตรวจประวัติแพ้ยา การทำงานของไต และระยะรักษาที่ตรงกับรูปแบบยา",
+      "en": "Start with the table for cystitis in women. Check allergies, renal function and the course length for the specific formulation."
+    },
+    "UTI-001-Q3": {
+      "topic": "urinary-tract-infection",
+      "refs": [
+        "set-nitrofurantoin"
+      ],
+      "th": "ดูหัวข้อวิธีใช้และผลข้างเคียง อาหารมีผลต่อการใช้ยานี้อย่างไร และสีปัสสาวะที่เปลี่ยนไปต้องพิจารณาคู่กับอาการใด",
+      "en": "Read the dosing and side effects sections. How does food affect this medicine, and what accompanying symptoms matter when urine changes colour?"
+    },
+    "UTI-001-Q4": {
+      "topic": "urinary-tract-infection",
+      "refs": [
+        "set-cdc-contraception"
+      ],
+      "th": "เปิดส่วน Antimicrobial therapy ในตาราง D1 แล้วเปรียบเทียบยาปฏิชีวนะทั่วไปกับกลุ่มที่เร่งการสลายฮอร์โมน ยาที่ผู้ป่วยได้รับอยู่กลุ่มใด",
+      "en": "In Table D1, find “Antimicrobial therapy”. Compare common antibiotics with those that speed up hormone metabolism. Where does this medicine fit?"
+    },
+    "UTI-001-Q5": {
+      "topic": "urinary-tract-infection",
+      "refs": [
+        "set-eau-uti",
+        "set-kidney-infection"
+      ],
+      "th": "เปรียบเทียบอาการวันที่สามกับวันแรก ไข้และตำแหน่งปวดที่เปลี่ยนไปมีผลต่อความเร่งด่วนและการเลือกตรวจเพิ่มเติมอย่างไร",
+      "en": "Compare day three with the first visit. How do the new fever and location of pain affect urgency and the need for further tests?"
+    },
+    "SMK-001-Q1": {
+      "topic": "smoking-cessation",
+      "refs": [
+        "set-smokefree-quiz"
+      ],
+      "th": "ลองดูคำถามแรกของแบบประเมิน ช่วงที่งดสูบมาตลอดคืนช่วยให้เห็นความต้องการนิโคตินในตอนเช้าอย่างไร",
+      "en": "Look at the first quiz item. How can a night without smoking reveal the strength of the morning craving?"
+    },
+    "SMK-001-Q2": {
+      "topic": "smoking-cessation",
+      "refs": [
+        "set-cdc-smoking"
+      ],
+      "th": "ผู้ป่วยเคยกลับไปสูบหลังพยายามเลิกเอง ลองหาแผนที่รับมือได้ทั้งอาการอยากบุหรี่และสถานการณ์ที่กระตุ้นให้กลับไปสูบ",
+      "en": "The last unaided attempt ended in relapse. Which plan addresses both cravings and daily situations that could trigger a return to smoking?"
+    },
+    "SMK-001-Q3": {
+      "topic": "smoking-cessation",
+      "refs": [
+        "set-cdc-varenicline"
+      ],
+      "th": "ทำเครื่องหมายวันเลิกบุหรี่บนปฏิทิน แยกความแรงต่อเม็ดออกจากจำนวนครั้งต่อวัน แล้วดูว่าสองค่านี้เปลี่ยนพร้อมกันหรือคนละช่วง",
+      "en": "Mark the quit date on a calendar. Track tablet strength and daily frequency separately. Do they change at the same step or at different times?"
+    },
+    "SMK-001-Q4": {
+      "topic": "smoking-cessation",
+      "refs": [
+        "set-cdc-varenicline"
+      ],
+      "th": "ทบทวนว่าผู้ป่วยกินยาตอนไหนเมื่อเทียบกับมื้อเช้า และดื่มน้ำตามเท่าไร ลองหาวิธีลดคลื่นไส้โดยไม่ปรับขนาดยาเอง",
+      "en": "Check when the dose is taken relative to breakfast and how much water goes with it. Look for a way to ease nausea without changing the dose independently."
+    },
+    "SMK-001-Q5": {
+      "topic": "smoking-cessation",
+      "refs": [
+        "set-cdc-withdrawal"
+      ],
+      "th": "แม้ดื่มกาแฟเท่าเดิม ร่างกายอาจกำจัดคาเฟอีนได้ต่างไปหลังเลิกสูบ ลองเชื่อมโยงเวลาที่คาเฟอีนอยู่ในร่างกายกับอาการนอนไม่หลับ",
+      "en": "The amount of coffee has not changed, but caffeine clearance can change after quitting. How might the time caffeine stays in the body affect sleep?"
+    },
+    "GOUT-001-Q1": {
+      "topic": "gout",
+      "refs": [
+        "set-acr-gout"
+      ],
+      "th": "เปิดหัวข้อ Gout flare management แล้วเทียบประโยชน์กับผลข้างเคียงเมื่อขนาดยาสะสมสูงขึ้น วิธีใดจำกัดจำนวนครั้งที่ให้ยาซ้ำได้ชัดเจน",
+      "en": "Under “Gout flare management”, compare benefit and toxicity as the total dose increases. Which schedule has a clear limit on repeat dosing?"
+    },
+    "GOUT-001-Q2": {
+      "topic": "gout",
+      "refs": [
+        "set-acr-gout"
+      ],
+      "th": "นับจำนวนครั้งที่เกาต์กำเริบในรอบปีรวมครั้งนี้ด้วย แล้วเทียบกับเกณฑ์เริ่มยาลดกรดยูริกระยะยาว ความถี่ของการกำเริบสำคัญอย่างไร",
+      "en": "Count flares over the year, including this one. How does their frequency affect the decision to start long-term urate-lowering therapy?"
+    },
+    "GOUT-001-Q3": {
+      "topic": "gout",
+      "refs": [
+        "set-cpic-allopurinol"
+      ],
+      "th": "ดูแถวที่ตรงกับผลตรวจในตาราง 2 ของ CPIC ผลตรวจนี้ประเมินความเสี่ยงต่อผื่นแพ้ยารุนแรงหรือใช้ปรับขนาดยาตามระดับยาในเลือด",
+      "en": "Find the matching result in CPIC Table 2. Does the genotype signal a risk of a severe skin reaction or a need to adjust dosing by drug levels?"
+    },
+    "GOUT-001-Q4": {
+      "topic": "gout",
+      "refs": [
+        "set-acr-gout"
+      ],
+      "th": "แยกเป้าหมายเป็นสองช่วง ช่วงเริ่มยาให้ดูการป้องกันข้ออักเสบกำเริบ ส่วนระยะยาวให้ดูค่าที่ใช้ตัดสินใจปรับขนาดยา",
+      "en": "Separate two time frames. Check how to prevent early flares and which lab result guides dose adjustment over the longer term."
+    },
+    "GOUT-001-Q5": {
+      "topic": "gout",
+      "refs": [
+        "set-acr-gout"
+      ],
+      "th": "เปิดตาราง 8 แล้วเปรียบเทียบผลของยาลดความดันแต่ละชนิดต่อกรดยูริก ควรพิจารณาอะไรบ้างเพื่อให้ยังควบคุมความดันได้",
+      "en": "Check Table 8. Compare how blood pressure medicines affect urate while considering how to maintain blood pressure control."
+    },
+    "PREG-001-Q1": {
+      "topic": "pregnancy",
+      "refs": [
+        "set-nice-pregnancy"
+      ],
+      "th": "แม้ควบคุมความดันได้ก็ต้องทบทวนยาประจำเมื่อทราบว่าตั้งครรภ์ ดูข้อ 1.3 ว่ายากลุ่มใดอาจเป็นอันตรายต่อทารก",
+      "en": "Review regular medicines when pregnancy is confirmed, even if blood pressure is controlled. Which classes in section 1.3 raise fetal safety concerns?"
+    },
+    "PREG-001-Q2": {
+      "topic": "pregnancy",
+      "refs": [
+        "set-nice-pregnancy"
+      ],
+      "th": "ดูแนวทางสำหรับความดันสูงเรื้อรังระหว่างตั้งครรภ์ การเปลี่ยนไปใช้ยาอีกตัวที่ยังออกฤทธิ์ต่อระบบเรนินและแองจิโอเทนซินจะแก้ปัญหาเดิมได้ไหม",
+      "en": "Check the options for chronic hypertension in pregnancy. Would switching to another medicine that still acts on the renin–angiotensin system resolve the original concern?"
+    },
+    "PREG-001-Q3": {
+      "topic": "pregnancy",
+      "refs": [
+        "set-uspstf-folate"
+      ],
+      "th": "แยกคำแนะนำสำหรับคนทั่วไปออกจากกรณีเสี่ยงสูง แล้วแปลงไมโครกรัมเป็นมิลลิกรัมก่อนเทียบขนาดต่อวัน",
+      "en": "Distinguish routine supplementation from high-risk regimens. Convert micrograms to milligrams before comparing daily amounts."
+    },
+    "PREG-001-Q4": {
+      "topic": "pregnancy",
+      "refs": [
+        "set-nhs-headache"
+      ],
+      "th": "ตรวจสัญญาณอันตรายของอาการปวดศีรษะก่อน จากนั้นดูว่ายาใดเหมาะกับช่วงตั้งครรภ์และควรพิจารณาระยะเวลาใช้อย่างไร",
+      "en": "Screen for headache warning signs first. Then compare suitability in pregnancy and how long each proposed medicine would be used."
+    },
+    "PREG-001-Q5": {
+      "topic": "pregnancy",
+      "refs": [
+        "set-acog-aspirin",
+        "set-uspstf-aspirin"
+      ],
+      "th": "หาภาวะความดันสูงเรื้อรังในรายการปัจจัยเสี่ยง แล้วเทียบอายุครรภ์วันนี้กับช่วงเริ่มยาป้องกัน ขนาดที่ใช้ป้องกันต่างจากขนาดแก้ปวดอย่างไร",
+      "en": "Find chronic hypertension on the risk list and compare today’s gestational age with the recommended start window. How does a preventive dose differ from a pain relief dose?"
+    },
+    "HP-001-Q1": {
+      "topic": "h-pylori",
+      "refs": [
+        "set-acg-hp",
+        "set-acg-hp-commentary"
+      ],
+      "th": "แยกประวัติรักษาเชื้อนี้ออกจากประวัติใช้ยาปฏิชีวนะด้วยเหตุอื่น การเคยใช้ยากลุ่มแมคโครไลด์และไม่มีผลทดสอบความไวต่อยาส่งผลต่อการเลือกสูตรอย่างไร",
+      "en": "Distinguish past H. pylori treatment from antibiotics taken for other reasons. How do prior macrolide exposure and unknown susceptibility affect regimen selection?"
+    },
+    "HP-001-Q2": {
+      "topic": "h-pylori",
+      "refs": [
+        "set-tetracycline"
+      ],
+      "th": "แคลเซียมและเหล็กอาจจับกับยาบางชนิดในทางเดินอาหาร ลองเทียบเวลากินอาหารเสริมกับข้อควรระวังของยาปฏิชีวนะในสูตรนี้",
+      "en": "Calcium and iron can bind some medicines in the gut. Compare the supplement schedule with the precautions for the antibiotics in this regimen."
+    },
+    "HP-001-Q3": {
+      "topic": "h-pylori",
+      "refs": [
+        "set-h-pylori-combination",
+        "set-dark-stools"
+      ],
+      "th": "แยกการเปลี่ยนสีชั่วคราวจากยาออกจากสัญญาณเลือดออก ผู้ป่วยมีแผลในทางเดินอาหาร จึงต้องดูทั้งลักษณะอุจจาระและอาการร่วม",
+      "en": "Distinguish a temporary medication-related colour change from possible bleeding. Given the ulcer, consider both stool consistency and accompanying symptoms."
+    },
+    "HP-001-Q4": {
+      "topic": "h-pylori",
+      "refs": [
+        "set-metronidazole",
+        "set-tetracycline"
+      ],
+      "th": "รสโลหะและคลื่นไส้เล็กน้อยอาจเกี่ยวกับยาตัวใด ตรวจวิธีกินเทียบกับมื้ออาหารของยาแต่ละตัวแยกกัน เพราะคำแนะนำอาจต่างกัน",
+      "en": "Which medicine could explain the metallic taste and mild nausea? Check meal timing for each medicine separately because the instructions can differ."
+    },
+    "HP-001-Q5": {
+      "topic": "h-pylori",
+      "refs": [
+        "set-acg-hp",
+        "set-acg-hp-commentary"
+      ],
+      "th": "เลือกวิธีตรวจที่บอกได้ว่ายังมีเชื้ออยู่ แล้วแยกนับเวลาจากวันจบยาปฏิชีวนะกับวันหยุดยาลดกรดกลุ่ม PPI เพื่อลดโอกาสได้ผลลบลวง",
+      "en": "Choose a test that detects active infection. Count the intervals since antibiotics and since stopping the PPI separately to reduce false negatives."
+    },
+    "TB-001-Q1": {
+      "topic": "tuberculosis",
+      "refs": [
+        "set-cdc-tb-treatment"
+      ],
+      "th": "ดูตารางสูตรยาสำหรับวัณโรคปอดที่ไวต่อยา แล้วเทียบชนิดยาและระยะเวลาของระยะเข้มข้นกับระยะต่อเนื่อง",
+      "en": "Use the table for drug-susceptible pulmonary TB. Compare the medicines and duration in the intensive and continuation phases."
+    },
+    "TB-001-Q2": {
+      "topic": "tuberculosis",
+      "refs": [
+        "set-who-tb-2025"
+      ],
+      "th": "ตรวจปีของตารางและความแรงต่อเม็ดให้ตรงกับโจทย์ ดูแถว HRZE สำหรับผู้ใหญ่ แล้วดูว่าช่วงน้ำหนักนั้นรวมค่าขอบบนด้วยหรือไม่",
+      "en": "Check the edition and tablet strength. Find the adult HRZE row and look at whether the upper limit is included in each weight band."
+    },
+    "TB-001-Q3": {
+      "topic": "tuberculosis",
+      "refs": [
+        "set-cdc-tb-adverse"
+      ],
+      "th": "ดูหัวข้อปฏิกิริยาระหว่างยา แล้วเทียบกลุ่มยาประจำกับรายชื่อยาที่ระดับในเลือดเปลี่ยนเมื่อใช้ร่วมกับ rifampicin ค่าที่ใช้ติดตามจะเปลี่ยนไปทางไหน",
+      "en": "Check the list of medicines that interact with rifampicin. Which drug class matches the regular medication, and how might this affect the monitoring result?"
+    },
+    "TB-001-Q4": {
+      "topic": "tuberculosis",
+      "refs": [
+        "set-cdc-tb-treatment",
+        "set-cdc-tb-adverse"
+      ],
+      "th": "เทียบโรคประจำตัวและประวัติดื่มสุรากับหมายเหตุใต้ตารางสูตรยา ทั้งสองปัจจัยเพิ่มความเสี่ยงต่อผลข้างเคียงใดเหมือนกัน",
+      "en": "Compare the patient’s medical and alcohol history with the footnotes under the regimen table. Which adverse effect is linked to both risk factors?"
+    },
+    "TB-001-Q5": {
+      "topic": "tuberculosis",
+      "refs": [
+        "set-ats-tb",
+        "set-cdc-tb-adverse"
+      ],
+      "th": "เทียบค่า ALT กับขีดบนของค่าปกติ แล้วพิจารณาร่วมกับอาการตาเหลืองและอาเจียน แยกจากการเปลี่ยนสีสารคัดหลั่งที่พบได้จากยา",
+      "en": "Compare ALT with the upper limit of normal and consider the yellow eyes and vomiting together. How does this differ from expected changes in the colour of body fluids?"
+    },
+    "AF-001-Q1": {
+      "topic": "atrial-fibrillation",
+      "refs": [
+        "set-acc-af"
+      ],
+      "th": "เปิดตาราง 8 แล้วไล่ปัจจัยเสี่ยงตาม CHA2DS2-VASc เลือกช่วงอายุเพียงช่วงเดียว และสังเกตว่าปัจจัยใดได้คะแนนเป็นสองเท่า",
+      "en": "Use the CHA2DS2-VASc column in Table 8. Count only one age band and check which factors carry double weight."
+    },
+    "AF-001-Q2": {
+      "topic": "atrial-fibrillation",
+      "refs": [
+        "set-apixaban",
+        "set-acc-af"
+      ],
+      "th": "ตรวจชนิดของโรคลิ้นหัวใจก่อน แล้วเทียบอายุ น้ำหนัก และครีอะตินีนกับเกณฑ์ปรับขนาดยาสำหรับ AF ในหัวข้อ 2.1 ของฉลาก",
+      "en": "Check for relevant valve disease first. Then compare age, weight and serum creatinine with the AF dose adjustment criteria in label section 2.1."
+    },
+    "AF-001-Q3": {
+      "topic": "atrial-fibrillation",
+      "refs": [
+        "set-acc-af"
+      ],
+      "th": "ดูหัวข้อ 7.2.2 แยกการควบคุมอัตราการเต้นหัวใจออกจากการปรับจังหวะให้เป็นปกติ ยาใดชะลอการนำไฟฟ้าผ่านโหนด AV และเหมาะกับค่า LVEF ที่ให้มา",
+      "en": "In section 7.2.2, distinguish slowing the heart rate from restoring normal rhythm. Which medicines slow AV node conduction and fit the stated LVEF?"
+    },
+    "AF-001-Q4": {
+      "topic": "atrial-fibrillation",
+      "refs": [
+        "set-apixaban"
+      ],
+      "th": "ดูหัวข้อ 7.3 ในฉลากยา พิจารณาผลของยาทั้งสองต่อการห้ามเลือด แล้วลองคิดว่าการแยกเวลากินลดความเสี่ยงนี้ได้หรือไม่",
+      "en": "See section 7.3 of the label. Consider the combined effects on bleeding and whether spacing the doses would address that risk."
+    },
+    "AF-001-Q5": {
+      "topic": "atrial-fibrillation",
+      "refs": [
+        "set-apixaban"
+      ],
+      "th": "เปิดหัวข้อ 2.3 เรื่องการลืมยา มองหาเงื่อนไขเรื่องวันที่นึกได้และวิธีกลับเข้าสู่ตารางปกติโดยไม่ให้มื้อยาซ้ำกัน",
+      "en": "Read section 2.3 on missed doses. Check how the day the patient remembers affects the plan and how to resume the schedule without duplicating a dose."
+    },
+    "HF-001-Q1": {
+      "topic": "heart-failure",
+      "refs": [
+        "set-aha-hf"
+      ],
+      "th": "เปิดตาราง 13 ในสไลด์ 84–85 แล้วทบทวนทั้งยาประจำและยาที่ซื้อเอง มียากลุ่มใดที่ลดแรงบีบตัวของหัวใจหรือทำให้ร่างกายคั่งเกลือและน้ำ",
+      "en": "Use Table 13 on slides 84–85 to review prescribed and over-the-counter medicines. Which can weaken heart contractions or cause salt and water retention?"
+    },
+    "HF-001-Q2": {
+      "topic": "heart-failure",
+      "refs": [
+        "set-aha-hf"
+      ],
+      "th": "ดูสไลด์ 5 และตาราง 14 แล้วจัดยาเดิมเข้ากลุ่มยาหลักของ HFrEF กลุ่มใดยังขาดเมื่อแยกยาลดอาการบวมออกจากยาที่ลดความเสี่ยงระยะยาว",
+      "en": "Use slide 5 and Table 14 to map current medicines to the HFrEF drug classes. Which are missing once you distinguish relief of congestion from long-term risk reduction?"
+    },
+    "HF-001-Q3": {
+      "topic": "heart-failure",
+      "refs": [
+        "set-entresto"
+      ],
+      "th": "ดูข้อห้ามใช้ร่วมกับ ACE inhibitor แล้วลองวางเวลามื้อสุดท้ายของยาเดิมกับมื้อแรกของยาใหม่ ทำไมต้องเว้นช่วงระหว่างสองมื้อนี้",
+      "en": "Check the contraindication involving ACE inhibitors. Mark the last dose of the old medicine and the first dose of the new one. Why is a gap needed?"
+    },
+    "HF-001-Q4": {
+      "topic": "heart-failure",
+      "refs": [
+        "set-spironolactone",
+        "set-aha-hf"
+      ],
+      "th": "เปรียบเทียบแผนตรวจหลังเริ่มยากับช่วงที่อาการคงที่ ยากลุ่มนี้เปลี่ยนการขับเกลือแร่ชนิดใดที่ควรติดตามคู่กับการทำงานของไต",
+      "en": "Compare the monitoring schedule at initiation with the stable phase. Which electrolyte does this medicine affect that needs checking alongside kidney function?"
+    },
+    "HF-001-Q5": {
+      "topic": "heart-failure",
+      "refs": [
+        "set-dapagliflozin"
+      ],
+      "th": "ดูหัวข้อ 2.4 และ 5.1 ในฉลาก การอดอาหาร ภาวะขาดน้ำ และการเจ็บป่วยเฉียบพลันมีผลต่อความเสี่ยงคีโตแอซิโดซิสอย่างไร แม้น้ำตาลไม่สูงมาก",
+      "en": "Read sections 2.4 and 5.1 of the label. How do fasting, dehydration and acute illness affect ketoacidosis risk even when glucose is not markedly elevated?"
+    },
+    "RXR-001-Q1": {
+      "topic": "prescription-review",
+      "refs": [
+        "skill-posaconazole"
+      ],
+      "th": "ลองดูหัวข้อการใช้ยาแทนกันในฉลาก posaconazole แม้ปริมาณยาต่อวันเท่ากัน ยาเม็ดกับยาน้ำให้ระดับยาในเลือดเท่ากันหรือไม่?",
+      "en": "Check the posaconazole label’s section on substitution. Does the same daily dose guarantee the same blood levels with the tablet and the suspension?"
+    },
+    "RXR-001-Q2": {
+      "topic": "prescription-review",
+      "refs": [
+        "skill-posaconazole"
+      ],
+      "th": "เริ่มจากรูปแบบยาที่แพทย์สั่ง ตรวจขนาดและความถี่ของรูปแบบนั้นโดยเฉพาะ แล้วดูว่าคลังยามีอะไรให้เลือกก่อนส่งมอบ",
+      "en": "Start with the prescribed formulation. Check its own dose and schedule, then compare these with the available products before dispensing."
+    },
+    "RXR-002-Q1": {
+      "topic": "prescription-review",
+      "refs": [
+        "skill-levothyroxine"
+      ],
+      "th": "แปลงความแรงให้เป็นหน่วยเดียวกันก่อน โดย 1 มก. เท่ากับ 1,000 ไมโครกรัม แล้วตรวจเวลากินยาและจำนวนเม็ดที่ต้องใช้จนถึงวันนัด",
+      "en": "Use the same units for both strengths (1 mg = 1,000 micrograms). Then check timing with meals and the number of tablets needed until follow-up."
+    },
+    "RXR-002-Q2": {
+      "topic": "prescription-review",
+      "refs": [
+        "skill-levothyroxine"
+      ],
+      "th": "แคลเซียมอาจลดการดูดซึม levothyroxine ลองนับเวลาจากยาเดิมถึงแต่ละมื้อ แล้วเทียบกับช่วงห่างที่ระบุในหัวข้อปฏิกิริยาระหว่างยา",
+      "en": "Calcium can reduce levothyroxine absorption. Compare the gap from the usual dose to each meal with the interval in the interaction section."
+    },
+    "RXR-003-Q1": {
+      "topic": "prescription-review",
+      "refs": [
+        "skill-methotrexate",
+        "skill-folic-acid"
+      ],
+      "th": "ตรวจสองรอบ รอบแรกเทียบความถี่ของ methotrexate กับข้อบ่งใช้และประวัติเดิม รอบที่สองไล่ดูว่ายาที่จัดครบทุกบรรทัดในใบสั่งหรือยัง",
+      "en": "Check the methotrexate schedule against its indication and previous use. Then match each line of the prescription to the products prepared."
+    },
+    "RXR-003-Q2": {
+      "topic": "prescription-review",
+      "refs": [
+        "skill-methotrexate",
+        "skill-folic-acid"
+      ],
+      "th": "แยกเรื่องที่ต้องขอผู้สั่งยายืนยันออกจากเรื่องที่แก้ได้ตอนจัดยา ลองทวนวันใช้ยาแต่ละตัวก่อนส่งมอบ",
+      "en": "Separate what needs prescriber confirmation from what can be corrected during dispensing. Check the day of use for each medicine before handover."
+    },
+    "RXR-004-Q1": {
+      "topic": "prescription-review",
+      "refs": [
+        "skill-macrolides-statins"
+      ],
+      "th": "แยกการตรวจว่ายาที่จัดตรงกับใบสั่งออกจากการตรวจว่าใช้ร่วมกับยาอื่นได้หรือไม่ แล้วดูบทบาทของ CYP3A4 ในการกำจัด simvastatin",
+      "en": "Check the dispensed product against the prescription separately from checking interactions. Trace how CYP3A4 helps clear simvastatin."
+    },
+    "RXR-004-Q2": {
+      "topic": "prescription-review",
+      "refs": [
+        "skill-macrolides-statins"
+      ],
+      "th": "เมื่อเปลี่ยนยาปฏิชีวนะไม่ได้ ให้ดูคำแนะนำเฉพาะคู่ยานี้ การแยกเวลากินช่วยแก้ผลที่เกิดผ่านเอนไซม์ได้หรือไม่ และหลังจบคอร์สต้องทำอย่างไร?",
+      "en": "With the antibiotic fixed, look up this specific pair. Would spacing doses address an enzyme interaction, and what needs to happen after the course?"
+    },
+    "QD-001-Q1": {
+      "topic": "pharmacy-essentials",
+      "refs": [
+        "skill-tamsulosin"
+      ],
+      "th": "ลองแยกกลไกที่เปลี่ยนความตึงของกล้ามเนื้อบริเวณทางออกของกระเพาะปัสสาวะ ออกจากกลไกที่เปลี่ยนขนาดต่อมลูกหมากในระยะยาว",
+      "en": "Distinguish a change in muscle tone at the bladder outlet from a long-term change in prostate size. Which target fits the action of tamsulosin?"
+    },
+    "QD-001-Q2": {
+      "topic": "pharmacy-essentials",
+      "refs": [
+        "skill-omeprazole"
+      ],
+      "th": "เปลือกแคปซูลกับชั้นเคลือบเม็ดเล็กข้างในมีหน้าที่ต่างกัน ลองดูว่าส่วนไหนช่วยป้องกันยาจากกรด และฉลากให้เก็บส่วนผสมไว้ได้หรือไม่",
+      "en": "The capsule shell and the coating on each pellet have different roles. Which protects the drug from acid, and may the mixture be stored?"
+    },
+    "QD-001-Q3": {
+      "topic": "pharmacy-essentials",
+      "refs": [
+        "skill-alendronate"
+      ],
+      "th": "ดูทั้งการดูดซึมยาและการระคายหลอดอาหาร ตรวจชนิดของน้ำ เวลาก่อนอาหารมื้อแรก และท่าทางหลังกลืนให้ครบ",
+      "en": "Consider both absorption and irritation of the oesophagus. Check the type of water, the wait before breakfast and posture after swallowing."
+    },
+    "QD-001-Q4": {
+      "topic": "pharmacy-essentials",
+      "refs": [
+        "skill-lactation-nsaids",
+        "skill-fda-opioids"
+      ],
+      "th": "เทียบปริมาณยาที่ผ่านสู่น้ำนมและครึ่งชีวิตของยาแต่ละชนิด แล้วตรวจคำเตือนของ FDA เรื่องยาแก้ปวดกลุ่มโอปิออยด์ในช่วงให้นมบุตร",
+      "en": "Compare transfer into breast milk and the half-life of each drug. Check the FDA warning on opioid pain relief while breastfeeding."
+    },
+    "QD-001-Q5": {
+      "topic": "pharmacy-essentials",
+      "refs": [
+        "skill-iv-steady-state"
+      ],
+      "th": "ดูตาราง 1.2 แล้วนับจำนวนครึ่งชีวิต ในแบบจำลองนี้เมื่อผ่านไปหนึ่งครึ่งชีวิต ช่องว่างระหว่างระดับยาปัจจุบันกับระดับคงตัวจะลดลงครึ่งหนึ่ง",
+      "en": "See Table 1.2 and count the half-lives. In this model, the gap between the current level and steady state falls by half each time."
+    },
+    "QD-002-Q1": {
+      "topic": "applied-pharmacy",
+      "refs": [
+        "set-cpic-allopurinol"
+      ],
+      "th": "ดูแถวผู้ที่มี HLA-B*58:01 ในตารางที่ 2 ของ CPIC แล้วพิจารณาว่าการลดขนาดยาเริ่มต้นจะจัดการความเสี่ยงต่อผื่นแพ้ยารุนแรงได้หรือไม่",
+      "en": "Find the HLA-B*58:01 carrier row in CPIC Table 2. Would reducing the initial dose address this genetic risk of a severe skin reaction?"
+    },
+    "QD-002-Q2": {
+      "topic": "applied-pharmacy",
+      "refs": [
+        "skill-sildenafil"
+      ],
+      "th": "ตามผลของยาทั้งคู่ต่อการสร้างและสลาย cGMP แล้วแยกความเสี่ยงจากการใช้ยาร่วมกันออกจากความเร่งด่วนของอาการเจ็บหน้าอกที่ยังไม่หาย",
+      "en": "Trace how the two medicines affect cGMP production and breakdown. Assess the urgency of persistent chest pain separately from the interaction risk."
+    },
+    "QD-002-Q3": {
+      "topic": "applied-pharmacy",
+      "refs": [
+        "skill-xalatan"
+      ],
+      "th": "ในฉลาก XALATAN หาหัวข้อ Storage and Handling แล้วเลือกบรรทัดสำหรับขวดที่เปิดใช้แล้ว ตรวจทั้งอุณหภูมิสูงสุดและเวลานับจากวันที่เปิด",
+      "en": "Find Storage and Handling on the XALATAN label. In the entry for opened bottles, check both the upper temperature limit and the time since opening."
+    },
+    "QD-002-Q4": {
+      "topic": "applied-pharmacy",
+      "refs": [
+        "skill-andrographis",
+        "skill-andrographis-dtam"
+      ],
+      "th": "เปิดตารางฟ้าทะลายโจรหน้า 9 แล้วเทียบประวัติแต่ละคนกับข้อห้ามใช้ แยกจากภาวะที่ต้องระวังหรือปฏิกิริยากับยาอื่น",
+      "en": "On PDF page 9, check the contraindications for Andrographis against each history. Keep precautions and drug interactions separate."
+    },
+    "QD-002-Q5": {
+      "topic": "applied-pharmacy",
+      "refs": [
+        "skill-metoclopramide"
+      ],
+      "th": "เทียบเวลาหลังเริ่มยากับลักษณะการเคลื่อนไหว สังเกตว่ากล้ามเนื้อส่วนใดเกร็งค้าง และต่างจากอาการกระสับกระส่ายจนต้องเดินอย่างไร",
+      "en": "Connect the time after starting the medicine to the pattern of movement. Compare sustained muscle contractions with restlessness and the urge to pace."
+    },
+    "QD-003-Q1": {
+      "topic": "clinical-pharmacology",
+      "refs": [
+        "skill-ezetimibe"
+      ],
+      "th": "เริ่มจากตำแหน่งที่ ezetimibe ออกฤทธิ์ ลองแยกกลไกการรับคอเลสเตอรอลเข้าสู่เซลล์ลำไส้ออกจากการสร้างคอเลสเตอรอลในตับ",
+      "en": "Start with where ezetimibe works. Distinguish cholesterol uptake at the intestinal cell surface from cholesterol synthesis in the liver."
+    },
+    "QD-003-Q2": {
+      "topic": "clinical-pharmacology",
+      "refs": [
+        "skill-montelukast"
+      ],
+      "th": "อ่านกรอบคำเตือนของ montelukast แล้วลองคิดว่าผู้ปกครองสังเกตความเปลี่ยนแปลงอะไรได้บ้างในชีวิตประจำวัน ทั้งตอนกลางวันและกลางคืน",
+      "en": "Check the boxed warning for montelukast. What changes might a caregiver notice in the child’s usual daytime or night-time routine?"
+    },
+    "QD-003-Q3": {
+      "topic": "clinical-pharmacology",
+      "refs": [
+        "skill-tizanidine"
+      ],
+      "th": "ดูว่า ciprofloxacin ทำให้ CYP1A2 ทำงานมากขึ้นหรือน้อยลง จากนั้นลองไล่ผลต่อการกำจัด tizanidine และระดับยาที่เหลือในเลือด",
+      "en": "Check how ciprofloxacin changes CYP1A2 activity. Follow the effect on tizanidine clearance and then on its concentration in the blood."
+    },
+    "QD-003-Q4": {
+      "topic": "clinical-pharmacology",
+      "refs": [
+        "skill-gabapentin"
+      ],
+      "th": "เลือกแถวตามค่า CrCl ในตารางของ gabapentin ชนิดออกฤทธิ์ทันที แล้วดูช่องขนาดรวมต่อวัน ระวังสับสนกับขนาดต่อครั้งหรือขนาดเสริมหลังฟอกไต",
+      "en": "Select the CrCl row for immediate-release gabapentin. Read the total daily range separately from single doses and post-dialysis supplements."
+    },
+    "QD-003-Q5": {
+      "topic": "clinical-pharmacology",
+      "refs": [
+        "skill-insulin-glargine"
+      ],
+      "th": "ในตารางการเก็บ LANTUS เลือกแถวปากกา SoloStar และคอลัมน์ที่เปิดใช้แล้ว ระยะเวลานับจากการใช้ครั้งแรกต่างจากวันหมดอายุบนกล่องอย่างไร?",
+      "en": "In the LANTUS storage table, use the SoloStar pen row and the in-use column. How does the period after first use differ from the printed expiry date?"
+    },
+    "QD-004-Q1": {
+      "topic": "community-pharmacy",
+      "refs": [
+        "skill-hypericum",
+        "skill-herb-drug-interactions"
+      ],
+      "th": "ดูว่าสารสกัดที่มี hyperforin สูงส่งผลต่อ CYP3A4 อย่างไร ถ้าร่างกายกำจัด cyclosporine เร็วขึ้นหรือช้าลง ระดับยาในเลือดจะเปลี่ยนอย่างไร?",
+      "en": "Check how a high-hyperforin extract affects CYP3A4. How would faster or slower clearance change cyclosporine levels at the same dose?"
+    },
+    "QD-004-Q2": {
+      "topic": "community-pharmacy",
+      "refs": [
+        "skill-acute-cough"
+      ],
+      "th": "พิจารณาว่าสีเสมหะเพียงอย่างเดียวบอกสาเหตุได้แค่ไหน แล้วทบทวนว่าข้อมูลใดในโจทย์ช่วยแยกหลอดลมอักเสบแบบไม่ซับซ้อนออกจากปอดอักเสบ",
+      "en": "How much can sputum colour alone tell you about the cause? Check which findings distinguish uncomplicated bronchitis from pneumonia."
+    },
+    "QD-004-Q3": {
+      "topic": "community-pharmacy",
+      "refs": [
+        "skill-paracetamol"
+      ],
+      "th": "เมื่อได้รับพาราเซตามอลเกินขนาด ตับอาจมีกลูตาไธโอนไม่พอจัดการสารพิษ NAPQI ลองหาว่ายาใดช่วยฟื้นกลไกป้องกันนี้",
+      "en": "After paracetamol overdose, the liver may lack enough glutathione to neutralise NAPQI. Which antidote helps restore this protective pathway?"
+    },
+    "QD-004-Q4": {
+      "topic": "community-pharmacy",
+      "refs": [
+        "skill-loperamide"
+      ],
+      "th": "ในฉลาก Drug Facts ของ loperamide ลองเทียบลักษณะอุจจาระกับหัวข้อ “Do not use” โดยแยกจากหัวข้อที่ให้ปรึกษาแพทย์ก่อนใช้",
+      "en": "Compare stool features with “Do not use” in the loperamide Drug Facts. Keep this section separate from “Ask a doctor before use”."
+    },
+    "QD-004-Q5": {
+      "topic": "community-pharmacy",
+      "refs": [
+        "skill-doxycycline"
+      ],
+      "th": "ลองนึกภาพเส้นทางของแคปซูลจากปากถึงกระเพาะ ปริมาณน้ำและเวลาที่เอนตัวหลังกลืนมีผลต่อโอกาสที่ยาจะค้างในหลอดอาหารอย่างไร?",
+      "en": "Trace the capsule’s path to the stomach. How could water volume and the timing of lying down affect whether the capsule lingers in the oesophagus?"
+    },
+    "CD-001-Q1": {
+      "topic": "dose-calculations",
+      "refs": [
+        "skill-amoxicillin-clavulanate"
+      ],
+      "th": "ดูว่าขนาดยาต่อกิโลกรัมอ้างถึงส่วนประกอบใด คูณด้วยน้ำหนักเพื่อหาปริมาณต่อวัน แล้วหารด้วยจำนวนครั้งที่ให้ใน 24 ชั่วโมง",
+      "en": "Identify which ingredient the weight-based dose refers to. Multiply by weight for the daily amount, then divide by the number of doses in 24 hours."
+    },
+    "CD-001-Q2": {
+      "topic": "dose-calculations",
+      "refs": [
+        "skill-iv-drip"
+      ],
+      "th": "เปลี่ยนชั่วโมงเป็นนาที คูณปริมาตรด้วยจำนวนหยดต่อมิลลิลิตรของชุดสาย แล้วหารด้วยเวลาทั้งหมดในหน่วยนาที ปัดเศษตอนท้าย",
+      "en": "Convert hours to minutes. Multiply the volume by the tubing’s drops per mL and divide by total minutes, rounding only at the end."
+    },
+    "CD-001-Q3": {
+      "topic": "dose-calculations",
+      "refs": [
+        "skill-dilution"
+      ],
+      "th": "เมื่อเติมตัวเจือจางที่ไม่มีกลูโคส ปริมาณกลูโคสจะคงเดิม ลองเขียน C₁V₁ = C₂V₂ แล้วแยกปริมาตรสารตั้งต้นออกจากปริมาตรสุดท้าย",
+      "en": "With a glucose-free diluent, the amount of glucose stays constant. Set up C₁V₁ = C₂V₂ and distinguish stock volume from final volume."
+    },
+    "CD-002-Q1": {
+      "topic": "therapeutic-dosing",
+      "refs": [
+        "skill-potassium-chloride"
+      ],
+      "th": "ยึดคำสั่งล่าสุดแล้วหารจำนวน mEq ที่ต้องการด้วยความเข้มข้นในหน่วย mEq/mL ค่าที่ได้เป็นปริมาตรสารเข้มข้นก่อนเจือจาง",
+      "en": "Use the latest order. Divide the requested mEq by the concentration in mEq/mL to find the volume of concentrate before dilution."
+    },
+    "CD-002-Q2": {
+      "topic": "therapeutic-dosing",
+      "refs": [
+        "skill-vancomycin"
+      ],
+      "th": "โจทย์ระบุให้ใช้น้ำหนักแบบใดในการคำนวณขนาดยาเริ่มต้น? ตรวจวันที่ชั่งด้วย แล้วคูณน้ำหนักที่เลือกกับขนาดยาต่อกิโลกรัมก่อนปัดเศษ",
+      "en": "Check which weight the loading plan specifies. Match both the weight type and the measurement date, then multiply by mg/kg before rounding."
+    },
+    "CD-002-Q3": {
+      "topic": "therapeutic-dosing",
+      "refs": [
+        "skill-vancomycin"
+      ],
+      "th": "ขนาดที่ให้มาเป็น mg/kg/วัน ใช้น้ำหนักเด็กหาปริมาณรวมใน 24 ชั่วโมง แล้วนับว่าต้องแบ่งให้กี่ครั้งตามช่วงเวลาที่กำหนด",
+      "en": "The order is in mg/kg/day. Calculate the child’s 24-hour total, then use the dosing interval to work out how many doses share it."
+    },
+    "CS-001-Q1": {
+      "topic": "drug-related-problems",
+      "refs": [
+        "ukka-hyperk"
+      ],
+      "th": "มองหาผลตรวจที่อาจกระทบจังหวะหัวใจได้เร็ว แล้วทบทวนว่ายาเดิมกับยาใหม่ส่งผลต่อสมดุลเกลือแร่ไปในทางเดียวกันหรือไม่",
+      "en": "Look for a lab result that could quickly affect heart rhythm. Do any existing and new medicines shift the same electrolyte in the same direction?"
+    },
+    "CS-001-Q2": {
+      "topic": "drug-related-problems",
+      "refs": [
+        "skill-metformin"
+      ],
+      "th": "เทียบค่า eGFR ที่ตรวจซ้ำกับเกณฑ์ห้ามใช้ของยาแต่ละตัวก่อน แล้วจัดลำดับความเสี่ยงจากการรับยามื้อต่อไปเทียบกับปัญหาระยะยาว",
+      "en": "Compare the confirmed eGFR with renal contraindications first. Weigh the risk of the next dose against longer-term treatment issues."
+    },
+    "CS-001-Q3": {
+      "topic": "drug-related-problems",
+      "refs": [
+        "skill-apixaban"
+      ],
+      "th": "เทียบลักษณะอุจจาระกับที่เคยเป็น แล้วดูฮีโมโกลบิน ชีพจร และความดันพร้อมกัน ยาที่เพิ่งซื้อเพิ่มอาจเสริมความเสี่ยงใดจากยาเดิม?",
+      "en": "Check the change in stool together with haemoglobin, pulse and blood pressure. Which risk could the new over-the-counter medicine increase?"
+    },
+    "CS-002-Q1": {
+      "topic": "patient-counseling",
+      "refs": [
+        "skill-inhaler"
+      ],
+      "th": "เมื่อไม่มีอุปกรณ์ช่วยพ่น ละอองยาต้องไปพร้อมกับลมหายใจ ลองเรียงจังหวะเริ่มสูด กดพ่น และกลั้นหายใจ พร้อมดูความเร็วที่ใช้สูด",
+      "en": "Without a spacer the aerosol must travel with the breath. Sequence the start of inhalation, the press and the breath hold, and check inhalation speed."
+    },
+    "CS-002-Q2": {
+      "topic": "patient-counseling",
+      "refs": [
+        "skill-missed-pills"
+      ],
+      "th": "นับเวลาจากเม็ดฮอร์โมนที่กินจริงครั้งล่าสุด แล้วดูแผนภาพหน้า 2 แยกเม็ดล่าสุดที่ลืมออกจากเม็ดวันนี้ และดูว่าต้องคุมกำเนิดเสริมนานเท่าไร",
+      "en": "Count from the last active pill taken. On page 2, compare the last missed pill with today’s dose and check the duration of backup contraception."
+    },
+    "CS-002-Q3": {
+      "topic": "patient-counseling",
+      "refs": [
+        "skill-eye-drops"
+      ],
+      "th": "แยกช่วงเวลาสองช่วง ช่วงแรกช่วยลดการไหลลงท่อน้ำตา อีกช่วงช่วยป้องกันไม่ให้ยาหยอดตัวถัดไปชะล้างตัวแรก",
+      "en": "Distinguish the two intervals. One reduces tear-duct drainage, while the other helps keep the second drop from washing out the first."
+    },
+    "CS-003-Q1": {
+      "topic": "medication-reconciliation",
+      "refs": [
+        "skill-medicines-history",
+        "skill-methotrexate"
+      ],
+      "th": "ยึดประวัติที่ผู้ป่วยและห้องยายืนยันตรงกัน คูณความแรงต่อเม็ดด้วยจำนวนเม็ดต่อครั้ง แล้วแยกวันใช้ยาจริงออกจากข้อมูลที่ระบบคัดลอก",
+      "en": "Use the history confirmed by the patient and pharmacy. Multiply strength by tablets per dose and check the actual schedule against the copied order."
+    },
+    "CS-003-Q2": {
+      "topic": "medication-reconciliation",
+      "refs": [
+        "skill-medicines-reconciliation"
+      ],
+      "th": "เทียบยาก่อนเข้าโรงพยาบาลกับแผนที่แพทย์ยืนยัน คำว่า “ใช้แทน” ส่งผลอย่างไรต่อสถานะของยาเดิมและยาใหม่ในใบกลับบ้าน?",
+      "en": "Compare the pre-admission list with the confirmed plan. What does “replace” imply for the status of each medicine at discharge?"
+    },
+    "CS-003-Q3": {
+      "topic": "medication-reconciliation",
+      "refs": [
+        "skill-naranjo"
+      ],
+      "th": "เปิดตาราง Naranjo หน้า 133 ของ PDF แยก “ไม่ได้ให้ยาซ้ำ” จาก “ให้ซ้ำแล้วอาการไม่กลับมา” และดูหลักฐานจากผลตรวจทางห้องปฏิบัติการ",
+      "en": "Use the Naranjo table on PDF page 133. Distinguish an untested rechallenge from one with no recurrence and check the lab evidence."
+    },
+    "CS-004-Q1": {
+      "topic": "reporting-and-referral",
+      "refs": [
+        "skill-hpvc"
+      ],
+      "th": "เทียบเกณฑ์รายงานหน้า 1 กับเกณฑ์ความร้ายแรงหน้า 10 ต้องทราบสาเหตุแน่ชัดก่อนรายงานหรือไม่ และเหตุใดผู้ป่วยจึงต้องนอนโรงพยาบาล?",
+      "en": "Compare reporting on page 1 with seriousness on page 10. Must the cause be proven before reporting, and why was the patient admitted?"
+    },
+    "CS-004-Q2": {
+      "topic": "reporting-and-referral",
+      "refs": [
+        "skill-rivaroxaban"
+      ],
+      "th": "อ่านหัวข้อการให้ XARELTO ทางสายโดยเลือกขนาดยาในโจทย์ ตรวจทั้งตำแหน่งที่ยาถูกปล่อยและความสัมพันธ์กับเวลาให้อาหาร",
+      "en": "Find the feeding-tube instructions for the stated XARELTO strength. Check both the site of drug release and the timing of enteral feeding."
+    },
+    "CS-004-Q3": {
+      "topic": "reporting-and-referral",
+      "refs": [
+        "skill-stroke-fast",
+        "skill-stroke-antithrombotic"
+      ],
+      "th": "ทบทวนความหมายของ T ใน B.E.F.A.S.T. แล้วถามว่าอาการเพียงอย่างเดียวแยกหลอดเลือดสมองตีบออกจากเลือดออกในสมองได้หรือไม่",
+      "en": "Recall what T means in B.E.F.A.S.T. Can symptoms alone distinguish a blocked vessel from bleeding in the brain?"
+    }
+  },
+  "placementReview": {
+    "P01": {
+      "topic": "analgesic-safety",
+      "refs": [
+        "set-fda-acetaminophen"
+      ]
+    },
+    "P02": {
+      "topic": "dengue",
+      "refs": [
+        "set-cdc-dengue-care"
+      ]
+    },
+    "P03": {
+      "topic": "acute-diarrhea",
+      "refs": [
+        "set-thai-fda-ors"
+      ]
+    },
+    "P04": {
+      "topic": "allergic-rhinitis",
+      "refs": [
+        "set-oxymetazoline"
+      ]
+    },
+    "P05": {
+      "topic": "gout",
+      "refs": [
+        "set-cpic-allopurinol"
+      ]
+    },
+    "P06": {
+      "topic": "pregnancy",
+      "refs": [
+        "set-nice-pregnancy"
+      ]
+    },
+    "P07": {
+      "topic": "h-pylori",
+      "refs": [
+        "set-tetracycline"
+      ]
+    },
+    "P08": {
+      "topic": "prescription-review",
+      "refs": [
+        "skill-macrolides-statins"
+      ]
+    },
+    "P09": {
+      "topic": "atrial-fibrillation",
+      "refs": [
+        "set-apixaban"
+      ]
+    },
+    "P10": {
+      "topic": "heart-failure",
+      "refs": [
+        "set-entresto"
+      ]
+    },
+    "P11": {
+      "topic": "tuberculosis",
+      "refs": [
+        "set-cdc-tb-core"
+      ]
+    },
+    "P12": {
+      "topic": "heart-failure",
+      "refs": [
+        "set-aha-hf"
+      ]
+    }
+  }
+}

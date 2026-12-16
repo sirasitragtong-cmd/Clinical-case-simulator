@@ -8,8 +8,8 @@
 <title>MCS · พื้นที่ฝึกทางคลินิก</title>
 <link rel="preload" href="./fonts/noto-sans-thai-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/noto-sans-thai-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script src="./locale.js?v=k4"></script>
-<script src="./locale-player.js?v=i4"></script>
+<script src="./locale.js?v=g3"></script>
+<script src="./locale-player.js?v=g3"></script>
 <link rel="icon" type="image/svg+xml" href="./workspace/mcs-mark.svg">
 <link rel="stylesheet" href="./workspace/theme.css?v=practice-2">
 <style>
@@ -60,9 +60,9 @@
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
 <script defer src="./competition.js?v=k4"></script>
 <script defer src="./firebase-account.js?v=k2"></script>
-<script defer src="./guidelines.js?v=i1"></script>
+<script defer src="./guidelines.js?v=g3"></script>
 <script defer src="./spark.js?v=i1"></script>
-<script defer src="./levels.js?v=l1"></script>
+<script defer src="./levels.js?v=g3"></script>
 <link rel="stylesheet" href="./competition.css?v=i1">
 
 <style>
@@ -94,6 +94,7 @@
 <link rel="stylesheet" href="./quest.css?v=q5g">
 <link rel="stylesheet" href="./locale.css?v=i6">
 <link rel="stylesheet" href="./levels.css?v=l1">
+<link rel="stylesheet" href="./guidelines.css?v=g3">
 <style>
 body .topbar{height:auto;min-height:68px;flex-wrap:wrap;padding-block:6px}
 body .top-actions{flex-wrap:wrap;justify-content:flex-end;gap:8px;min-width:0}
@@ -358,7 +359,7 @@ async function placementPage(stamp){
    <div class="q-reason"><h3>${sourceText(q.stem)}</h3>
    <div class="aws-answer q-yes"><strong>${glyph('check')} <span>คำตอบที่ถูก</span></strong><p>${sourceText(right.text)}</p></div>
    ${mine&&!ok?`<div class="aws-answer"><strong>${glyph('cross')} <span>คุณเลือก</span></strong><p>${sourceText(mine.text)}</p></div>`:''}
-   <p class="method">${sourceText(q.explanation)}</p><h3>แหล่งอ้างอิง</h3><p class="q-ref">${sourceText(q.ref)}</p></div></details>`;
+   <p class="method">${sourceText(q.explanation)}</p><h3>แหล่งอ้างอิง</h3><p class="q-ref">${sourceText(q.ref)}</p><div data-guide-review></div></div></details>`;
   }).join('');
   paint(`<div class="q-recap q-placed"><div><span class="q-kicker">${glyph('star')} ผลแบบวัดระดับ</span><h1>ระดับที่เหมาะกับคุณ</h1><p class="q-verdict" data-level-now>${tierChip(level)}</p></div>${scout(level===3?'celebrate':'ready',level)}</div>
   <p class="q-levelinfo">${levelInfo[level]}</p>
@@ -369,6 +370,7 @@ async function placementPage(stamp){
   ${levelPicker(myLevel())}
   <h2>ทบทวนคำตอบ</h2>${review}`);
   root.querySelector('[data-place-again]').onclick=start;
+  void window.MCSGuides?.review?.(root,qs,true);
   const slot=root.querySelector('[data-place-next]');
   try{
    const list=await topics(),stats=await (await service()).history(list);
@@ -483,13 +485,15 @@ function routeKey(){return activeRoute==='competition'?'competition':activeRoute
 function currentRoute(){
   const name=location.hash.slice(1);
   if(name.startsWith('competition/'))return 'competition';
+  if(/^guidelines\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)?$/i.test(name))return name;
   if(['mcs-catalog-entry','case-library','topics'].includes(name))return 'library';
   if(/^training\/[a-z0-9_-]+$/i.test(name))return name;
   return Object.hasOwn(pageNames,name)?name:'home';
 }
 function busyMessage(text='กำลังเปิดข้อมูล…'){return `<div class="panel" role="status" aria-busy="true">${clinicalText(text)}</div>`}
 function routeError(text='เปิดข้อมูลไม่ได้ กรุณาตรวจการเชื่อมต่อแล้วลองอีกครั้ง'){
-  main.innerHTML=`<section class="panel"><h1>ยังเปิดห้องฝึกไม่ได้</h1><p class="server-note" role="alert">${clinicalText(text)}</p><div class="actions"><button type="button" class="btn primary" data-do="retry-route">ลองอีกครั้ง</button>${goLink('training','เลือกหัวข้อ','btn light')}</div></section>`;
+  const title=phase==='guidelines'?'ยังเปิดคลังแนวทางไม่ได้':'ยังเปิดห้องฝึกไม่ได้';
+  main.innerHTML=`<section class="panel"><h1>${title}</h1><p class="server-note" role="alert">${clinicalText(text)}</p><div class="actions"><button type="button" class="btn primary" data-do="retry-route">ลองอีกครั้ง</button>${goLink('training','เลือกหัวข้อ','btn light')}</div></section>`;
 }
 function highlightRoute(){
   const section=activeRoute.split('/')[0];
@@ -652,7 +656,8 @@ async function guidelinePage(stamp){
   try{
     if(!window.MCSGuides)await pageReady;
     if(stamp!==routeVersion)return;
-    const page=await window.MCSGuides.directory();
+    const [,topicId,sourceId]=activeRoute.split('/');
+    const page=await window.MCSGuides.directory({topicId,sourceId,mascot:scout('study'),glyphFor:catalogIcon});
     if(stamp===routeVersion)main.replaceChildren(page);
   }catch{if(stamp===routeVersion)routeError()}
 }
@@ -698,7 +703,7 @@ function reviewScreen(key,qs,picks,rows,first,score,errors,type,rx){
   <h3 class="q-insight">${glyph(type==='calculation_drill'?'calc':'book')} ${type==='calculation_drill'?'วิธีคำนวณ':'Clinical Reasoning'}</h3>
   <p class="method">${sourceText(q.explanation)}</p>
   ${options.map((o,index)=>`<div class="aws-answer ${o.correct?'q-yes':o.critical?'q-risk':''}"><strong>${glyph(o.critical?'warn':o.correct?'check':'cross')} ${'ABCD'[index]} <span>${o.correct?'· คำตอบที่ถูก':'· ไม่ถูกต้อง'}</span> ${o.key===picks[j]?'<span>· คุณเลือก</span>':''} ${o.critical?'<span>· เสี่ยงต่อผู้ป่วย</span>':''}</strong><p>${sourceText(o.text)}</p>${sourceText(o.rationale)}</div>`).join('')}
-  <h3>แหล่งอ้างอิง</h3><ol data-refs></ol></div></details>`
+  <h3>แหล่งอ้างอิง</h3><ol data-refs></ol><div data-guide-review></div></div></details>`
  }).join('');
  return `<div class="q-recap ${errors?'q-serious':''}"><div><h1>Session Review · ${score}/${n}</h1><strong class="${first&&!errors?'q-gain':''}">${first?'ได้รับ '+amount+' EXP':'บันทึกผลครั้งแรกแล้ว · ไม่รับ EXP ซ้ำ'}</strong></div>
  ${scout(!errors&&score===n?'celebrate':'study')}</div>
@@ -787,7 +792,8 @@ async function play5(caseId){
  let expanded=desktop&&!rx;
  const chart=(i,open)=>`<details class="q-chart" ${open?'open':''}><summary>${glyph('clip')} ข้อมูลผู้ป่วย ${glyph('chev')}</summary><div><h3>บทบาทของคุณ</h3><p>${sourceText(c.playerRole)}</p>${profile}${qs.slice(0,i).map((x,k)=>x.newInfo?`<h3>ข้อมูลจากข้อ ${k+1}</h3><p>${sourceText(x.newInfo)}</p>`:'').join('')}</div></details>`;
  paint(`<div class="q-brief"><div class="q-kicker">${glyph(symbol)} ${sourceText(c.topic||'Integrated Clinical Case')}</div><h1>${sourceText(c.title)}</h1><div class="q-meta">${glyph('time')} ${clinicalText(c.estimatedMinutes)} นาที <span>·</span> ${n} ข้อ <span>·</span> ${sourceText(c.level)}</div></div>${short?`<p class="q-preview">${sourceText(c.patientProfile.text)}</p>`:chart(0,true)+rx+`<details class="q-chart"><summary>${glyph('star')} เป้าหมายการฝึก ${glyph('chev')}</summary><ul>${c.learningObjectives.map(x=>`<li>${sourceText(x)}</li>`).join('')}</ul></details>`}<div class="q-submit"><small>ยืนยันแล้วกลับไปแก้ไม่ได้ เปิดเฉลยเมื่อส่งทั้งชุด<br>รับ EXP เฉพาะครั้งแรก</small><button class="btn primary" id="awsBegin">${short?'เริ่มทำชุดฝึก':'เริ่มประเมินผู้ป่วย'} ${glyph('arrow')}</button></div>`);
- root.querySelector('button').onclick=step;
+ root.querySelector('#awsBegin').onclick=step;
+ void window.MCSGuides?.preview?.(root.querySelector('.q-meta'),caseId);
  function step(){
   const i=answers.length,q=qs[i],last=i===n-1;
   paint(`<header class="q-step"><h1>ข้อ ${i+1}/${n} · ${sourceText(q.domain)}</h1><progress aria-label="ข้อที่กำลังทำ" value="${i+1}" max="${n}"></progress></header>
@@ -797,7 +803,12 @@ async function play5(caseId){
   <p role="alert"></p><div class="q-submit"><small>${glyph('lock')} ยืนยันแล้วแก้ไขไม่ได้</small><button class="btn primary" id="awsNext" disabled>${last?'ส่งทั้งชุดและดูผล':'ยืนยันและไปข้อต่อไป'} ${glyph(last?'check':'arrow')}</button></div></div></div>`);
   const details=root.querySelector('.q-chart');
   if(details)details.ontoggle=()=>{if(details.isConnected)expanded=details.open};
-  const next=root.querySelector('button'),set=root.querySelector('fieldset');
+  const next=root.querySelector('#awsNext'),set=root.querySelector('fieldset');
+  const slot=document.createElement('div');
+  slot.className='guide-help';
+  set.querySelector('legend').after(slot);
+  if(window.MCSGuides?.hint)void window.MCSGuides.hint(slot,caseId,q.id);
+  else slot.innerHTML='<div class="guide-unavailable"><small>โหลดแนวทางไม่ได้ ยังตอบต่อได้</small><a class="guide-more" href="#guidelines" target="_blank" rel="noopener noreferrer" aria-label="เปิดคลังแนวทาง (เปิดในแท็บใหม่)">เปิดคลังแนวทาง</a></div>';
   set.onchange=()=>next.disabled=false;
   next.onclick=async()=>{
    const choice=set.querySelector(':checked')?.value;
@@ -827,6 +838,7 @@ async function play5(caseId){
       if(window.MCSGuides)window.MCSGuides.references(list,refs);
       else {list.translate=false;list.lang=caseLanguage(refs);list.textContent=refs.join(' · ')}
     });
+    void window.MCSGuides?.review?.(root,qs);
     if(first)void renderReward(root,live,caseId,errors>0);
     root.querySelector('#awsFlash').onclick=()=>{root.querySelector('.aws-cards summary').focus();root.querySelector('.aws-cards').scrollIntoView()};
    }catch{next.disabled=set.disabled=false;next.textContent='ลองส่งอีกครั้ง';if(document.activeElement===document.body)next.focus();root.querySelector('[role=alert]').textContent='เชื่อมต่อไม่ได้ ลองส่งอีกครั้งโดยไม่ปิดหน้านี้'}
@@ -908,14 +920,17 @@ function showRoute(force=false){
 function drawRoute(next,stamp){
   if(next==='training'||next==='library')topicPicker(stamp);
   else if(routeKey())setup(stamp);
-  else if(next==='guidelines')guidelinePage(stamp);
+  else if(next==='guidelines'||next.startsWith('guidelines/'))guidelinePage(stamp);
   else if(next==='placement')placementPage(stamp);
   else if(next==='home')home();
   else extraPage(next);
 }
 function packError(){return '<section class="panel"><h1>English text is not ready</h1><p class="server-note" role="alert">Training starts only after its English text loads. Check your connection and retry, or go Home and choose Thai.</p><div class="actions"><button type="button" class="btn primary" data-do="retry-route">Retry</button><a class="btn light" href="#home">Home</a></div></section>'}
 function handleRunAction(action){
- if(action==='retry-route')showRoute(true);
+ if(action==='retry-route'){
+  if(phase==='guidelines'&&!window.MCSGuides)location.reload();
+  else showRoute(true);
+ }
  else if(action==='record')record();
  else if(action==='stop'&&recorder?.state==='recording')recorder.stop();
 }

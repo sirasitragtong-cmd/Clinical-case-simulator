@@ -193,8 +193,10 @@
    "domain": "Monitoring and Patient Safety",
    "stem": "คำแนะนำข้อใดเหมาะสมที่สุด",
    "newInfo": "วันที่ 5 ผู้ป่วยรู้สึกรสขมคล้ายโลหะในปากและคลื่นไส้เล็กน้อย ยังรับประทานอาหารได้",
-   "explanation": "รสโลหะในปากและคลื่นไส้เป็นผลข้างเคียงที่พบบ่อยของ Metronidazole และ Bismuth quadruple therapy มักทนได้เมื่อรับประทานยาหลังอาหาร การหยุดยาบางตัวหรือลดขนาดเองทำให้การกำจัดเชื้อล้มเหลวและเพิ่มโอกาสเชื้อดื้อยา",
+   "explanation": "Metronidazole อาจทำให้คลื่นไส้และมีรสโลหะในปากได้ ในเคสนี้อาการเล็กน้อยและยังกินอาหารได้ จึงควรทบทวนวิธีใช้ยาแต่ละตัวกับเภสัชกรและใช้ให้ครบตามแผน ยาในสูตรนี้มีเวลารับประทานต่างกัน เช่น Tetracycline ชนิดแยกเม็ดต้องรับประทานขณะท้องว่าง หากอาการรุนแรงขึ้นหรือไม่ดีขึ้นควรติดต่อทีมรักษา",
    "references": [
+    "MedlinePlus. Metronidazole. What side effects can this medication cause?",
+    "MedlinePlus. Tetracycline. How should this medicine be used?",
     "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753.",
     "Malfertheiner P, Megraud F, Rokkas T, et al. Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report. Gut. 2022;71(9):1724-1762."
    ],
@@ -215,10 +217,10 @@
     },
     {
      "key": "C",
-     "text": "รับประทานยาหลังอาหารและใช้ต่อจนครบ 14 วัน",
+     "text": "ใช้ยาตามวิธีของแต่ละตัวให้ครบ 14 วัน",
      "correct": true,
      "critical": false,
-     "rationale": "ถูกต้อง ผลข้างเคียงนี้มักทนได้"
+     "rationale": "ถูกต้อง ควรตรวจวิธีใช้และเวลารับประทานของยาแต่ละตัว ไม่ลดหรือหยุดยาเอง"
     },
     {
      "key": "D",
@@ -234,7 +236,7 @@
    "domain": "Monitoring and Patient Safety",
    "stem": "การตรวจยืนยันข้อใดถูกต้อง",
    "newInfo": "ผู้ป่วยรับประทานยาครบ 14 วัน และแพทย์ต้องการยืนยันว่ากำจัดเชื้อสำเร็จ",
-   "explanation": "ACG 2024 แนะนำให้ตรวจยืนยันการกำจัดเชื้อทุกรายด้วย Urea breath test, Stool antigen test หรือการตรวจจากชิ้นเนื้อ อย่างน้อย 4 สัปดาห์หลังจบยาปฏิชีวนะ และหยุด PPI 1–2 สัปดาห์ก่อนตรวจเพื่อลดผลลบลวง Serology ยังให้ผลบวกได้นานหลังกำจัดเชื้อแล้ว",
+   "explanation": "ตามแนวทาง ACG 2024 ควรยืนยันผลการรักษาด้วยการตรวจลมหายใจ ตรวจแอนติเจนในอุจจาระ หรือตรวจจากชิ้นเนื้อหลังจบการรักษาอย่างน้อย 4 สัปดาห์ เพื่อลดผลลบลวง ทีมรักษาต้องวางแผนเว้นยากลุ่ม PPI อย่างน้อย 2 สัปดาห์ และเว้นบิสมัทกับยาปฏิชีวนะอย่างน้อย 4 สัปดาห์ก่อนตรวจ การตรวจแอนติบอดีอาจยังเป็นบวกแม้กำจัดเชื้อแล้ว",
    "references": [
     "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753.",
     "Malfertheiner P, Megraud F, Rokkas T, et al. Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report. Gut. 2022;71(9):1724-1762."
@@ -263,7 +265,7 @@
     },
     {
      "key": "D",
-     "text": "Urea breath test หลังจบยาอย่างน้อย 4 สัปดาห์ และหยุด PPI ก่อนตรวจ",
+     "text": "Urea breath test หลังจบยา ≥4 สัปดาห์ และเว้น PPI ก่อนตรวจ ≥2 สัปดาห์",
      "correct": true,
      "critical": false,
      "rationale": "ถูกต้อง ลดโอกาสผลลบลวง"
@@ -282,7 +284,7 @@
   },
   {
    "q": "ตรวจยืนยันการกำจัดเชื้อเมื่อใด",
-   "a": "อย่างน้อย 4 สัปดาห์หลังจบยา และหยุด PPI 1–2 สัปดาห์ก่อนตรวจ"
+   "a": "ตาม ACG 2024 ให้ตรวจหลังจบการรักษาอย่างน้อย 4 สัปดาห์ โดยทีมรักษาวางแผนเว้น PPI อย่างน้อย 2 สัปดาห์ และเว้นยาปฏิชีวนะกับบิสมัทอย่างน้อย 4 สัปดาห์ก่อนตรวจ"
   }
  ],
  "reviewStatus": "pending"

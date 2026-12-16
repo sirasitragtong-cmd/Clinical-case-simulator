@@ -35,7 +35,8 @@
    "order": 26,
    "refs": [
     "Bousquet J, Schünemann HJ, Togias A, et al. Next-generation Allergic Rhinitis and Its Impact on Asthma (ARIA) guidelines for allergic rhinitis based on GRADE and real-world evidence. J Allergy Clin Immunol. 2020;145(1):70-80.e3.",
-    "Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767."
+    "Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767.",
+    "MedlinePlus. Oxymetazoline Nasal Spray. How should this medicine be used?"
    ],
    "summary": "โรคจมูกอักเสบจากภูมิแพ้ · ยาพ่นสเตียรอยด์และยาแก้แพ้",
    "caseType": "integrated",
@@ -207,7 +208,9 @@
    "order": 33,
    "refs": [
     "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753.",
-    "Malfertheiner P, Megraud F, Rokkas T, et al. Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report. Gut. 2022;71(9):1724-1762."
+    "Malfertheiner P, Megraud F, Rokkas T, et al. Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report. Gut. 2022;71(9):1724-1762.",
+    "MedlinePlus. Metronidazole. What side effects can this medication cause?",
+    "MedlinePlus. Tetracycline. How should this medicine be used?"
    ],
    "summary": "การกำจัดเชื้อ H. pylori · สูตรยา การให้คำปรึกษา และการตรวจซ้ำ",
    "caseType": "integrated",
@@ -232,7 +235,8 @@
    "refs": [
     "World Health Organization. WHO consolidated guidelines on tuberculosis. Module 4: treatment: drug-susceptible tuberculosis treatment. Geneva: WHO; 2022.",
     "Nahid P, Dorman SE, Alipanah N, et al. Official American Thoracic Society/Centers for Disease Control and Prevention/Infectious Diseases Society of America Clinical Practice Guidelines: Treatment of Drug-Susceptible Tuberculosis. Clin Infect Dis. 2016;63(7):e147-e195.",
-    "Saukkonen JJ, Cohn DL, Jasmer RM, et al. An official ATS statement: hepatotoxicity of antituberculosis therapy. Am J Respir Crit Care Med. 2006;174(8):935-952."
+    "Saukkonen JJ, Cohn DL, Jasmer RM, et al. An official ATS statement: hepatotoxicity of antituberculosis therapy. Am J Respir Crit Care Med. 2006;174(8):935-952.",
+    "World Health Organization. WHO consolidated operational handbook on tuberculosis. Module 4: treatment and care. 2025. Annex 4, Table A4.1, p. 371."
    ],
    "summary": "วัณโรคปอด · ขนาดยาตามน้ำหนัก ปฏิกิริยาระหว่างยา และตับอักเสบจากยา",
    "caseType": "integrated",

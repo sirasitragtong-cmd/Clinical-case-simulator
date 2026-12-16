@@ -11,7 +11,8 @@
   doc.documentElement.lang=locale;
   const names=['player','account','competition','progress','training','guidelines','status'];
   const paths=new Map(names.map(n=>[n,'./locale-'+n+'.js?v=i1']));
-  paths.set('player','./locale-player.js?v=i4');
+  paths.set('player','./locale-player.js?v=g3');
+  paths.set('guidelines','./locale-guidelines.js?v=g3');
   paths.set('account','./locale-account.js?v=j2');
   paths.set('competition','./locale-competition.js?v=k4');
   paths.set('training','./locale-training.js?v=i2');

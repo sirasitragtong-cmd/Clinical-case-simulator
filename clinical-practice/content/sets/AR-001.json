@@ -112,8 +112,9 @@
    "domain": "Problem Identification and Risk Assessment",
    "stem": "ปัญหาจากการใช้ยาข้อใดอธิบายอาการคัดจมูกที่แย่ลงเมื่อหยุดยาพ่นได้ดีที่สุด",
    "newInfo": "",
-   "explanation": "การใช้ยาพ่นลดบวมกลุ่ม Alpha-agonist เช่น Oxymetazoline ต่อเนื่องเกิน 3–5 วัน ทำให้เกิด Rebound congestion หรือ Rhinitis medicamentosa จึงควรค่อย ๆ หยุดยาและใช้ Intranasal corticosteroid แทน ส่วน Amlodipine ไม่ใช่สาเหตุหลักและไม่ควรหยุดยาลดความดันเอง",
+   "explanation": "MedlinePlus ระบุว่าไม่ควรใช้ Oxymetazoline ชนิดพ่นจมูกนานเกิน 3 วัน เพราะอาการคัดจมูกอาจกลับมาหรือแย่ลงได้ ผู้ป่วยในโจทย์ใช้ต่อเนื่อง 10 วันและคัดจมูกมากขึ้นเมื่อเว้นยา จึงควรนึกถึงภาวะคัดจมูกจากการใช้ยาพ่นนานเกินไป (Rhinitis medicamentosa)",
    "references": [
+    "MedlinePlus. Oxymetazoline Nasal Spray. How should this medicine be used?",
     "Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767."
    ],
    "options": [
@@ -275,8 +276,8 @@
    "a": "Intranasal corticosteroid เช่น Mometasone, Fluticasone หรือ Budesonide"
   },
   {
-   "q": "ยาพ่นลดบวมไม่ควรใช้ต่อเนื่องเกินกี่วัน",
-   "a": "ประมาณ 3–5 วัน เพื่อป้องกัน Rhinitis medicamentosa"
+   "q": "ตามข้อมูล MedlinePlus ยาพ่นจมูก Oxymetazoline ไม่ควรใช้ติดต่อกันเกินกี่วัน",
+   "a": "ไม่เกิน 3 วัน เพราะอาการคัดจมูกอาจกลับมาหรือแย่ลง"
   },
   {
    "q": "ยาแก้แพ้ที่เหมาะกับผู้ขับรถ",
