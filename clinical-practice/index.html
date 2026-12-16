@@ -376,7 +376,7 @@ async function placementPage(stamp){
    const list=await topics(),stats=await (await service()).history(list);
    if(!live()||!slot.isConnected)return;
    const pick=L.recommend(list,new Set(stats.items.map(x=>x.topic.id)))[0];
-   if(pick)slot.innerHTML=`<a class="q-card q-next" href="#training/${esc(pick.id)}">${iconTile('clip',levelTones[tierOf(pick)]||'blue')}<span class="q-copy"><small>แนะนำให้ลอง · ${esc(pick.minutes)} นาที</small><b>${sourceText(pick.title)}</b>${tierChip(tierOf(pick))}</span><span class="btn primary">เริ่มชุดนี้ ${glyph('arrow')}</span></a>`;
+   if(pick)slot.innerHTML=`<a class="q-card q-next" href="#training/${esc(pick.id)}">${iconTile('clip',levelTones[tierOf(pick)]||'blue')}<span class="q-copy"><small>แนะนำให้ลอง · ${esc(pick.minutes)} นาที</small><b>${sourceText(practiceHeading(pick.id,pick.title))}</b>${tierChip(tierOf(pick))}</span><span class="btn primary">เริ่มชุดนี้ ${glyph('arrow')}</span></a>`;
   }catch{}
  }
  intro();
@@ -392,7 +392,7 @@ function questStats(stats,list){
   const finished=pool.find(t=>today.has(t.id)),fresh=suited.length?suited:pool.filter(t=>!done.has(t.id));
   const pick=finished||fresh[day.day%fresh.length]||pool[day.day%pool.length];
   const target=type==='quick_drill'?pick.questionCount:1;
-  goals.push({original:type==='integrated',label,icon,tone,target,value:finished?target:0,route:'training/'+pick.id,desc:type==='quick_drill'?`ตอบคำถาม ${target} ข้อ`:pick.title})
+  goals.push({original:type==='integrated',label,icon,tone,target,value:finished?target:0,route:'training/'+pick.id,desc:type==='quick_drill'?`ตอบคำถาม ${target} ข้อ`:practiceHeading(pick.id,pick.title)})
  }
  const all=stats.items.flatMap(x=>x.clinical.flashcards.map((_,i)=>x.topic.id+'/'+i));
  const reviewed=all.filter(id=>day.cards.includes(id)).length;
@@ -419,7 +419,7 @@ function questDashboard(stats,list,summary=questStats(stats,list)){
  const more=`<div class="q-aside"><section class="q-card q-stats"><div class="q-row"><h2>เส้นทางของฉัน</h2><span class="q-fire">${glyph('flame')} ${stats.streak} วันติดกัน</span></div>${levelBar(stats)}
  <a href="#progress" class="q-medal">${iconTile('award','sun')}<span class="q-copy"><small>${latest?'เหรียญล่าสุด':'เหรียญแรกของคุณ'}</small><b>${e(latest||'ทำชุดแรกให้จบ')}</b></span>${glyph('chev')}</a>${levelRow}</section></div>
  <section class="q-links"><a class="q-card" href="#training">${iconTile('book')}<span class="q-copy"><b>คลังฝึกทักษะ</b><small>${list.length} ชุด · ${list.reduce((sum,t)=>sum+t.questionCount,0)} ข้อ</small></span>${glyph('chev')}</a>
- ${unplayed?`<a class="q-card" href="#training/${e(unplayed.id)}">${iconTile('clip','blue')}<span class="q-copy"><small>แนะนำให้ลอง · ${unplayed.minutes} นาที</small><b>${sourceText(unplayed.title)}</b>${state?tierChip(tierOf(unplayed)):''}</span>${glyph('chev')}</a>`:`<a class="q-card" href="#training/flashcards">${iconTile('stack','blue')}ทบทวนบัตรทั้งหมด ${all.length} ใบ</a>`}
+ ${unplayed?`<a class="q-card" href="#training/${e(unplayed.id)}">${iconTile('clip','blue')}<span class="q-copy"><small>แนะนำให้ลอง · ${unplayed.minutes} นาที</small><b>${sourceText(practiceHeading(unplayed.id,unplayed.title))}</b>${state?tierChip(tierOf(unplayed)):''}</span>${glyph('chev')}</a>`:`<a class="q-card" href="#training/flashcards">${iconTile('stack','blue')}ทบทวนบัตรทั้งหมด ${all.length} ใบ</a>`}
  <a class="q-card" href="#competition">${iconTile('trophy','iris')}<span class="q-copy"><b>สนามแข่งขัน</b><small>กรอกรหัสรอบซ้อมหรือรอบจริง</small></span>${glyph('chev')}</a></section>`;
  return {missions,more};
 }
@@ -471,6 +471,156 @@ async function service(){
  // levels.js runs after spark.js and wraps it; wait for the wrapper so local sets are never missed.
  if(!window.MCSLevels)await pageReady;
  return window.MCSSpark;
+}
+// Learning objectives and full clinical titles can name the classification
+// being tested. Keep those records intact, and use neutral headings before
+// the learner commits an answer. These names apply only to the practice UI.
+const previewNames=Object.freeze({
+ "HTN-001": "Hypertension and Kidney Health",
+ "DM-001": "Type 2 Diabetes and Kidney Health",
+ "ASTH-001": "Asthma Symptoms and Inhaler Use",
+ "COPD-001": "COPD Assessment and Respiratory Care",
+ "CELL-001": "Skin Redness and Pain",
+ "ADR-001": "Assessing a Reaction to Medication",
+ "BIP-001": "Bipolar Disorder and Lithium Monitoring",
+ "NEO-001": "Clinical Assessment of a Preterm Infant",
+ "EPI-001": "Epilepsy and Medication Monitoring",
+ "AR-001": "Allergic Rhinitis and Nasal Spray Use",
+ "PAIN-001": "Knee Pain and Over-the-Counter Medicines",
+ "UTI-001": "Urinary Symptoms and Medication History",
+ "SMK-001": "Smoking History and Planning to Quit",
+ "GOUT-001": "Gout and Long-Term Care",
+ "HP-001": "Choosing and Monitoring H. pylori Therapy",
+ "TB-001": "Pulmonary Tuberculosis and Diabetes",
+ "AF-001": "Atrial Fibrillation and Stroke Prevention"
+});
+function practiceHeading(id,original){
+ return Object.hasOwn(previewNames,id)?previewNames[id]:original;
+}
+function practiceTopic(id,original){
+ if(id==='CELL-001')return 'Skin and Soft Tissue';
+ if(id==='NEO-001')return 'Neonatal Care';
+ return original||'Integrated Clinical Case';
+}
+// Full objectives can give away later decisions. Show the tasks first and
+// keep the original wording available with the completed session review.
+const previewSkills=Object.freeze({
+ "HTN-001":[
+  ["อ่านค่าความดันที่บ้านและที่คลินิก","เปรียบเทียบทางเลือกของยาและวางแผนติดตามการทำงานของไต"],
+  ["Interpret home and clinic blood pressure readings.","Compare medicines and plan kidney monitoring."]
+ ],
+ "DM-001":[
+  ["ประเมินการทำงานของไตและระดับน้ำตาล","เลือกยาให้เหมาะกับผลตรวจและสังเกตอาการที่ต้องรีบดูแล"],
+  ["Assess kidney function and blood glucose.","Match treatment to lab results and recognise urgent symptoms."]
+ ],
+ "ASTH-001":[
+  ["แปลผลตรวจสมรรถภาพปอดและประเมินการควบคุมอาการ","เปรียบเทียบยาสูดและวางแผนเมื่อหายใจลำบากขึ้น"],
+  ["Interpret lung function and assess symptom control.","Compare inhalers and plan for worsening breathlessness."]
+ ],
+ "COPD-001":[
+  ["อ่านผลตรวจปอดและจัดกลุ่มจากอาการกับประวัติกำเริบ","เลือกยาสูดและประเมินผลตรวจเมื่ออาการเปลี่ยน"],
+  ["Use spirometry, symptoms and exacerbation history to classify disease.","Compare inhalers and interpret tests as symptoms change."]
+ ],
+ "CELL-001":[
+  ["แยกลักษณะรอยโรคและสัญญาณที่ต้องส่งต่อ","ประเมินทางเลือกในการรักษาและคำนวณจำนวนยา"],
+  ["Distinguish skin findings and recognise referral signs.","Compare treatments and calculate the quantity to supply."]
+ ],
+ "ADR-001":[
+  ["ซักประวัติและแยกชนิดของอาการหลังได้รับยา","ประเมินความเร่งด่วน คำนวณขนาดยาและวางแผนเฝ้าระวัง"],
+  ["Use medication history to distinguish types of reactions.","Assess urgency, calculate a dose and plan monitoring."]
+ ],
+ "BIP-001":[
+  ["แปลผลระดับยาโดยดูเวลาที่เก็บเลือด","ทบทวนยาที่ใช้ร่วมกันและวางแผนดูแลเมื่อมีอาการผิดปกติ"],
+  ["Interpret a drug level using the blood sampling time.","Review other medicines and plan how to respond to new symptoms."]
+ ],
+ "NEO-001":[
+  ["ประเมินปัจจัยเสี่ยงและอาการในทารกคลอดก่อนกำหนด","เลือกยา คำนวณขนาดและวางแผนติดตามระดับยา"],
+  ["Assess risk factors and symptoms in a preterm infant.","Compare treatments, calculate doses and plan drug monitoring."]
+ ],
+ "EPI-001":[
+  ["อ่านผลระดับยาและประเมินผลจากยาที่ใช้ร่วมกัน","วางแผนการรักษาเมื่อเตรียมตั้งครรภ์หรือเมื่อเกิดอาการฉุกเฉิน"],
+  ["Interpret drug levels and assess interactions.","Plan care for pregnancy or a seizure emergency."]
+ ],
+ "CALC-001":[
+  ["ประเมินการทำงานของไตและทบทวนขนาดยา","คำนวณปริมาตร อัตราหยดและประเมินผลระหว่างรักษา"],
+  ["Estimate kidney function and review dosing.","Calculate volume and infusion rate, then assess monitoring results."]
+ ],
+ "RXR-001":[
+  ["เทียบรูปแบบและวิธีใช้ยาบนใบสั่งกับยาที่เตรียม","พิจารณาว่าควรตรวจสอบอะไรเพิ่มก่อนส่งมอบยา"],
+  ["Compare the prescribed formulation and directions with the prepared product.","Decide what to verify before dispensing."]
+ ],
+ "RXR-002":[
+  ["ตรวจขนาดยาและหน่วยบนใบสั่งกับฉลากยา","วางแผนเวลาใช้ยาให้เข้ากับกิจวัตรของผู้ป่วย"],
+  ["Check doses and units on the prescription and label.","Plan a dosing schedule around the patient’s routine."]
+ ],
+ "RXR-003":[
+  ["ตรวจความถี่และระยะเวลาที่สั่งใช้ยา","เทียบคำสั่งกับยาที่จัดและวางแผนสื่อสารกับผู้สั่งยา"],
+  ["Review prescribed frequency and duration.","Check the prepared supply and plan what to discuss with the prescriber."]
+ ],
+ "RXR-004":[
+  ["ทบทวนยาที่ใช้อยู่ร่วมกับยาใหม่","เปรียบเทียบวิธีจัดการความเสี่ยงและสิ่งที่ควรแจ้งผู้สั่งยา"],
+  ["Review current medicines alongside the new prescription.","Compare risk management options and discuss them with the prescriber."]
+ ],
+ "AWS-001":[
+  ["ตีความผลตรวจร่วมกับประวัติการดื่มและอาการ","ประเมินความรุนแรง เลือกยาและติดตามการตอบสนอง"],
+  ["Interpret test results alongside alcohol use and symptoms.","Assess severity, compare medicines and monitor response."]
+ ],
+ "DIAR-001":[
+  ["แยกอาการที่ดูแลเบื้องต้นได้จากอาการที่ควรส่งต่อ","เปรียบเทียบทางเลือกในการดูแลและอธิบายวิธีใช้ผลิตภัณฑ์"],
+  ["Distinguish self-care from referral situations.","Compare care options and explain how to use each product."]
+ ],
+ "AR-001":[
+  ["จัดกลุ่มอาการตามความถี่ ระยะเวลา และผลต่อชีวิตประจำวัน","ทบทวนประวัติการใช้ยาและแนะนำวิธีพ่นจมูกให้เหมาะกับผู้ป่วย"],
+  ["Classify symptoms by frequency, duration and impact on daily life.","Review medication use and explain nasal spray technique."]
+ ],
+ "DENG-001":[
+  ["ทบทวนขนาดยาและติดตามการเปลี่ยนแปลงของอาการแต่ละระยะ","สังเกตสัญญาณเตือนและแนะนำการดูแลที่บ้าน"],
+  ["Review doses and track symptoms across phases of illness.","Recognise warning signs and explain home care."]
+ ],
+ "PAIN-001":[
+  ["อ่านฉลากและคำนวณปริมาณยาที่ได้รับในหนึ่งวัน","จัดลำดับความเร่งด่วนและเปรียบเทียบความเสี่ยงของทางเลือกบรรเทาปวด"],
+  ["Read labels and calculate total intake in a day.","Prioritise urgent issues and compare the risks of pain relief options."]
+ ],
+ "UTI-001":[
+  ["แยกตำแหน่งการติดเชื้อจากอาการและประเมินความเร่งด่วน","เทียบทางเลือกของยากับประวัติแพ้ยาและยาที่ใช้อยู่"],
+  ["Use symptoms to locate the infection and assess urgency.","Compare options against allergy history and current medicines."]
+ ],
+ "SMK-001":[
+  ["ประเมินระดับการติดนิโคตินและวางแผนเลิกบุหรี่","แนะนำการใช้ยาและรับมือกับอาการระหว่างเลิกบุหรี่"],
+  ["Assess nicotine dependence and plan a quit attempt.","Explain medication use and manage symptoms during quitting."]
+ ],
+ "GOUT-001":[
+  ["แยกเป้าหมายการรักษาตอนกำเริบกับระยะยาว","ประเมินผลตรวจและยาที่ใช้ร่วมกันก่อนวางแผนรักษา"],
+  ["Distinguish flare management from long-term treatment goals.","Review test results and other medicines when planning care."]
+ ],
+ "PREG-001":[
+  ["ทบทวนยาเดิมและการควบคุมความดันเมื่อตั้งครรภ์","ประเมินอาการและพิจารณาการป้องกันภาวะแทรกซ้อน"],
+  ["Review existing medicines and blood pressure control in pregnancy.","Assess symptoms and compare preventive care options."]
+ ],
+ "HP-001":[
+  ["เลือกแผนกำจัดเชื้อและจัดเวลาใช้ยาหลายชนิด","ให้คำแนะนำเรื่องอาการข้างเคียงและวางแผนตรวจติดตาม"],
+  ["Choose an eradication regimen and organise a dosing schedule.","Discuss side effects and plan follow-up testing."]
+ ],
+ "TB-001":[
+  ["อ่านสูตรยาและคำนวณจำนวนเม็ดตามน้ำหนัก","ทบทวนยาที่ใช้ร่วมกันและประเมินอาการระหว่างรักษา"],
+  ["Interpret a regimen and calculate the tablet count by weight.","Review concurrent medicines and assess symptoms during treatment."]
+ ],
+ "AF-001":[
+  ["ประเมินความเสี่ยงโรคหลอดเลือดสมองและเปรียบเทียบทางเลือกของยา","ทบทวนขนาดยา ยาที่ใช้ร่วมกัน และวิธีจัดการเมื่อลืมยา"],
+  ["Assess stroke risk and compare treatment options.","Review dosing, interactions and missed-dose instructions."]
+ ],
+ "HF-001":[
+  ["ทบทวนรายการยาและจัดลำดับการปรับแผนรักษา","เลือกผลตรวจที่ต้องติดตามและแนะนำการใช้ยาเมื่อเจ็บป่วย"],
+  ["Review the medicine list and prioritise treatment changes.","Select monitoring tests and give advice for periods of illness."]
+ ]
+});
+function practiceGoals(id,locale){
+ if(!Object.hasOwn(previewSkills,id))return null;
+ return previewSkills[id][locale==='en-US'?1:0];
+}
+function goalPanel(goals){
+ if(!Array.isArray(goals)||!goals.length)return '';
+ return `<details class="q-chart" data-practice-goals><summary>${glyph('star')} เป้าหมายการฝึก ${glyph('chev')}</summary><ul>${goals.map(x=>`<li>${sourceText(x)}</li>`).join('')}</ul></details>`;
 }
 async function topics(){
  if(topicList)return topicList;
@@ -549,7 +699,7 @@ function refreshDashboard(){
   const demos='';
   if(!identity.ready||!progressCounts){detail.innerHTML='<p>ยังตรวจสอบประวัติการฝึกไม่ได้</p><a class="text-link" href="#online-account">ตรวจสถานะบัญชี</a>'+demos;return}
   detail.innerHTML=`<p>${identity.signedIn?'จากบัญชีของคุณ':'ประวัติในแท็บนี้'} · ฝึกแล้ว ${done} จาก ${recorded.length} ชุด</p>
-    <ul class="topic-progress">${recorded.map(t=>`<li><span>${sourceText(t.title)}</span><small>${Number(progressCounts[t.id])>0?'ฝึกแล้ว':'ยังไม่ได้ฝึก'}</small></li>`).join('')}</ul>${demos}`;
+    <ul class="topic-progress">${recorded.map(t=>`<li><span>${sourceText(practiceHeading(t.id,t.title))}</span><small>${Number(progressCounts[t.id])>0?'ฝึกแล้ว':'ยังไม่ได้ฝึก'}</small></li>`).join('')}</ul>${demos}`;
 }
 function loadDashboard(){
   refreshDashboard();
@@ -579,7 +729,7 @@ function catalogCard(t){
  const icon=Object.hasOwn(catalogGlyphs,String(t.icon))?t.icon:['pulse','heart','capsule','lungs','lungs','capsule','shield'][t.order]||'pulse';
  const done=topicDone?.has(t.id)?` <span class="q-done">${glyph('check')} ฝึกแล้ว</span>`:'';
  return `<a class="catalog-row" data-topic="${e(t.id)}" href="#training/${e(t.id)}"><span class="catalog-icon" data-tone="${['mint','coral','violet','blue'][t.order%4]||'mint'}">${catalogIcon(icon)}</span>
- <div class="catalog-row-copy"><h3>${sourceText(t.title)}</h3><p>${tier?tierChip(tier):sourceText(t.level)}${done}</p><p><span class="q-unit">${e(t.minutes)} นาที</span> <span class="q-unit">· ${t.questionCount} ข้อ</span></p></div><span class="catalog-row-end">${svgIcon('chev')}</span></a>`;
+ <div class="catalog-row-copy"><h3>${sourceText(practiceHeading(t.id,t.title))}</h3><p>${tier?tierChip(tier):sourceText(t.level)}${done}</p><p><span class="q-unit">${e(t.minutes)} นาที</span> <span class="q-unit">· ${t.questionCount} ข้อ</span></p></div><span class="catalog-row-end">${svgIcon('chev')}</span></a>`;
 }
 const drillModes=[['prescription_review','Prescription Review','ตรวจใบสั่งยา','rx','leaf'],['quick_drill','Quick Drill','ทบทวนความรู้แบบสั้น','bolt','sun'],['calculation_drill','Calculation Drill','ฝึกคำนวณ','calc','blue'],['clinical_skills','Clinical Skills','ฝึกทักษะวิชาชีพ','chat','iris']];
 function trainingModes(items,look){
@@ -602,7 +752,7 @@ function drawTopics(){
   const integrated=topicList.filter(t=>t.caseType==='integrated');
   const library=activeRoute==='library';
   const tierPick=levels()?Number(topicFilter)||0:0,state=myLevel();
-  const selected=(library?integrated:topicList).filter(t=>(!tierPick||tierOf(t)===tierPick)&&[t.id,t.title,t.summary,...t.skillTags,...(drillModes.find(m=>m[0]===t.caseType)||[]).slice(1,3)].join(' ').toLowerCase().includes(look));
+  const selected=(library?integrated:topicList).filter(t=>(!tierPick||tierOf(t)===tierPick)&&[t.id,t.title,practiceHeading(t.id,t.title),t.summary,...t.skillTags,...(drillModes.find(m=>m[0]===t.caseType)||[]).slice(1,3)].join(' ').toLowerCase().includes(look));
   function group(title,items,classes,tier=0){
     if(!items.length)return '';
     return `<section class="catalog-section"><header class="catalog-section-head"><h2>${glyph("steth")} ${title} ${tierChip(tier)}</h2><span>${items.length} หัวข้อ</span></header>
@@ -791,7 +941,7 @@ async function play5(caseId){
  const desktop=window.matchMedia?.('(min-width:1060px)')?.matches;
  let expanded=desktop&&!rx;
  const chart=(i,open)=>`<details class="q-chart" ${open?'open':''}><summary>${glyph('clip')} ข้อมูลผู้ป่วย ${glyph('chev')}</summary><div><h3>บทบาทของคุณ</h3><p>${sourceText(c.playerRole)}</p>${profile}${qs.slice(0,i).map((x,k)=>x.newInfo?`<h3>ข้อมูลจากข้อ ${k+1}</h3><p>${sourceText(x.newInfo)}</p>`:'').join('')}</div></details>`;
- paint(`<div class="q-brief"><div class="q-kicker">${glyph(symbol)} ${sourceText(c.topic||'Integrated Clinical Case')}</div><h1>${sourceText(c.title)}</h1><div class="q-meta">${glyph('time')} ${clinicalText(c.estimatedMinutes)} นาที <span>·</span> ${n} ข้อ <span>·</span> ${sourceText(c.level)}</div></div>${short?`<p class="q-preview">${sourceText(c.patientProfile.text)}</p>`:chart(0,true)+rx+`<details class="q-chart"><summary>${glyph('star')} เป้าหมายการฝึก ${glyph('chev')}</summary><ul>${c.learningObjectives.map(x=>`<li>${sourceText(x)}</li>`).join('')}</ul></details>`}<div class="q-submit"><small>ยืนยันแล้วกลับไปแก้ไม่ได้ เปิดเฉลยเมื่อส่งทั้งชุด<br>รับ EXP เฉพาะครั้งแรก</small><button class="btn primary" id="awsBegin">${short?'เริ่มทำชุดฝึก':'เริ่มประเมินผู้ป่วย'} ${glyph('arrow')}</button></div>`);
+ paint(`<div class="q-brief"><div class="q-kicker">${glyph(symbol)} ${sourceText(practiceTopic(caseId,c.topic))}</div><h1>${sourceText(practiceHeading(caseId,c.title))}</h1><div class="q-meta">${glyph('time')} ${clinicalText(c.estimatedMinutes)} นาที <span>·</span> ${n} ข้อ <span>·</span> ${sourceText(c.level)}</div></div>${short?`<p class="q-preview">${sourceText(c.patientProfile.text)}</p>`:chart(0,true)+rx+goalPanel(practiceGoals(caseId,window.McsLocale?.locale)||c.learningObjectives)}<div class="q-submit"><small>ยืนยันแล้วกลับไปแก้ไม่ได้ เปิดเฉลยเมื่อส่งทั้งชุด<br>รับ EXP เฉพาะครั้งแรก</small><button class="btn primary" id="awsBegin">${short?'เริ่มทำชุดฝึก':'เริ่มประเมินผู้ป่วย'} ${glyph('arrow')}</button></div>`);
  root.querySelector('#awsBegin').onclick=step;
  void window.MCSGuides?.preview?.(root.querySelector('.q-meta'),caseId);
  function step(){
@@ -832,6 +982,7 @@ async function play5(caseId){
     const rows=key.questions.map((q,j)=>q.options.find(o=>o.key===picks[j]));
     const score=rows.filter(o=>o.correct).length,errors=rows.filter(o=>o.critical).length;
     paint(reviewScreen(key,qs,picks,rows,first,score,errors,type,rx));
+    if(!short&&practiceGoals(caseId))root.querySelector('.q-safety')?.insertAdjacentHTML('afterend',goalPanel(c.learningObjectives));
     root.querySelector('.q-recap')?.insertAdjacentHTML('afterend',levelNote(levelChange,first));
     root.querySelectorAll?.('[data-refs]').forEach((list,i)=>{
       const refs=key.questions[i].references||[];

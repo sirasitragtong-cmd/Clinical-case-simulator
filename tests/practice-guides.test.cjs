@@ -140,6 +140,66 @@ test('safety-sensitive summaries keep home and hospital thresholds in their own 
   }
 });
 
+test('practice headings leave classifications and treatment choices to the learner',()=>{
+  const html=file('index.html');
+  const begin=html.indexOf('const previewNames=');
+  const end=html.indexOf('async function topics()',begin);
+  assert.ok(begin>=0 && end>begin);
+  const {practiceHeading,practiceTopic}=vm.runInNewContext(
+    html.slice(begin,end)+'\n({practiceHeading,practiceTopic})'
+  );
+  const cases=Object.values(cards.practice).flat();
+  const original=cases.map(t=>t.title);
+  const names=new Map(cases.map(t=>[t.id,practiceHeading(t.id,t.title)]));
+  assert.equal(new Set(names.values()).size,cases.length);
+  assert.deepEqual(cases.map(t=>t.title),original);
+  assert.match(names.get('AR-001'),/rhinitis/i);
+  assert.doesNotMatch(names.get('AR-001'),/persistent|intermittent|mild|moderate|severe|overuse/i);
+  assert.doesNotMatch(names.get('ASTH-001'),/uncontrolled|overuse/i);
+  assert.doesNotMatch(names.get('COPD-001'),/high risk|hypercapnic|respiratory failure/i);
+  assert.doesNotMatch(names.get('PAIN-001'),/duplicate|duplication/i);
+  assert.doesNotMatch(names.get('SMK-001'),/highly dependent|varenicline/i);
+  assert.doesNotMatch(names.get('HP-001'),/bismuth|quadruple/i);
+  assert.doesNotMatch(names.get('CELL-001')+practiceTopic('CELL-001','Cellulitis'),/cellulitis|necrotizing/i);
+  assert.doesNotMatch(names.get('NEO-001')+practiceTopic('NEO-001','Neonatal Sepsis'),/sepsis/i);
+  assert.equal(practiceHeading('NEW-001','Clinical visit'),'Clinical visit');
+  assert.match(html,/sourceText\(practiceHeading\(caseId,c\.title\)\)/);
+  assert.match(html,/sourceText\(practiceHeading\(t\.id,t\.title\)\)/);
+});
+
+test('previews teach skills in either locale and reserve full objectives for completed reviews',()=>{
+  const html=file('index.html');
+  const start=html.indexOf('const previewSkills=');
+  const end=html.indexOf('async function topics()',start);
+  assert.ok(start>=0 && end>start);
+  const {practiceGoals,goalPanel}=vm.runInNewContext(
+    html.slice(start,end)+'\n({practiceGoals,goalPanel})',
+    {glyph:()=>'',sourceText:v=>v.replaceAll('<','&lt;')}
+  );
+  const cases=Object.values(cards.practice).flat();
+  const full=cases.filter(t=>!(/^(QD|CS|CD)-/.test(t.id)));
+  assert.equal(full.length,27);
+  for(const t of full){
+    const th=practiceGoals(t.id,'th-TH'),en=practiceGoals(t.id,'en-US');
+    assert.equal(th.length,2,t.id);
+    assert.equal(en.length,2,t.id);
+    assert.ok(th.every(line=>/[ก-๙]/u.test(line)),t.id);
+    assert.ok(en.every(line=>/[A-Za-z]/.test(line)&&!/[ก-๙]/u.test(line)),t.id);
+    assert.match(goalPanel(en),/data-practice-goals/);
+  }
+  assert.equal(practiceGoals('NEW-001','en-US'),null);
+  assert.equal(goalPanel([]),'');
+  assert.doesNotMatch(goalPanel(['<strong>text']),/<strong>/);
+  for(const locale of ['th-TH','en-US']){
+    const ar=practiceGoals('AR-001',locale).join(' ');
+    assert.doesNotMatch(ar,/persistent|antihistamine|medicamentosa|สเตียรอยด์|ปานกลาง|ต่อเนื่อง/i);
+    assert.doesNotMatch(practiceGoals('SMK-001',locale).join(' '),/varenicline|วาเรนิคลีน/i);
+    assert.doesNotMatch(practiceGoals('HP-001',locale).join(' '),/bismuth|บิสมัท/i);
+  }
+  assert.match(html,/goalPanel\(practiceGoals\(caseId,window\.McsLocale\?\.locale\)\|\|c\.learningObjectives\)/);
+  assert.ok(html.indexOf('goalPanel(c.learningObjectives)')>html.indexOf('await session.finish(picks)'));
+});
+
 test('ARIA separates symptom frequency and quality of life without assigning a patient category',()=>{
   const {rows,sections,where}=cards.hints['AR-001-Q1'];
   assert.deepEqual(sections.map(g=>g.at),[0,2]);
