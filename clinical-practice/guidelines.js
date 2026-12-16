@@ -2,7 +2,7 @@
 // Practice IDs live outside the public bibliography. No scoring or database calls here.
 (() => {
   'use strict';
-  const VERSION = 'g3';
+  const VERSION = 'g4';
   const pending = new Map();
   function validResource(data, schema) {
     if (data?.schema !== schema) return false;
@@ -396,34 +396,69 @@
       topic ? 'แนวทางของชุดนี้' : 'เปิดคลังแนวทาง', 'guide-preview');
     a.prepend(icon(a,'book'));
   }
+  const language = () => window.McsLocale?.locale === 'en-US' ? 'en' : 'th';
+
+  // Keep the original document URL in the library. A specific exercise can
+  // open a different page of the same PDF without creating a duplicate source.
   function reading(entry, lib) {
     if (!entry || !Array.isArray(entry.refs)) return [];
     const topic = lib.topics.find(t => t.id === entry.topic);
     if (!topic) return [];
-    return entry.refs.flatMap(id => {
+    return entry.refs.flatMap((id, i) => {
       const s = lib.index.get(id);
       if (!s || !topic.sourceIds.includes(id)) return [];
-      const link = s.links.find(l => safe(l.url));
-      return link ? [{s, link}] : [];
+      let link = s.links.find(l => safe(l.url));
+      if (!link) return [];
+      if (i === 0 && link.kind === 'pdf' && Number.isInteger(entry.pdfPage) && entry.pdfPage > 0) {
+        const doc = new URL(link.url);
+        doc.hash = 'page=' + entry.pdfPage;
+        link = {...link, url:doc.href};
+      }
+      return [{s, link}];
     });
   }
-  function related(parent, entry, docs) {
+  function related(parent, entry, docs, reviewStatus) {
     const area = node(parent,'div',null,'guide-related');
+    const card = parent.classList.contains('guide-clue');
+    const location = card && entry.where?.[language()];
+    if (location) {
+      const detail = node(area,'div',null,'guide-locator');
+      icon(detail,'clip');
+      original(detail,'span',location);
+    }
     for (const {s, link} of docs) {
       const a = newTab(area, link.url, '', 'guide-cite');
       const by = [s.org || s.journal,s.edition].filter(Boolean).join(' · ');
-      const concise = parent.classList.contains('guide-clue') && s.title.length > 70 &&
-        by && by.length < s.title.length && !docs.some(d => d.s !== s && d.s.org === s.org);
-      a.prepend(original(a, 'span', concise ? by : s.title));
-      if (concise) {
+      const concise = card && s.title.length > 55 && by && by.length < s.title.length &&
+        !docs.some(d => d.s !== s && d.s.org === s.org);
+      const label = concise ? by : s.title;
+      a.prepend(original(a, 'span', label));
+      if (label !== s.title) {
         a.title = s.title;
         original(a, 'span', ' · ' + s.title, 'sr');
       }
       a.removeAttribute('aria-label');
       node(a,'span','เปิดในแท็บใหม่','sr');
+      // Show a second official way to reach the main source when available.
+      // A PDF stays optional for devices that only display web pages well.
+      if (card && s === docs[0].s) {
+        const other = s.links.find(l => l.kind !== link.kind &&
+          ['landing','summary','pdf'].includes(l.kind) && safe(l.url));
+        if (other) {
+          const label = other.kind === 'pdf' ? 'เปิดไฟล์ PDF' : 'หน้าผู้เผยแพร่';
+          const alt = newTab(area,other.url,label,'guide-edition');
+          alt.removeAttribute('aria-label');
+          node(alt,'span','เปิดในแท็บใหม่','sr');
+        }
+      }
     }
-    const more = newTab(area, topicHref(entry.topic, docs[0].s.sourceId), 'ดูหัวข้อนี้ในคลัง', 'guide-more');
+    if (card && reviewStatus === 'pending') {
+      node(area,'small','สรุปเพื่อการฝึก · รอผู้เชี่ยวชาญตรวจทาน','guide-review-status');
+    }
+    const foot = card ? node(area,'div',null,'guide-foot') : area;
+    const more = newTab(foot, topicHref(entry.topic, docs[0].s.sourceId), 'ดูหัวข้อนี้ในคลัง', 'guide-more');
     more.prepend(icon(more, 'book'));
+    return foot;
   }
   function fallback(slot, retry) {
     slot.replaceChildren();
@@ -435,8 +470,70 @@
     newTab(row,'#guidelines','เปิดคลังแนวทาง','guide-more');
   }
 
-  // The prompt is created on demand and disappears with this question. Nothing is
-  // selected or submitted when a learner opens a card or follows a reference.
+  function hasRows(entry, lang) {
+    const rows = entry?.rows?.[lang];
+    return typeof entry?.[lang] === 'string' && entry[lang].trim() &&
+      Array.isArray(rows) && rows.length >= 2 && rows.every(pair =>
+        Array.isArray(pair) && pair.length === 2 && pair.every(v => typeof v === 'string' && v.trim()));
+  }
+
+  // Short series of bands stay in one piece when lines wrap. Explicit logical
+  // operators keep the same emphasis in each row, independent of the case.
+  function ruleText(row, definition) {
+    const points = definition.split(' • ');
+    if (points.length > 1) {
+      const body = node(row,'dd');
+      const list = node(body,'ul',null,'guide-points');
+      if (points.every(t => t.length <= 20)) list.setAttribute('data-compact','');
+      for (const point of points) original(list,'li',point);
+      return;
+    }
+    const parts = definition.split(/ (และ|หรือ|AND|OR) /);
+    if (parts.length === 3) {
+      const body = node(row,'dd');
+      original(body,'span',parts[0] + ' ');
+      original(body,'strong',parts[1],'guide-operator');
+      original(body,'span',' ' + parts[2]);
+      return;
+    }
+    original(row,'dd',definition);
+  }
+
+  // Static reference content only. The renderer has neither the patient's
+  // measurements nor the answer options and never marks a matching row.
+  function summary(panel, entry, lang) {
+    const clue = node(panel,'div',null,'guide-thought');
+    const line = node(clue,'h2',null,'guide-thought-title');
+    icon(line,'bolt');
+    original(line,'span',entry[lang]);
+    const sections = Array.isArray(entry.sections) ? entry.sections : [];
+    const short = entry.rows[lang].every(([key, value]) => key.length <= 16 && value.length <= 20);
+    let list;
+    entry.rows[lang].forEach(([term, definition], i) => {
+      const section = sections.find(s => s?.at === i && s[lang]);
+      if (section) {
+        const heading = node(clue,'h3',null,'guide-section');
+        const number = node(heading,'span',String(sections.indexOf(section) + 1),'guide-section-number');
+        number.setAttribute('aria-hidden','true');
+        original(heading,'span',section[lang]);
+        list = null;
+      }
+      if (!list) {
+        list = node(clue,'dl',null,'guide-rules');
+        if (short) list.setAttribute('data-short','');
+      }
+      const row = node(list,'div',null,'guide-rule');
+      // Preserve both terms for learners matching Thai labels to English
+      // medical terminology. Other parentheses, like units, stay inline.
+      const alt = entry.rows.en[i]?.[0];
+      const bilingual = lang === 'th' && alt && term.endsWith(' (' + alt + ')');
+      const label = original(row,'dt',bilingual ? term.slice(0,-alt.length-3) : term);
+      if (bilingual) original(label,'span',alt,'guide-alt');
+      ruleText(row,definition);
+    });
+  }
+
+  // Construct the card only when requested and discard it on close.
   async function hint(slot, caseId, qid) {
     if (!slot) return;
     if (typeof qid !== 'string' || !qid.startsWith(caseId + '-Q')) {
@@ -452,7 +549,9 @@
       if (!slot.isConnected) return;
       const entry = pack.hints[qid];
       const docs = reading(entry,lib);
-      if (!docs.length || !entry.th || !entry.en) { fallback(slot); return; }
+      const lang = language();
+      if (!docs.length || !hasRows(entry,'th') || !hasRows(entry,'en') ||
+          entry.rows.th.length !== entry.rows.en.length) { fallback(slot); return; }
       const controls = document.createDocumentFragment();
       const row = node(controls,'div',null,'guide-buttons');
       const toggle = button(row, null, 'guide-flip');
@@ -461,42 +560,49 @@
       const deck = node(toggle,'span',null,'guide-deck');
       deck.setAttribute('aria-hidden','true');
       icon(deck, 'bolt');
-      const caption = node(toggle, 'span', 'เปิดการ์ดคำใบ้');
-      const direct = newTab(row,docs[0].link.url,'อ่านแนวทาง','guide-read');
+      const caption = node(toggle, 'span', 'เปิดการ์ดสรุป');
+      const direct = newTab(row,docs[0].link.url,'อ่านต้นฉบับ','guide-read');
       direct.prepend(icon(direct,'book'));
       const panel = node(controls,'div',null,'guide-clue');
       panel.id = 'guide-clue';
       panel.hidden = true;
       panel.setAttribute('role','region');
-      panel.setAttribute('aria-label','คำใบ้จากแนวทาง');
-      toggle.onclick = () => {
-        const open = panel.hidden;
-        toggle.setAttribute('aria-expanded',String(open));
-        caption.textContent = open ? 'เก็บการ์ด' : 'เปิดการ์ดคำใบ้';
-        panel.hidden = !open;
+      panel.setAttribute('aria-label','สรุปจากแนวทาง');
+      const close = () => {
+        panel.hidden = true;
         panel.replaceChildren();
-        if (!open) return;
-        const clue = node(panel,'div',null,'guide-thought');
-        const line = node(clue,'strong',null,'guide-thought-title');
-        icon(line,'bolt');
-        node(line,'span','คำใบ้จากแนวทาง');
-        const text = window.McsLocale?.locale === 'en-US' ? entry.en : entry.th;
-        original(clue,'p',text);
-        related(panel,entry,docs);
-        // Keep the question and selection intact. Only move enough to expose
-        // the prompt on small screens with a sticky confirmation bar.
-        const submit = slot.closest('.q-work')?.querySelector('.q-submit');
+        toggle.setAttribute('aria-expanded','false');
+        caption.textContent = 'เปิดการ์ดสรุป';
+        if (toggle.getBoundingClientRect().top < 76) row.scrollIntoView({block:'start'});
+        toggle.focus({preventScroll:true});
+      };
+      toggle.onclick = () => {
+        if (!panel.hidden) { close(); return; }
+        toggle.setAttribute('aria-expanded','true');
+        caption.textContent = 'เก็บการ์ด';
+        summary(panel,entry,lang);
+        const foot = related(panel,entry,docs,pack.reviewStatus);
+        const fold = button(foot,'เก็บการ์ด','guide-fold-summary');
+        fold.setAttribute('aria-controls', panel.id);
+        icon(fold,'chev');
+        fold.onclick = close;
+        panel.hidden = false;
+        // Keep the sticky confirmation bar clear. For long summaries leave
+        // the controls visible and let the whole page scroll normally.
+        const work = slot.closest('.q-work');
+        const submit = work?.querySelector('.q-submit');
         const limit = Math.min(innerHeight, submit?.getBoundingClientRect().top ?? innerHeight);
-        // offsetHeight uses the final size even during the 3D flip.
-        const overflow = row.getBoundingClientRect().bottom + 14 + panel.offsetHeight + 8 - limit;
-        const available = row.getBoundingClientRect().top - 84;
+        const rect = row.getBoundingClientRect();
+        const overflow = rect.bottom + 14 + panel.offsetHeight + 8 - limit;
+        // Keep short questions readable above the expanded summary. Long
+        // vignettes retain their last few lines without pushing the card away.
+        const prompt = work?.querySelector('legend')?.getBoundingClientRect();
+        const reserve = Math.max(84, Math.min(limit * .35, rect.top - (prompt?.top ?? rect.top) + 12));
+        const available = rect.top - reserve;
         if (overflow > 0 && available > 0) window.scrollBy(0, Math.min(overflow, available));
       };
       slot.onkeydown = event => {
-        if (event.key === 'Escape' && !panel.hidden) {
-          toggle.click();
-          toggle.focus({preventScroll:true});
-        }
+        if (event.key === 'Escape' && !panel.hidden) close();
       };
       slot.replaceChildren(controls);
       if (keepFocus && document.activeElement === document.body) toggle.focus({preventScroll:true});

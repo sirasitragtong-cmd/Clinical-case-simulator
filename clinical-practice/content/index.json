@@ -60,7 +60,8 @@
    "order": 27,
    "refs": [
     "World Health Organization. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control. New edition. Geneva: WHO; 2009.",
-    "World Health Organization. Handbook for Clinical Management of Dengue. Geneva: WHO; 2012."
+    "World Health Organization. Handbook for Clinical Management of Dengue. Geneva: WHO; 2012.",
+    "กรมการแพทย์ กระทรวงสาธารณสุข. แนวทางการวินิจฉัย ดูแลรักษาผู้ป่วยโรคไข้เลือดออก (ฉบับย่อ) พ.ศ. 2566 หน้า 26 และ 46–47."
    ],
    "summary": "ไข้เลือดออก · ยาลดไข้ที่ปลอดภัยและสัญญาณอันตราย",
    "caseType": "integrated",
@@ -85,7 +86,9 @@
    "refs": [
     "Kolasinski SL, Neogi T, Hochberg MC, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149-162.",
     "Lanza FL, Chan FKL, Quigley EMM. Guidelines for prevention of NSAID-related ulcer complications. Am J Gastroenterol. 2009;104(3):728-738.",
-    "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. J Am Geriatr Soc. 2023;71(7):2052-2081."
+    "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. J Am Geriatr Soc. 2023;71(7):2052-2081.",
+    "U.S. Food and Drug Administration. Acetaminophen. Safe use and what to do if too much is taken.",
+    "NICE. Osteoarthritis in over 16s. NG226. Recommendations 1.4.1–1.4.4."
    ],
    "summary": "การใช้ยาแก้ปวดอย่างปลอดภัย · Paracetamol ซ้ำซ้อนและความเสี่ยงของ NSAIDs",
    "caseType": "integrated",

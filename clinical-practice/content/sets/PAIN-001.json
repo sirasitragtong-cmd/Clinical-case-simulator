@@ -72,9 +72,9 @@
    "domain": "Calculation",
    "stem": "ปริมาณ Paracetamol รวมต่อวันของผู้ป่วยเท่าใด และแปลผลอย่างไร",
    "newInfo": "",
-   "explanation": "Paracetamol 500 mg × 2 เม็ด × 4 ครั้ง = 4,000 mg และยาแก้หวัดมี Paracetamol 325 mg × 2 ครั้ง = 650 mg รวม 4,650 mg ต่อวัน ซึ่งเกินขนาดสูงสุด 4 g ต่อวันในผู้ใหญ่ และในผู้สูงอายุหลายแนวทางแนะนำให้ใช้ต่ำกว่านี้ จึงต้องปรับลดและหยุดผลิตภัณฑ์ที่ซ้ำซ้อน",
+   "explanation": "ยาแก้ปวดให้ Paracetamol 500 mg × 2 เม็ด × 4 ครั้ง = 4,000 mg ยาแก้หวัดให้อีก 325 mg × 2 ครั้ง = 650 mg รวม 4,650 mg ใน 24 ชั่วโมง เกินเพดานทั่วไปของผู้ใหญ่ 4,000 mg ตาม FDA หากสงสัยว่าได้รับเกินขนาด ต้องขอความช่วยเหลือทางการแพทย์ทันทีและแจ้งรายการยาทั้งหมดที่ใช้",
    "references": [
-    "Kolasinski SL, Neogi T, Hochberg MC, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149-162."
+    "U.S. Food and Drug Administration. Acetaminophen. Safe use and what to do if too much is taken."
    ],
    "options": [
     {
@@ -151,20 +151,21 @@
   {
    "id": "PAIN-001-Q3",
    "domain": "Therapeutic Decision",
-   "stem": "แผนการรักษาอาการปวดเข่าข้อใดเหมาะสมที่สุด",
+   "stem": "หลังจากทีมรักษาประเมินและจัดการความปลอดภัยของยาเดิมแล้ว แผนดูแลอาการปวดเข่าต่อไปข้อใดเหมาะสมที่สุด",
    "newInfo": "",
-   "explanation": "ACR 2019 แนะนำอย่างหนักแน่นให้ใช้ Topical NSAIDs สำหรับ Knee osteoarthritis ร่วมกับการออกกำลังกายและควบคุมน้ำหนัก ยาทาให้ระดับยาในเลือดต่ำกว่ายารับประทาน จึงเหมาะกับผู้สูงอายุที่เสี่ยงแผลในกระเพาะ ควรปรับ Paracetamol ให้อยู่ในขนาดปลอดภัย การฉีดสเตียรอยด์เข้ากล้ามเป็นประจำไม่ใช่การรักษาที่แนะนำ",
+   "explanation": "หากสงสัยว่าได้รับ Paracetamol เกินขนาด ต้องขอความช่วยเหลือทางการแพทย์ทันที เมื่อจัดการความเสี่ยงนี้แล้ว แนวทาง ACR และ NICE แนะนำ NSAID ชนิดทาสำหรับข้อเข่าเสื่อมร่วมกับการออกกำลังกายตามความเหมาะสม ยาทาออกฤทธิ์เฉพาะที่และมีการดูดซึมเข้าสู่ร่างกายน้อยกว่ายากิน แต่ยังต้องประเมินข้อควรระวังและยาที่ใช้อยู่",
    "references": [
     "Kolasinski SL, Neogi T, Hochberg MC, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149-162.",
-    "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. J Am Geriatr Soc. 2023;71(7):2052-2081."
+    "U.S. Food and Drug Administration. Acetaminophen. Safe use and what to do if too much is taken.",
+    "NICE. Osteoarthritis in over 16s. NG226. Recommendations 1.4.1–1.4.4."
    ],
    "options": [
     {
      "key": "A",
-     "text": "ใช้ Topical NSAID เช่น Diclofenac gel ทาเข่า และลด Paracetamol ให้อยู่ในขนาดปลอดภัย",
+     "text": "ใช้ Diclofenac gel เฉพาะที่ร่วมกับการออกกำลังกายที่เหมาะกับข้อเข่า",
      "correct": true,
      "critical": false,
-     "rationale": "ถูกต้อง ประสิทธิภาพดีและลดความเสี่ยงต่อทางเดินอาหาร"
+     "rationale": "ถูกต้อง เป็นทางเลือกสำหรับการดูแลข้อเข่าหลังจัดการปัญหาความปลอดภัยของยาเดิมแล้ว"
     },
     {
      "key": "B",
@@ -236,7 +237,7 @@
    "newInfo": "",
    "explanation": "Paracetamol (Acetaminophen) พบในยาแก้หวัดและยาแก้ปวดสูตรผสมหลายชนิด ผู้ป่วยควรตรวจฉลากหาชื่อยาซ้ำก่อนใช้ยาเพิ่ม การดื่มแอลกอฮอล์เพิ่มความเสี่ยงต่อตับ และไม่ควรเพิ่มขนาดเองเมื่อยังปวด",
    "references": [
-    "Kolasinski SL, Neogi T, Hochberg MC, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149-162."
+    "U.S. Food and Drug Administration. Acetaminophen. Safe use and what to do if too much is taken."
    ],
    "options": [
     {
@@ -272,12 +273,12 @@
  ],
  "flashcards": [
   {
-   "q": "ขนาดสูงสุดของ Paracetamol ในผู้ใหญ่",
-   "a": "4 g ต่อวัน และควรต่ำกว่านี้ในผู้สูงอายุหรือผู้ที่ดื่มแอลกอฮอล์ประจำ"
+   "q": "การนับ Paracetamol ในผู้ใหญ่",
+   "a": "รวมยาทุกผลิตภัณฑ์ใน 24 ชั่วโมง เพดานทั่วไปของ FDA คือ 4,000 mg และฉลากหรือแพทย์อาจกำหนดต่ำกว่านี้ หากสงสัยว่าเกินขนาด ให้ขอความช่วยเหลือทางการแพทย์ทันที"
   },
   {
-   "q": "ยาลำดับแรกที่แนะนำอย่างหนักแน่นใน Knee osteoarthritis",
-   "a": "Topical NSAIDs ร่วมกับการออกกำลังกายและควบคุมน้ำหนัก"
+   "q": "การดูแลข้อเข่าเสื่อม",
+   "a": "พิจารณา NSAID ชนิดทาร่วมกับการออกกำลังกายที่เหมาะสม โดยประเมินความเสี่ยงจากยาที่ใช้อยู่ด้วย"
   },
   {
    "q": "ปัจจัยเสี่ยงแผลจาก NSAIDs",

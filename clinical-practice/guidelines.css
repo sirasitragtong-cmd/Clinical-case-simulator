@@ -171,23 +171,78 @@ html[lang^="en"] .guide-room .guide-th{display:none}
  content:"";position:absolute;right:16px;top:-1px;width:16px;height:23px;clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%);
  background:#edae27
 }
-.guide-thought{padding:16px 18px 12px}
-.guide-thought-title{display:flex;align-items:center;gap:6px;font-size:15px;color:#794701;padding-right:24px}
-.guide-thought-title .ico{width:17px;height:17px;fill:#ffd479;color:#905708}
-.guide-help .guide-thought p{margin:6px 0 0;line-height:1.75;font-size:16px;color:#27374a;overflow-wrap:anywhere}
+.guide-thought{padding:15px 16px 12px;overflow-wrap:anywhere}
+.guide-thought .guide-thought-title{
+ display:flex;align-items:flex-start;gap:8px;margin:0 20px 10px 0;font-size:17px;line-height:1.5;
+ font-weight:700;color:#643c02;letter-spacing:0
+}
+.guide-thought-title .ico{width:18px;height:18px;margin-top:3px;fill:#ffd479;color:#905708}
+.guide-thought .guide-section{
+ display:flex;gap:7px;align-items:center;color:#714607;font-size:15px;line-height:1.45;
+ font-weight:650;margin:12px 0 6px;letter-spacing:0
+}
+.guide-section .guide-section-number{
+ display:grid;place-items:center;flex:none;border-radius:50%;width:22px;height:22px;
+ color:#644000;background:#ffe5a1;font-size:13px;font-variant-numeric:tabular-nums
+}
+.guide-thought .guide-rules{
+ display:block;background:#fff;border:1px solid #eddbb2;border-radius:12px;
+ padding:0 12px;margin:0;color:#23364e;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums
+}
+.guide-rule{
+ display:grid;grid-template-columns:clamp(116px,30%,184px) minmax(0,1fr);gap:12px;
+ padding:9px 0;align-items:baseline
+}
+.guide-rule+.guide-rule{border-top:1px solid #efe7d7}
+.guide-rule dt,.guide-rule dd{margin:0;padding:0;min-width:0;white-space:normal}
+.guide-rule dt{color:#005e59;font-weight:650}
+.guide-rule dd{font-weight:450;text-wrap:pretty}
+.guide-rule dd:has(.guide-operator),.guide-thought-title>span,.guide-rule dt{text-wrap:balance}
+.guide-rule .guide-operator{color:#005e59;font-weight:750}
+.guide-rule .guide-points{margin:0;line-height:inherit;padding:0 0 0 1.1em;list-style:disc}
+.guide-points li{margin:0;padding:0}
+.guide-points li::marker{color:#49746e}
+.guide-rule .guide-points[data-compact]{
+ display:flex;flex-wrap:wrap;gap:4px 8px;list-style:none;padding:0
+}
+.guide-points[data-compact] li{
+ padding:1px 6px;background:#eff7f6;border-radius:4px;font-size:.96em
+}
+.guide-rule .guide-alt{display:block;color:#465d70;font-size:13px;font-weight:500;line-height:1.45}
+.guide-foot{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;width:100%
+}
+.guide-help .guide-fold-summary{
+ display:inline-flex;gap:4px;align-items:center;justify-content:center;min-height:44px;margin-left:auto;
+ padding:6px 8px;border:0;background:transparent;border-radius:8px;
+ color:#714607;font-size:14px;font-weight:650;line-height:1.5
+}
+.guide-help .guide-fold-summary:hover{background:#ffeabb}
+.guide-fold-summary .ico{width:16px;height:16px;transform:rotate(-90deg)}
+.guide-help :is(.guide-cite,.guide-edition,.guide-more,.guide-fold-summary){scroll-margin-block:84px 176px}
 .guide-related{
  display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;
  padding:6px 16px 8px;background:#f3f9fc;border-radius:14px
 }
-.guide-clue .guide-related{border-top:1px dashed #e2c37c;margin:0 16px;background:transparent;border-radius:0;padding:5px 0}
-.guide-related :is(.guide-cite,.guide-more),.guide-unavailable .guide-more{
+.guide-clue .guide-related{
+ border-top:1px dashed #e2c37c;margin:0 16px;background:transparent;border-radius:0;padding:5px 0;
+ flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 16px
+}
+.guide-locator{
+ display:flex;gap:6px;align-items:flex-start;flex-basis:100%;min-width:0;margin:5px 0 0;
+ font-size:14px;line-height:1.5;color:#624c24;overflow-wrap:anywhere
+}
+.guide-locator .ico{width:15px;height:15px;margin-top:3px}
+.guide-related :is(.guide-cite,.guide-edition,.guide-more),.guide-unavailable .guide-more{
  min-height:44px;display:inline-flex;align-items:center;gap:6px;max-width:100%;
  color:#005e59;font-size:14px;line-height:1.55;text-decoration-thickness:1px;text-underline-offset:3px;
  padding:6px 2px;border-radius:6px;overflow-wrap:anywhere
 }
 .guide-related .guide-cite{color:#344c65}
+.guide-related .guide-review-status{flex-basis:100%;color:#675530;font-size:13px;line-height:1.5;margin:0 0 2px}
+.guide-related .guide-edition{font-weight:550}
 .guide-related .guide-cite:hover{color:#3945b8;text-decoration-thickness:2px}
-.guide-related .guide-cite .ico,.guide-related .guide-more .ico,.guide-unavailable .ico{width:16px;height:16px}
+.guide-related :is(.guide-cite,.guide-edition,.guide-more) .ico,.guide-unavailable .ico{width:16px;height:16px}
 .guide-related .guide-more{font-weight:650;text-decoration:none}
 .guide-unavailable .guide-more{font-weight:600}
 .guide-unavailable button{color:var(--teal);background:#fff;border:1px solid #9dbebc}
@@ -196,15 +251,31 @@ html[lang^="en"] .guide-room .guide-th{display:none}
 .guide-loading{background:#f3f7fa}
 [data-guide-review] .guide-related{margin:12px 0}
 #main .q-reason .guide-link .ico{vertical-align:middle;width:16px;height:16px;margin-inline-start:4px}
+@container (min-width:540px){
+ .guide-thought .guide-rules{font-size:16px;padding:0 14px}
+ .guide-thought .guide-thought-title{font-size:18px}
+}
+@container (max-width:425px){
+ .guide-thought{padding:12px 11px 10px}
+ .guide-thought .guide-rules{padding:0 10px}
+ .guide-thought .guide-section{margin-top:10px}
+ .guide-rule{display:block;padding:8px 0}
+ .guide-rule .guide-alt{display:inline;margin-inline-start:7px}
+ .guide-rule dd{margin-top:2px}
+ .guide-rules[data-short] .guide-rule{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .guide-rules[data-short] dd{margin:0}
+ .guide-clue .guide-related{margin:0 12px}
+}
 @container (max-width:370px){
  .guide-buttons{gap:8px}
  .guide-help :is(.guide-flip,.guide-read){padding:8px 10px;font-size:14px;gap:5px;flex:1 1 auto}
  .guide-help .guide-read .ico:first-child{display:none}
- .guide-thought{padding:14px 14px 10px}
- .guide-clue .guide-related{margin:0 12px}
+ .guide-buttons{display:grid;grid-template-columns:1.1fr 1fr}
+ .guide-thought .guide-thought-title{font-size:16px}
+ .guide-fold-summary .ico{width:14px;height:14px}
 }
 @container (max-width:275px){
- .guide-buttons{display:grid;gap:7px}
+ .guide-buttons{grid-template-columns:1fr;gap:7px}
  .guide-help .guide-loading{min-height:99px}
  .guide-help .guide-read .ico:first-child{display:block}
 }

@@ -4,7 +4,7 @@
   'use strict';
   const base = window.MCSSpark;
   if (!base) return;
-  const VERSION = 'g3';
+  const VERSION = 'g4';
   const names = Object.freeze({1: 'พื้นฐาน', 2: 'ปานกลาง', 3: 'ขั้นสูง'});
   const day = ms => Math.floor((ms + 25200000) / 86400000);
   const subject = () => window.MCSOnlineAccountState?.subject || null;

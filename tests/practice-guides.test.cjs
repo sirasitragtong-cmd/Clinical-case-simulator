@@ -49,7 +49,7 @@ function checkMapping(entry, set) {
   assert.equal(new Set(entry.refs).size,entry.refs.length);
   for (const id of entry.refs) assert.ok(topics.get(entry.topic)?.sourceIds.includes(id),set+' '+id);
 }
-test('every practice question has an individual Thai and English prompt without answer keys', () => {
+test('every practice question has a bilingual summary without answer keys', () => {
   const expected = json('content/index').sets.flatMap(({id}) => json('content/sets/'+id).questions.map(q=>q.id));
   const remote = (key,nsets,nq) => {
     for(let i=1;i<=nsets;i++) for(let q=1;q<=nq;q++) expected.push(key+'-'+String(i).padStart(3,'0')+'-Q'+q);
@@ -64,14 +64,110 @@ test('every practice question has an individual Thai and English prompt without 
   assert.deepEqual(new Set(Object.values(cards.practice).flat().map(p=>p.id)),ids);
   for (const [qid,entry] of Object.entries(cards.hints)) {
     checkMapping(entry,qid.split('-Q')[0]);
-    assert.deepEqual(Object.keys(entry).sort(),['en','refs','th','topic']);
-    assert.match(entry.th,/[ก-๙]/);
-    assert.match(entry.en,/[a-z]/i);
-    assert.doesNotMatch(entry.en,/[ก-๙]/);
-    assert.doesNotMatch(entry.th+' '+entry.en,/ตอบข้อ\s*[A-Dกขคง]|ตัวเลือก\s*[A-D]\b|correct (?:answer|option) is/i);
+    const allowed = new Set(['topic','refs','th','en','rows','sections','where','pdfPage']);
+    assert.ok(Object.keys(entry).every(k=>allowed.has(k)),qid);
+    assert.deepEqual(Object.keys(entry.rows).sort(),['en','th']);
+    assert.equal(entry.rows.en.length,entry.rows.th.length,qid);
+    for (const lang of ['th','en']) {
+      const rows=entry.rows[lang];
+      assert.ok(rows.length>=2 && rows.length<=7,qid);
+      const terms=new Set();
+      for (const pair of rows) {
+        assert.ok(Array.isArray(pair) && pair.length===2,qid);
+        assert.ok(pair.every(v=>typeof v==='string' && v && v===v.trim()),qid);
+        terms.add(pair[0]);
+      }
+      assert.equal(terms.size,rows.length,qid+' '+lang+' ambiguous row labels');
+      assert.ok(typeof entry[lang]==='string' && entry[lang].trim(),qid);
+      const text=[entry[lang],...rows.flat()].join(' ');
+      if (lang==='th') assert.match(text,/[ก-๙]/,qid);
+      else { assert.match(text,/[a-z]/i,qid); assert.doesNotMatch(text,/[ก-๙]/,qid); }
+      assert.doesNotMatch(text,/ตอบข้อ\s*[A-Dกขคง]|ตัวเลือก\s*[A-D]\b|correct (?:answer|option) is|ผู้ป่วยรายนี้|คำตอบคือ|ในเคสนี้|for this patient|in this case\b|<\/?[a-z]+[ >]/i,qid);
+      if(entry.where) assert.ok(entry.where[lang],qid);
+    }
+    if (entry.sections) {
+      assert.equal(entry.sections[0].at,0);
+      let at=-1;
+      for(const group of entry.sections){
+        assert.ok(group.th && group.en && Number.isInteger(group.at) && group.at>at && group.at<entry.rows.th.length,qid);
+        at=group.at;
+      }
+    }
+    if (entry.pdfPage) {
+      assert.equal(docs.get(entry.refs[0]).links[0].kind,'pdf',qid);
+      assert.ok(Number.isInteger(entry.pdfPage) && entry.pdfPage>0,qid);
+    }
   }
-  for (const lang of ['th','en']) assert.equal(new Set(Object.values(cards.hints).map(h=>h[lang])).size,expected.length);
+  for (const lang of ['th','en']) {
+    const distinct = new Set(Object.values(cards.hints).map(h=>JSON.stringify(h.rows[lang])));
+    assert.equal(distinct.size,expected.length,'individual summaries in '+lang);
+  }
 });
+test('each paired row has the same numerical values in both languages',()=>{
+  // Words and reference labels may be ordered differently in the two languages.
+  // Check each row, including repeated values, rather than comparing whole packs.
+  const values = parts => (parts.join(' ').replace(/\btwice\b/gi,'2')
+    .replace(/(\d),(?=\d{3})/g,'$1').match(/\d+(?:\.\d+)?/g) || [])
+    .map(Number).sort((a,b)=>a-b);
+  for(const [id,{rows}] of Object.entries(cards.hints)) {
+    rows.th.forEach((pair,i)=>assert.deepEqual(values(pair),values(rows.en[i]),id+' row '+(i+1)));
+  }
+});
+
+test('in-repo practice summaries do not quote the exercise or a complete choice',()=>{
+  const clean = s => s.normalize('NFC').replace(/[\u200b\s.()'‘’"“”,:·–‐‑-]/gu,'').toLowerCase();
+  for(const {id} of json('content/index').sets) for(const q of json('content/sets/'+id).questions){
+    const hint=cards.hints[q.id];
+    for(const lang of ['th','en']){
+      const text=clean([hint[lang],...hint.rows[lang].flat()].join(' '));
+      for(const phrase of [q.stem,...q.options.map(o=>o.text)]){
+        const value=clean(phrase);
+        // A single short number or unit can also be a published threshold.
+        if(value.length>4) assert.ok(!text.includes(value),q.id+' '+lang);
+      }
+    }
+  }
+});
+
+test('safety-sensitive summaries keep home and hospital thresholds in their own contexts',()=>{
+  const home=cards.hints['DENG-001-Q3'];
+  assert.equal(home.refs[0],'set-cdc-dengue-home');
+  assert.match(home.rows.th[0][1],/3 ครั้งใน 24 ชั่วโมง/);
+  assert.match(home.rows.en[0][1],/3 times in 24 hours/);
+  const dka=cards.hints['DM-001-Q4'];
+  for (const lang of ['th','en']) {
+    assert.match(dka.rows[lang].at(-1)[1],/<3\.5 mmol\/L.*>3\.5 mmol\/L/);
+  }
+});
+
+test('ARIA separates symptom frequency and quality of life without assigning a patient category',()=>{
+  const {rows,sections,where}=cards.hints['AR-001-Q1'];
+  assert.deepEqual(sections.map(g=>g.at),[0,2]);
+  assert.equal(rows.th.length,4);
+  assert.match(rows.th[0][1],/น้อยกว่า 4 วัน.*หรือ.*น้อยกว่า 4 สัปดาห์/);
+  assert.match(rows.th[1][1],/มากกว่า 4 วัน.*และ.*มากกว่า 4 สัปดาห์/);
+  assert.match(rows.en[0][1],/fewer than 4 days.*\bor\b.*fewer than 4 consecutive weeks/i);
+  assert.match(rows.en[1][1],/more than 4 days.*\band\b.*more than 4 consecutive weeks/i);
+  assert.match(rows.th[3][1],/อย่างน้อย 1/);
+  assert.match(rows.en[3][1],/at least 1/i);
+  assert.match(where.th,/99.*100/);
+  for(const lang of ['th','en']){
+    const text=rows[lang].flat().join(' ');
+    assert.doesNotMatch(text,/8 (?:สัปดาห์|weeks)|(?:intermittent|persistent),\s*(?:mild|moderate)/i);
+  }
+});
+
+test('weight bands stay complete and unselected in the reference table',()=>{
+  const q=cards.hints['TB-001-Q2'];
+  for(const lang of ['th','en']){
+    const rows=q.rows[lang];
+    assert.equal(rows.length,5);
+    assert.deepEqual(rows.map(([term])=>Number(term.match(/\d+/)[0])),[25,30,35,50,65]);
+    assert.deepEqual(rows.map(([,body])=>Number(body.match(/\d+/)[0])),[2,3,4,4,5]);
+    assert.doesNotMatch(JSON.stringify(rows),/52|selected|highlight|\bcorrect\b/);
+  }
+});
+
 test('placement has review sources by stable id, never a training hint', () => {
   const {questions} = json('content/placement');
   assert.deepEqual(Object.keys(cards.placementReview).sort(),questions.map(q=>q.id).sort());
@@ -132,7 +228,7 @@ test('the opening brief offers its topic in another tab without selecting an ans
   await f.api.preview(old,'AR-001');
   assert.equal(old.children.length,0);
 });
-test('a hint is opt-in, language-aware, non-submitting and dismissible with Escape', async () => {
+test('a summary is opt-in, language-aware, non-submitting and dismissible with Escape', async () => {
   const f=fixture(),entry=cards.hints['AR-001-Q1'];
   for(const locale of ['th-TH','en-US']){
     f.window.McsLocale.locale=locale;
@@ -146,7 +242,9 @@ test('a hint is opt-in, language-aware, non-submitting and dismissible with Esca
     assert.equal(direct.rel,'noopener noreferrer');
     flip.click();
     assert.equal(flip.attrs['aria-expanded'],'true');
-    assert.equal(panel.find('guide-thought').children[1].textContent,entry[locale.slice(0,2)]);
+    assert.equal(panel.find('guide-thought-title').children[1].textContent,entry[locale.slice(0,2)]);
+    assert.ok(panel.find('guide-rule'));
+    assert.equal(flip.children[1].textContent,'เก็บการ์ด');
     assert.equal(panel.find('guide-more').attrs.href,'#guidelines/'+entry.topic+'/'+entry.refs[0]);
     slot.onkeydown({key:'Escape'});
     assert.equal(f.document.activeElement,flip);
@@ -154,6 +252,66 @@ test('a hint is opt-in, language-aware, non-submitting and dismissible with Esca
   }
   assert.equal(f.requests.length,2,'reuses both local resources');
 });
+test('every card shows its full neutral rule list and the right source in both languages',async()=>{
+  const f=fixture();
+  for(const [id,entry] of Object.entries(cards.hints)) for (const lang of ['th','en']) {
+    const slot=f.slot();
+    f.window.McsLocale.locale=lang==='th'?'th-TH':'en-US';
+    await f.api.hint(slot,id.split('-Q')[0],id);
+    const flip=slot.find('guide-flip'),panel=slot.find('guide-clue');
+    assert.ok(flip && panel && panel.hidden && !panel.children.length,id);
+    flip.click();
+    const list=panel.find('guide-thought').children.filter(el=>el.tag==='dl');
+    assert.equal(list.length,entry.sections?.length || 1,id);
+    const rows=list.flatMap(el=>el.children);
+    assert.equal(rows.length,entry.rows[lang].length,id);
+    rows.forEach((row,i)=>{
+      assert.equal(row.className,'guide-rule');
+      const [label,body]=row.children;
+      assert.equal(label.tag,'dt');
+      assert.equal(body.tag,'dd');
+      const points=body.find('guide-points');
+      const text=points?points.children.map(el=>el.textContent).join(' • '):
+        body.children.length?body.children.map(el=>el.textContent).join(''):body.textContent;
+      assert.equal(text,entry.rows[lang][i][1],id);
+      const alt=label.find('guide-alt');
+      assert.equal(label.textContent+(alt?' ('+alt.textContent+')':''),entry.rows[lang][i][0],id);
+    });
+    const doc = new URL(docs.get(entry.refs[0]).links[0].url);
+    if(entry.pdfPage)doc.hash='page='+entry.pdfPage;
+    assert.equal(slot.find('guide-read').attrs.href,doc.href,id);
+    assert.equal(panel.find('guide-cite').attrs.href,doc.href,id);
+    const {links}=docs.get(entry.refs[0]);
+    const other=links.find(l=>l.kind!==links[0].kind && ['landing','summary','pdf'].includes(l.kind));
+    const edition=panel.find('guide-edition');
+    assert.equal(edition?.attrs.href,other?.url,id);
+    if(other) assert.equal(edition.target,'_blank');
+    assert.equal(!!panel.find('guide-review-status'),cards.reviewStatus==='pending');
+    const more=panel.find('guide-more');
+    assert.equal(more.attrs.href,'#guidelines/'+entry.topic+'/'+entry.refs[0]);
+    const bottom=panel.find('guide-fold-summary');
+    assert.equal(bottom.type,'button');
+    bottom.click();
+    assert.ok(panel.hidden && !panel.children.length);
+    assert.equal(f.document.activeElement,flip);
+    assert.equal(flip.attrs['aria-expanded'],'false');
+  }
+  assert.deepEqual(f.requests,['guideline-library','guide-cards']);
+});
+
+test('a damaged summary cannot display partial clinical rules or hide another question', async()=>{
+  const f=fixture(name=>{
+    const data=json('data/'+name);
+    if(name==='guide-cards')data.hints['AR-001-Q1'].rows.en[0]=['broken'];
+    return data;
+  });
+  const bad=f.slot(),good=f.slot();
+  await f.api.hint(bad,'AR-001','AR-001-Q1');
+  assert.ok(!bad.find('guide-flip') && bad.find('guide-more'));
+  await f.api.hint(good,'AR-001','AR-001-Q2');
+  assert.ok(good.find('guide-flip'));
+});
+
 test('wrong case and detached slots cannot reveal an unrelated hint', async () => {
   const f=fixture(),wrong=f.slot(),old=f.slot();
   await f.api.hint(wrong,'AR-001','HF-001-Q1');
