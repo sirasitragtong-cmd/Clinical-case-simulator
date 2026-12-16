@@ -21,6 +21,16 @@ function time(parent,t){
     el.lang='en-US';
   }
 }
+// One compact Bangkok time for dense tables.
+function shortTime(parent,t){
+  if(!t?.toDate){add(parent,'span','—');return;}
+  const date=t.toDate();
+  const p=Object.fromEntries(zones[0][0].formatToParts(date).map(x=>[x.type,x.value]));
+  const el=add(parent,'time',p.year+'-'+p.month+'-'+p.day+' '+p.hour+':'+p.minute+' ICT');
+  el.dateTime=date.toISOString();
+  el.translate=false;
+  el.lang='en-US';
+}
 // Only leaf values (never labels, errors or views) are exempt from localization.
 function original(value){
   const el=document.createElement('bdi');
@@ -113,6 +123,28 @@ function csv(rows){
   a.href = url; a.download = 'mcs-results.csv'; a.click();
   setTimeout(()=>URL.revokeObjectURL(url),0);
 }
+// Learner levels (mcs_users). Self-reported practice data: no names, emails or user IDs leave this page.
+const tierNames = new Map([[1,'พื้นฐาน'],[2,'ปานกลาง'],[3,'ขั้นสูง']]);
+const sourceNames = new Map([['placement','แบบวัดระดับ'],['manual','เลือกเอง'],['adaptive','ปรับอัตโนมัติ'],['account','จากบัญชี']]);
+const tally = n => Number.isSafeInteger(n) && n >= 0 && n <= 1e6 ? n : null;
+function learner(doc){
+  const d = doc.data() || {}, p = d.placement;
+  const placed = p && [p.b,p.i,p.a].every(n=>Number.isInteger(n) && n >= 0 && n <= 4) ? [p.b,p.i,p.a] : null;
+  const answered = tally(d.answered), correct = tally(d.correct);
+  return {level:tierNames.has(d.level)?d.level:0, source:sourceNames.has(d.levelSource)?d.levelSource:'',
+    placed, sets:tally(d.sets), answered, correct:correct!==null && answered!==null && correct<=answered?correct:null,
+    updatedAt:d.updatedAt?.toDate?d.updatedAt:null};
+}
+function learnerCsv(rows){
+  const cells = r => [r.level||'',r.source,...(r.placed||['','','']),r.sets??'',r.answered??'',r.correct??'',
+    r.updatedAt?r.updatedAt.toDate().toISOString():''];
+  const data = ['level,levelSource,placementBasic,placementIntermediate,placementAdvanced,sets,answered,correct,updatedAt',
+    ...rows.map(r=>cells(r).join(','))].join('\r\n');
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob(['﻿',data],{type:'text/csv;charset=utf-8'}));
+  a.href = url; a.download = 'mcs-learner-levels.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),0);
+}
 function mayPreview(event,status){
   return event.ready === true && event.cancelled === false &&
     status?.bankVersion === event.bankVersion && id(status?.runId) &&
@@ -152,6 +184,63 @@ export function mount(panel,db,current,fail){
   bank.setAttribute('aria-live','polite');
   const refresh = button(training,'อัปเดตข้อมูล',overview);
   refresh.className = 'secondary';
+  const people = section('ข้อมูลผู้เรียน');
+  people.className = 'wide learners';
+  add(people,'p','ระดับความยากและยอดการฝึกที่ผู้เรียนบันทึกจากบัญชีของตนเอง ไม่มีชื่อ อีเมล หรือรหัสผู้ใช้');
+  const roll = add(people,'div');
+  roll.setAttribute('aria-live','polite');
+  const loadPeople = button(people,'ดูข้อมูลผู้เรียน',learners);
+  loadPeople.className = 'secondary';
+  let peopleTicket = 0;
+  // Read on request only (up to 500 documents), never on page open.
+  async function learners(){
+    const ticket = ++peopleTicket, live = () => active() && ticket === peopleTicket;
+    loadPeople.disabled = true;
+    roll.replaceChildren();
+    add(roll,'p','กำลังอ่านข้อมูลผู้เรียน…');
+    try{
+      const snap = await read(db.collection('mcs_users').orderBy('updatedAt','desc').limit(500));
+      if(!live())return;
+      const rows = snap.docs.map(learner);
+      roll.replaceChildren();
+      loadPeople.textContent = 'อัปเดตข้อมูลผู้เรียน';
+      if(!rows.length){add(roll,'p','ยังไม่มีผู้เรียนบันทึกข้อมูล');return}
+      const counts = [0,0,0,0];
+      for(const r of rows)counts[r.level]++;
+      add(roll,'strong','ผู้เรียน '+rows.length+' คน');
+      const list = add(roll,'ul');
+      for(const n of [1,2,3,0])if(n||counts[0])parts(add(list,'li'),n?tierNames.get(n):'ยังไม่มีระดับ',' · ','จำนวน '+counts[n]+' คน');
+      if(snap.size >= 500)add(roll,'p','แสดง 500 คนที่อัปเดตล่าสุด');
+      const row = table(roll,'ผู้เรียนที่อัปเดตล่าสุด',['ลำดับ','ระดับ','ที่มาของระดับ','ผลวัดระดับ (พื้นฐาน / ปานกลาง / ขั้นสูง)','ชุดที่ฝึก','ตอบถูก / ตอบทั้งหมด','อัปเดตล่าสุด']);
+      const state = add(roll,'p');
+      state.setAttribute('role','status');
+      const more = button(roll,'ดูเพิ่ม',()=>show(20));
+      let shown = 0;
+      function show(n){
+        for(const r of rows.slice(shown,shown+n)){
+          const when = document.createElement('span');
+          shortTime(when,r.updatedAt);
+          row(String(++shown),r.level?tierNames.get(r.level):'ยังไม่มีระดับ',r.source?sourceNames.get(r.source):'—',
+            r.placed?r.placed.join(' / '):'—',r.sets===null?'—':String(r.sets),
+            r.answered===null?'—':(r.correct===null?'—':r.correct)+' / '+r.answered,when);
+        }
+        state.textContent = 'แสดง '+shown+' คน';
+        more.hidden = shown >= rows.length;
+      }
+      show(20);
+      const download = button(roll,'ดาวน์โหลด CSV',()=>learnerCsv(rows));
+      download.className = 'secondary';
+      add(roll,'p','ไฟล์มีเฉพาะระดับและยอดการฝึก ไม่มีชื่อ อีเมล หรือรหัสผู้ใช้');
+    }catch(e){
+      if(!live())return;
+      roll.replaceChildren();
+      // Until the owner publishes the mcs_users rule, this section alone says so; the rest of the console keeps working.
+      if(e?.code === 'permission-denied'){
+        add(roll,'strong','รอเปิดสิทธิ์อ่านข้อมูลผู้เรียน');
+        add(roll,'p','เจ้าของโครงการต้องเผยแพร่กฎความปลอดภัยของ mcs_users ใน Firebase Console ก่อน ระหว่างนี้ระดับของผู้เรียนยังเก็บในเบราว์เซอร์ของแต่ละคนตามปกติ');
+      } else add(roll,'p','อ่านข้อมูลผู้เรียนไม่สำเร็จ กรุณาลองอีกครั้ง');
+    }finally{if(live())loadPeople.disabled = false}
+  }
   const report = add(panel,'section');
   report.hidden = true;
 

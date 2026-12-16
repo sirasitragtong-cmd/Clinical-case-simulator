@@ -1,0 +1,293 @@
+{
+ "id": "AF-001",
+ "topic": "Atrial Fibrillation",
+ "title": "Atrial Fibrillation in an Older Adult: Stroke Prevention and Apixaban Dosing",
+ "level": "Advanced",
+ "tier": 3,
+ "estimatedMinutes": 9,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานด้านเภสัชกรรมคลินิกในโรงพยาบาล มีหน้าที่ประเมินข้อมูลผู้ป่วย คำนวณขนาดยา ค้นหาปฏิกิริยาระหว่างยา และวางแผนติดตามความปลอดภัยร่วมกับทีมสหวิชาชีพ ภายใต้การกำกับดูแลของเภสัชกรและแพทย์",
+ "patientProfile": {
+  "text": "ผู้ป่วยหญิงไทยอายุ 82 ปี มีอาการใจสั่นและเหนื่อยง่ายขึ้นมา 1 สัปดาห์ คลื่นไฟฟ้าหัวใจพบ Atrial fibrillation แพทย์เตรียมเริ่มยาป้องกันโรคหลอดเลือดสมอง มีโรคความดันโลหิตสูงและเบาหวานชนิดที่ 2 ไม่เคยเป็นโรคหลอดเลือดสมองหรือหัวใจล้มเหลว ผล Echocardiogram ไม่พบลิ้นหัวใจไมตรัลตีบและไม่มีลิ้นหัวใจเทียม ผู้ป่วยมักรับประทาน Ibuprofen เมื่อปวดเข่า",
+  "table": [
+   {
+    "label": "Age",
+    "value": "82 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Female"
+   },
+   {
+    "label": "Body Weight",
+    "value": "55 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Cardiology clinic"
+   },
+   {
+    "label": "ECG",
+    "value": "Atrial fibrillation, ventricular rate 112 bpm"
+   },
+   {
+    "label": "Blood Pressure",
+    "value": "136/82 mmHg"
+   },
+   {
+    "label": "Echocardiogram",
+    "value": "LVEF 60%, no mitral stenosis, no prosthetic valve"
+   },
+   {
+    "label": "Past Medical History",
+    "value": "Hypertension; type 2 diabetes mellitus"
+   },
+   {
+    "label": "History of Stroke, TIA, Heart Failure or Vascular Disease",
+    "value": "None"
+   },
+   {
+    "label": "Serum Creatinine",
+    "value": "1.1 mg/dL"
+   },
+   {
+    "label": "Hemoglobin",
+    "value": "12.5 g/dL"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Amlodipine 5 mg once daily; Metformin 500 mg twice daily; Ibuprofen 400 mg as needed"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "คำนวณ CHA2DS2-VASc score",
+  "เลือกยาต้านการแข็งตัวของเลือดและขนาด Apixaban ตามเกณฑ์ปรับขนาด",
+  "เลือกยาควบคุมอัตราการเต้นของหัวใจ",
+  "ค้นหาปฏิกิริยาระหว่างยาที่เพิ่มความเสี่ยงเลือดออก",
+  "แนะนำการจัดการเมื่อลืมรับประทานยา"
+ ],
+ "questions": [
+  {
+   "id": "AF-001-Q1",
+   "domain": "Calculation",
+   "stem": "CHA2DS2-VASc score ของผู้ป่วยรายนี้เท่ากับเท่าใด",
+   "newInfo": "",
+   "explanation": "CHA2DS2-VASc ให้คะแนน Congestive heart failure 1, Hypertension 1, Age ≥75 ปี 2, Diabetes 1, Stroke/TIA 2, Vascular disease 1, Age 65–74 ปี 1 และ Sex category (female) 1 ผู้ป่วยได้ความดันโลหิตสูง 1 + อายุ ≥75 ปี 2 + เบาหวาน 1 + เพศหญิง 1 = 5 คะแนน แนวทาง 2023 ACC/AHA/ACCP/HRS แนะนำยาต้านการแข็งตัวของเลือดเมื่อคะแนนตั้งแต่ 3 ในเพศหญิง",
+   "references": [
+    "Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "3 คะแนน",
+     "correct": false,
+     "critical": false,
+     "rationale": "นับอายุ ≥75 ปีเป็น 1 คะแนน และไม่ได้นับเพศหญิง"
+    },
+    {
+     "key": "B",
+     "text": "5 คะแนน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง: ความดัน 1 + อายุ 2 + เบาหวาน 1 + เพศหญิง 1"
+    },
+    {
+     "key": "C",
+     "text": "6 คะแนน",
+     "correct": false,
+     "critical": false,
+     "rationale": "นับ Vascular disease ทั้งที่ผู้ป่วยไม่มี"
+    },
+    {
+     "key": "D",
+     "text": "7 คะแนน",
+     "correct": false,
+     "critical": false,
+     "rationale": "นับประวัติ Stroke/TIA ทั้งที่ผู้ป่วยไม่มี"
+    }
+   ]
+  },
+  {
+   "id": "AF-001-Q2",
+   "domain": "Therapeutic Decision",
+   "stem": "การป้องกันโรคหลอดเลือดสมองข้อใดเหมาะสมที่สุดสำหรับผู้ป่วยรายนี้",
+   "newInfo": "",
+   "explanation": "แนวทาง 2023 แนะนำ DOAC มากกว่า Warfarin ในผู้ที่ไม่มีลิ้นหัวใจเทียมชนิดกลไกหรือ Moderate–severe mitral stenosis ตามเอกสารกำกับยา Apixaban ให้ลดขนาดเป็น 2.5 mg วันละ 2 ครั้ง เมื่อมีอย่างน้อย 2 ใน 3 ข้อ ได้แก่ อายุ ≥80 ปี น้ำหนัก ≤60 kg และ Serum creatinine ≥1.5 mg/dL ผู้ป่วยมีอายุ 82 ปีและน้ำหนัก 55 kg จึงเข้าเกณฑ์ Aspirin เดี่ยวไม่แนะนำสำหรับป้องกันโรคหลอดเลือดสมองใน AF",
+   "references": [
+    "Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156.",
+    "Bristol-Myers Squibb Company. ELIQUIS (apixaban) tablets: Prescribing Information."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Apixaban 5 mg วันละ 2 ครั้ง",
+     "correct": false,
+     "critical": true,
+     "rationale": "ผู้ป่วยเข้าเกณฑ์ลดขนาด 2 ข้อ ขนาดนี้สูงเกินและเพิ่มความเสี่ยงเลือดออก"
+    },
+    {
+     "key": "B",
+     "text": "Apixaban 2.5 mg วันละ 2 ครั้ง",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เข้าเกณฑ์ลดขนาด: อายุ ≥80 ปี และน้ำหนัก ≤60 kg"
+    },
+    {
+     "key": "C",
+     "text": "Aspirin 81 mg วันละครั้งแทนยาต้านการแข็งตัวของเลือด",
+     "correct": false,
+     "critical": true,
+     "rationale": "Aspirin เดี่ยวป้องกันโรคหลอดเลือดสมองใน AF ได้ไม่เพียงพอ"
+    },
+    {
+     "key": "D",
+     "text": "Apixaban 2.5 mg วันละครั้ง",
+     "correct": false,
+     "critical": false,
+     "rationale": "ความถี่ไม่ถูกต้อง Apixaban ใช้วันละ 2 ครั้ง"
+    }
+   ]
+  },
+  {
+   "id": "AF-001-Q3",
+   "domain": "Therapeutic Decision",
+   "stem": "การควบคุมอัตราการเต้นของหัวใจข้อใดเหมาะสมที่สุด",
+   "newInfo": "ผู้ป่วยยังใจสั่น อัตราการเต้นของหัวใจขณะพัก 112 ครั้งต่อนาที LVEF 60%",
+   "explanation": "แนวทาง 2023 แนะนำ Beta-blocker หรือ Non-dihydropyridine calcium channel blocker สำหรับควบคุมอัตราการเต้นของหัวใจในผู้ที่ LVEF มากกว่า 40% โดยเริ่มขนาดต่ำและปรับตามอาการ Dihydropyridine เช่น Nifedipine ไม่ลดอัตราการเต้นของหัวใจและอาจทำให้เต้นเร็วขึ้น และไม่ใช้ยาต้านหัวใจเต้นผิดจังหวะ 2 ชนิดร่วมกันในลักษณะนี้",
+   "references": [
+    "Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "เริ่ม Beta-blocker เช่น Bisoprolol ขนาดต่ำ แล้วปรับตามอัตราการเต้นของหัวใจ",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เหมาะกับผู้ที่ LVEF ปกติ"
+    },
+    {
+     "key": "B",
+     "text": "ไม่ต้องควบคุม เพราะอัตราการเต้น 112 ครั้งต่อนาทีถือว่าอยู่ในเกณฑ์ปกติ",
+     "correct": false,
+     "critical": false,
+     "rationale": "ผู้ป่วยมีอาการและอัตราสูงกว่าเป้าหมาย"
+    },
+    {
+     "key": "C",
+     "text": "ใช้ Amiodarone ขนาดสูงร่วมกับ Dronedarone เพื่อให้หัวใจกลับจังหวะเร็วขึ้น",
+     "correct": false,
+     "critical": true,
+     "rationale": "การใช้ร่วมกันเพิ่มความเสี่ยงหัวใจเต้นผิดจังหวะรุนแรง"
+    },
+    {
+     "key": "D",
+     "text": "หยุด Amlodipine แล้วเปลี่ยนเป็น Nifedipine ชนิดออกฤทธิ์สั้นขนาดสูงเพื่อลดชีพจร",
+     "correct": false,
+     "critical": false,
+     "rationale": "Dihydropyridine ไม่ลดอัตราการเต้นของหัวใจ"
+    }
+   ]
+  },
+  {
+   "id": "AF-001-Q4",
+   "domain": "Drug Interaction",
+   "stem": "คำแนะนำข้อใดเหมาะสมที่สุด",
+   "newInfo": "แพทย์เริ่ม Apixaban แล้ว ผู้ป่วยถามว่าจะรับประทาน Ibuprofen ต่อได้หรือไม่เมื่อปวดเข่า",
+   "explanation": "NSAIDs ยับยั้งการทำงานของเกล็ดเลือดและระคายเคืองทางเดินอาหาร เมื่อใช้ร่วมกับ Apixaban เพิ่มความเสี่ยงเลือดออกอย่างมีนัยสำคัญ ควรหลีกเลี่ยงและเลือกยาที่ปลอดภัยกว่า เช่น Paracetamol หรือยาทาเฉพาะที่ตามดุลยพินิจของแพทย์ การหยุด Apixaban เองเพิ่มความเสี่ยงโรคหลอดเลือดสมอง",
+   "references": [
+    "Bristol-Myers Squibb Company. ELIQUIS (apixaban) tablets: Prescribing Information.",
+    "Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ใช้ Ibuprofen ได้ตามเดิม เพราะ Apixaban ไม่มีปฏิกิริยากับยาแก้ปวด",
+     "correct": false,
+     "critical": true,
+     "rationale": "NSAIDs เพิ่มความเสี่ยงเลือดออกเมื่อใช้ร่วมกับ Apixaban"
+    },
+    {
+     "key": "B",
+     "text": "เปลี่ยนเป็น Aspirin 300 mg เพื่อใช้แก้ปวดเข่าแทน",
+     "correct": false,
+     "critical": true,
+     "rationale": "Aspirin เพิ่มความเสี่ยงเลือดออกเช่นกัน"
+    },
+    {
+     "key": "C",
+     "text": "หลีกเลี่ยง Ibuprofen เพราะเพิ่มความเสี่ยงเลือดออกเมื่อใช้ร่วมกับ Apixaban",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง และควรเลือกยาแก้ปวดที่ปลอดภัยกว่า"
+    },
+    {
+     "key": "D",
+     "text": "หยุด Apixaban ในวันที่ต้องรับประทาน Ibuprofen แล้วค่อยเริ่มยาใหม่ในวันถัดไป",
+     "correct": false,
+     "critical": true,
+     "rationale": "การหยุดยาต้านการแข็งตัวของเลือดเพิ่มความเสี่ยงโรคหลอดเลือดสมอง"
+    }
+   ]
+  },
+  {
+   "id": "AF-001-Q5",
+   "domain": "Counseling",
+   "stem": "คำแนะนำข้อใดถูกต้องตามเอกสารกำกับยา",
+   "newInfo": "ผู้ป่วยถามว่าถ้าลืมรับประทาน Apixaban มื้อเช้า แล้วนึกได้ตอนบ่ายควรทำอย่างไร",
+   "explanation": "เอกสารกำกับยา Apixaban ระบุว่าหากลืมรับประทาน ให้รับประทานทันทีที่นึกได้ภายในวันเดียวกัน แล้วกลับไปรับประทานวันละ 2 ครั้งตามเดิม ไม่ควรเพิ่มเป็น 2 เท่าเพื่อชดเชย การหยุดยาเองหรือเปลี่ยนวิธีใช้ทำให้ระดับยาไม่เหมาะสม",
+   "references": [
+    "Bristol-Myers Squibb Company. ELIQUIS (apixaban) tablets: Prescribing Information."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "รับประทาน 2 เม็ดพร้อมกันในมื้อเย็นเพื่อชดเชยมื้อที่ลืมไป",
+     "correct": false,
+     "critical": true,
+     "rationale": "การเพิ่มเป็น 2 เท่าเพิ่มความเสี่ยงเลือดออก"
+    },
+    {
+     "key": "B",
+     "text": "รับประทานทันทีที่นึกได้ในวันเดียวกัน แล้วกลับไปตามเวลาเดิม",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง และไม่เพิ่มขนาดเป็น 2 เท่า"
+    },
+    {
+     "key": "C",
+     "text": "หยุดยา 1 สัปดาห์แล้วค่อยเริ่มใหม่เพื่อป้องกันเลือดออก",
+     "correct": false,
+     "critical": true,
+     "rationale": "การหยุดยาเพิ่มความเสี่ยงโรคหลอดเลือดสมอง"
+    },
+    {
+     "key": "D",
+     "text": "เปลี่ยนเป็น 5 mg วันละครั้งตอนเย็น เพื่อจะได้ไม่ลืมรับประทานยาอีก",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช่วิธีใช้ที่ได้รับการรับรองและไม่ตรงกับขนาดที่เหมาะสม"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "เกณฑ์ลดขนาด Apixaban ใน AF",
+   "a": "มีอย่างน้อย 2 ใน 3 ข้อ: อายุ ≥80 ปี น้ำหนัก ≤60 kg Serum creatinine ≥1.5 mg/dL → 2.5 mg วันละ 2 ครั้ง"
+  },
+  {
+   "q": "CHA2DS2-VASc ข้อที่ได้ 2 คะแนน",
+   "a": "อายุ ≥75 ปี และประวัติ Stroke/TIA/Thromboembolism"
+  },
+  {
+   "q": "ลืม Apixaban ทำอย่างไร",
+   "a": "รับประทานทันทีที่นึกได้ในวันเดียวกัน แล้วกลับไปตามเวลาเดิม ไม่เพิ่มเป็น 2 เท่า"
+  }
+ ],
+ "reviewStatus": "pending"
+}

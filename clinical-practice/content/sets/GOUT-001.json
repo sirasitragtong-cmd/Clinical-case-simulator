@@ -1,0 +1,292 @@
+{
+ "id": "GOUT-001",
+ "topic": "Gout",
+ "title": "Recurrent Gout: Flare Treatment, HLA-B*58:01 and Urate-lowering Therapy",
+ "level": "Medium",
+ "tier": 2,
+ "estimatedMinutes": 8,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานในคลินิกผู้ป่วยนอกของโรงพยาบาล มีหน้าที่ทบทวนรายการยา ค้นหาปัญหาจากการใช้ยา เสนอแผนการรักษา และให้คำปรึกษาผู้ป่วยภายใต้การกำกับดูแลของเภสัชกรและแพทย์",
+ "patientProfile": {
+  "text": "ผู้ป่วยชายไทยอายุ 52 ปี มีอาการปวด บวม แดง ร้อน ที่ข้อโคนนิ้วหัวแม่เท้าขวาอย่างเฉียบพลันตั้งแต่เมื่อคืน ปีนี้มีอาการแบบเดียวกันมาแล้ว 3 ครั้ง ยังไม่เคยได้รับยาลดกรดยูริก มีโรคความดันโลหิตสูงที่รักษาด้วย Hydrochlorothiazide ไม่มีประวัติแผลในกระเพาะอาหาร ไม่มีโรคหัวใจและหลอดเลือด",
+  "table": [
+   {
+    "label": "Age",
+    "value": "52 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Male"
+   },
+   {
+    "label": "Body Weight",
+    "value": "80 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Outpatient medicine clinic"
+   },
+   {
+    "label": "Affected Joint",
+    "value": "Right first metatarsophalangeal joint, onset 12 hours ago"
+   },
+   {
+    "label": "Flares in Past 12 Months",
+    "value": "3 previous flares"
+   },
+   {
+    "label": "Serum Urate",
+    "value": "9.2 mg/dL"
+   },
+   {
+    "label": "Serum Creatinine",
+    "value": "1.2 mg/dL"
+   },
+   {
+    "label": "eGFR",
+    "value": "68 mL/min/1.73 m²"
+   },
+   {
+    "label": "Tophi",
+    "value": "None on examination"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Hydrochlorothiazide 25 mg once daily"
+   },
+   {
+    "label": "Cardiovascular Disease",
+    "value": "None"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "เลือกยารักษา Gout flare ที่เหมาะสมและปลอดภัย",
+  "ระบุข้อบ่งใช้ของ Urate-lowering therapy (ULT)",
+  "ใช้ผล HLA-B*58:01 ในการเลือกยาลดกรดยูริก",
+  "วางแผน Treat-to-target และยาป้องกันการกำเริบ",
+  "ทบทวนยาที่เพิ่มกรดยูริก"
+ ],
+ "questions": [
+  {
+   "id": "GOUT-001-Q1",
+   "domain": "Therapeutic Decision",
+   "stem": "การรักษาอาการกำเริบครั้งนี้ข้อใดเหมาะสมที่สุด",
+   "newInfo": "",
+   "explanation": "ACR 2020 แนะนำ Colchicine, NSAIDs หรือ Glucocorticoid เป็นทางเลือกแรกของ Gout flare โดยถ้าใช้ Colchicine ให้ใช้ขนาดต่ำ (1.2 mg แล้วตามด้วย 0.6 mg ในอีก 1 ชั่วโมง) เพราะได้ผลใกล้เคียงขนาดสูงแต่ผลข้างเคียงน้อยกว่า การให้ Colchicine ทุกชั่วโมงจนท้องเสียเป็นสูตรเก่าที่เสี่ยงพิษ Aspirin ขนาดต่ำเพิ่มกรดยูริก",
+   "references": [
+    "FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744-760."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Colchicine 0.6 mg ทุก 1 ชั่วโมงจนกว่าจะหายปวดหรือเริ่มท้องเสีย",
+     "correct": false,
+     "critical": true,
+     "rationale": "เป็นสูตรขนาดสูงแบบเก่า เสี่ยงพิษจาก Colchicine"
+    },
+    {
+     "key": "B",
+     "text": "Colchicine 1.2 mg ทันที และ 0.6 mg อีก 1 ชั่วโมงต่อมา",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นสูตรขนาดต่ำที่ ACR 2020 แนะนำ"
+    },
+    {
+     "key": "C",
+     "text": "Aspirin ขนาดต่ำ 81 mg วันละครั้งเพื่อลดการอักเสบที่ข้อ",
+     "correct": false,
+     "critical": false,
+     "rationale": "Aspirin ขนาดต่ำลดการขับกรดยูริกและไม่ใช่ยารักษาอาการกำเริบ"
+    },
+    {
+     "key": "D",
+     "text": "ไม่ต้องใช้ยาเพราะอาการจะหายเองภายใน 1–2 สัปดาห์",
+     "correct": false,
+     "critical": false,
+     "rationale": "ควรรักษาเร็วเพื่อลดปวดและระยะเวลาการอักเสบ"
+    }
+   ]
+  },
+  {
+   "id": "GOUT-001-Q2",
+   "domain": "Problem Identification and Risk Assessment",
+   "stem": "ข้อใดอธิบายข้อบ่งใช้ของ ULT ในผู้ป่วยรายนี้ได้ถูกต้อง",
+   "newInfo": "",
+   "explanation": "ACR 2020 แนะนำอย่างหนักแน่นให้เริ่ม ULT ในผู้ที่มี Gout flare ตั้งแต่ 2 ครั้งต่อปี มี Tophi หรือมีภาพถ่ายรังสีที่แสดงความเสียหายของข้อจากเกาต์ ผู้ป่วยมีอาการกำเริบ 4 ครั้งในปีนี้รวมครั้งปัจจุบัน และระดับ Urate 9.2 mg/dL สูงกว่าเป้าหมาย",
+   "references": [
+    "FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744-760."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ยังไม่ควรเริ่มจนกว่าจะพบ Tophi อย่างน้อย 3 ตำแหน่ง",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่จำเป็นต้องรอให้เกิด Tophi"
+    },
+    {
+     "key": "B",
+     "text": "ไม่จำเป็นต้องเริ่ม เพราะ Urate 9.2 mg/dL ยังอยู่ในเกณฑ์ปกติ",
+     "correct": false,
+     "critical": false,
+     "rationale": "ระดับนี้สูงกว่าเป้าหมายการรักษา 6 mg/dL"
+    },
+    {
+     "key": "C",
+     "text": "ควรเริ่ม ULT เพราะมีอาการกำเริบตั้งแต่ 2 ครั้งต่อปี",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นข้อบ่งใช้ที่ ACR 2020 แนะนำอย่างหนักแน่น"
+    },
+    {
+     "key": "D",
+     "text": "เริ่มได้เฉพาะเมื่อ eGFR ลดลงต่ำกว่า 30 mL/min/1.73 m²",
+     "correct": false,
+     "critical": false,
+     "rationale": "การทำงานของไตไม่ใช่เงื่อนไขในการเริ่ม ULT"
+    }
+   ]
+  },
+  {
+   "id": "GOUT-001-Q3",
+   "domain": "Special Population",
+   "stem": "การเลือกยาลดกรดยูริกข้อใดเหมาะสมที่สุด",
+   "newInfo": "ผลตรวจทางพันธุกรรมพบ HLA-B*58:01 positive",
+   "explanation": "HLA-B*58:01 เพิ่มความเสี่ยง Severe cutaneous adverse reactions เช่น SJS/TEN และ DRESS จาก Allopurinol อย่างมาก ACR 2020 แนะนำตรวจในผู้ที่มีเชื้อสายเอเชียตะวันออกเฉียงใต้ เช่น ไทย และเชื้อสายแอฟริกันอเมริกัน และ CPIC แนะนำไม่ใช้ Allopurinol เมื่อผลเป็นบวก ความเสี่ยงไม่ได้หายไปเมื่อลดขนาดยาหรือให้ยาแก้แพ้ ควรเลือกยาอื่น เช่น Febuxostat",
+   "references": [
+    "FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744-760.",
+    "Hershfield MS, Callaghan JT, Tassaneeyakul W, et al. Clinical Pharmacogenetics Implementation Consortium guidelines for human leukocyte antigen-B genotype and allopurinol dosing. Clin Pharmacol Ther. 2013;93(2):153-158."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "หลีกเลี่ยง Allopurinol และพิจารณา Febuxostat แทน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ลดความเสี่ยงการแพ้ยารุนแรง"
+    },
+    {
+     "key": "B",
+     "text": "เริ่ม Allopurinol 50 mg เพราะความเสี่ยงขึ้นกับขนาดยา",
+     "correct": false,
+     "critical": true,
+     "rationale": "ผลบวกยังเสี่ยง SJS/TEN แม้ใช้ขนาดต่ำ"
+    },
+    {
+     "key": "C",
+     "text": "ใช้ Allopurinol ร่วมกับยาแก้แพ้เพื่อป้องกันผื่นแพ้ยา",
+     "correct": false,
+     "critical": true,
+     "rationale": "ยาแก้แพ้ไม่ป้องกัน SJS/TEN หรือ DRESS"
+    },
+    {
+     "key": "D",
+     "text": "ผลนี้หมายถึงแพ้ Colchicine จึงต้องหยุด Colchicine",
+     "correct": false,
+     "critical": false,
+     "rationale": "HLA-B*58:01 สัมพันธ์กับ Allopurinol ไม่ใช่ Colchicine"
+    }
+   ]
+  },
+  {
+   "id": "GOUT-001-Q4",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "แผนการติดตามและป้องกันการกำเริบข้อใดถูกต้อง",
+   "newInfo": "แพทย์เริ่ม Febuxostat 40 mg วันละครั้งหลังอาการปวดเริ่มดีขึ้น",
+   "explanation": "ACR 2020 แนะนำให้ยาต้านการอักเสบป้องกันการกำเริบ เช่น Colchicine ขนาดต่ำ นาน 3–6 เดือนเมื่อเริ่ม ULT ตั้งเป้า Serum urate ต่ำกว่า 6 mg/dL และปรับขนาดยาตามผล หากเกิดอาการกำเริบระหว่างปรับยาไม่ควรหยุด ULT",
+   "references": [
+    "FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744-760."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ไม่ต้องให้ยาป้องกันการกำเริบระหว่างปรับยา และตั้งเป้า Urate ต่ำกว่า 8 mg/dL",
+     "correct": false,
+     "critical": false,
+     "rationale": "เป้าหมายสูงเกินไปและเสี่ยงกำเริบช่วงเริ่มยา"
+    },
+    {
+     "key": "B",
+     "text": "หยุดยาลดกรดยูริกทันทีถ้ามีอาการกำเริบระหว่างปรับยา",
+     "correct": false,
+     "critical": false,
+     "rationale": "ควรใช้ ULT ต่อและรักษาอาการกำเริบควบคู่ไป"
+    },
+    {
+     "key": "C",
+     "text": "ตั้งเป้า Urate ต่ำกว่า 2 mg/dL เพื่อให้ผลึกละลายเร็วที่สุด",
+     "correct": false,
+     "critical": false,
+     "rationale": "ต่ำเกินเป้าหมายมาตรฐานโดยไม่จำเป็น"
+    },
+    {
+     "key": "D",
+     "text": "ให้ Colchicine ขนาดต่ำร่วม 3–6 เดือน และตั้งเป้า Urate ต่ำกว่า 6 mg/dL",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ตามหลัก Treat-to-target"
+    }
+   ]
+  },
+  {
+   "id": "GOUT-001-Q5",
+   "domain": "Medication Reconciliation",
+   "stem": "ข้อเสนอเรื่องยาลดความดันข้อใดเหมาะสมที่สุด",
+   "newInfo": "ความดันโลหิตวันนี้ 136/84 mmHg",
+   "explanation": "Thiazide diuretic เพิ่มระดับกรดยูริก ACR 2020 แนะนำให้พิจารณาเปลี่ยน Hydrochlorothiazide เป็นยาลดความดันอื่นเมื่อทำได้ และ Losartan มีฤทธิ์เพิ่มการขับกรดยูริกทางไต จึงเป็นทางเลือกที่เหมาะ Loop diuretic ก็เพิ่มกรดยูริก และไม่ควรหยุดยาลดความดันทั้งหมด",
+   "references": [
+    "FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744-760."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "เพิ่ม Hydrochlorothiazide เป็น 50 mg เพื่อขับกรดยูริกออกทางปัสสาวะ",
+     "correct": false,
+     "critical": false,
+     "rationale": "Thiazide ลดการขับกรดยูริก ทำให้ระดับสูงขึ้น"
+    },
+    {
+     "key": "B",
+     "text": "เสนอแพทย์พิจารณาเปลี่ยน Hydrochlorothiazide เป็น Losartan",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง Losartan ช่วยเพิ่มการขับกรดยูริก"
+    },
+    {
+     "key": "C",
+     "text": "หยุดยาลดความดันทั้งหมดจนกว่าระดับกรดยูริกจะลดลง",
+     "correct": false,
+     "critical": true,
+     "rationale": "เสี่ยงความดันโลหิตสูงที่ไม่ได้รับการควบคุม"
+    },
+    {
+     "key": "D",
+     "text": "เปลี่ยนเป็น Furosemide เพราะไม่มีผลต่อระดับกรดยูริก",
+     "correct": false,
+     "critical": false,
+     "rationale": "Loop diuretic ก็เพิ่มระดับกรดยูริก"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "สูตร Colchicine ขนาดต่ำสำหรับ Gout flare",
+   "a": "1.2 mg ทันที แล้ว 0.6 mg อีก 1 ชั่วโมงต่อมา"
+  },
+  {
+   "q": "ควรตรวจ HLA-B*58:01 ก่อนใช้ยาใด",
+   "a": "Allopurinol โดยเฉพาะผู้มีเชื้อสายเอเชียตะวันออกเฉียงใต้ เช่น ไทย"
+  },
+  {
+   "q": "เป้าหมาย Serum urate ในการรักษาเกาต์",
+   "a": "ต่ำกว่า 6 mg/dL"
+  }
+ ],
+ "reviewStatus": "pending"
+}

@@ -1,0 +1,366 @@
+{
+ "v": 1,
+ "rule": "i>=3 && a>=3 -> 3; i>=3 || (b>=3 && i>=2) -> 2; else 1",
+ "questions": [
+  {
+   "id": "P01",
+   "tier": 1,
+   "set": "PAIN-001",
+   "stem": "ผู้ใหญ่สุขภาพดี ไม่มีโรคตับและไม่ดื่มสุรา ควรได้รับ Paracetamol รวมจากทุกผลิตภัณฑ์ไม่เกินวันละเท่าใด",
+   "options": [
+    {
+     "key": "A",
+     "text": "2,000 mg",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "4,000 mg",
+     "correct": true
+    },
+    {
+     "key": "C",
+     "text": "6,000 mg",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "8,000 mg",
+     "correct": false
+    }
+   ],
+   "explanation": "ขนาดสูงสุดตามฉลากสำหรับผู้ใหญ่คือ 4,000 mg ต่อวัน รวมทุกผลิตภัณฑ์ที่มี Paracetamol เช่น ยาแก้หวัดสูตรผสม ผู้ที่มีโรคตับหรือดื่มสุราควรใช้ขนาดต่ำกว่านี้ตามคำแนะนำของแพทย์หรือเภสัชกร",
+   "ref": "U.S. Food and Drug Administration. Organ-specific warnings; internal analgesic, antipyretic, and antirheumatic drug products for over-the-counter human use; final monograph. Fed Regist. 2009;74(81):19385-19409."
+  },
+  {
+   "id": "P02",
+   "tier": 1,
+   "set": "DENG-001",
+   "stem": "ผู้ป่วยไข้สูง 2 วัน สงสัยไข้เลือดออก ยาลดไข้ใดเหมาะสมที่สุด",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ibuprofen",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "Aspirin",
+     "correct": false
+    },
+    {
+     "key": "C",
+     "text": "Paracetamol",
+     "correct": true
+    },
+    {
+     "key": "D",
+     "text": "Mefenamic acid",
+     "correct": false
+    }
+   ],
+   "explanation": "WHO แนะนำ Paracetamol สำหรับลดไข้ในผู้ป่วยไข้เลือดออก และให้หลีกเลี่ยง Aspirin และ NSAIDs เพราะเพิ่มความเสี่ยงเลือดออก",
+   "ref": "World Health Organization. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control. New edition. Geneva: WHO; 2009."
+  },
+  {
+   "id": "P03",
+   "tier": 1,
+   "set": "DIAR-001",
+   "stem": "ผงเกลือแร่ ORS ที่ผสมน้ำแล้ว ควรใช้ให้หมดภายในเวลาเท่าใด",
+   "options": [
+    {
+     "key": "A",
+     "text": "1 ชั่วโมง",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "24 ชั่วโมง",
+     "correct": true
+    },
+    {
+     "key": "C",
+     "text": "3 วันในตู้เย็น",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "7 วัน",
+     "correct": false
+    }
+   ],
+   "explanation": "WHO แนะนำให้ใช้สารละลาย ORS ที่ผสมแล้วภายใน 24 ชั่วโมง ส่วนที่เหลือให้ทิ้งแล้วผสมใหม่ เพื่อลดการปนเปื้อนเชื้อ",
+   "ref": "World Health Organization. The Treatment of Diarrhoea: A Manual for Physicians and Other Senior Health Workers. 4th rev. Geneva: WHO; 2005."
+  },
+  {
+   "id": "P04",
+   "tier": 1,
+   "set": "AR-001",
+   "stem": "ยาพ่นจมูกลดอาการคัดจมูก Oxymetazoline ไม่ควรใช้ติดต่อกันเกินกี่วัน",
+   "options": [
+    {
+     "key": "A",
+     "text": "3 วัน",
+     "correct": true
+    },
+    {
+     "key": "B",
+     "text": "14 วัน",
+     "correct": false
+    },
+    {
+     "key": "C",
+     "text": "1 เดือน",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "3 เดือน",
+     "correct": false
+    }
+   ],
+   "explanation": "การใช้ยาลดอาการคัดจมูกชนิดพ่นนานเกิน 3 วัน เสี่ยงภาวะคัดจมูกย้อนกลับ (Rhinitis medicamentosa) ถ้าคัดจมูกเรื้อรังควรใช้ยาพ่นสเตียรอยด์แทน",
+   "ref": "Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767."
+  },
+  {
+   "id": "P05",
+   "tier": 2,
+   "set": "GOUT-001",
+   "stem": "ผู้ป่วยเกาต์ตรวจพบ HLA-B*58:01 ยาลดกรดยูริกใดควรหลีกเลี่ยง",
+   "options": [
+    {
+     "key": "A",
+     "text": "Febuxostat",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "Probenecid",
+     "correct": false
+    },
+    {
+     "key": "C",
+     "text": "Benzbromarone",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "Allopurinol",
+     "correct": true
+    }
+   ],
+   "explanation": "HLA-B*58:01 สัมพันธ์กับความเสี่ยงผื่นแพ้ยารุนแรง เช่น SJS/TEN จาก Allopurinol จึงควรเลือกยาอื่น เช่น Febuxostat",
+   "ref": "FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744-760."
+  },
+  {
+   "id": "P06",
+   "tier": 2,
+   "set": "PREG-001",
+   "stem": "หญิงตั้งครรภ์ 10 สัปดาห์ มีความดันโลหิตสูง ยาใดควรหลีกเลี่ยง",
+   "options": [
+    {
+     "key": "A",
+     "text": "Labetalol",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "Enalapril",
+     "correct": true
+    },
+    {
+     "key": "C",
+     "text": "Nifedipine ER",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "Methyldopa",
+     "correct": false
+    }
+   ],
+   "explanation": "ACE inhibitor เช่น Enalapril มีความเสี่ยงต่อทารกในครรภ์ ควรเปลี่ยนเป็นยาที่ใช้ได้ในหญิงตั้งครรภ์ เช่น Labetalol, Nifedipine ER หรือ Methyldopa",
+   "ref": "American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 203: Chronic Hypertension in Pregnancy. Obstet Gynecol. 2019;133(1):e26-e50."
+  },
+  {
+   "id": "P07",
+   "tier": 2,
+   "set": "HP-001",
+   "stem": "Tetracycline ควรรับประทานห่างจากยาใดมากที่สุด",
+   "options": [
+    {
+     "key": "A",
+     "text": "Paracetamol",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "Chlorpheniramine maleate",
+     "correct": false
+    },
+    {
+     "key": "C",
+     "text": "Calcium carbonate",
+     "correct": true
+    },
+    {
+     "key": "D",
+     "text": "Simethicone",
+     "correct": false
+    }
+   ],
+   "explanation": "Calcium, Magnesium, Aluminium และ Iron จับกับ Tetracycline (Chelation) ทำให้ดูดซึมยาลดลง ควรรับประทานห่างกันหลายชั่วโมง",
+   "ref": "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753."
+  },
+  {
+   "id": "P08",
+   "tier": 2,
+   "set": "RXR-004",
+   "stem": "ผู้ป่วยรับประทาน Simvastatin อยู่ ยาปฏิชีวนะใดเป็นข้อห้ามใช้ร่วมกัน",
+   "options": [
+    {
+     "key": "A",
+     "text": "Clarithromycin",
+     "correct": true
+    },
+    {
+     "key": "B",
+     "text": "Azithromycin",
+     "correct": false
+    },
+    {
+     "key": "C",
+     "text": "Amoxicillin/clavulanate",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "Cephalexin",
+     "correct": false
+    }
+   ],
+   "explanation": "Clarithromycin เป็น Strong CYP3A4 inhibitor ทำให้ระดับ Simvastatin สูงขึ้นมาก เสี่ยงกล้ามเนื้อสลาย (Rhabdomyolysis) เอกสารกำกับยาจัดเป็นข้อห้ามใช้ร่วมกัน",
+   "ref": "Organon. ZOCOR (simvastatin) tablets: Prescribing Information."
+  },
+  {
+   "id": "P09",
+   "tier": 3,
+   "set": "AF-001",
+   "stem": "ผู้ป่วย AF อายุ 82 ปี น้ำหนัก 55 kg Serum creatinine 1.0 mg/dL ขนาด Apixaban ที่เหมาะสมคือข้อใด",
+   "options": [
+    {
+     "key": "A",
+     "text": "5 mg วันละ 2 ครั้ง",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "2.5 mg วันละ 2 ครั้ง",
+     "correct": true
+    },
+    {
+     "key": "C",
+     "text": "10 mg วันละ 2 ครั้ง 7 วันแรก",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "2.5 mg วันละครั้ง",
+     "correct": false
+    }
+   ],
+   "explanation": "ลดขนาดเป็น 2.5 mg วันละ 2 ครั้ง เมื่อมีอย่างน้อย 2 ใน 3 ข้อ: อายุ ≥80 ปี น้ำหนัก ≤60 kg และ Serum creatinine ≥1.5 mg/dL ผู้ป่วยมีอายุและน้ำหนักเข้าเกณฑ์",
+   "ref": "Bristol-Myers Squibb Company. ELIQUIS (apixaban) tablets: Prescribing Information."
+  },
+  {
+   "id": "P10",
+   "tier": 3,
+   "set": "HF-001",
+   "stem": "ก่อนเปลี่ยนจาก Enalapril เป็น Sacubitril/Valsartan ต้องหยุด Enalapril อย่างน้อยนานเท่าใด",
+   "options": [
+    {
+     "key": "A",
+     "text": "ไม่ต้องเว้น",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "12 ชั่วโมง",
+     "correct": false
+    },
+    {
+     "key": "C",
+     "text": "14 วัน",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "36 ชั่วโมง",
+     "correct": true
+    }
+   ],
+   "explanation": "ต้องหยุด ACE inhibitor อย่างน้อย 36 ชั่วโมงก่อนเริ่ม Sacubitril/Valsartan เพื่อลดความเสี่ยง Angioedema",
+   "ref": "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145(18):e895-e1032."
+  },
+  {
+   "id": "P11",
+   "tier": 3,
+   "set": "TB-001",
+   "stem": "ยาวัณโรคใดที่ต้องติดตามความคมชัดของการมองเห็นและการมองเห็นสี",
+   "options": [
+    {
+     "key": "A",
+     "text": "Isoniazid",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "Ethambutol",
+     "correct": true
+    },
+    {
+     "key": "C",
+     "text": "Rifampicin",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "Pyrazinamide",
+     "correct": false
+    }
+   ],
+   "explanation": "Ethambutol อาจทำให้เส้นประสาทตาอักเสบ (Optic neuritis) จึงควรตรวจสายตาและการมองเห็นสีก่อนเริ่มยาและติดตามระหว่างรักษา",
+   "ref": "Nahid P, Dorman SE, Alipanah N, et al. Treatment of Drug-Susceptible Tuberculosis. Clin Infect Dis. 2016;63(7):e147-e195."
+  },
+  {
+   "id": "P12",
+   "tier": 3,
+   "set": "HF-001",
+   "stem": "ผู้ป่วย HFrEF ในข้อใดไม่ควรเริ่ม Spironolactone",
+   "options": [
+    {
+     "key": "A",
+     "text": "Potassium 4.2 mmol/L, eGFR 65",
+     "correct": false
+    },
+    {
+     "key": "B",
+     "text": "Potassium 5.4 mmol/L",
+     "correct": true
+    },
+    {
+     "key": "C",
+     "text": "ความดัน 112/70 mmHg",
+     "correct": false
+    },
+    {
+     "key": "D",
+     "text": "ชีพจร 68 ครั้งต่อนาที",
+     "correct": false
+    }
+   ],
+   "explanation": "แนวทาง 2022 แนะนำ MRA เมื่อ eGFR มากกว่า 30 mL/min/1.73 m² และ Potassium น้อยกว่า 5.0 mmol/L ผู้ที่มี Potassium 5.4 mmol/L เสี่ยง Hyperkalemia",
+   "ref": "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145(18):e895-e1032."
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "id": "DENG-001",
+ "topic": "Dengue",
+ "title": "Dengue Fever: Safe Antipyretic Choice and Warning Signs",
+ "level": "Basic",
+ "tier": 1,
+ "estimatedMinutes": 6,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานในร้านยาคุณภาพและห้องยาผู้ป่วยนอก มีหน้าที่ซักประวัติ คัดกรองอาการที่ต้องส่งต่อ เลือกยาที่เหมาะสม และให้คำแนะนำผู้ป่วยภายใต้การกำกับดูแลของเภสัชกร",
+ "patientProfile": {
+  "text": "ผู้ป่วยหญิงไทยอายุ 19 ปี มีไข้สูง 2 วัน ปวดศีรษะ ปวดกระบอกตา และปวดเมื่อยกล้ามเนื้อ แพทย์ที่คลินิกตรวจพบ NS1 antigen ให้ผลบวกและให้ดูแลตัวเองที่บ้านพร้อมนัดตรวจเลือดซ้ำ เพื่อนแนะนำให้ซื้อ Ibuprofen เพราะลดไข้ได้เร็ว ผู้ป่วยยังดื่มน้ำได้ ไม่มีอาเจียน ไม่มีปวดท้อง และไม่มีเลือดออกผิดปกติ",
+  "table": [
+   {
+    "label": "Age",
+    "value": "19 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Female"
+   },
+   {
+    "label": "Body Weight",
+    "value": "50 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Community pharmacy after clinic visit"
+   },
+   {
+    "label": "Day of Illness",
+    "value": "Day 2"
+   },
+   {
+    "label": "Temperature",
+    "value": "39.0 °C"
+   },
+   {
+    "label": "NS1 Antigen",
+    "value": "Positive"
+   },
+   {
+    "label": "Platelet Count",
+    "value": "150,000 /µL"
+   },
+   {
+    "label": "Hematocrit",
+    "value": "40%"
+   },
+   {
+    "label": "Warning Signs",
+    "value": "None at present"
+   },
+   {
+    "label": "Current Medication",
+    "value": "None"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "เลือกยาลดไข้ที่ปลอดภัยในไข้เลือดออก",
+  "อธิบายระยะวิกฤตของโรค",
+  "ระบุ Warning signs ที่ต้องกลับไปพบแพทย์ทันที",
+  "แนะนำการดูแลที่บ้านและการป้องกันการแพร่เชื้อ"
+ ],
+ "questions": [
+  {
+   "id": "DENG-001-Q1",
+   "domain": "Therapeutic Decision",
+   "stem": "ยาลดไข้และขนาดยาข้อใดเหมาะสมที่สุดสำหรับผู้ป่วยรายนี้",
+   "newInfo": "",
+   "explanation": "WHO แนะนำ Paracetamol สำหรับลดไข้ในไข้เลือดออก ผู้ใหญ่ใช้ 500–1,000 mg ทุก 4–6 ชั่วโมง ไม่เกิน 4 g ต่อวัน (500 mg ไม่เกิน 8 เม็ด) และหลีกเลี่ยง Aspirin, Ibuprofen และ NSAIDs อื่น เพราะเพิ่มความเสี่ยงเลือดออก การรับประทาน Paracetamol ถี่เกินกำหนดเสี่ยงต่อตับ",
+   "references": [
+    "World Health Organization. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control. New edition. Geneva: WHO; 2009.",
+    "World Health Organization. Handbook for Clinical Management of Dengue. Geneva: WHO; 2012."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Ibuprofen 400 mg ทุก 6 ชั่วโมงเพราะลดไข้ได้เร็วกว่า",
+     "correct": false,
+     "critical": true,
+     "rationale": "NSAIDs เพิ่มความเสี่ยงเลือดออกในไข้เลือดออก"
+    },
+    {
+     "key": "B",
+     "text": "Aspirin 300 mg ทุก 4 ชั่วโมงเพื่อลดไข้และแก้ปวดเมื่อย",
+     "correct": false,
+     "critical": true,
+     "rationale": "Aspirin ยับยั้งเกล็ดเลือดและเพิ่มความเสี่ยงเลือดออก"
+    },
+    {
+     "key": "C",
+     "text": "Paracetamol 500 mg ทุก 4–6 ชั่วโมงเมื่อมีไข้ ไม่เกิน 8 เม็ดต่อวัน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นยาลดไข้ที่แนะนำและอยู่ในขนาดปลอดภัย"
+    },
+    {
+     "key": "D",
+     "text": "Paracetamol 1,000 mg ทุก 2 ชั่วโมงจนกว่าไข้จะลงเป็นปกติ แล้วค่อยลดขนาดลง",
+     "correct": false,
+     "critical": true,
+     "rationale": "ขนาดรวมเกิน 4 g ต่อวัน เสี่ยงตับอักเสบจากยา"
+    }
+   ]
+  },
+  {
+   "id": "DENG-001-Q2",
+   "domain": "Clinical Assessment",
+   "stem": "ช่วงใดของโรคที่ต้องเฝ้าระวังภาวะแทรกซ้อนมากที่สุด",
+   "newInfo": "",
+   "explanation": "WHO แบ่งไข้เลือดออกเป็นระยะไข้ ระยะวิกฤต และระยะฟื้นตัว ระยะวิกฤตเกิดช่วงไข้เริ่มลง ประมาณวันที่ 3–7 ของโรค ซึ่งอาจมีการรั่วของพลาสมาและช็อกได้ จึงไม่ควรเข้าใจว่าไข้ลงคือหายแล้ว",
+   "references": [
+    "World Health Organization. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control. New edition. Geneva: WHO; 2009.",
+    "World Health Organization. Handbook for Clinical Management of Dengue. Geneva: WHO; 2012."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "วันแรกที่เริ่มมีไข้ เพราะเป็นช่วงที่เกล็ดเลือดต่ำที่สุด",
+     "correct": false,
+     "critical": false,
+     "rationale": "เกล็ดเลือดมักลดลงมากช่วงระยะวิกฤต ไม่ใช่วันแรก"
+    },
+    {
+     "key": "B",
+     "text": "ช่วงที่ไข้เริ่มลง ประมาณวันที่ 3–7 ของโรค",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นระยะวิกฤตที่อาจเกิดพลาสมารั่ว"
+    },
+    {
+     "key": "C",
+     "text": "หลังไข้ลงแล้ว 2 สัปดาห์ เพราะเป็นช่วงที่เกิดภาวะช็อก",
+     "correct": false,
+     "critical": false,
+     "rationale": "ช่วงนี้เป็นระยะฟื้นตัวแล้ว"
+    },
+    {
+     "key": "D",
+     "text": "ช่วงที่ยังมีไข้สูง และเมื่อไข้ลงถือว่าหายจากโรคแล้ว",
+     "correct": false,
+     "critical": true,
+     "rationale": "ไข้ลงอาจเป็นจุดเริ่มต้นของระยะวิกฤต"
+    }
+   ]
+  },
+  {
+   "id": "DENG-001-Q3",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "อาการใดเป็น Warning sign ที่ต้องกลับไปพบแพทย์ทันที",
+   "newInfo": "",
+   "explanation": "Warning signs ตาม WHO 2009 ได้แก่ ปวดท้องมาก อาเจียนต่อเนื่อง มีเลือดออกตามเยื่อบุ เช่น เลือดออกตามไรฟัน ซึม กระสับกระส่าย ตับโต และ Hematocrit สูงขึ้นพร้อมเกล็ดเลือดลดลงเร็ว ส่วนผื่นคันช่วงพักฟื้นและปวดเมื่อยช่วงไข้เป็นอาการที่พบได้ตามปกติ",
+   "references": [
+    "World Health Organization. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control. New edition. Geneva: WHO; 2009."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ไข้ลดลงและเริ่มรับประทานอาหารได้มากขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "เป็นอาการของการฟื้นตัวหากไม่มีอาการอื่นร่วม"
+    },
+    {
+     "key": "B",
+     "text": "ผื่นแดงคันบริเวณแขนขาในช่วงพักฟื้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "ผื่นช่วงพักฟื้นพบได้บ่อยและมักไม่อันตราย"
+    },
+    {
+     "key": "C",
+     "text": "ปวดท้องมาก อาเจียนต่อเนื่อง หรือเลือดออกตามไรฟัน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็น Warning signs ที่ต้องพบแพทย์ทันที"
+    },
+    {
+     "key": "D",
+     "text": "ปวดเมื่อยกล้ามเนื้อและปวดศีรษะทั่วไปในวันที่ 2 ของไข้",
+     "correct": false,
+     "critical": false,
+     "rationale": "พบได้ทั่วไปในระยะไข้"
+    }
+   ]
+  },
+  {
+   "id": "DENG-001-Q4",
+   "domain": "Counseling",
+   "stem": "คำแนะนำการดูแลตัวเองที่บ้านข้อใดเหมาะสมที่สุด",
+   "newInfo": "",
+   "explanation": "WHO แนะนำให้ผู้ป่วยที่ดูแลที่บ้านดื่มของเหลวให้เพียงพอ เช่น ORS น้ำผลไม้ หรือนม และสังเกตปริมาณปัสสาวะ หากปัสสาวะน้อยลงให้รีบพบแพทย์ การจำกัดน้ำทำให้ขาดน้ำ และไม่แนะนำสเตียรอยด์ในการรักษาไข้เลือดออก",
+   "references": [
+    "World Health Organization. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control. New edition. Geneva: WHO; 2009.",
+    "World Health Organization. Handbook for Clinical Management of Dengue. Geneva: WHO; 2012."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ดื่ม ORS น้ำผลไม้ หรือนมให้เพียงพอ และสังเกตปริมาณปัสสาวะ",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ป้องกันการขาดน้ำและช่วยติดตามอาการ"
+    },
+    {
+     "key": "B",
+     "text": "จำกัดการดื่มน้ำให้น้อยกว่าปกติเพื่อป้องกันภาวะน้ำเกินในร่างกาย",
+     "correct": false,
+     "critical": true,
+     "rationale": "ระยะไข้ต้องการน้ำเพิ่ม การจำกัดน้ำทำให้ขาดน้ำ"
+    },
+    {
+     "key": "C",
+     "text": "ดื่มน้ำมาก ๆ เฉพาะหลังจากที่ไข้ลงแล้ว ช่วงที่มีไข้ให้ดื่มตามปกติ",
+     "correct": false,
+     "critical": false,
+     "rationale": "ควรดื่มน้ำให้เพียงพอตั้งแต่ระยะไข้"
+    },
+    {
+     "key": "D",
+     "text": "ไปขอฉีด Dexamethasone ที่คลินิกเพื่อป้องกันไม่ให้เกล็ดเลือดต่ำลง",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่มีหลักฐานว่าสเตียรอยด์ช่วยในไข้เลือดออก"
+    }
+   ]
+  },
+  {
+   "id": "DENG-001-Q5",
+   "domain": "Counseling",
+   "stem": "คำแนะนำใดช่วยลดการแพร่เชื้อสู่คนในบ้านได้ถูกต้อง",
+   "newInfo": "ผู้ป่วยอาศัยอยู่กับน้องชายและแม่ และถามว่าจะป้องกันไม่ให้คนในบ้านติดได้อย่างไร",
+   "explanation": "ไข้เลือดออกติดต่อผ่านยุงลายที่กัดผู้ป่วยในช่วงมีไข้ แล้วไปกัดผู้อื่น WHO จึงแนะนำให้ผู้ป่วยนอนในมุ้งหรือป้องกันยุงกัดระหว่างมีไข้ และกำจัดแหล่งเพาะพันธุ์ยุงรอบบ้าน โรคไม่ติดต่อทางน้ำลายหรือทางการหายใจ และไม่ใช้ยาปฏิชีวนะป้องกัน",
+   "references": [
+    "World Health Organization. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control. New edition. Geneva: WHO; 2009."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "แยกภาชนะรับประทานอาหาร เพราะโรคติดต่อผ่านทางน้ำลาย",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไข้เลือดออกไม่ติดต่อทางน้ำลาย"
+    },
+    {
+     "key": "B",
+     "text": "ให้คนในบ้านรับประทานยาปฏิชีวนะป้องกันไว้ก่อน",
+     "correct": false,
+     "critical": false,
+     "rationale": "โรคเกิดจากไวรัส ยาปฏิชีวนะไม่ช่วยป้องกัน"
+    },
+    {
+     "key": "C",
+     "text": "สวมหน้ากากอนามัยในบ้าน เพราะโรคนี้ติดต่อทางการหายใจเป็นหลัก",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ได้ติดต่อทางการหายใจ"
+    },
+    {
+     "key": "D",
+     "text": "ใช้มุ้งหรือยากันยุงระหว่างมีไข้ และกำจัดแหล่งน้ำขัง",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ลดโอกาสยุงกัดแล้วนำเชื้อไปแพร่ต่อ"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "ยาลดไข้ที่ใช้ในไข้เลือดออก",
+   "a": "Paracetamol ไม่เกิน 4 g ต่อวันในผู้ใหญ่ หลีกเลี่ยง Aspirin และ NSAIDs"
+  },
+  {
+   "q": "ระยะวิกฤตของไข้เลือดออกเกิดเมื่อใด",
+   "a": "ช่วงไข้เริ่มลง ประมาณวันที่ 3–7 ของโรค"
+  },
+  {
+   "q": "Warning signs สำคัญ",
+   "a": "ปวดท้องมาก อาเจียนต่อเนื่อง เลือดออกตามเยื่อบุ ซึม และปัสสาวะน้อยลง"
+  }
+ ],
+ "reviewStatus": "pending"
+}

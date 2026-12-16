@@ -49,7 +49,7 @@
     unverified: ["รอยืนยันอีเมล","Email verification pending"],
     announcements: ["ประกาศจากโครงการ","Project announcements"],
     empty: ["ยังไม่มีประกาศ","No announcements yet"],
-    separateHistory: ["บัญชีนี้เชื่อมกับ Firebase ของโครงการ ประวัติการฝึกในพื้นที่ทดลองบนอุปกรณ์นี้เก็บแยกต่างหาก","This account uses the project’s Firebase service. Practice history from the sandbox on this device is stored separately."],
+    separateHistory: ["บัญชีนี้เชื่อมกับ Firebase ของโครงการ ประวัติที่ฝึกก่อนเข้าสู่ระบบบนอุปกรณ์นี้เก็บแยกต่างหาก","This account uses the project’s Firebase service. Practice from before you signed in on this device is stored separately."],
     checking: ["กำลังตรวจสอบบัญชีกับ Firebase…","Checking your account with Firebase…"],
     learnerAccount: ["บัญชีผู้เรียน MCS","MCS learner account"],
     verifyHint: ["กดลิงก์ในอีเมลยืนยัน แล้วกลับมาตรวจสถานะบัญชี","Open the link in your verification email, then return here to check your account status."],

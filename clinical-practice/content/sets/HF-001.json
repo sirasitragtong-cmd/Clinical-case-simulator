@@ -1,0 +1,297 @@
+{
+ "id": "HF-001",
+ "topic": "Heart Failure",
+ "title": "Heart Failure with Reduced Ejection Fraction: Optimizing Guideline-directed Therapy",
+ "level": "Advanced",
+ "tier": 3,
+ "estimatedMinutes": 9,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานด้านเภสัชกรรมคลินิกในโรงพยาบาล มีหน้าที่ประเมินข้อมูลผู้ป่วย คำนวณขนาดยา ค้นหาปฏิกิริยาระหว่างยา และวางแผนติดตามความปลอดภัยร่วมกับทีมสหวิชาชีพ ภายใต้การกำกับดูแลของเภสัชกรและแพทย์",
+ "patientProfile": {
+  "text": "ผู้ป่วยชายไทยอายุ 64 ปี เหนื่อยง่ายเมื่อเดินขึ้นบันได 1 ชั้น และขาบวมเล็กน้อย ผล Echocardiogram พบ LVEF 30% ได้รับการวินิจฉัย Heart failure with reduced ejection fraction (HFrEF) ปัจจุบันไม่มีภาวะน้ำเกินรุนแรง มีโรคความดันโลหิตสูงและเบาหวานชนิดที่ 2 ได้รับ Diltiazem มาตั้งแต่ก่อนวินิจฉัย และซื้อ Naproxen รับประทานเองเพราะปวดหลัง",
+  "table": [
+   {
+    "label": "Age",
+    "value": "64 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Male"
+   },
+   {
+    "label": "Body Weight",
+    "value": "70 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Heart failure clinic"
+   },
+   {
+    "label": "NYHA Class",
+    "value": "II–III"
+   },
+   {
+    "label": "LVEF",
+    "value": "30%"
+   },
+   {
+    "label": "Blood Pressure",
+    "value": "118/72 mmHg"
+   },
+   {
+    "label": "Heart Rate",
+    "value": "88 bpm, sinus rhythm"
+   },
+   {
+    "label": "Serum Potassium",
+    "value": "4.6 mmol/L"
+   },
+   {
+    "label": "Serum Creatinine",
+    "value": "1.3 mg/dL"
+   },
+   {
+    "label": "eGFR",
+    "value": "58 mL/min/1.73 m²"
+   },
+   {
+    "label": "Serum Sodium",
+    "value": "136 mmol/L"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Enalapril 10 mg twice daily; Furosemide 40 mg once daily; Diltiazem 60 mg three times daily; Metformin 500 mg twice daily; Naproxen 250 mg as needed"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "ค้นหายาที่ทำให้ HFrEF แย่ลง",
+  "วางแผนยาหลัก 4 กลุ่มตามแนวทาง 2022 AHA/ACC/HFSA",
+  "เปลี่ยน ACE inhibitor เป็น ARNI อย่างปลอดภัย",
+  "ติดตามโพแทสเซียมและการทำงานของไตหลังเริ่ม MRA",
+  "ให้คำแนะนำ Sick day rules ของ SGLT2 inhibitor"
+ ],
+ "questions": [
+  {
+   "id": "HF-001-Q1",
+   "domain": "DRP",
+   "stem": "ยาใดที่ควรเสนอให้หยุดก่อน เพราะทำให้ HFrEF แย่ลง",
+   "newInfo": "",
+   "explanation": "แนวทาง 2022 AHA/ACC/HFSA ระบุว่า Non-dihydropyridine calcium channel blocker เช่น Diltiazem และ Verapamil เป็นอันตรายในผู้ป่วย HFrEF เพราะกดการบีบตัวของหัวใจ และ NSAIDs ทำให้คั่งน้ำและเกลือ ไตทำงานแย่ลง และเพิ่มการนอนโรงพยาบาล ส่วน Enalapril, Furosemide และ Metformin มีบทบาทที่เหมาะสมในผู้ป่วยรายนี้",
+   "references": [
+    "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145(18):e895-e1032."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Furosemide และ Metformin",
+     "correct": false,
+     "critical": false,
+     "rationale": "Furosemide ช่วยลดภาวะน้ำเกิน และ Metformin ใช้ได้เมื่อ eGFR 58"
+    },
+    {
+     "key": "B",
+     "text": "Enalapril และ Furosemide",
+     "correct": false,
+     "critical": true,
+     "rationale": "Enalapril เป็นยาหลักที่ลดอัตราการตาย"
+    },
+    {
+     "key": "C",
+     "text": "Diltiazem และ Naproxen",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ทั้งสองยาทำให้หัวใจล้มเหลวแย่ลง"
+    },
+    {
+     "key": "D",
+     "text": "Metformin และ Enalapril",
+     "correct": false,
+     "critical": false,
+     "rationale": "ทั้งสองยาไม่ได้ทำให้ HFrEF แย่ลง"
+    }
+   ]
+  },
+  {
+   "id": "HF-001-Q2",
+   "domain": "Therapeutic Decision",
+   "stem": "ข้อใดเป็นยาที่ควรเพิ่มเพื่อให้ครบยาหลักของ HFrEF",
+   "newInfo": "หลังหยุด Diltiazem และ Naproxen ผู้ป่วยอยู่ในภาวะ Euvolemia",
+   "explanation": "ยาหลัก 4 กลุ่มของ HFrEF ได้แก่ Renin-angiotensin system inhibitor (ARNI, ACE inhibitor หรือ ARB), Evidence-based beta-blocker (Bisoprolol, Carvedilol หรือ Metoprolol succinate), Mineralocorticoid receptor antagonist และ SGLT2 inhibitor ผู้ป่วยได้ Enalapril แล้ว จึงควรเพิ่มอีก 3 กลุ่ม Aliskiren ร่วมกับ ACE inhibitor เพิ่มความเสี่ยงโพแทสเซียมสูงและไตเสื่อม",
+   "references": [
+    "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145(18):e895-e1032."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Atenolol, Digoxin และ Nifedipine",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช่ยาที่มีหลักฐานลดอัตราการตายใน HFrEF"
+    },
+    {
+     "key": "B",
+     "text": "Bisoprolol, Spironolactone และ Dapagliflozin",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ครบยาหลักเมื่อรวมกับ Enalapril"
+    },
+    {
+     "key": "C",
+     "text": "Metoprolol tartrate, Amlodipine และ Aliskiren",
+     "correct": false,
+     "critical": true,
+     "rationale": "ไม่ใช่ Beta-blocker ที่มีหลักฐาน และ Aliskiren ร่วมกับ ACE inhibitor เพิ่มความเสี่ยง"
+    },
+    {
+     "key": "D",
+     "text": "Ivabradine, Hydralazine และ Verapamil",
+     "correct": false,
+     "critical": true,
+     "rationale": "Verapamil เป็นอันตรายใน HFrEF"
+    }
+   ]
+  },
+  {
+   "id": "HF-001-Q3",
+   "domain": "Medication Reconciliation",
+   "stem": "วิธีเปลี่ยนยาข้อใดถูกต้อง",
+   "newInfo": "แพทย์ต้องการเปลี่ยน Enalapril เป็น Sacubitril/Valsartan",
+   "explanation": "Sacubitril ยับยั้ง Neprilysin ซึ่งร่วมกับ ACE inhibitor ทำให้ Bradykinin สะสมและเสี่ยง Angioedema เอกสารกำกับยาและแนวทาง 2022 กำหนดให้หยุด ACE inhibitor อย่างน้อย 36 ชั่วโมงก่อนเริ่ม Sacubitril/Valsartan การหยุดนาน 7 วันทำให้ผู้ป่วยขาดยาโดยไม่จำเป็น",
+   "references": [
+    "Novartis Pharmaceuticals Corporation. ENTRESTO (sacubitril and valsartan) tablets: Prescribing Information.",
+    "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145(18):e895-e1032."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "เริ่ม Sacubitril/Valsartan พร้อม Enalapril ในวันเดียวกันเพื่อเสริมฤทธิ์",
+     "correct": false,
+     "critical": true,
+     "rationale": "เสี่ยง Angioedema รุนแรง ห้ามใช้ร่วมกัน"
+    },
+    {
+     "key": "B",
+     "text": "หยุด Enalapril อย่างน้อย 36 ชั่วโมงก่อนเริ่ม Sacubitril/Valsartan",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ลดความเสี่ยง Angioedema"
+    },
+    {
+     "key": "C",
+     "text": "ไม่ต้องหยุด Enalapril เพียงลดขนาดลงครึ่งหนึ่งระหว่างเริ่มยาใหม่",
+     "correct": false,
+     "critical": true,
+     "rationale": "ยังเสี่ยง Angioedema จากการใช้ร่วมกัน"
+    },
+    {
+     "key": "D",
+     "text": "หยุด Enalapril 7 วันก่อนเริ่ม เพื่อให้แน่ใจว่ายาหมดฤทธิ์",
+     "correct": false,
+     "critical": false,
+     "rationale": "นานเกินจำเป็นและทำให้ขาดยาหลัก"
+    }
+   ]
+  },
+  {
+   "id": "HF-001-Q4",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "แผนการติดตามข้อใดเหมาะสมที่สุด",
+   "newInfo": "แพทย์เริ่ม Spironolactone 12.5 mg วันละครั้ง",
+   "explanation": "แนวทาง 2022 แนะนำ MRA เมื่อ eGFR มากกว่า 30 mL/min/1.73 m² และ Potassium น้อยกว่า 5.0 mmol/L และต้องตรวจ Potassium และ Creatinine ตั้งแต่ช่วงแรกหลังเริ่มยา เช่น ภายใน 1 สัปดาห์ แล้วติดตามต่อเนื่อง การให้ Potassium เสริมเป็นประจำร่วมกับ MRA และ ACE inhibitor เสี่ยง Hyperkalemia",
+   "references": [
+    "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145(18):e895-e1032."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ไม่ต้องตรวจ Potassium เพราะ Furosemide ช่วยขับ Potassium อยู่แล้ว",
+     "correct": false,
+     "critical": true,
+     "rationale": "ยังเสี่ยง Hyperkalemia โดยเฉพาะเมื่อใช้ร่วมกับ ACE inhibitor"
+    },
+    {
+     "key": "B",
+     "text": "ให้ Potassium chloride เสริมทุกวันร่วมกับ Spironolactone",
+     "correct": false,
+     "critical": true,
+     "rationale": "เพิ่มความเสี่ยง Hyperkalemia รุนแรง"
+    },
+    {
+     "key": "C",
+     "text": "ตรวจ Potassium และ Creatinine ภายใน 1 สัปดาห์หลังเริ่มยา",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ช่วยตรวจพบ Hyperkalemia และไตเสื่อมได้เร็ว"
+    },
+    {
+     "key": "D",
+     "text": "ตรวจ Potassium ครั้งแรกหลังเริ่มยาไปแล้ว 6 เดือน",
+     "correct": false,
+     "critical": false,
+     "rationale": "ช้าเกินไปสำหรับการตรวจพบ Hyperkalemia"
+    }
+   ]
+  },
+  {
+   "id": "HF-001-Q5",
+   "domain": "Counseling",
+   "stem": "คำแนะนำข้อใดถูกต้องที่สุด",
+   "newInfo": "แพทย์เริ่ม Dapagliflozin 10 mg วันละครั้ง",
+   "explanation": "SGLT2 inhibitor ใช้ใน HFrEF ได้โดยไม่ขึ้นกับระดับน้ำตาล ควรแนะนำ Sick day rules คือหยุดยาชั่วคราวเมื่อเจ็บป่วยเฉียบพลัน รับประทานอาหารหรือดื่มน้ำไม่ได้ หรือก่อนผ่าตัด เพื่อลดความเสี่ยง Euglycemic diabetic ketoacidosis และภาวะขาดน้ำ ควรติดตามน้ำหนักและปรับยาขับปัสสาวะตามแพทย์ ไม่ควรหยุด Furosemide เอง",
+   "references": [
+    "AstraZeneca. FARXIGA (dapagliflozin) tablets: Prescribing Information.",
+    "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145(18):e895-e1032."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "หยุดยาชั่วคราวเมื่อเจ็บป่วยเฉียบพลัน รับประทานอาหารไม่ได้ หรือก่อนผ่าตัด",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ลดความเสี่ยง Ketoacidosis และภาวะขาดน้ำ"
+    },
+    {
+     "key": "B",
+     "text": "เพิ่มขนาด Dapagliflozin เป็น 2 เท่าในวันที่รับประทานอาหารไม่ได้เพื่อคุมน้ำตาล",
+     "correct": false,
+     "critical": true,
+     "rationale": "เพิ่มความเสี่ยง Ketoacidosis และภาวะขาดน้ำ"
+    },
+    {
+     "key": "C",
+     "text": "หยุด Furosemide ทันทีเมื่อเริ่มยาใหม่ โดยไม่ต้องติดตามน้ำหนักตัว",
+     "correct": false,
+     "critical": false,
+     "rationale": "อาจเกิดน้ำเกินกลับมา ต้องปรับยาตามแพทย์และติดตามน้ำหนัก"
+    },
+    {
+     "key": "D",
+     "text": "ใช้ Dapagliflozin เมื่อ HbA1c สูงกว่า 9% และหยุดเมื่อน้ำตาลกลับมาปกติ",
+     "correct": false,
+     "critical": false,
+     "rationale": "ใช้ใน HFrEF ได้โดยไม่ขึ้นกับระดับน้ำตาล"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "ยาหลัก 4 กลุ่มของ HFrEF",
+   "a": "ARNI/ACE inhibitor/ARB, Evidence-based beta-blocker, MRA และ SGLT2 inhibitor"
+  },
+  {
+   "q": "ระยะหยุด ACE inhibitor ก่อนเริ่ม ARNI",
+   "a": "อย่างน้อย 36 ชั่วโมง"
+  },
+  {
+   "q": "ยาที่ควรหลีกเลี่ยงใน HFrEF",
+   "a": "Non-dihydropyridine CCB (Diltiazem, Verapamil), NSAIDs และ Thiazolidinedione"
+  }
+ ],
+ "reviewStatus": "pending"
+}

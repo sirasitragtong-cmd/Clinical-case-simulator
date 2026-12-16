@@ -1,0 +1,287 @@
+{
+ "id": "SMK-001",
+ "topic": "Smoking Cessation",
+ "title": "Smoking Cessation with Varenicline in a Highly Dependent Smoker",
+ "level": "Basic",
+ "tier": 1,
+ "estimatedMinutes": 6,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานในร้านยาคุณภาพและห้องยาผู้ป่วยนอก มีหน้าที่ซักประวัติ คัดกรองอาการที่ต้องส่งต่อ เลือกยาที่เหมาะสม และให้คำแนะนำผู้ป่วยภายใต้การกำกับดูแลของเภสัชกร",
+ "patientProfile": {
+  "text": "ผู้ป่วยชายไทยอายุ 45 ปี สูบบุหรี่วันละ 20 มวนมา 25 ปี สูบมวนแรกภายใน 5 นาทีหลังตื่นนอน ต้องการเลิกบุหรี่ภายในเดือนนี้เพราะลูกเพิ่งเกิด เคยพยายามหยุดเองแบบหักดิบ 1 ครั้งแต่กลับไปสูบภายใน 3 วัน ดื่มกาแฟวันละ 3 แก้ว มีโรคความดันโลหิตสูงที่ควบคุมได้ ไม่มีประวัติโรคจิตเวชหรือชัก",
+  "table": [
+   {
+    "label": "Age",
+    "value": "45 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Male"
+   },
+   {
+    "label": "Body Weight",
+    "value": "72 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Smoking cessation clinic"
+   },
+   {
+    "label": "Cigarettes per Day",
+    "value": "20"
+   },
+   {
+    "label": "Time to First Cigarette",
+    "value": "Within 5 minutes of waking"
+   },
+   {
+    "label": "Previous Quit Attempts",
+    "value": "1, relapsed within 3 days"
+   },
+   {
+    "label": "Past Medical History",
+    "value": "Hypertension"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Losartan 50 mg once daily"
+   },
+   {
+    "label": "Psychiatric or Seizure History",
+    "value": "None"
+   },
+   {
+    "label": "eGFR",
+    "value": "95 mL/min/1.73 m²"
+   },
+   {
+    "label": "Caffeine",
+    "value": "Coffee 3 cups per day"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "ประเมินระดับการติดนิโคติน",
+  "เลือกยาช่วยเลิกบุหรี่ตามแนวทาง ATS 2020",
+  "แนะนำวิธีปรับขนาด Varenicline และการจัดการผลข้างเคียง",
+  "อธิบายผลของการหยุดสูบบุหรี่ต่อระดับ Caffeine"
+ ],
+ "questions": [
+  {
+   "id": "SMK-001-Q1",
+   "domain": "Clinical Assessment",
+   "stem": "ข้อมูลใดบ่งชี้ว่าผู้ป่วยติดนิโคตินระดับสูงชัดเจนที่สุด",
+   "newInfo": "",
+   "explanation": "ระยะเวลาตั้งแต่ตื่นนอนจนสูบมวนแรกเป็นตัวบ่งชี้การติดนิโคตินที่สำคัญใน Fagerström Test และ Heaviness of Smoking Index การสูบภายใน 5 นาทีหลังตื่นบ่งชี้การติดระดับสูง ร่วมกับจำนวนมวนต่อวันที่มาก",
+   "references": [
+    "Fiore MC, Jaén CR, Baker TB, et al. Treating Tobacco Use and Dependence: 2008 Update. Clinical Practice Guideline. Rockville, MD: U.S. Department of Health and Human Services, Public Health Service; 2008."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "เริ่มสูบบุหรี่ตั้งแต่อายุ 20 ปี",
+     "correct": false,
+     "critical": false,
+     "rationale": "อายุที่เริ่มสูบไม่ได้บอกระดับการติดในปัจจุบัน"
+    },
+    {
+     "key": "B",
+     "text": "ดื่มกาแฟเป็นประจำวันละ 3 แก้ว",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช่ตัวชี้วัดการติดนิโคติน"
+    },
+    {
+     "key": "C",
+     "text": "สูบมวนแรกภายใน 5 นาทีหลังตื่นนอน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นตัวบ่งชี้การติดนิโคตินระดับสูง"
+    },
+    {
+     "key": "D",
+     "text": "เคยพยายามเลิกด้วยตนเองมาแล้ว 1 ครั้ง",
+     "correct": false,
+     "critical": false,
+     "rationale": "บอกประวัติการเลิก แต่ไม่ได้วัดระดับการติด"
+    }
+   ]
+  },
+  {
+   "id": "SMK-001-Q2",
+   "domain": "Therapeutic Decision",
+   "stem": "การรักษาข้อใดเหมาะสมที่สุดสำหรับผู้ป่วยรายนี้",
+   "newInfo": "",
+   "explanation": "ATS 2020 แนะนำ Varenicline มากกว่า Nicotine patch และ Bupropion สำหรับผู้ใหญ่ที่ติดบุหรี่ และควรใช้ร่วมกับการให้คำปรึกษาและการนัดติดตาม ยาคลายกังวลกลุ่ม Benzodiazepine ไม่ใช่ยาช่วยเลิกบุหรี่และเสี่ยงต่อการติดยา",
+   "references": [
+    "Leone FT, Zhang Y, Evers-Casey S, et al. Initiating Pharmacologic Treatment in Tobacco-Dependent Adults. An Official American Thoracic Society Clinical Practice Guideline. Am J Respir Crit Care Med. 2020;202(2):e5-e31.",
+    "Fiore MC, Jaén CR, Baker TB, et al. Treating Tobacco Use and Dependence: 2008 Update. Clinical Practice Guideline. Rockville, MD: U.S. Department of Health and Human Services, Public Health Service; 2008."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Varenicline ร่วมกับการให้คำปรึกษาและนัดติดตาม",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นทางเลือกที่ ATS 2020 แนะนำ"
+    },
+    {
+     "key": "B",
+     "text": "Nicotine patch อย่างเดียวโดยไม่ต้องนัดติดตามผล",
+     "correct": false,
+     "critical": false,
+     "rationale": "ได้ผลต่ำกว่า และการติดตามช่วยเพิ่มอัตราเลิกสำเร็จ"
+    },
+    {
+     "key": "C",
+     "text": "Alprazolam ก่อนนอนเพื่อลดความเครียดจากการอยากบุหรี่",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช่ยาช่วยเลิกบุหรี่และเสี่ยงต่อการติดยา"
+    },
+    {
+     "key": "D",
+     "text": "ให้หักดิบอีกครั้งโดยไม่ใช้ยาเพราะเพิ่งลองไป 1 ครั้ง",
+     "correct": false,
+     "critical": false,
+     "rationale": "ผู้ที่ติดสูงได้ประโยชน์จากยาช่วยเลิกร่วมกับคำปรึกษา"
+    }
+   ]
+  },
+  {
+   "id": "SMK-001-Q3",
+   "domain": "Counseling",
+   "stem": "วิธีปรับขนาด Varenicline ข้อใดถูกต้อง",
+   "newInfo": "แพทย์สั่ง Varenicline และนัดวันเลิกบุหรี่ในวันที่ 8 ของการใช้ยา",
+   "explanation": "ตามเอกสารกำกับยา เริ่ม Varenicline 0.5 mg วันละครั้งในวันที่ 1–3 ต่อด้วย 0.5 mg วันละ 2 ครั้งในวันที่ 4–7 แล้วใช้ 1 mg วันละ 2 ครั้งจนครบ 12 สัปดาห์ การปรับขนาดช่วยลดคลื่นไส้ และควรรับประทานหลังอาหารพร้อมน้ำ 1 แก้ว",
+   "references": [
+    "Leone FT, Zhang Y, Evers-Casey S, et al. Initiating Pharmacologic Treatment in Tobacco-Dependent Adults. An Official American Thoracic Society Clinical Practice Guideline. Am J Respir Crit Care Med. 2020;202(2):e5-e31."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "เริ่ม 1 mg วันละ 2 ครั้งตั้งแต่วันแรก เพื่อให้ได้ผลเร็วที่สุดก่อนวันเลิก",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ได้ปรับขนาด ทำให้คลื่นไส้มากขึ้น"
+    },
+    {
+     "key": "B",
+     "text": "เริ่ม 0.5 mg วันละครั้ง 3 วัน ต่อด้วยวันละ 2 ครั้ง 4 วัน แล้ว 1 mg วันละ 2 ครั้ง",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ตามการปรับขนาดมาตรฐาน"
+    },
+    {
+     "key": "C",
+     "text": "รับประทาน 0.5 mg เฉพาะวันที่รู้สึกอยากบุหรี่มาก และงดยาในวันที่ความอยากบุหรี่ลดลงแล้ว",
+     "correct": false,
+     "critical": false,
+     "rationale": "ต้องใช้สม่ำเสมอจึงได้ผล"
+    },
+    {
+     "key": "D",
+     "text": "รับประทาน 2 mg ก่อนนอนวันละครั้งตลอด 12 สัปดาห์โดยไม่ต้องปรับขนาดยา",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช่ขนาดและวิธีใช้ที่ถูกต้อง"
+    }
+   ]
+  },
+  {
+   "id": "SMK-001-Q4",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "คำแนะนำข้อใดเหมาะสมที่สุด",
+   "newInfo": "สัปดาห์แรก ผู้ป่วยคลื่นไส้หลังรับประทานยาตอนเช้าก่อนอาหาร ไม่มีอารมณ์ซึมเศร้าหรือความคิดทำร้ายตนเอง",
+   "explanation": "คลื่นไส้เป็นผลข้างเคียงที่พบบ่อยที่สุดของ Varenicline มักลดลงเมื่อรับประทานหลังอาหารพร้อมน้ำ 1 แก้ว และมักดีขึ้นตามเวลา ควรติดตามอารมณ์และพฤติกรรมด้วย ไม่ควรเพิ่มขนาดยาเพื่อให้ร่างกายปรับตัว",
+   "references": [
+    "Leone FT, Zhang Y, Evers-Casey S, et al. Initiating Pharmacologic Treatment in Tobacco-Dependent Adults. An Official American Thoracic Society Clinical Practice Guideline. Am J Respir Crit Care Med. 2020;202(2):e5-e31."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "หยุดยาทันทีแล้วกลับไปสูบบุหรี่ให้น้อยลงแทน",
+     "correct": false,
+     "critical": false,
+     "rationale": "คลื่นไส้จัดการได้ ไม่จำเป็นต้องหยุดการรักษา"
+    },
+    {
+     "key": "B",
+     "text": "เพิ่มขนาดยาเพื่อให้ร่างกายปรับตัวได้เร็วขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "เพิ่มอาการคลื่นไส้มากขึ้น"
+    },
+    {
+     "key": "C",
+     "text": "รับประทานยาหลังอาหารพร้อมน้ำ 1 แก้ว",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ลดอาการคลื่นไส้ได้"
+    },
+    {
+     "key": "D",
+     "text": "รับประทานพร้อมกาแฟดำเพื่อลดอาการคลื่นไส้",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ช่วยลดคลื่นไส้"
+    }
+   ]
+  },
+  {
+   "id": "SMK-001-Q5",
+   "domain": "Drug Interaction",
+   "stem": "คำอธิบายและคำแนะนำข้อใดถูกต้อง",
+   "newInfo": "หลังเลิกบุหรี่ได้ 2 สัปดาห์ ผู้ป่วยรู้สึกใจสั่นและนอนไม่หลับ ทั้งที่ดื่มกาแฟเท่าเดิม",
+   "explanation": "สาร Polycyclic aromatic hydrocarbons ในควันบุหรี่เหนี่ยวนำ CYP1A2 เมื่อหยุดสูบ การเปลี่ยนแปลง Caffeine จะช้าลงและระดับในเลือดสูงขึ้นได้ จึงควรลดปริมาณกาแฟ หลักการนี้ใช้กับยาที่ถูกเปลี่ยนแปลงผ่าน CYP1A2 เช่น Theophylline และ Clozapine ด้วย",
+   "references": [
+    "Fiore MC, Jaén CR, Baker TB, et al. Treating Tobacco Use and Dependence: 2008 Update. Clinical Practice Guideline. Rockville, MD: U.S. Department of Health and Human Services, Public Health Service; 2008."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ลดปริมาณกาแฟ เพราะเมื่อหยุดสูบ ระดับ Caffeine ในเลือดอาจสูงขึ้น",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง การหยุดสูบลดการเหนี่ยวนำ CYP1A2"
+    },
+    {
+     "key": "B",
+     "text": "ดื่มกาแฟเพิ่มขึ้นเพื่อชดเชยนิโคตินที่ร่างกายขาดหายไป",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยิ่งทำให้ใจสั่นและนอนไม่หลับมากขึ้น"
+    },
+    {
+     "key": "C",
+     "text": "ระดับ Caffeine ลดลงเพราะตับทำงานเร็วขึ้นหลังเลิกบุหรี่",
+     "correct": false,
+     "critical": false,
+     "rationale": "ทิศทางกลับกัน ระดับ Caffeine มักสูงขึ้น"
+    },
+    {
+     "key": "D",
+     "text": "เพิ่ม Losartan เป็นเท่าตัวเอง เพราะอาการใจสั่นน่าจะมาจากความดันโลหิตสูงขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ควรปรับยาเอง และอาการเข้ากับ Caffeine สะสมมากกว่า"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "ตัวบ่งชี้การติดนิโคตินระดับสูงที่ถามง่ายที่สุด",
+   "a": "สูบมวนแรกภายใน 5 นาทีหลังตื่นนอน"
+  },
+  {
+   "q": "การปรับขนาด Varenicline",
+   "a": "0.5 mg วันละครั้ง 3 วัน → 0.5 mg วันละ 2 ครั้ง 4 วัน → 1 mg วันละ 2 ครั้ง รวม 12 สัปดาห์"
+  },
+  {
+   "q": "ทำไมต้องลดกาแฟหลังเลิกบุหรี่",
+   "a": "ควันบุหรี่เหนี่ยวนำ CYP1A2 เมื่อหยุดสูบระดับ Caffeine จึงสูงขึ้น"
+  }
+ ],
+ "reviewStatus": "pending"
+}

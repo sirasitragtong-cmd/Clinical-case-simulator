@@ -30,7 +30,7 @@ window.McsLocale.add('competition',{
   loginReturn:["หลังเข้าสู่ระบบ ให้เปิดลิงก์กิจกรรมนี้อีกครั้ง เวลาแข่งขันจะไม่เริ่มใหม่","After signing in, reopen this event link. The timer will not restart."],
   signIn:["เข้าสู่ระบบ","Sign in"],
   join:["เข้าร่วมการแข่งขัน","Join a competition"],
-  demoNotice:["ต้นแบบ · ยังไม่เปิดแข่งขันทางการ","Prototype · Official competition is not yet open"],
+  demoNotice:["รอบแข่งขันทางการจะเปิดเมื่อผู้จัดประกาศรหัส","The official round opens when the organisers announce its code"],
   invalidLink:["ลิงก์กิจกรรมไม่ถูกต้อง กรุณาตรวจรหัสกับผู้จัด","Invalid event link. Check the code with the organizer."],
   instructions:["เลือกรอบและกรอกรหัสที่ได้รับจากผู้จัด ใช้บัญชีเดียวกับที่ลงทะเบียนไว้","Choose a round and enter the code from the organizer. Use your registered account."],
   mode:["ประเภทกิจกรรม","Event type"],

@@ -151,7 +151,7 @@
   function card(markup){
     mount.innerHTML=`<div class="mcs-fb-card"><p class="mcs-fb-eyebrow">MCS · บัญชีออนไลน์</p>
       ${notice?`<p class="mcs-fb-status" role="status">${escape(notice)}</p>`:''}${markup}
-      <p class="mcs-fb-foot">บัญชีนี้เชื่อมกับ Firebase ของโครงการ ประวัติการฝึกในพื้นที่ทดลองบนอุปกรณ์นี้เก็บแยกต่างหาก</p></div>`;
+      <p class="mcs-fb-foot">บัญชีนี้เชื่อมกับ Firebase ของโครงการ ประวัติที่ฝึกก่อนเข้าสู่ระบบบนอุปกรณ์นี้เก็บแยกต่างหาก</p></div>`;
   }
   // The link is a convenience only (the admin page checks the role itself). Each check asks the server again;
   // a newer check, an account change or any doubt leaves it hidden.

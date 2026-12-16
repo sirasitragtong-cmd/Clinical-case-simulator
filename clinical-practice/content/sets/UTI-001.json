@@ -1,0 +1,286 @@
+{
+ "id": "UTI-001",
+ "topic": "Urinary Tract Infection",
+ "title": "Acute Uncomplicated Cystitis in a Woman with Sulfonamide Allergy",
+ "level": "Basic",
+ "tier": 1,
+ "estimatedMinutes": 6,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานในร้านยาคุณภาพและห้องยาผู้ป่วยนอก มีหน้าที่ซักประวัติ คัดกรองอาการที่ต้องส่งต่อ เลือกยาที่เหมาะสม และให้คำแนะนำผู้ป่วยภายใต้การกำกับดูแลของเภสัชกร",
+ "patientProfile": {
+  "text": "ผู้ป่วยหญิงไทยอายุ 28 ปี มีอาการปัสสาวะแสบขัด ปัสสาวะบ่อย และปวดหน่วงบริเวณท้องน้อยมา 1 วัน ไม่มีไข้ ไม่มีปวดหลังหรือปวดสีข้าง ไม่มีตกขาวผิดปกติ ผลตรวจการตั้งครรภ์เป็นลบ แพทย์วินิจฉัยว่าเป็น Acute uncomplicated cystitis ผู้ป่วยเคยแพ้ยากลุ่ม Sulfonamide เป็นผื่น และรับประทานยาคุมกำเนิดชนิดฮอร์โมนรวมทุกวัน",
+  "table": [
+   {
+    "label": "Age",
+    "value": "28 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Female"
+   },
+   {
+    "label": "Body Weight",
+    "value": "55 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Outpatient clinic pharmacy"
+   },
+   {
+    "label": "Symptoms",
+    "value": "Dysuria, frequency, suprapubic discomfort for 1 day"
+   },
+   {
+    "label": "Temperature",
+    "value": "36.8 °C"
+   },
+   {
+    "label": "Flank Pain",
+    "value": "None"
+   },
+   {
+    "label": "Pregnancy Test",
+    "value": "Negative"
+   },
+   {
+    "label": "eGFR",
+    "value": "More than 90 mL/min/1.73 m²"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Combined oral contraceptive daily"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "Sulfonamide antibiotic: maculopapular rash"
+   },
+   {
+    "label": "Recent Antibiotic Use",
+    "value": "None in the past 3 months"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "แยก Cystitis ออกจาก Pyelonephritis",
+  "เลือกยาปฏิชีวนะตามแนวทาง IDSA/ESCMID โดยคำนึงถึงประวัติแพ้ยา",
+  "แนะนำการใช้ Nitrofurantoin",
+  "ประเมินปฏิกิริยาระหว่างยาปฏิชีวนะกับยาคุมกำเนิด"
+ ],
+ "questions": [
+  {
+   "id": "UTI-001-Q1",
+   "domain": "Clinical Assessment",
+   "stem": "อาการใดบ่งชี้ว่าการติดเชื้อลุกลามขึ้นไปถึงกรวยไต (Pyelonephritis)",
+   "newInfo": "",
+   "explanation": "Pyelonephritis มักมีไข้ หนาวสั่น ปวดหลังหรือสีข้าง และเคาะเจ็บบริเวณ Costovertebral angle ซึ่งต้องได้รับการประเมินและใช้ยาต่างจาก Cystitis ส่วนปัสสาวะแสบขัด ปัสสาวะบ่อย ปวดหน่วงท้องน้อย และปัสสาวะขุ่น เป็นอาการของกระเพาะปัสสาวะอักเสบ",
+   "references": [
+    "Gupta K, Hooton TM, Naber KG, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women: a 2010 update by IDSA and ESCMID. Clin Infect Dis. 2011;52(5):e103-e120."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ปัสสาวะบ่อยร่วมกับปัสสาวะแสบขัด",
+     "correct": false,
+     "critical": false,
+     "rationale": "เป็นอาการเด่นของ Cystitis"
+    },
+    {
+     "key": "B",
+     "text": "ปวดหน่วงบริเวณเหนือหัวหน่าว",
+     "correct": false,
+     "critical": false,
+     "rationale": "พบได้ใน Cystitis"
+    },
+    {
+     "key": "C",
+     "text": "ปัสสาวะขุ่นและมีกลิ่นแรงกว่าเดิมตั้งแต่เมื่อวาน",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ได้แยกการติดเชื้อทางเดินปัสสาวะส่วนบน"
+    },
+    {
+     "key": "D",
+     "text": "ไข้ หนาวสั่น และเคาะเจ็บที่สีข้าง",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง บ่งชี้ Pyelonephritis"
+    }
+   ]
+  },
+  {
+   "id": "UTI-001-Q2",
+   "domain": "Therapeutic Decision",
+   "stem": "ยาปฏิชีวนะข้อใดเหมาะสมที่สุดสำหรับผู้ป่วยรายนี้",
+   "newInfo": "",
+   "explanation": "IDSA/ESCMID 2010 แนะนำ Nitrofurantoin monohydrate/macrocrystals 100 mg วันละ 2 ครั้ง 5 วัน, TMP-SMX 160/800 mg วันละ 2 ครั้ง 3 วัน หรือ Fosfomycin 3 g ครั้งเดียว เป็นทางเลือกแรก ผู้ป่วยแพ้ Sulfonamide จึงห้ามใช้ TMP-SMX Fluoroquinolone ควรสงวนไว้ และ Amoxicillin เดี่ยวไม่แนะนำเพราะเชื้อดื้อสูง",
+   "references": [
+    "Gupta K, Hooton TM, Naber KG, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women: a 2010 update by IDSA and ESCMID. Clin Infect Dis. 2011;52(5):e103-e120."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Nitrofurantoin 100 mg วันละ 2 ครั้ง นาน 5 วัน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นทางเลือกแรกและไม่ติดปัญหาแพ้ยา"
+    },
+    {
+     "key": "B",
+     "text": "Co-trimoxazole 160/800 mg วันละ 2 ครั้ง 3 วัน",
+     "correct": false,
+     "critical": true,
+     "rationale": "มี Sulfamethoxazole ซึ่งผู้ป่วยแพ้"
+    },
+    {
+     "key": "C",
+     "text": "Amoxicillin 500 mg วันละ 3 ครั้ง นาน 3 วัน",
+     "correct": false,
+     "critical": false,
+     "rationale": "เชื้อดื้อสูง ไม่แนะนำเป็นยาเดี่ยว"
+    },
+    {
+     "key": "D",
+     "text": "Ciprofloxacin 500 mg วันละ 2 ครั้ง 14 วัน",
+     "correct": false,
+     "critical": false,
+     "rationale": "ควรสงวนยากลุ่มนี้ และระยะเวลานานเกินจำเป็น"
+    }
+   ]
+  },
+  {
+   "id": "UTI-001-Q3",
+   "domain": "Counseling",
+   "stem": "คำแนะนำการใช้ Nitrofurantoin ข้อใดถูกต้อง",
+   "newInfo": "แพทย์สั่ง Nitrofurantoin monohydrate/macrocrystals 100 mg วันละ 2 ครั้ง 5 วัน",
+   "explanation": "Nitrofurantoin ควรรับประทานพร้อมอาหารเพื่อลดคลื่นไส้และเพิ่มการดูดซึม ปัสสาวะอาจมีสีเหลืองเข้มหรือน้ำตาลซึ่งไม่อันตราย ควรรับประทานจนครบแม้อาการดีขึ้น ยาลดกรดที่มี Magnesium trisilicate ลดการดูดซึมยา และไม่ควรลดการดื่มน้ำ",
+   "references": [
+    "Gupta K, Hooton TM, Naber KG, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women: a 2010 update by IDSA and ESCMID. Clin Infect Dis. 2011;52(5):e103-e120."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "รับประทานพร้อมยาลดกรดเพื่อป้องกันอาการปวดท้อง",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยาลดกรดบางชนิดลดการดูดซึม Nitrofurantoin"
+    },
+    {
+     "key": "B",
+     "text": "รับประทานพร้อมอาหาร ปัสสาวะอาจมีสีเข้มขึ้นได้",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ลดคลื่นไส้และอธิบายสีปัสสาวะที่อาจเปลี่ยน"
+    },
+    {
+     "key": "C",
+     "text": "หยุดยาได้ทันทีเมื่ออาการแสบขัดหายไปในวันแรก",
+     "correct": false,
+     "critical": false,
+     "rationale": "ควรรับประทานจนครบเพื่อลดการกลับเป็นซ้ำ"
+    },
+    {
+     "key": "D",
+     "text": "ดื่มน้ำให้น้อยลงเพื่อให้ยาเข้มข้นในปัสสาวะมากขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "การดื่มน้ำเพียงพอช่วยลดอาการและไม่ลดผลของยา"
+    }
+   ]
+  },
+  {
+   "id": "UTI-001-Q4",
+   "domain": "Drug Interaction",
+   "stem": "คำแนะนำข้อใดถูกต้องที่สุด",
+   "newInfo": "ผู้ป่วยกังวลว่ายาปฏิชีวนะจะทำให้ยาคุมกำเนิดไม่ได้ผล",
+   "explanation": "U.S. MEC 2024 ระบุว่ายาปฏิชีวนะทั่วไป ยกเว้น Rifampicin และ Rifabutin ไม่ลดประสิทธิภาพยาคุมกำเนิดชนิดฮอร์โมนรวม จึงรับประทานยาคุมต่อตามปกติ การหยุดยาคุมกลางแผงเพิ่มโอกาสตั้งครรภ์ และไม่ต้องเพิ่มขนาดยาใดยาหนึ่ง",
+   "references": [
+    "Nguyen AT, Curtis KM, Tepper NK, et al. U.S. Medical Eligibility Criteria for Contraceptive Use, 2024. MMWR Recomm Rep. 2024;73(4):1-126."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "หยุดยาคุมระหว่างใช้ยาปฏิชีวนะ แล้วเริ่มแผงใหม่หลังครบยา",
+     "correct": false,
+     "critical": true,
+     "rationale": "การหยุดยาคุมกลางแผงเพิ่มความเสี่ยงตั้งครรภ์"
+    },
+    {
+     "key": "B",
+     "text": "เพิ่มยาคุมกำเนิดเป็นวันละ 2 เม็ดระหว่างที่ใช้ยาปฏิชีวนะ เพื่อชดเชยฤทธิ์ที่ลดลง",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่จำเป็นและเพิ่มผลข้างเคียงจากฮอร์โมน"
+    },
+    {
+     "key": "C",
+     "text": "ยาคุมจะลดฤทธิ์ Nitrofurantoin จึงต้องเพิ่มขนาดยาปฏิชีวนะ",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่มีปฏิกิริยาในลักษณะนี้"
+    },
+    {
+     "key": "D",
+     "text": "รับประทานยาคุมต่อตามปกติ เพราะ Nitrofurantoin ไม่ลดระดับฮอร์โมน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ไม่ใช่ยาเหนี่ยวนำเอนไซม์"
+    }
+   ]
+  },
+  {
+   "id": "UTI-001-Q5",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "ข้อใดเป็นการจัดการที่เหมาะสมที่สุด",
+   "newInfo": "วันที่ 3 ของการรักษา ผู้ป่วยยังปัสสาวะแสบขัด และเริ่มมีไข้ 38.5 °C ร่วมกับปวดหลังด้านขวา",
+   "explanation": "อาการไม่ดีขึ้นภายใน 48–72 ชั่วโมงร่วมกับไข้และปวดหลังบ่งชี้ว่าอาจเป็น Pyelonephritis ต้องส่งพบแพทย์เพื่อเพาะเชื้อปัสสาวะและปรับยา Nitrofurantoin มีระดับยาในเนื้อไตต่ำ จึงไม่ใช้รักษา Pyelonephritis และไม่ควรเพิ่มขนาดหรือเปลี่ยนยาเอง",
+   "references": [
+    "Gupta K, Hooton TM, Naber KG, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women: a 2010 update by IDSA and ESCMID. Clin Infect Dis. 2011;52(5):e103-e120."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ส่งพบแพทย์เพื่อเพาะเชื้อปัสสาวะและประเมิน Pyelonephritis",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง อาการบ่งชี้การติดเชื้อลุกลาม"
+    },
+    {
+     "key": "B",
+     "text": "เพิ่ม Nitrofurantoin เป็น 2 เท่าโดยไม่ต้องพบแพทย์",
+     "correct": false,
+     "critical": true,
+     "rationale": "Nitrofurantoin ไม่เหมาะกับ Pyelonephritis และการรอช้าเสี่ยงติดเชื้อในกระแสเลือด"
+    },
+    {
+     "key": "C",
+     "text": "เปลี่ยนเป็น Fosfomycin เองที่บ้าน แล้วรอดูอาการต่ออีก 1 สัปดาห์",
+     "correct": false,
+     "critical": true,
+     "rationale": "ทำให้การรักษาที่ถูกต้องล่าช้า"
+    },
+    {
+     "key": "D",
+     "text": "หยุดยาทั้งหมดและดื่มน้ำแครนเบอร์รีทดแทนยาปฏิชีวนะ",
+     "correct": false,
+     "critical": false,
+     "rationale": "น้ำแครนเบอร์รีไม่ใช่การรักษาการติดเชื้อ"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "ทางเลือกแรกของ Acute uncomplicated cystitis",
+   "a": "Nitrofurantoin 5 วัน, TMP-SMX 3 วัน (ถ้าไม่แพ้และเชื้อดื้อต่ำ) หรือ Fosfomycin 3 g ครั้งเดียว"
+  },
+  {
+   "q": "ยาปฏิชีวนะที่ลดประสิทธิภาพยาคุมกำเนิด",
+   "a": "Rifampicin และ Rifabutin"
+  },
+  {
+   "q": "ทำไมไม่ใช้ Nitrofurantoin ใน Pyelonephritis",
+   "a": "ระดับยาในเนื้อไตและกระแสเลือดต่ำเกินไป"
+  }
+ ],
+ "reviewStatus": "pending"
+}

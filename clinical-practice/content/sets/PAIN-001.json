@@ -1,0 +1,288 @@
+{
+ "id": "PAIN-001",
+ "topic": "Analgesic Safety",
+ "title": "Knee Osteoarthritis Pain: Hidden Paracetamol Duplication and NSAID Risk",
+ "level": "Basic",
+ "tier": 1,
+ "estimatedMinutes": 7,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานในร้านยาคุณภาพและห้องยาผู้ป่วยนอก มีหน้าที่ซักประวัติ คัดกรองอาการที่ต้องส่งต่อ เลือกยาที่เหมาะสม และให้คำแนะนำผู้ป่วยภายใต้การกำกับดูแลของเภสัชกร",
+ "patientProfile": {
+  "text": "ผู้ป่วยชายไทยอายุ 66 ปี ปวดเข่าทั้งสองข้างจาก Knee osteoarthritis มานาน 2 ปี ช่วงนี้ปวดมากขึ้น รับประทาน Paracetamol 500 mg ครั้งละ 2 เม็ด วันละ 4 ครั้ง และเพิ่งเป็นหวัดจึงซื้อยาแก้หวัดสูตรผสมมารับประทานวันละ 2 ครั้ง มีโรคความดันโลหิตสูง เคยเป็นแผลในกระเพาะอาหารเมื่อ 3 ปีก่อน ตอนนี้กำลังจะซื้อ Ibuprofen เพิ่มเพราะยังปวดอยู่",
+  "table": [
+   {
+    "label": "Age",
+    "value": "66 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Male"
+   },
+   {
+    "label": "Body Weight",
+    "value": "65 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Community pharmacy"
+   },
+   {
+    "label": "Diagnosis",
+    "value": "Bilateral knee osteoarthritis"
+   },
+   {
+    "label": "Past Medical History",
+    "value": "Hypertension; peptic ulcer 3 years ago, healed"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Enalapril 10 mg once daily; Paracetamol 500 mg 2 tablets four times daily"
+   },
+   {
+    "label": "Cold Tablet",
+    "value": "Paracetamol 325 mg + Phenylephrine 10 mg + Chlorpheniramine 2 mg per tablet, 1 tablet twice daily"
+   },
+   {
+    "label": "Serum Creatinine",
+    "value": "1.0 mg/dL"
+   },
+   {
+    "label": "Blood Pressure",
+    "value": "134/82 mmHg"
+   },
+   {
+    "label": "Alcohol",
+    "value": "Rarely"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "คำนวณปริมาณ Paracetamol รวมจากหลายผลิตภัณฑ์",
+  "ประเมินความเสี่ยงทางเดินอาหารจาก NSAIDs ในผู้สูงอายุ",
+  "เลือกการรักษา Knee osteoarthritis ตามแนวทาง ACR 2019",
+  "แนะนำการอ่านฉลากเพื่อป้องกันยาซ้ำซ้อน"
+ ],
+ "questions": [
+  {
+   "id": "PAIN-001-Q1",
+   "domain": "Calculation",
+   "stem": "ปริมาณ Paracetamol รวมต่อวันของผู้ป่วยเท่าใด และแปลผลอย่างไร",
+   "newInfo": "",
+   "explanation": "Paracetamol 500 mg × 2 เม็ด × 4 ครั้ง = 4,000 mg และยาแก้หวัดมี Paracetamol 325 mg × 2 ครั้ง = 650 mg รวม 4,650 mg ต่อวัน ซึ่งเกินขนาดสูงสุด 4 g ต่อวันในผู้ใหญ่ และในผู้สูงอายุหลายแนวทางแนะนำให้ใช้ต่ำกว่านี้ จึงต้องปรับลดและหยุดผลิตภัณฑ์ที่ซ้ำซ้อน",
+   "references": [
+    "Kolasinski SL, Neogi T, Hochberg MC, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149-162."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "4,000 mg ต่อวัน อยู่ในขนาดสูงสุดพอดี",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยังไม่ได้รวม Paracetamol ในยาแก้หวัด"
+    },
+    {
+     "key": "B",
+     "text": "4,650 mg ต่อวัน เกินขนาดสูงสุด 4 g ต่อวัน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เมื่อรวมยาแก้หวัดแล้วเกินขนาดสูงสุด"
+    },
+    {
+     "key": "C",
+     "text": "3,350 mg ต่อวัน ยังใช้ต่อได้อย่างปลอดภัย",
+     "correct": false,
+     "critical": false,
+     "rationale": "คำนวณผิด ปริมาณจริงสูงกว่านี้"
+    },
+    {
+     "key": "D",
+     "text": "4,650 mg ต่อวัน แต่ยาแก้หวัดไม่ต้องนับรวม",
+     "correct": false,
+     "critical": true,
+     "rationale": "ต้องนับ Paracetamol จากทุกผลิตภัณฑ์ มิฉะนั้นเสี่ยงตับอักเสบ"
+    }
+   ]
+  },
+  {
+   "id": "PAIN-001-Q2",
+   "domain": "Problem Identification and Risk Assessment",
+   "stem": "ถ้าผู้ป่วยเริ่ม Ibuprofen ขนาดสูงต่อเนื่อง ความเสี่ยงใดสำคัญที่สุด",
+   "newInfo": "",
+   "explanation": "Lanza 2009 ระบุปัจจัยเสี่ยงแผลและเลือดออกในทางเดินอาหารจาก NSAIDs ได้แก่ อายุมากกว่า 65 ปี ประวัติแผลในกระเพาะ และการใช้ขนาดสูง ผู้ป่วยมีหลายปัจจัย นอกจากนี้ NSAIDs ร่วมกับ ACE inhibitor ยังลดการทำงานของไตและทำให้คุมความดันได้ยากขึ้น",
+   "references": [
+    "Lanza FL, Chan FKL, Quigley EMM. Guidelines for prevention of NSAID-related ulcer complications. Am J Gastroenterol. 2009;104(3):728-738.",
+    "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. J Am Geriatr Soc. 2023;71(7):2052-2081."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "กดการหายใจและง่วงซึมมากคล้ายยากลุ่ม Opioid เมื่อใช้ขนาดสูง",
+     "correct": false,
+     "critical": false,
+     "rationale": "NSAIDs ไม่ได้กดการหายใจ"
+    },
+    {
+     "key": "B",
+     "text": "น้ำตาลในเลือดต่ำรุนแรง",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช่ผลข้างเคียงสำคัญของ Ibuprofen"
+    },
+    {
+     "key": "C",
+     "text": "เลือดออกในทางเดินอาหาร เพราะอายุเกิน 65 ปีและเคยเป็นแผล",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง มีปัจจัยเสี่ยงทางเดินอาหารหลายข้อ"
+    },
+    {
+     "key": "D",
+     "text": "ท้องผูกรุนแรงจนต้องใช้ยาระบายเป็นประจำทุกวันต่อเนื่อง",
+     "correct": false,
+     "critical": false,
+     "rationale": "ท้องผูกเป็นผลข้างเคียงเด่นของ Opioid มากกว่า"
+    }
+   ]
+  },
+  {
+   "id": "PAIN-001-Q3",
+   "domain": "Therapeutic Decision",
+   "stem": "แผนการรักษาอาการปวดเข่าข้อใดเหมาะสมที่สุด",
+   "newInfo": "",
+   "explanation": "ACR 2019 แนะนำอย่างหนักแน่นให้ใช้ Topical NSAIDs สำหรับ Knee osteoarthritis ร่วมกับการออกกำลังกายและควบคุมน้ำหนัก ยาทาให้ระดับยาในเลือดต่ำกว่ายารับประทาน จึงเหมาะกับผู้สูงอายุที่เสี่ยงแผลในกระเพาะ ควรปรับ Paracetamol ให้อยู่ในขนาดปลอดภัย การฉีดสเตียรอยด์เข้ากล้ามเป็นประจำไม่ใช่การรักษาที่แนะนำ",
+   "references": [
+    "Kolasinski SL, Neogi T, Hochberg MC, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149-162.",
+    "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. J Am Geriatr Soc. 2023;71(7):2052-2081."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ใช้ Topical NSAID เช่น Diclofenac gel ทาเข่า และลด Paracetamol ให้อยู่ในขนาดปลอดภัย",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ประสิทธิภาพดีและลดความเสี่ยงต่อทางเดินอาหาร"
+    },
+    {
+     "key": "B",
+     "text": "เพิ่ม Ibuprofen 400 mg ทุก 6 ชั่วโมงร่วมด้วย โดยไม่ต้องใช้ยาป้องกันกระเพาะอาหารเลย",
+     "correct": false,
+     "critical": true,
+     "rationale": "เสี่ยงเลือดออกในทางเดินอาหารสูงในผู้ป่วยรายนี้"
+    },
+    {
+     "key": "C",
+     "text": "เปลี่ยนไปใช้ Tramadol เป็นยาแรกแทน Paracetamol และรับประทานทุกมื้อหลังอาหาร",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช่ยาลำดับแรก และเพิ่มความเสี่ยงหกล้ม ง่วงซึม และคลื่นไส้"
+    },
+    {
+     "key": "D",
+     "text": "ไปฉีด Dexamethasone เข้ากล้ามเนื้อสัปดาห์ละครั้งต่อเนื่อง เพื่อลดอาการปวดเข่าให้หายเร็ว",
+     "correct": false,
+     "critical": false,
+     "rationale": "สเตียรอยด์เข้ากล้ามเป็นประจำมีผลข้างเคียงทั้งร่างกาย"
+    }
+   ]
+  },
+  {
+   "id": "PAIN-001-Q4",
+   "domain": "Therapeutic Decision",
+   "stem": "วิธีใดลดความเสี่ยงต่อทางเดินอาหารได้เหมาะสมที่สุด",
+   "newInfo": "หากต่อมาแพทย์จำเป็นต้องใช้ NSAID ชนิดรับประทานระยะสั้นในช่วงที่ปวดมาก",
+   "explanation": "ผู้ป่วยมีความเสี่ยงทางเดินอาหารระดับปานกลางตาม Lanza 2009 (อายุมากกว่า 65 ปีและประวัติแผลที่ไม่มีภาวะแทรกซ้อน) แนะนำใช้ NSAID ขนาดต่ำสุดในระยะสั้นร่วมกับ Proton pump inhibitor หรือใช้ COX-2 selective inhibitor การใช้ NSAIDs 2 ชนิดร่วมกันเพิ่มความเสี่ยง และ Antacid ป้องกันแผลจาก NSAIDs ไม่ได้",
+   "references": [
+    "Lanza FL, Chan FKL, Quigley EMM. Guidelines for prevention of NSAID-related ulcer complications. Am J Gastroenterol. 2009;104(3):728-738."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ใช้ NSAID 2 ชนิดร่วมกันในขนาดต่ำเพื่อลดผลข้างเคียง",
+     "correct": false,
+     "critical": true,
+     "rationale": "เพิ่มความเสี่ยงแผลและเลือดออกโดยไม่เพิ่มประสิทธิภาพ"
+    },
+    {
+     "key": "B",
+     "text": "รับประทาน NSAID ตอนท้องว่างเพื่อให้ยาดูดซึมเร็วขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "เพิ่มการระคายเคืองกระเพาะอาหาร"
+    },
+    {
+     "key": "C",
+     "text": "ใช้ NSAID ขนาดต่ำสุดที่ได้ผลร่วมกับ Omeprazole",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง PPI ลดความเสี่ยงแผลจาก NSAIDs ได้"
+    },
+    {
+     "key": "D",
+     "text": "ใช้ยาลดกรด Antacid ก่อนนอนแทนยาป้องกันแผล",
+     "correct": false,
+     "critical": false,
+     "rationale": "Antacid ไม่ป้องกันแผลจาก NSAIDs"
+    }
+   ]
+  },
+  {
+   "id": "PAIN-001-Q5",
+   "domain": "Counseling",
+   "stem": "คำแนะนำข้อใดช่วยป้องกันการได้รับ Paracetamol เกินขนาดซ้ำได้ดีที่สุด",
+   "newInfo": "",
+   "explanation": "Paracetamol (Acetaminophen) พบในยาแก้หวัดและยาแก้ปวดสูตรผสมหลายชนิด ผู้ป่วยควรตรวจฉลากหาชื่อยาซ้ำก่อนใช้ยาเพิ่ม การดื่มแอลกอฮอล์เพิ่มความเสี่ยงต่อตับ และไม่ควรเพิ่มขนาดเองเมื่อยังปวด",
+   "references": [
+    "Kolasinski SL, Neogi T, Hochberg MC, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149-162."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ยาแก้หวัดที่ซื้อเองเป็นยาสามัญประจำบ้าน จึงไม่ต้องนับรวมและไม่มีผลต่อตับ",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยาแก้หวัดสูตรผสมหลายชนิดมี Paracetamol"
+    },
+    {
+     "key": "B",
+     "text": "ตรวจฉลากยาอื่นว่ามี Paracetamol หรือ Acetaminophen ซ้ำหรือไม่",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ป้องกันการได้รับยาซ้ำซ้อนโดยไม่ตั้งใจ"
+    },
+    {
+     "key": "C",
+     "text": "ดื่มแอลกอฮอล์ร่วมได้ตามปกติ เพราะ Paracetamol ไม่ผ่านตับ",
+     "correct": false,
+     "critical": true,
+     "rationale": "Paracetamol ถูกเปลี่ยนแปลงที่ตับ แอลกอฮอล์เพิ่มความเสี่ยงตับอักเสบ"
+    },
+    {
+     "key": "D",
+     "text": "เพิ่ม Paracetamol เป็นครั้งละ 3 เม็ดได้เองหากยังปวดมาก",
+     "correct": false,
+     "critical": true,
+     "rationale": "ทำให้ได้รับยาเกินขนาด"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "ขนาดสูงสุดของ Paracetamol ในผู้ใหญ่",
+   "a": "4 g ต่อวัน และควรต่ำกว่านี้ในผู้สูงอายุหรือผู้ที่ดื่มแอลกอฮอล์ประจำ"
+  },
+  {
+   "q": "ยาลำดับแรกที่แนะนำอย่างหนักแน่นใน Knee osteoarthritis",
+   "a": "Topical NSAIDs ร่วมกับการออกกำลังกายและควบคุมน้ำหนัก"
+  },
+  {
+   "q": "ปัจจัยเสี่ยงแผลจาก NSAIDs",
+   "a": "อายุมากกว่า 65 ปี ประวัติแผล ขนาดยาสูง และใช้ร่วมกับ Aspirin สเตียรอยด์ หรือยาต้านการแข็งตัวของเลือด"
+  }
+ ],
+ "reviewStatus": "pending"
+}

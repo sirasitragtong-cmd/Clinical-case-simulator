@@ -3,7 +3,7 @@
   'use strict';
   const locale=window.McsLocale;
   if(locale){
-    locale.routes({admingate:'./gate-i18n.js?v=k1',admin:'./admin-i18n.js?v=i1'});
+    locale.routes({admingate:'./gate-i18n.js?v=k1',admin:'./admin-i18n.js?v=i2'});
     void locale.load('admingate');
   }
   const config={
@@ -98,7 +98,7 @@
         open = true;
         try{
           const [{mount}] = await Promise.all([
-            import('./app.js?v=i1'),locale?.load('admin')
+            import('./app.js?v=i3'),locale?.load('admin')
           ]);
           if(!valid())return;
           clearTimeout(timer);

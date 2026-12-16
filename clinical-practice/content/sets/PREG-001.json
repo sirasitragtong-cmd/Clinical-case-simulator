@@ -1,0 +1,289 @@
+{
+ "id": "PREG-001",
+ "topic": "Pregnancy",
+ "title": "Chronic Hypertension in Early Pregnancy: Medication Safety Review",
+ "level": "Medium",
+ "tier": 2,
+ "estimatedMinutes": 8,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานในคลินิกผู้ป่วยนอกของโรงพยาบาล มีหน้าที่ทบทวนรายการยา ค้นหาปัญหาจากการใช้ยา เสนอแผนการรักษา และให้คำปรึกษาผู้ป่วยภายใต้การกำกับดูแลของเภสัชกรและแพทย์",
+ "patientProfile": {
+  "text": "ผู้ป่วยหญิงไทยอายุ 32 ปี ตั้งครรภ์ครั้งแรก อายุครรภ์ 8 สัปดาห์ เพิ่งทราบว่าตั้งครรภ์เมื่อสัปดาห์ก่อน มาฝากครรภ์ครั้งแรก มีโรคความดันโลหิตสูงเรื้อรังมา 3 ปีและรับประทาน Enalapril ต่อเนื่อง ยังไม่ได้รับประทานวิตามินเสริม และมักซื้อ Ibuprofen มารับประทานเองเมื่อปวดศีรษะ",
+  "table": [
+   {
+    "label": "Age",
+    "value": "32 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Female"
+   },
+   {
+    "label": "Pregnancy",
+    "value": "G1P0, gestational age 8 weeks"
+   },
+   {
+    "label": "Body Weight",
+    "value": "60 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Antenatal clinic pharmacy"
+   },
+   {
+    "label": "Blood Pressure",
+    "value": "138/88 mmHg"
+   },
+   {
+    "label": "Past Medical History",
+    "value": "Chronic hypertension for 3 years"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Enalapril 10 mg once daily; Ibuprofen 400 mg as needed for headache"
+   },
+   {
+    "label": "Serum Creatinine",
+    "value": "0.7 mg/dL"
+   },
+   {
+    "label": "Urine Protein",
+    "value": "Negative"
+   },
+   {
+    "label": "Supplements",
+    "value": "None"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "ระบุยาที่มีความเสี่ยงต่อทารกในครรภ์",
+  "เลือกยาลดความดันที่เหมาะสมในหญิงตั้งครรภ์",
+  "แนะนำ Folic acid ในขนาดที่เหมาะสม",
+  "เลือกยาแก้ปวดที่ปลอดภัยกว่าระหว่างตั้งครรภ์",
+  "อธิบายบทบาทของ Low-dose aspirin ในการป้องกัน Preeclampsia"
+ ],
+ "questions": [
+  {
+   "id": "PREG-001-Q1",
+   "domain": "Problem Identification and Risk Assessment",
+   "stem": "ปัญหาจากการใช้ยาข้อใดสำคัญและเร่งด่วนที่สุด",
+   "newInfo": "",
+   "explanation": "ACE inhibitor และ ARB มีพิษต่อทารกในครรภ์ โดยเฉพาะไตทารกและน้ำคร่ำน้อยในไตรมาสที่ 2–3 ACOG แนะนำให้หยุดและเปลี่ยนเป็นยาที่เหมาะสมเมื่อทราบว่าตั้งครรภ์ ความดัน 138/88 mmHg ไม่ใช่ภาวะฉุกเฉิน และไม่ควรหยุดยาลดความดันโดยไม่มีแผนทดแทน",
+   "references": [
+    "American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 203: Chronic Hypertension in Pregnancy. Obstet Gynecol. 2019;133(1):e26-e50."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ความดัน 138/88 mmHg สูงมากจนต้องส่งห้องฉุกเฉินทันที",
+     "correct": false,
+     "critical": false,
+     "rationale": "ระดับนี้ไม่ใช่ภาวะความดันสูงรุนแรง"
+    },
+    {
+     "key": "B",
+     "text": "Enalapril เป็น ACE inhibitor ที่ควรเปลี่ยนเมื่อตั้งครรภ์",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นยาที่มีพิษต่อทารกในครรภ์"
+    },
+    {
+     "key": "C",
+     "text": "ควรหยุดยาลดความดันทั้งหมดเพราะความดันจะลดลงเองระหว่างตั้งครรภ์",
+     "correct": false,
+     "critical": true,
+     "rationale": "การหยุดโดยไม่มีแผนทดแทนเสี่ยงความดันสูงรุนแรง"
+    },
+    {
+     "key": "D",
+     "text": "ควรเพิ่ม Enalapril เป็น 20 mg เพื่อให้ความดันต่ำกว่า 120/80",
+     "correct": false,
+     "critical": true,
+     "rationale": "ยังเป็นยาที่ต้องหลีกเลี่ยงในการตั้งครรภ์"
+    }
+   ]
+  },
+  {
+   "id": "PREG-001-Q2",
+   "domain": "Therapeutic Decision",
+   "stem": "ยาลดความดันข้อใดเหมาะสมที่สุดที่จะใช้แทน Enalapril",
+   "newInfo": "",
+   "explanation": "ACOG Practice Bulletin No. 203 แนะนำ Labetalol และ Nifedipine ชนิดออกฤทธิ์นานเป็นยาที่ใช้บ่อยในหญิงตั้งครรภ์ และ Methyldopa เป็นทางเลือก ยาที่ยับยั้ง Renin-angiotensin system ทุกกลุ่ม ได้แก่ ACE inhibitor, ARB และ Direct renin inhibitor ควรหลีกเลี่ยง",
+   "references": [
+    "American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 203: Chronic Hypertension in Pregnancy. Obstet Gynecol. 2019;133(1):e26-e50."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Losartan เพราะเป็นกลุ่ม ARB ที่ทำให้ไอน้อยกว่า",
+     "correct": false,
+     "critical": true,
+     "rationale": "ARB มีพิษต่อทารกในครรภ์เช่นเดียวกับ ACE inhibitor"
+    },
+    {
+     "key": "B",
+     "text": "Aliskiren เพราะออกฤทธิ์ต่างจาก ACE inhibitor",
+     "correct": false,
+     "critical": true,
+     "rationale": "ยับยั้ง Renin-angiotensin system เช่นกัน ควรหลีกเลี่ยง"
+    },
+    {
+     "key": "C",
+     "text": "Labetalol หรือ Nifedipine ชนิดออกฤทธิ์นาน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นยาที่ ACOG แนะนำ"
+    },
+    {
+     "key": "D",
+     "text": "Spironolactone เป็นยาหลักเพื่อช่วยขับน้ำ",
+     "correct": false,
+     "critical": false,
+     "rationale": "มีฤทธิ์ต้านแอนโดรเจนและไม่ใช่ยาหลักในการตั้งครรภ์"
+    }
+   ]
+  },
+  {
+   "id": "PREG-001-Q3",
+   "domain": "Counseling",
+   "stem": "คำแนะนำเรื่อง Folic acid ข้อใดถูกต้อง",
+   "newInfo": "ผู้ป่วยไม่มีประวัติบุตรเป็น Neural tube defect และไม่ได้ใช้ยากันชัก",
+   "explanation": "USPSTF 2023 แนะนำ Folic acid 0.4–0.8 mg ต่อวันสำหรับผู้ที่วางแผนหรือสามารถตั้งครรภ์ได้ และ WHO แนะนำให้เสริม Folic acid ต่อเนื่องระหว่างตั้งครรภ์ ขนาดสูงมากไม่จำเป็นในผู้ที่ไม่มีความเสี่ยงสูง ส่วน Vitamin A ขนาดสูงมีความเสี่ยงต่อความพิการแต่กำเนิด",
+   "references": [
+    "US Preventive Services Task Force. Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement. JAMA. 2023;330(5):454-459.",
+    "World Health Organization. WHO Recommendations on Antenatal Care for a Positive Pregnancy Experience. Geneva: WHO; 2016."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Vitamin A ขนาดสูง 25,000 IU ทุกวันเพื่อบำรุงครรภ์",
+     "correct": false,
+     "critical": true,
+     "rationale": "Vitamin A ขนาดสูงเสี่ยงต่อความพิการแต่กำเนิด"
+    },
+    {
+     "key": "B",
+     "text": "Folic acid 0.4–0.8 mg วันละครั้ง",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ตามคำแนะนำของ USPSTF"
+    },
+    {
+     "key": "C",
+     "text": "ไม่ต้องเสริม Folic acid เพราะเลยช่วงปฏิสนธิมาแล้ว",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยังแนะนำให้เสริมต่อเนื่องระหว่างตั้งครรภ์"
+    },
+    {
+     "key": "D",
+     "text": "Folic acid 5 mg วันละ 3 ครั้งเพื่อให้ได้ผลเร็ว",
+     "correct": false,
+     "critical": false,
+     "rationale": "ขนาดสูงเกินจำเป็นสำหรับผู้ที่ไม่มีความเสี่ยงสูง"
+    }
+   ]
+  },
+  {
+   "id": "PREG-001-Q4",
+   "domain": "Therapeutic Decision",
+   "stem": "คำแนะนำเรื่องยาแก้ปวดข้อใดเหมาะสมที่สุด",
+   "newInfo": "ผู้ป่วยถามว่าถ้าปวดศีรษะจะใช้ยาอะไรได้บ้าง ตรวจแล้วไม่มีอาการของความดันโลหิตสูงรุนแรง",
+   "explanation": "Paracetamol ในขนาดต่ำสุดที่ได้ผลระยะสั้นเป็นยาแก้ปวดที่ใช้บ่อยที่สุดในการตั้งครรภ์ FDA ปี 2020 แนะนำหลีกเลี่ยง NSAIDs ตั้งแต่อายุครรภ์ 20 สัปดาห์เพราะเสี่ยงน้ำคร่ำน้อย และ NSAIDs ช่วงไตรมาสที่ 3 เสี่ยง Ductus arteriosus ปิดก่อนกำหนด Ergotamine กระตุ้นการบีบตัวของมดลูกจึงห้ามใช้",
+   "references": [
+    "U.S. Food and Drug Administration. FDA recommends avoiding use of NSAIDs in pregnancy at 20 weeks or later because they can result in low amniotic fluid. Drug Safety Communication; October 15, 2020."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ใช้ Ibuprofen ต่อได้ตลอดการตั้งครรภ์เพราะเป็นยาที่ซื้อได้เอง",
+     "correct": false,
+     "critical": true,
+     "rationale": "NSAIDs ควรหลีกเลี่ยงตั้งแต่อายุครรภ์ 20 สัปดาห์"
+    },
+    {
+     "key": "B",
+     "text": "ใช้ Paracetamol ขนาดต่ำสุดที่ได้ผลในระยะสั้น",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นยาแก้ปวดที่เหมาะสมกว่า"
+    },
+    {
+     "key": "C",
+     "text": "ใช้ยาแก้ปวดศีรษะไมเกรนที่มี Ergotamine เป็นส่วนผสม",
+     "correct": false,
+     "critical": true,
+     "rationale": "Ergotamine ทำให้มดลูกบีบตัว ห้ามใช้ในหญิงตั้งครรภ์"
+    },
+    {
+     "key": "D",
+     "text": "ใช้ Aspirin 600 mg ทุก 4 ชั่วโมงแทน Ibuprofen",
+     "correct": false,
+     "critical": false,
+     "rationale": "Aspirin ขนาดแก้ปวดเป็น NSAID ที่ควรหลีกเลี่ยงเช่นกัน"
+    }
+   ]
+  },
+  {
+   "id": "PREG-001-Q5",
+   "domain": "Special Population",
+   "stem": "ข้อใดถูกต้องเกี่ยวกับการป้องกัน Preeclampsia ในผู้ป่วยรายนี้",
+   "newInfo": "ผู้ป่วยมีความดันโลหิตสูงเรื้อรัง ซึ่งเป็นปัจจัยเสี่ยงสูงของ Preeclampsia",
+   "explanation": "USPSTF 2021 และ ACOG แนะนำ Low-dose aspirin 81 mg ต่อวันในผู้ที่มีความเสี่ยงสูงต่อ Preeclampsia เช่น ความดันโลหิตสูงเรื้อรัง โดยเริ่มที่อายุครรภ์ 12–28 สัปดาห์ (ดีที่สุดก่อน 16 สัปดาห์) และใช้ต่อจนคลอด Aspirin ขนาดสูงไม่ใช่การป้องกันที่แนะนำ",
+   "references": [
+    "US Preventive Services Task Force. Aspirin Use to Prevent Preeclampsia and Related Morbidity and Mortality: US Preventive Services Task Force Recommendation Statement. JAMA. 2021;326(12):1186-1191.",
+    "American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 203: Chronic Hypertension in Pregnancy. Obstet Gynecol. 2019;133(1):e26-e50."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Aspirin 325 mg วันละ 3 ครั้งเพื่อป้องกันครรภ์เป็นพิษ",
+     "correct": false,
+     "critical": true,
+     "rationale": "ขนาดสูงเกินและไม่ใช่ขนาดที่ใช้ป้องกัน"
+    },
+    {
+     "key": "B",
+     "text": "ไม่ควรใช้ Aspirin ในหญิงตั้งครรภ์ที่มีความดันโลหิตสูงเรื้อรัง เพราะเสี่ยงเลือดออก",
+     "correct": false,
+     "critical": false,
+     "rationale": "Low-dose aspirin มีประโยชน์ในผู้ที่เสี่ยงสูง"
+    },
+    {
+     "key": "C",
+     "text": "เริ่ม Aspirin หลังคลอดเพื่อป้องกันภาวะครรภ์เป็นพิษ",
+     "correct": false,
+     "critical": false,
+     "rationale": "การป้องกันต้องเริ่มระหว่างตั้งครรภ์"
+    },
+    {
+     "key": "D",
+     "text": "เริ่ม Aspirin 81 mg วันละครั้งช่วงอายุครรภ์ 12–28 สัปดาห์",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ตามคำแนะนำของ USPSTF"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "ยาลดความดันที่ควรหลีกเลี่ยงในการตั้งครรภ์",
+   "a": "ACE inhibitor, ARB และ Direct renin inhibitor"
+  },
+  {
+   "q": "ยาลดความดันที่ใช้บ่อยในหญิงตั้งครรภ์",
+   "a": "Labetalol, Nifedipine ชนิดออกฤทธิ์นาน และ Methyldopa"
+  },
+  {
+   "q": "Low-dose aspirin ป้องกัน Preeclampsia",
+   "a": "81 mg ต่อวัน เริ่มอายุครรภ์ 12–28 สัปดาห์ในผู้ที่เสี่ยงสูง"
+  }
+ ],
+ "reviewStatus": "pending"
+}

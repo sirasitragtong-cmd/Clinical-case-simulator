@@ -268,7 +268,7 @@
       const invalid=location.hash!=='#competition';
       render('entry','เข้าร่วมการแข่งขัน',
         `${invalid?alert('ลิงก์กิจกรรมไม่ถูกต้อง กรุณาตรวจรหัสกับผู้จัด'):''}
-        <p class="mc-alert" data-demo-notice><b>ต้นแบบ · ยังไม่เปิดแข่งขันทางการ</b></p>
+        <p class="mc-alert" data-demo-notice><b>รอบแข่งขันทางการจะเปิดเมื่อผู้จัดประกาศรหัส</b></p>
         <p class="mc-muted">เลือกรอบและกรอกรหัสที่ได้รับจากผู้จัด ใช้บัญชีเดียวกับที่ลงทะเบียนไว้</p>
         <form class="mc-entry" autocomplete="off" novalidate>
           <label for="comp-mode">ประเภทกิจกรรม<select id="comp-mode" name="mode">

@@ -1,0 +1,287 @@
+{
+ "id": "AR-001",
+ "topic": "Allergic Rhinitis",
+ "title": "Persistent Allergic Rhinitis with Decongestant Overuse",
+ "level": "Basic",
+ "tier": 1,
+ "estimatedMinutes": 6,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานในร้านยาคุณภาพและห้องยาผู้ป่วยนอก มีหน้าที่ซักประวัติ คัดกรองอาการที่ต้องส่งต่อ เลือกยาที่เหมาะสม และให้คำแนะนำผู้ป่วยภายใต้การกำกับดูแลของเภสัชกร",
+ "patientProfile": {
+  "text": "ผู้ป่วยชายไทยอายุ 30 ปี ทำงานออฟฟิศและขับรถไปทำงานทุกวัน มีอาการจามติดกัน คัดจมูก น้ำมูกใส คันจมูกและคันตา เกือบทุกวันมา 2 เดือน อาการทำให้นอนไม่สนิทและรบกวนการทำงาน ซื้อยาพ่นจมูก Oxymetazoline มาใช้เองวันละ 3 ครั้งต่อเนื่อง 10 วัน รู้สึกว่าหยุดยาแล้วคัดจมูกมากกว่าเดิม มีโรคความดันโลหิตสูงที่ควบคุมได้ด้วย Amlodipine",
+  "table": [
+   {
+    "label": "Age",
+    "value": "30 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Male"
+   },
+   {
+    "label": "Body Weight",
+    "value": "70 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Community pharmacy"
+   },
+   {
+    "label": "Symptom Frequency",
+    "value": "More than 4 days per week for 8 weeks"
+   },
+   {
+    "label": "Impact",
+    "value": "Disturbed sleep, reduced work performance"
+   },
+   {
+    "label": "Blood Pressure",
+    "value": "128/80 mmHg"
+   },
+   {
+    "label": "Past Medical History",
+    "value": "Hypertension"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Amlodipine 5 mg once daily; Oxymetazoline 0.05% nasal spray three times daily for 10 days"
+   },
+   {
+    "label": "Asthma Symptoms",
+    "value": "No wheeze or night cough"
+   },
+   {
+    "label": "Occupation",
+    "value": "Office worker who drives daily"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "จำแนกความรุนแรงและความถี่ของ Allergic rhinitis ตาม ARIA",
+  "ระบุปัญหา Rhinitis medicamentosa จากยาพ่นลดบวม",
+  "เลือก Intranasal corticosteroid เป็นยาหลักและแนะนำเทคนิคการพ่น",
+  "เลือก Antihistamine ที่เหมาะกับผู้ที่ต้องขับรถ"
+ ],
+ "questions": [
+  {
+   "id": "AR-001-Q1",
+   "domain": "Clinical Assessment",
+   "stem": "จากข้อมูลผู้ป่วย การจำแนก Allergic rhinitis ตาม ARIA ข้อใดถูกต้อง",
+   "newInfo": "",
+   "explanation": "ARIA จัดเป็น Persistent เมื่อมีอาการมากกว่า 4 วันต่อสัปดาห์และนานกว่า 4 สัปดาห์ และจัดเป็น Moderate–severe เมื่ออาการรบกวนการนอน การทำงาน หรือกิจวัตรประจำวัน ผู้ป่วยรายนี้มีอาการเกือบทุกวันนาน 2 เดือนและนอนไม่สนิท จึงเป็น Persistent, moderate–severe",
+   "references": [
+    "Bousquet J, Schünemann HJ, Togias A, et al. Next-generation Allergic Rhinitis and Its Impact on Asthma (ARIA) guidelines for allergic rhinitis based on GRADE and real-world evidence. J Allergy Clin Immunol. 2020;145(1):70-80.e3."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Intermittent, mild",
+     "correct": false,
+     "critical": false,
+     "rationale": "อาการเกิดมากกว่า 4 วันต่อสัปดาห์นานเกิน 4 สัปดาห์ จึงไม่ใช่ Intermittent"
+    },
+    {
+     "key": "B",
+     "text": "Persistent, moderate–severe",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง อาการต่อเนื่องและรบกวนการนอนและการทำงาน"
+    },
+    {
+     "key": "C",
+     "text": "Intermittent, moderate–severe",
+     "correct": false,
+     "critical": false,
+     "rationale": "ความรุนแรงถูก แต่ความถี่เข้าเกณฑ์ Persistent"
+    },
+    {
+     "key": "D",
+     "text": "Persistent, mild",
+     "correct": false,
+     "critical": false,
+     "rationale": "อาการรบกวนการนอนและการทำงาน จึงไม่ใช่ระดับ Mild"
+    }
+   ]
+  },
+  {
+   "id": "AR-001-Q2",
+   "domain": "Problem Identification and Risk Assessment",
+   "stem": "ปัญหาจากการใช้ยาข้อใดอธิบายอาการคัดจมูกที่แย่ลงเมื่อหยุดยาพ่นได้ดีที่สุด",
+   "newInfo": "",
+   "explanation": "การใช้ยาพ่นลดบวมกลุ่ม Alpha-agonist เช่น Oxymetazoline ต่อเนื่องเกิน 3–5 วัน ทำให้เกิด Rebound congestion หรือ Rhinitis medicamentosa จึงควรค่อย ๆ หยุดยาและใช้ Intranasal corticosteroid แทน ส่วน Amlodipine ไม่ใช่สาเหตุหลักและไม่ควรหยุดยาลดความดันเอง",
+   "references": [
+    "Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ใช้ยาพ่นลดบวมน้อยเกินไป ควรเพิ่มเป็นวันละ 6 ครั้ง",
+     "correct": false,
+     "critical": false,
+     "rationale": "การเพิ่มความถี่ยิ่งทำให้ Rebound congestion แย่ลง"
+    },
+    {
+     "key": "B",
+     "text": "คัดจมูกเกิดจาก Amlodipine จึงควรหยุดยาความดันเอง",
+     "correct": false,
+     "critical": true,
+     "rationale": "การหยุดยาลดความดันเองเสี่ยงความดันสูงขึ้น และไม่ใช่สาเหตุที่เข้ากับประวัติ"
+    },
+    {
+     "key": "C",
+     "text": "ใช้ยาพ่นลดบวมต่อเนื่องนานเกินไปจนเกิด Rhinitis medicamentosa",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ใช้ต่อเนื่อง 10 วันและคัดจมูกมากขึ้นเมื่อหยุดยา"
+    },
+    {
+     "key": "D",
+     "text": "ยาพ่นลดบวมทำให้ความดันโลหิตต่ำลง จนหลอดเลือดในจมูกขยายและคัดจมูกตามมา",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยากลุ่มนี้ไม่ได้ทำให้คัดจมูกผ่านความดันโลหิตต่ำ"
+    }
+   ]
+  },
+  {
+   "id": "AR-001-Q3",
+   "domain": "Therapeutic Decision",
+   "stem": "ยาหลักที่เหมาะสมที่สุดสำหรับควบคุมอาการระยะยาวของผู้ป่วยรายนี้คือข้อใด",
+   "newInfo": "",
+   "explanation": "Rhinitis 2020 practice parameter และ ARIA แนะนำ Intranasal corticosteroid เป็นยาหลักสำหรับ Persistent หรือ Moderate–severe allergic rhinitis เพราะลดได้ทั้งคัดจมูก จาม และน้ำมูก ยาแก้แพ้รุ่นแรกทำให้ง่วงซึ่งอันตรายต่อผู้ที่ขับรถ Pseudoephedrine ระยะยาวเพิ่มความดันโลหิต และไม่ใช้สเตียรอยด์ชนิดรับประทานต่อเนื่อง",
+   "references": [
+    "Bousquet J, Schünemann HJ, Togias A, et al. Next-generation Allergic Rhinitis and Its Impact on Asthma (ARIA) guidelines for allergic rhinitis based on GRADE and real-world evidence. J Allergy Clin Immunol. 2020;145(1):70-80.e3.",
+    "Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Chlorpheniramine รับประทานวันละ 4 ครั้งเป็นยาหลักระยะยาว",
+     "correct": false,
+     "critical": true,
+     "rationale": "ง่วงมากและทำให้สมรรถนะการขับรถลดลง"
+    },
+    {
+     "key": "B",
+     "text": "Pseudoephedrine รับประทานทุกวันเป็นยาหลักระยะยาว",
+     "correct": false,
+     "critical": true,
+     "rationale": "เพิ่มความดันโลหิตในผู้ป่วยความดันสูง และไม่รักษาการอักเสบ"
+    },
+    {
+     "key": "C",
+     "text": "Prednisolone 30 mg ทุกวันจนกว่าอาการจะหายดี",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช้สเตียรอยด์ชนิดรับประทานต่อเนื่องเพราะผลข้างเคียงทั้งร่างกาย"
+    },
+    {
+     "key": "D",
+     "text": "Intranasal corticosteroid เช่น Mometasone พ่นวันละครั้ง",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นยาหลักที่มีประสิทธิภาพที่สุด"
+    }
+   ]
+  },
+  {
+   "id": "AR-001-Q4",
+   "domain": "Counseling",
+   "stem": "คำแนะนำการใช้ยาพ่นจมูกสเตียรอยด์ข้อใดถูกต้อง",
+   "newInfo": "แพทย์สั่ง Mometasone furoate nasal spray 2 puffs ต่อรูจมูก วันละครั้ง",
+   "explanation": "ควรก้มหน้าเล็กน้อย หันปลายหัวพ่นออกด้านข้างห่างจากผนังกั้นจมูก (ใช้มือขวาพ่นรูจมูกซ้ายและสลับกัน) เพื่อลดเลือดกำเดาและการระคายเคืองผนังกั้นจมูก ยาเริ่มออกฤทธิ์ภายในไม่กี่ชั่วโมงถึงวัน และได้ผลเต็มที่เมื่อใช้ต่อเนื่องหลายวัน จึงควรใช้ทุกวัน",
+   "references": [
+    "Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "หันปลายหัวพ่นออกด้านข้างห่างจากผนังกั้นจมูก และใช้ต่อเนื่องทุกวัน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ลดการระคายเคืองและได้ผลดีเมื่อใช้สม่ำเสมอ"
+    },
+    {
+     "key": "B",
+     "text": "เงยหน้าขึ้นสุดแล้วสูดแรง ๆ เพื่อให้ยาไหลลงคอได้มากที่สุด",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยาควรอยู่ในโพรงจมูก ไม่ใช่ไหลลงคอ"
+    },
+    {
+     "key": "C",
+     "text": "พ่นเฉพาะวันที่มีอาการมาก เพราะยาออกฤทธิ์เต็มที่ภายใน 5 นาที",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยาต้องใช้ต่อเนื่องหลายวันจึงได้ผลเต็มที่"
+    },
+    {
+     "key": "D",
+     "text": "หันปลายหัวพ่นเข้าหาผนังกั้นจมูกตรงกลาง เพื่อให้ยากระจายเข้าโพรงจมูกได้ลึกขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "เพิ่มความเสี่ยงเลือดกำเดาไหลและแผลที่ผนังกั้นจมูก"
+    }
+   ]
+  },
+  {
+   "id": "AR-001-Q5",
+   "domain": "Therapeutic Decision",
+   "stem": "ยาเม็ดข้อใดเหมาะกับผู้ป่วยที่ต้องขับรถมากที่สุด",
+   "newInfo": "หลังพ่นยา 1 สัปดาห์ อาการคัดจมูกดีขึ้น แต่ยังคันตาระหว่างวัน ผู้ป่วยต้องการยาเม็ดเสริม",
+   "explanation": "Second-generation antihistamine เช่น Fexofenadine, Loratadine หรือ Cetirizine ทำให้ง่วงน้อยกว่ายารุ่นแรก โดย Fexofenadine มีผลง่วงต่ำที่สุดในกลุ่ม จึงเหมาะกับผู้ที่ต้องขับรถ ยาแก้แพ้รุ่นแรก เช่น Chlorpheniramine, Diphenhydramine และ Hydroxyzine ทำให้ง่วงและลดความตื่นตัว",
+   "references": [
+    "Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Hydroxyzine 25 mg ก่อนขับรถเพื่อลดอาการคันได้แรงขึ้น",
+     "correct": false,
+     "critical": true,
+     "rationale": "ง่วงมาก ไม่ปลอดภัยต่อการขับรถ"
+    },
+    {
+     "key": "B",
+     "text": "Fexofenadine ซึ่งเป็นยาแก้แพ้รุ่นที่สองที่ง่วงน้อย",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ง่วงน้อยที่สุดในกลุ่ม"
+    },
+    {
+     "key": "C",
+     "text": "Diphenhydramine 25 mg วันละ 3 ครั้งระหว่างวันทำงาน",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยารุ่นแรกที่ง่วงมากและมีฤทธิ์ Anticholinergic"
+    },
+    {
+     "key": "D",
+     "text": "Chlorpheniramine 4 mg ทุก 6 ชั่วโมงระหว่างวันทำงาน",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยารุ่นแรก ทำให้ง่วงและลดความตื่นตัว"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "ยาหลักของ Persistent allergic rhinitis คืออะไร",
+   "a": "Intranasal corticosteroid เช่น Mometasone, Fluticasone หรือ Budesonide"
+  },
+  {
+   "q": "ยาพ่นลดบวมไม่ควรใช้ต่อเนื่องเกินกี่วัน",
+   "a": "ประมาณ 3–5 วัน เพื่อป้องกัน Rhinitis medicamentosa"
+  },
+  {
+   "q": "ยาแก้แพ้ที่เหมาะกับผู้ขับรถ",
+   "a": "Second-generation antihistamine โดยเฉพาะ Fexofenadine ที่ง่วงน้อยที่สุด"
+  }
+ ],
+ "reviewStatus": "pending"
+}

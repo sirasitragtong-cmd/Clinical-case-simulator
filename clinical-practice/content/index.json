@@ -1,0 +1,299 @@
+{
+ "v": 1,
+ "sets": [
+  {
+   "id": "DIAR-001",
+   "title": "Acute Diarrhea",
+   "level": "Basic",
+   "tier": 1,
+   "minutes": 6,
+   "questionCount": 5,
+   "order": 25,
+   "refs": [
+    "Riddle MS, DuPont HL, Connor BA. ACG Clinical Guideline: Diagnosis, Treatment, and Prevention of Acute Diarrheal Infections in Adults. Am J Gastroenterol. 2016;111(5):602-622.",
+    "World Health Organization. The Treatment of Diarrhoea: A Manual for Physicians and Other Senior Health Workers. 4th rev. Geneva: WHO; 2005."
+   ],
+   "summary": "ท้องเสียเฉียบพลันในผู้ใหญ่ · ORS และการใช้ยาอย่างปลอดภัย",
+   "caseType": "integrated",
+   "skillTags": [
+    "Red Flags",
+    "Oral Rehydration",
+    "OTC Medication",
+    "Patient Counseling"
+   ],
+   "icon": "shield",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "AR-001",
+   "title": "Allergic Rhinitis",
+   "level": "Basic",
+   "tier": 1,
+   "minutes": 6,
+   "questionCount": 5,
+   "order": 26,
+   "refs": [
+    "Bousquet J, Schünemann HJ, Togias A, et al. Next-generation Allergic Rhinitis and Its Impact on Asthma (ARIA) guidelines for allergic rhinitis based on GRADE and real-world evidence. J Allergy Clin Immunol. 2020;145(1):70-80.e3.",
+    "Dykewicz MS, Wallace DV, Amrol DJ, et al. Rhinitis 2020: A practice parameter update. J Allergy Clin Immunol. 2020;146(4):721-767."
+   ],
+   "summary": "โรคจมูกอักเสบจากภูมิแพ้ · ยาพ่นสเตียรอยด์และยาแก้แพ้",
+   "caseType": "integrated",
+   "skillTags": [
+    "Symptom Classification",
+    "Intranasal Corticosteroid",
+    "Antihistamine",
+    "Device Technique"
+   ],
+   "icon": "lungs",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "DENG-001",
+   "title": "Dengue",
+   "level": "Basic",
+   "tier": 1,
+   "minutes": 6,
+   "questionCount": 5,
+   "order": 27,
+   "refs": [
+    "World Health Organization. Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control. New edition. Geneva: WHO; 2009.",
+    "World Health Organization. Handbook for Clinical Management of Dengue. Geneva: WHO; 2012."
+   ],
+   "summary": "ไข้เลือดออก · ยาลดไข้ที่ปลอดภัยและสัญญาณอันตราย",
+   "caseType": "integrated",
+   "skillTags": [
+    "Antipyretic Selection",
+    "Warning Signs",
+    "Home Care",
+    "Vector Control"
+   ],
+   "icon": "bandage",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "PAIN-001",
+   "title": "Analgesic Safety",
+   "level": "Basic",
+   "tier": 1,
+   "minutes": 7,
+   "questionCount": 5,
+   "order": 28,
+   "refs": [
+    "Kolasinski SL, Neogi T, Hochberg MC, et al. 2019 American College of Rheumatology/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee. Arthritis Care Res. 2020;72(2):149-162.",
+    "Lanza FL, Chan FKL, Quigley EMM. Guidelines for prevention of NSAID-related ulcer complications. Am J Gastroenterol. 2009;104(3):728-738.",
+    "2023 American Geriatrics Society Beers Criteria Update Expert Panel. American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults. J Am Geriatr Soc. 2023;71(7):2052-2081."
+   ],
+   "summary": "การใช้ยาแก้ปวดอย่างปลอดภัย · Paracetamol ซ้ำซ้อนและความเสี่ยงของ NSAIDs",
+   "caseType": "integrated",
+   "skillTags": [
+    "Dose Calculation",
+    "Therapeutic Duplication",
+    "GI Risk Assessment",
+    "Older Adults"
+   ],
+   "icon": "capsule",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "UTI-001",
+   "title": "Urinary Tract Infection",
+   "level": "Basic",
+   "tier": 1,
+   "minutes": 6,
+   "questionCount": 5,
+   "order": 29,
+   "refs": [
+    "Gupta K, Hooton TM, Naber KG, et al. International clinical practice guidelines for the treatment of acute uncomplicated cystitis and pyelonephritis in women: a 2010 update by IDSA and ESCMID. Clin Infect Dis. 2011;52(5):e103-e120.",
+    "Nguyen AT, Curtis KM, Tepper NK, et al. U.S. Medical Eligibility Criteria for Contraceptive Use, 2024. MMWR Recomm Rep. 2024;73(4):1-126."
+   ],
+   "summary": "กระเพาะปัสสาวะอักเสบ · เลือกยาปฏิชีวนะและให้คำแนะนำ",
+   "caseType": "integrated",
+   "skillTags": [
+    "Antimicrobial Stewardship",
+    "Drug Allergy",
+    "Drug Interaction",
+    "Referral"
+   ],
+   "icon": "shield",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "SMK-001",
+   "title": "Smoking Cessation",
+   "level": "Basic",
+   "tier": 1,
+   "minutes": 6,
+   "questionCount": 5,
+   "order": 30,
+   "refs": [
+    "Fiore MC, Jaén CR, Baker TB, et al. Treating Tobacco Use and Dependence: 2008 Update. Clinical Practice Guideline. Rockville, MD: U.S. Department of Health and Human Services, Public Health Service; 2008.",
+    "Leone FT, Zhang Y, Evers-Casey S, et al. Initiating Pharmacologic Treatment in Tobacco-Dependent Adults. An Official American Thoracic Society Clinical Practice Guideline. Am J Respir Crit Care Med. 2020;202(2):e5-e31."
+   ],
+   "summary": "การเลิกบุหรี่ · ประเมินการติดนิโคตินและใช้ Varenicline",
+   "caseType": "integrated",
+   "skillTags": [
+    "Nicotine Dependence",
+    "Varenicline",
+    "Adverse Drug Reaction",
+    "CYP1A2 Interaction"
+   ],
+   "icon": "lungs",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "GOUT-001",
+   "title": "Gout",
+   "level": "Medium",
+   "tier": 2,
+   "minutes": 8,
+   "questionCount": 5,
+   "order": 31,
+   "refs": [
+    "FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. Arthritis Care Res. 2020;72(6):744-760.",
+    "Hershfield MS, Callaghan JT, Tassaneeyakul W, et al. Clinical Pharmacogenetics Implementation Consortium guidelines for human leukocyte antigen-B genotype and allopurinol dosing. Clin Pharmacol Ther. 2013;93(2):153-158."
+   ],
+   "summary": "โรคเกาต์ · รักษาอาการกำเริบ ตรวจยีนก่อนใช้ยา และลดกรดยูริก",
+   "caseType": "integrated",
+   "skillTags": [
+    "Acute Flare Management",
+    "Pharmacogenomics",
+    "Treat-to-Target",
+    "Medication Review"
+   ],
+   "icon": "bandage",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "PREG-001",
+   "title": "Pregnancy",
+   "level": "Medium",
+   "tier": 2,
+   "minutes": 8,
+   "questionCount": 5,
+   "order": 32,
+   "refs": [
+    "American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 203: Chronic Hypertension in Pregnancy. Obstet Gynecol. 2019;133(1):e26-e50.",
+    "US Preventive Services Task Force. Folic Acid Supplementation to Prevent Neural Tube Defects: US Preventive Services Task Force Reaffirmation Recommendation Statement. JAMA. 2023;330(5):454-459.",
+    "US Preventive Services Task Force. Aspirin Use to Prevent Preeclampsia and Related Morbidity and Mortality: US Preventive Services Task Force Recommendation Statement. JAMA. 2021;326(12):1186-1191.",
+    "U.S. Food and Drug Administration. FDA recommends avoiding use of NSAIDs in pregnancy at 20 weeks or later because they can result in low amniotic fluid. Drug Safety Communication; October 15, 2020.",
+    "World Health Organization. WHO Recommendations on Antenatal Care for a Positive Pregnancy Experience. Geneva: WHO; 2016."
+   ],
+   "summary": "การใช้ยาในหญิงตั้งครรภ์ · ความดันโลหิตสูงเรื้อรังและยาเสริม",
+   "caseType": "integrated",
+   "skillTags": [
+    "Special Population",
+    "Teratogenic Risk",
+    "Preeclampsia Prevention",
+    "Analgesic Selection"
+   ],
+   "icon": "baby",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "HP-001",
+   "title": "Helicobacter pylori",
+   "level": "Medium",
+   "tier": 2,
+   "minutes": 7,
+   "questionCount": 5,
+   "order": 33,
+   "refs": [
+    "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753.",
+    "Malfertheiner P, Megraud F, Rokkas T, et al. Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report. Gut. 2022;71(9):1724-1762."
+   ],
+   "summary": "การกำจัดเชื้อ H. pylori · สูตรยา การให้คำปรึกษา และการตรวจซ้ำ",
+   "caseType": "integrated",
+   "skillTags": [
+    "Eradication Regimen",
+    "Chelation Interaction",
+    "Adherence",
+    "Test of Cure"
+   ],
+   "icon": "capsule",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "TB-001",
+   "title": "Tuberculosis",
+   "level": "Advanced",
+   "tier": 3,
+   "minutes": 9,
+   "questionCount": 5,
+   "order": 34,
+   "refs": [
+    "World Health Organization. WHO consolidated guidelines on tuberculosis. Module 4: treatment: drug-susceptible tuberculosis treatment. Geneva: WHO; 2022.",
+    "Nahid P, Dorman SE, Alipanah N, et al. Official American Thoracic Society/Centers for Disease Control and Prevention/Infectious Diseases Society of America Clinical Practice Guidelines: Treatment of Drug-Susceptible Tuberculosis. Clin Infect Dis. 2016;63(7):e147-e195.",
+    "Saukkonen JJ, Cohn DL, Jasmer RM, et al. An official ATS statement: hepatotoxicity of antituberculosis therapy. Am J Respir Crit Care Med. 2006;174(8):935-952."
+   ],
+   "summary": "วัณโรคปอด · ขนาดยาตามน้ำหนัก ปฏิกิริยาระหว่างยา และตับอักเสบจากยา",
+   "caseType": "integrated",
+   "skillTags": [
+    "Weight-band Dosing",
+    "Enzyme Induction",
+    "Peripheral Neuropathy Prevention",
+    "Drug-induced Liver Injury"
+   ],
+   "icon": "lungs",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "AF-001",
+   "title": "Atrial Fibrillation",
+   "level": "Advanced",
+   "tier": 3,
+   "minutes": 9,
+   "questionCount": 5,
+   "order": 35,
+   "refs": [
+    "Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156.",
+    "Bristol-Myers Squibb Company. ELIQUIS (apixaban) tablets: Prescribing Information."
+   ],
+   "summary": "หัวใจห้องบนสั่นพลิ้ว · ประเมินความเสี่ยงและใช้ยาต้านการแข็งตัวของเลือด",
+   "caseType": "integrated",
+   "skillTags": [
+    "Risk Score Calculation",
+    "DOAC Dosing",
+    "Rate Control",
+    "Bleeding Risk"
+   ],
+   "icon": "heart",
+   "reviewStatus": "pending",
+   "source": "local"
+  },
+  {
+   "id": "HF-001",
+   "title": "Heart Failure",
+   "level": "Advanced",
+   "tier": 3,
+   "minutes": 9,
+   "questionCount": 5,
+   "order": 36,
+   "refs": [
+    "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation. 2022;145(18):e895-e1032.",
+    "Novartis Pharmaceuticals Corporation. ENTRESTO (sacubitril and valsartan) tablets: Prescribing Information.",
+    "AstraZeneca. FARXIGA (dapagliflozin) tablets: Prescribing Information."
+   ],
+   "summary": "หัวใจล้มเหลวชนิด HFrEF · ยาหลัก 4 กลุ่มและยาที่ควรหลีกเลี่ยง",
+   "caseType": "integrated",
+   "skillTags": [
+    "Medication Review",
+    "GDMT Optimization",
+    "ARNI Transition",
+    "Potassium Monitoring"
+   ],
+   "icon": "pulse",
+   "reviewStatus": "pending",
+   "source": "local"
+  }
+ ]
+}

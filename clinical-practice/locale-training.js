@@ -73,7 +73,7 @@ window.McsLocale?.add('training',{
   nextSet: ["เลือกชุดฝึกต่อ","Choose another set"],
   level: ["ขึ้น Level {n}","Reached Level {n}"],
   balance: ["ตรวจยอดสะสมที่หน้าความก้าวหน้า","Check your total on the Progress page"],
-  fictional: ["เคสสมมติ · รอการตรวจรับรองทางวิชาการ","Simulated case · Awaiting academic review"],
+  fictional: ["เคสฝึกอ้างอิงแนวทางเวชปฏิบัติ · ผู้ป่วยไม่ใช่บุคคลจริง · รอผู้เชี่ยวชาญตรวจทาน","Guideline-based practice case · Not a real patient · Awaiting expert review"],
   opening: ["กำลังเปิดชุดฝึก…","Opening practice set…"],
   patient: ["ข้อมูลผู้ป่วย","Patient information"],
   role: ["บทบาทของคุณ","Your role"],

@@ -1,0 +1,288 @@
+{
+ "id": "DIAR-001",
+ "topic": "Acute Diarrhea",
+ "title": "Acute Watery Diarrhea in an Adult: Rehydration and Safe Symptom Relief",
+ "level": "Basic",
+ "tier": 1,
+ "estimatedMinutes": 6,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานในร้านยาคุณภาพและห้องยาผู้ป่วยนอก มีหน้าที่ซักประวัติ คัดกรองอาการที่ต้องส่งต่อ เลือกยาที่เหมาะสม และให้คำแนะนำผู้ป่วยภายใต้การกำกับดูแลของเภสัชกร",
+ "patientProfile": {
+  "text": "ผู้ป่วยหญิงไทยอายุ 24 ปี มาที่ร้านยาเพราะถ่ายเหลวเป็นน้ำ 5 ครั้งตั้งแต่เมื่อคืน หลังรับประทานอาหารริมทางเมื่อวานเย็น มีปวดบิดท้องเล็กน้อยก่อนถ่าย ไม่มีมูกเลือดปน ไม่มีไข้ ยังดื่มน้ำและรับประทานอาหารอ่อนได้ ปัสสาวะออกปกติ ไม่มีโรคประจำตัว ไม่ได้ตั้งครรภ์ และพรุ่งนี้มีสอบจึงอยากได้ยาหยุดถ่าย",
+  "table": [
+   {
+    "label": "Age",
+    "value": "24 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Female"
+   },
+   {
+    "label": "Body Weight",
+    "value": "52 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Community pharmacy"
+   },
+   {
+    "label": "Onset",
+    "value": "About 14 hours"
+   },
+   {
+    "label": "Stool",
+    "value": "Watery, 5 episodes, no blood or mucus"
+   },
+   {
+    "label": "Temperature",
+    "value": "37.1 °C"
+   },
+   {
+    "label": "Heart Rate",
+    "value": "86 bpm"
+   },
+   {
+    "label": "Blood Pressure",
+    "value": "112/70 mmHg, no dizziness on standing"
+   },
+   {
+    "label": "Pregnancy",
+    "value": "Not pregnant"
+   },
+   {
+    "label": "Current Medication",
+    "value": "None"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "คัดกรอง Red flag ของท้องเสียเฉียบพลันที่ต้องส่งพบแพทย์",
+  "เลือกการรักษาตามอาการด้วย Oral Rehydration Salts (ORS) และ Loperamide อย่างเหมาะสม",
+  "แนะนำการเตรียมและเก็บ ORS ให้ถูกต้อง",
+  "อธิบายอาการที่ต้องกลับมาพบแพทย์"
+ ],
+ "questions": [
+  {
+   "id": "DIAR-001-Q1",
+   "domain": "Clinical Assessment",
+   "stem": "หากผู้ป่วยรายนี้มีอาการต่อไปนี้เพิ่มขึ้น ข้อใดเป็น Red flag ที่ควรส่งพบแพทย์มากที่สุด",
+   "newInfo": "",
+   "explanation": "ACG 2016 ระบุว่าท้องเสียที่มีไข้ร่วมกับถ่ายเป็นมูกเลือด (Dysentery) อาการขาดน้ำรุนแรง หรืออาการนานเกิน 7 วัน ควรได้รับการประเมินเพิ่มเติม ส่วนการถ่ายเหลวเป็นน้ำโดยยังดื่มน้ำได้ ปวดบิดเล็กน้อย หรือคอแห้งเล็กน้อยที่ปัสสาวะยังออกดี จัดเป็นอาการที่ดูแลเองได้",
+   "references": [
+    "Riddle MS, DuPont HL, Connor BA. ACG Clinical Guideline: Diagnosis, Treatment, and Prevention of Acute Diarrheal Infections in Adults. Am J Gastroenterol. 2016;111(5):602-622.",
+    "World Health Organization. The Treatment of Diarrhoea: A Manual for Physicians and Other Senior Health Workers. 4th rev. Geneva: WHO; 2005."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ถ่ายเป็นมูกเลือดร่วมกับมีไข้ 39 °C",
+     "correct": true,
+     "critical": false,
+     "rationale": "มูกเลือดร่วมกับไข้สูงบ่งชี้ Invasive bacterial infection ต้องส่งพบแพทย์"
+    },
+    {
+     "key": "B",
+     "text": "ถ่ายเหลวเป็นน้ำ 5 ครั้งในวันแรกแต่ยังดื่มน้ำได้",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยังดื่มน้ำได้และไม่มีภาวะขาดน้ำ ดูแลด้วย ORS ได้"
+    },
+    {
+     "key": "C",
+     "text": "ปวดบิดท้องเล็กน้อยก่อนถ่ายและหายหลังถ่าย",
+     "correct": false,
+     "critical": false,
+     "rationale": "พบได้ในท้องเสียทั่วไป ไม่ใช่สัญญาณอันตราย"
+    },
+    {
+     "key": "D",
+     "text": "คอแห้งเล็กน้อยแต่ปัสสาวะยังออกปกติดี",
+     "correct": false,
+     "critical": false,
+     "rationale": "ขาดน้ำเล็กน้อย ชดเชยด้วย ORS ได้ ยังไม่ต้องส่งต่อ"
+    }
+   ]
+  },
+  {
+   "id": "DIAR-001-Q2",
+   "domain": "Therapeutic Decision",
+   "stem": "ข้อใดเป็นแผนการใช้ยาที่เหมาะสมที่สุดสำหรับผู้ป่วยรายนี้",
+   "newInfo": "ผู้ป่วยยืนยันว่าไม่มีไข้และไม่มีเลือดปน และขอยาหยุดถ่ายเพราะต้องเดินทางไปสอบ",
+   "explanation": "ในผู้ใหญ่ที่ท้องเสียเป็นน้ำโดยไม่มีไข้หรือเลือดปน ใช้ Loperamide ระยะสั้นร่วมกับการชดเชยน้ำได้ (ACG 2016) ไม่แนะนำยาปฏิชีวนะในท้องเสียเป็นน้ำทั่วไปเพราะส่วนใหญ่หายเอง และต้องหยุด Loperamide หากมีไข้หรือถ่ายเป็นเลือด ยาระบายไม่มีบทบาทในการรักษา",
+   "references": [
+    "Riddle MS, DuPont HL, Connor BA. ACG Clinical Guideline: Diagnosis, Treatment, and Prevention of Acute Diarrheal Infections in Adults. Am J Gastroenterol. 2016;111(5):602-622."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ให้ Loperamide ระยะสั้นร่วมกับ ORS เพราะไม่มีไข้และไม่มีเลือดปน",
+     "correct": true,
+     "critical": false,
+     "rationale": "เหมาะสม ลดจำนวนครั้งที่ถ่ายและชดเชยน้ำไปพร้อมกัน"
+    },
+    {
+     "key": "B",
+     "text": "ให้ Loperamide ต่อจนหายแม้ต่อมาจะมีไข้สูงหรือถ่ายเป็นเลือด",
+     "correct": false,
+     "critical": true,
+     "rationale": "ถ้ามีไข้หรือเลือดปนต้องหยุด Loperamide เพราะอาจทำให้เชื้อค้างในลำไส้และอาการรุนแรงขึ้น"
+    },
+    {
+     "key": "C",
+     "text": "ให้ Norfloxacin 5 วันเพื่อฆ่าเชื้อที่เป็นสาเหตุ และช่วยให้หายเร็วขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "ท้องเสียเป็นน้ำทั่วไปไม่จำเป็นต้องใช้ยาปฏิชีวนะ และเพิ่มเชื้อดื้อยา"
+    },
+    {
+     "key": "D",
+     "text": "ให้ยาระบาย Bisacodyl เพื่อช่วยขับเชื้อออกจากลำไส้ให้เร็วขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยาระบายทำให้เสียน้ำมากขึ้น ไม่มีประโยชน์ในการรักษา"
+    }
+   ]
+  },
+  {
+   "id": "DIAR-001-Q3",
+   "domain": "Counseling",
+   "stem": "คำแนะนำการเตรียมและเก็บ ORS ข้อใดถูกต้อง",
+   "newInfo": "ผู้ป่วยได้รับ ORS ชนิด Low-osmolarity แบบซองสำหรับละลายน้ำ",
+   "explanation": "WHO แนะนำให้ละลาย ORS ในน้ำสะอาดตามปริมาตรที่ระบุบนซองพอดี เพราะความเข้มข้นที่ผิดทำให้ความเข้มข้นของเกลือแร่เปลี่ยนไป และให้ทิ้งสารละลายที่เหลือเมื่อครบ 24 ชั่วโมง การต้มหลังผสมทำให้น้ำระเหยและสารละลายเข้มข้นเกิน",
+   "references": [
+    "World Health Organization. The Treatment of Diarrhoea: A Manual for Physicians and Other Senior Health Workers. 4th rev. Geneva: WHO; 2005."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ละลาย 1 ซองในน้ำต้มสุกที่เย็นแล้วตามปริมาตรบนซอง และใช้ให้หมดใน 24 ชั่วโมง",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้องตามคำแนะนำของ WHO"
+    },
+    {
+     "key": "B",
+     "text": "ละลาย 1 ซองในน้ำเพียงครึ่งหนึ่งของที่ระบุ เพื่อให้ได้เกลือแร่มากขึ้นในแต่ละแก้ว",
+     "correct": false,
+     "critical": true,
+     "rationale": "สารละลายเข้มข้นเกินทำให้ถ่ายมากขึ้นและเสี่ยงโซเดียมในเลือดสูง"
+    },
+    {
+     "key": "C",
+     "text": "ผสมแล้วนำไปต้มให้เดือดอีกครั้งเพื่อฆ่าเชื้อ แล้วเก็บไว้ดื่มต่อได้ 3 วัน",
+     "correct": false,
+     "critical": false,
+     "rationale": "การต้มทำให้สารละลายเข้มข้นขึ้น และไม่ควรเก็บเกิน 24 ชั่วโมง"
+    },
+    {
+     "key": "D",
+     "text": "ละลายในน้ำผลไม้หรือน้ำอัดลมแทนน้ำเปล่าเพื่อให้ดื่มง่ายและมีรสชาติดีขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "น้ำตาลส่วนเกินเพิ่ม Osmolarity ทำให้ถ่ายมากขึ้น"
+    }
+   ]
+  },
+  {
+   "id": "DIAR-001-Q4",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "อาการใดที่ควรแนะนำให้ผู้ป่วยกลับมาพบแพทย์โดยเร็ว",
+   "newInfo": "",
+   "explanation": "ควรแนะนำสัญญาณของภาวะขาดน้ำ เช่น ปัสสาวะออกน้อยลง หน้ามืดเมื่อลุกยืน และสัญญาณการติดเชื้อรุกล้ำ เช่น ไข้สูงหรือถ่ายเป็นเลือด ให้กลับมาพบแพทย์ทันที ไม่ควรรอจนครบ 7 วัน และไม่ควรใช้ Loperamide ต่อเพื่อป้องกันหลังหาย",
+   "references": [
+    "Riddle MS, DuPont HL, Connor BA. ACG Clinical Guideline: Diagnosis, Treatment, and Prevention of Acute Diarrheal Infections in Adults. Am J Gastroenterol. 2016;111(5):602-622.",
+    "World Health Organization. The Treatment of Diarrhoea: A Manual for Physicians and Other Senior Health Workers. 4th rev. Geneva: WHO; 2005."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "รอให้ถ่ายเหลวครบ 7 วันก่อน แม้ปัสสาวะจะออกน้อยลงมาก",
+     "correct": false,
+     "critical": true,
+     "rationale": "ปัสสาวะออกน้อยบ่งชี้ขาดน้ำ ต้องรีบพบแพทย์ ไม่ควรรอ"
+    },
+    {
+     "key": "B",
+     "text": "ปัสสาวะออกน้อยลง หน้ามืดเมื่อลุกยืน หรือถ่ายเป็นเลือด",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นสัญญาณขาดน้ำหรือการติดเชื้อรุกล้ำ"
+    },
+    {
+     "key": "C",
+     "text": "หยุดดื่ม ORS ทันทีเมื่อเริ่มรับประทานอาหารได้แม้ยังถ่ายเหลวอยู่",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยังต้องชดเชยน้ำตราบที่ยังถ่ายเหลว"
+    },
+    {
+     "key": "D",
+     "text": "เมื่อหายแล้วให้รับประทาน Loperamide ต่ออีก 3 วันเพื่อกันการกลับเป็นซ้ำ",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่มีข้อบ่งใช้ป้องกัน และอาจทำให้ท้องผูก"
+    }
+   ]
+  },
+  {
+   "id": "DIAR-001-Q5",
+   "domain": "Counseling",
+   "stem": "คำแนะนำเรื่องอาหารข้อใดเหมาะสมที่สุด",
+   "newInfo": "ผู้ป่วยถามว่าควรงดอาหารเพื่อให้ลำไส้ได้พักหรือไม่",
+   "explanation": "WHO แนะนำให้รับประทานอาหารต่อตามที่ทนได้ระหว่างท้องเสีย เพราะช่วยให้ลำไส้ฟื้นตัวและป้องกันการขาดสารอาหาร ไม่ควรงดอาหาร และเครื่องดื่มที่มีน้ำตาลสูง เช่น น้ำอัดลม อาจทำให้ถ่ายมากขึ้น",
+   "references": [
+    "World Health Organization. The Treatment of Diarrhoea: A Manual for Physicians and Other Senior Health Workers. 4th rev. Geneva: WHO; 2005."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "งดอาหารทุกชนิด 24 ชั่วโมงเพื่อให้ลำไส้ได้พักฟื้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "การงดอาหารไม่ช่วยให้หายเร็วขึ้นและทำให้อ่อนเพลีย"
+    },
+    {
+     "key": "B",
+     "text": "ดื่มน้ำอัดลมแทน ORS เพราะน้ำตาลช่วยให้มีแรงมากขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "น้ำอัดลมมีน้ำตาลสูงและเกลือแร่ต่ำ อาจทำให้ถ่ายมากขึ้น"
+    },
+    {
+     "key": "C",
+     "text": "รับประทานอาหารอ่อนย่อยง่ายต่อได้ตามที่ทนได้",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง การรับประทานอาหารต่อช่วยให้ลำไส้ฟื้นตัว"
+    },
+    {
+     "key": "D",
+     "text": "รับประทานเฉพาะน้ำข้าวต้มอย่างเดียวจนกว่าจะหายสนิท",
+     "correct": false,
+     "critical": false,
+     "rationale": "จำกัดเกินไป ได้พลังงานและสารอาหารไม่พอ"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "Red flag ของท้องเสียเฉียบพลันในผู้ใหญ่มีอะไรบ้าง",
+   "a": "ไข้สูงร่วมกับถ่ายเป็นมูกเลือด ขาดน้ำรุนแรง อาการนานเกิน 7 วัน หรือมีโรคร่วมที่เสี่ยงสูง"
+  },
+  {
+   "q": "ORS ที่ผสมแล้วเก็บได้นานเท่าไร",
+   "a": "ไม่เกิน 24 ชั่วโมง หลังจากนั้นให้ทิ้งและผสมใหม่"
+  },
+  {
+   "q": "เมื่อใดต้องหยุด Loperamide",
+   "a": "เมื่อมีไข้ ถ่ายเป็นเลือด หรืออาการไม่ดีขึ้นภายใน 48 ชั่วโมง"
+  }
+ ],
+ "reviewStatus": "pending"
+}

@@ -1,0 +1,289 @@
+{
+ "id": "HP-001",
+ "topic": "Helicobacter pylori",
+ "title": "Helicobacter pylori Eradication with Bismuth Quadruple Therapy",
+ "level": "Medium",
+ "tier": 2,
+ "estimatedMinutes": 7,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานในคลินิกผู้ป่วยนอกของโรงพยาบาล มีหน้าที่ทบทวนรายการยา ค้นหาปัญหาจากการใช้ยา เสนอแผนการรักษา และให้คำปรึกษาผู้ป่วยภายใต้การกำกับดูแลของเภสัชกรและแพทย์",
+ "patientProfile": {
+  "text": "ผู้ป่วยหญิงไทยอายุ 40 ปี มีอาการปวดแสบท้องช่วงท้องว่างมา 2 เดือน ส่องกล้องพบ Duodenal ulcer และตรวจพบ Helicobacter pylori ยังไม่เคยได้รับการรักษาเชื้อนี้มาก่อน เคยได้รับ Clarithromycin รักษาไซนัสอักเสบเมื่อปีที่แล้ว รับประทาน Calcium carbonate และ Ferrous sulfate ทุกเช้า ไม่แพ้ Penicillin",
+  "table": [
+   {
+    "label": "Age",
+    "value": "40 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Female"
+   },
+   {
+    "label": "Body Weight",
+    "value": "58 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "Gastroenterology clinic pharmacy"
+   },
+   {
+    "label": "Endoscopy",
+    "value": "Duodenal ulcer, no active bleeding"
+   },
+   {
+    "label": "H. pylori",
+    "value": "Positive on biopsy urease test"
+   },
+   {
+    "label": "Previous H. pylori Treatment",
+    "value": "None"
+   },
+   {
+    "label": "Previous Macrolide Use",
+    "value": "Clarithromycin 1 year ago"
+   },
+   {
+    "label": "Pregnancy",
+    "value": "Not pregnant"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Calcium carbonate 1,250 mg every morning; Ferrous sulfate 200 mg every morning"
+   },
+   {
+    "label": "Alcohol",
+    "value": "Social drinker on weekends"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "เลือกสูตรกำจัด H. pylori ตาม ACG 2024",
+  "จัดการปฏิกิริยาระหว่าง Tetracycline กับแคลเซียมและธาตุเหล็ก",
+  "ให้คำปรึกษาเรื่องผลข้างเคียงและการรับประทานยาให้ครบ",
+  "วางแผนตรวจยืนยันการกำจัดเชื้อ"
+ ],
+ "questions": [
+  {
+   "id": "HP-001-Q1",
+   "domain": "Therapeutic Decision",
+   "stem": "สูตรยาข้อใดเหมาะสมที่สุดสำหรับการรักษาครั้งแรกของผู้ป่วยรายนี้",
+   "newInfo": "",
+   "explanation": "ACG 2024 แนะนำ Bismuth quadruple therapy นาน 14 วันเป็นสูตรที่ต้องการสำหรับผู้ที่ไม่เคยรักษา ไม่แนะนำ Clarithromycin-based triple therapy เมื่อไม่ทราบผลความไวของเชื้อ โดยเฉพาะผู้ที่เคยได้รับ Macrolide มาก่อน การใช้ PPI หรือ Amoxicillin เดี่ยวไม่สามารถกำจัดเชื้อได้",
+   "references": [
+    "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753.",
+    "Malfertheiner P, Megraud F, Rokkas T, et al. Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report. Gut. 2022;71(9):1724-1762."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Bismuth quadruple therapy 14 วัน (PPI, Bismuth, Tetracycline, Metronidazole)",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นสูตรที่ ACG 2024 แนะนำ"
+    },
+    {
+     "key": "B",
+     "text": "Clarithromycin triple therapy 7 วัน แม้ไม่ทราบผลความไวของเชื้อและเคยใช้ยานี้มาก่อน",
+     "correct": false,
+     "critical": false,
+     "rationale": "เชื้อมีโอกาสดื้อ Clarithromycin สูง โดยเฉพาะผู้ที่เคยได้รับยา"
+    },
+    {
+     "key": "C",
+     "text": "Amoxicillin อย่างเดียววันละ 3 ครั้ง 5 วัน",
+     "correct": false,
+     "critical": false,
+     "rationale": "ยาเดี่ยวกำจัดเชื้อไม่ได้"
+    },
+    {
+     "key": "D",
+     "text": "PPI อย่างเดียว 8 สัปดาห์โดยไม่ใช้ยาปฏิชีวนะ",
+     "correct": false,
+     "critical": false,
+     "rationale": "รักษาแผลได้แต่ไม่กำจัดเชื้อ แผลจึงกลับเป็นซ้ำ"
+    }
+   ]
+  },
+  {
+   "id": "HP-001-Q2",
+   "domain": "Drug Interaction",
+   "stem": "ควรจัดการ Calcium carbonate และ Ferrous sulfate ที่ผู้ป่วยรับประทานอยู่อย่างไร",
+   "newInfo": "แพทย์สั่ง Omeprazole 20 mg วันละ 2 ครั้ง, Bismuth subcitrate วันละ 4 ครั้ง, Tetracycline 500 mg วันละ 4 ครั้ง และ Metronidazole 500 mg วันละ 3 ครั้ง นาน 14 วัน",
+   "explanation": "Tetracycline จับกับไอออนประจุบวก เช่น Calcium, Iron, Magnesium และ Aluminium เกิด Chelation ทำให้ดูดซึมลดลงมาก จึงควรรับประทานแยกเวลา หรือพิจารณาหยุดแคลเซียมและธาตุเหล็กชั่วคราวตลอด 14 วันตามดุลยพินิจของแพทย์ การรับประทานพร้อมนมทำให้ยาดูดซึมได้น้อยลงเช่นกัน",
+   "references": [
+    "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "รับประทานแคลเซียมและธาตุเหล็กพร้อม Tetracycline เพื่อไม่ให้ลืม",
+     "correct": false,
+     "critical": false,
+     "rationale": "เกิด Chelation ทำให้ Tetracycline ดูดซึมลดลงมาก"
+    },
+    {
+     "key": "B",
+     "text": "เพิ่มขนาด Tetracycline เป็นเท่าตัวเพื่อชดเชยการดูดซึมที่ลดลงจากแคลเซียม",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช่วิธีที่เหมาะสมและเพิ่มผลข้างเคียง"
+    },
+    {
+     "key": "C",
+     "text": "แยกเวลารับประทานให้ห่างจาก Tetracycline หรือหยุดชั่วคราวระหว่างรักษา",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ลดปฏิกิริยา Chelation"
+    },
+    {
+     "key": "D",
+     "text": "รับประทาน Tetracycline พร้อมนมเพื่อลดการระคายเคืองกระเพาะอาหาร",
+     "correct": false,
+     "critical": false,
+     "rationale": "แคลเซียมในนมลดการดูดซึม Tetracycline"
+    }
+   ]
+  },
+  {
+   "id": "HP-001-Q3",
+   "domain": "Counseling",
+   "stem": "คำแนะนำข้อใดถูกต้องสำหรับผู้ป่วยที่ได้รับ Bismuth quadruple therapy",
+   "newInfo": "",
+   "explanation": "Bismuth ทำให้อุจจาระและลิ้นมีสีดำได้ ซึ่งไม่อันตรายและต้องแยกจากถ่ายดำเหนียวจากเลือดออก เอกสารกำกับยา Metronidazole แนะนำให้หลีกเลี่ยงแอลกอฮอล์ระหว่างใช้ยาและอย่างน้อย 3 วันหลังหยุดยา และควรรับประทานยาจนครบ 14 วันแม้อาการปวดหายแล้ว",
+   "references": [
+    "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ดื่มแอลกอฮอล์ได้ตามปกติระหว่างใช้ Metronidazole",
+     "correct": false,
+     "critical": false,
+     "rationale": "ควรหลีกเลี่ยงแอลกอฮอล์ระหว่างใช้ยาและหลังหยุดยา 3 วัน"
+    },
+    {
+     "key": "B",
+     "text": "อุจจาระและลิ้นอาจมีสีดำจาก Bismuth ซึ่งไม่อันตราย",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ช่วยลดความกังวลและการหยุดยาเอง"
+    },
+    {
+     "key": "C",
+     "text": "หยุดยาทั้งหมดได้เมื่ออาการปวดท้องหายไปแล้วในวันที่ 3",
+     "correct": false,
+     "critical": false,
+     "rationale": "การหยุดก่อนกำหนดลดอัตราการกำจัดเชื้อ"
+    },
+    {
+     "key": "D",
+     "text": "ถ้าลืมยาให้รับประทานมื้อถัดไปเป็น 2 เท่า",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ควรเพิ่มขนาดยาเป็น 2 เท่า"
+    }
+   ]
+  },
+  {
+   "id": "HP-001-Q4",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "คำแนะนำข้อใดเหมาะสมที่สุด",
+   "newInfo": "วันที่ 5 ผู้ป่วยรู้สึกรสขมคล้ายโลหะในปากและคลื่นไส้เล็กน้อย ยังรับประทานอาหารได้",
+   "explanation": "รสโลหะในปากและคลื่นไส้เป็นผลข้างเคียงที่พบบ่อยของ Metronidazole และ Bismuth quadruple therapy มักทนได้เมื่อรับประทานยาหลังอาหาร การหยุดยาบางตัวหรือลดขนาดเองทำให้การกำจัดเชื้อล้มเหลวและเพิ่มโอกาสเชื้อดื้อยา",
+   "references": [
+    "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753.",
+    "Malfertheiner P, Megraud F, Rokkas T, et al. Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report. Gut. 2022;71(9):1724-1762."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "หยุด Metronidazole แล้วใช้ยาที่เหลืออีก 3 ชนิดต่อ",
+     "correct": false,
+     "critical": false,
+     "rationale": "การตัดยาบางตัวลดประสิทธิภาพของสูตร"
+    },
+    {
+     "key": "B",
+     "text": "ลดขนาดยาทุกชนิดลงครึ่งหนึ่งจนกว่าอาการจะหาย",
+     "correct": false,
+     "critical": false,
+     "rationale": "ขนาดยาไม่พอและเสี่ยงเชื้อดื้อยา"
+    },
+    {
+     "key": "C",
+     "text": "รับประทานยาหลังอาหารและใช้ต่อจนครบ 14 วัน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ผลข้างเคียงนี้มักทนได้"
+    },
+    {
+     "key": "D",
+     "text": "หยุดยาทั้งหมดแล้วเริ่มสูตรใหม่ในเดือนหน้า",
+     "correct": false,
+     "critical": false,
+     "rationale": "ทำให้การรักษาล้มเหลวและต้องเริ่มใหม่"
+    }
+   ]
+  },
+  {
+   "id": "HP-001-Q5",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "การตรวจยืนยันข้อใดถูกต้อง",
+   "newInfo": "ผู้ป่วยรับประทานยาครบ 14 วัน และแพทย์ต้องการยืนยันว่ากำจัดเชื้อสำเร็จ",
+   "explanation": "ACG 2024 แนะนำให้ตรวจยืนยันการกำจัดเชื้อทุกรายด้วย Urea breath test, Stool antigen test หรือการตรวจจากชิ้นเนื้อ อย่างน้อย 4 สัปดาห์หลังจบยาปฏิชีวนะ และหยุด PPI 1–2 สัปดาห์ก่อนตรวจเพื่อลดผลลบลวง Serology ยังให้ผลบวกได้นานหลังกำจัดเชื้อแล้ว",
+   "references": [
+    "Chey WD, Howden CW, Moss SF, et al. ACG Clinical Guideline: Treatment of Helicobacter pylori Infection. Am J Gastroenterol. 2024;119(9):1730-1753.",
+    "Malfertheiner P, Megraud F, Rokkas T, et al. Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report. Gut. 2022;71(9):1724-1762."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ตรวจซ้ำในวันสุดท้ายของการรักษาโดยไม่ต้องหยุดยาใด",
+     "correct": false,
+     "critical": false,
+     "rationale": "เร็วเกินไปและยาที่ใช้อยู่ทำให้ผลลบลวง"
+    },
+    {
+     "key": "B",
+     "text": "ไม่ต้องตรวจซ้ำถ้าอาการปวดท้องหายไปแล้วหลังรักษา",
+     "correct": false,
+     "critical": false,
+     "rationale": "อาการหายไม่ได้ยืนยันว่ากำจัดเชื้อสำเร็จ"
+    },
+    {
+     "key": "C",
+     "text": "ตรวจ Serology antibody ซ้ำหลังจบยา 2 สัปดาห์ เพื่อยืนยันว่าเชื้อหายแล้ว",
+     "correct": false,
+     "critical": false,
+     "rationale": "แอนติบอดียังเป็นบวกได้นานแม้เชื้อหายแล้ว"
+    },
+    {
+     "key": "D",
+     "text": "Urea breath test หลังจบยาอย่างน้อย 4 สัปดาห์ และหยุด PPI ก่อนตรวจ",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ลดโอกาสผลลบลวง"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "สูตรแรกที่ ACG 2024 แนะนำสำหรับ H. pylori",
+   "a": "Bismuth quadruple therapy 14 วัน: PPI + Bismuth + Tetracycline + Metronidazole"
+  },
+  {
+   "q": "Tetracycline ควรแยกจากอะไร",
+   "a": "แคลเซียม ธาตุเหล็ก แมกนีเซียม อะลูมิเนียม ยาลดกรด และนม"
+  },
+  {
+   "q": "ตรวจยืนยันการกำจัดเชื้อเมื่อใด",
+   "a": "อย่างน้อย 4 สัปดาห์หลังจบยา และหยุด PPI 1–2 สัปดาห์ก่อนตรวจ"
+  }
+ ],
+ "reviewStatus": "pending"
+}

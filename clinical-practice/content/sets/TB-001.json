@@ -1,0 +1,305 @@
+{
+ "id": "TB-001",
+ "topic": "Tuberculosis",
+ "title": "Drug-susceptible Pulmonary Tuberculosis with Diabetes: Dosing, Interactions and Hepatotoxicity",
+ "level": "Advanced",
+ "tier": 3,
+ "estimatedMinutes": 9,
+ "caseType": "integrated",
+ "playerRole": "คุณเป็นนักศึกษาเภสัชศาสตร์ที่ฝึกปฏิบัติงานด้านเภสัชกรรมคลินิกในโรงพยาบาล มีหน้าที่ประเมินข้อมูลผู้ป่วย คำนวณขนาดยา ค้นหาปฏิกิริยาระหว่างยา และวางแผนติดตามความปลอดภัยร่วมกับทีมสหวิชาชีพ ภายใต้การกำกับดูแลของเภสัชกรและแพทย์",
+ "patientProfile": {
+  "text": "ผู้ป่วยชายไทยอายุ 48 ปี ไอมีเสมหะนาน 4 สัปดาห์ น้ำหนักลด 4 kg และมีไข้ต่ำ ๆ ช่วงเย็น ตรวจเสมหะพบ AFB positive และ Xpert MTB/RIF ตรวจพบเชื้อวัณโรคโดยไม่พบการดื้อ Rifampicin ผล HIV เป็นลบ มีโรคเบาหวานชนิดที่ 2 และดื่มสุราเกือบทุกวัน ค่าการทำงานของตับก่อนเริ่มยาอยู่ในเกณฑ์ปกติ",
+  "table": [
+   {
+    "label": "Age",
+    "value": "48 years"
+   },
+   {
+    "label": "Sex",
+    "value": "Male"
+   },
+   {
+    "label": "Body Weight",
+    "value": "52 kg"
+   },
+   {
+    "label": "Setting",
+    "value": "TB clinic, hospital outpatient"
+   },
+   {
+    "label": "Sputum AFB",
+    "value": "Positive"
+   },
+   {
+    "label": "Xpert MTB/RIF",
+    "value": "MTB detected, rifampicin resistance not detected"
+   },
+   {
+    "label": "HIV",
+    "value": "Negative"
+   },
+   {
+    "label": "Past Medical History",
+    "value": "Type 2 diabetes mellitus"
+   },
+   {
+    "label": "Current Medication",
+    "value": "Metformin 1,000 mg twice daily; Gliclazide 80 mg twice daily"
+   },
+   {
+    "label": "HbA1c",
+    "value": "7.4%"
+   },
+   {
+    "label": "Baseline ALT",
+    "value": "32 U/L (ULN 40 U/L)"
+   },
+   {
+    "label": "Baseline Total Bilirubin",
+    "value": "0.8 mg/dL"
+   },
+   {
+    "label": "eGFR",
+    "value": "92 mL/min/1.73 m²"
+   },
+   {
+    "label": "Visual Acuity and Color Vision",
+    "value": "Normal at baseline"
+   },
+   {
+    "label": "Alcohol",
+    "value": "Daily drinking"
+   },
+   {
+    "label": "Drug Allergy",
+    "value": "No known drug allergy"
+   }
+  ]
+ },
+ "learningObjectives": [
+  "เลือกสูตรยารักษาวัณโรคที่ไวต่อยามาตรฐาน",
+  "คำนวณขนาดยาแบบ Fixed-dose combination ตามน้ำหนัก",
+  "ประเมินปฏิกิริยาระหว่าง Rifampicin กับยาเบาหวาน",
+  "ป้องกันปลายประสาทอักเสบจาก Isoniazid",
+  "จัดการตับอักเสบจากยาวัณโรค"
+ ],
+ "questions": [
+  {
+   "id": "TB-001-Q1",
+   "domain": "Therapeutic Decision",
+   "stem": "สูตรยามาตรฐานสำหรับวัณโรคปอดที่ไวต่อยาในผู้ป่วยรายนี้คือข้อใด",
+   "newInfo": "",
+   "explanation": "WHO 2022 และ ATS/CDC/IDSA 2016 ใช้สูตร 2HRZE/4HR เป็นสูตรมาตรฐาน คือ Isoniazid, Rifampicin, Pyrazinamide และ Ethambutol 2 เดือน ตามด้วย Isoniazid และ Rifampicin อีก 4 เดือน ต้องรับประทานทุกวันจนครบ การหยุดเมื่อเสมหะเป็นลบหรือใช้เฉพาะวันที่ไอ ทำให้กลับเป็นซ้ำและเชื้อดื้อยา Isoniazid เดี่ยว 9 เดือนเป็นสูตรรักษาวัณโรคแฝง",
+   "references": [
+    "World Health Organization. WHO consolidated guidelines on tuberculosis. Module 4: treatment: drug-susceptible tuberculosis treatment. Geneva: WHO; 2022.",
+    "Nahid P, Dorman SE, Alipanah N, et al. Official American Thoracic Society/Centers for Disease Control and Prevention/Infectious Diseases Society of America Clinical Practice Guidelines: Treatment of Drug-Susceptible Tuberculosis. Clin Infect Dis. 2016;63(7):e147-e195."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "HRZE 2 เดือน แล้วหยุดยาได้เมื่อเสมหะกลับเป็นลบ",
+     "correct": false,
+     "critical": true,
+     "rationale": "ระยะเวลาไม่พอ เสี่ยงกลับเป็นซ้ำและเชื้อดื้อยา"
+    },
+    {
+     "key": "B",
+     "text": "Isoniazid อย่างเดียวทุกวันเป็นเวลา 9 เดือน",
+     "correct": false,
+     "critical": true,
+     "rationale": "เป็นสูตรรักษาวัณโรคแฝง ไม่ใช่วัณโรคระยะแสดงอาการ"
+    },
+    {
+     "key": "C",
+     "text": "2HRZE/4HR รับประทานทุกวัน รวม 6 เดือน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เป็นสูตรมาตรฐานสำหรับวัณโรคที่ไวต่อยา"
+    },
+    {
+     "key": "D",
+     "text": "2HRZE/4HR แต่รับประทานเฉพาะวันที่ยังมีอาการไอ",
+     "correct": false,
+     "critical": false,
+     "rationale": "การรับประทานไม่สม่ำเสมอทำให้รักษาล้มเหลว"
+    }
+   ]
+  },
+  {
+   "id": "TB-001-Q2",
+   "domain": "Calculation",
+   "stem": "ผู้ป่วยหนัก 52 kg ควรได้รับ 4FDC วันละกี่เม็ดในระยะเข้มข้น",
+   "newInfo": "โรงพยาบาลใช้ยาเม็ดรวม 4FDC ที่มี Isoniazid 75 mg, Rifampicin 150 mg, Pyrazinamide 400 mg และ Ethambutol 275 mg ต่อเม็ด",
+   "explanation": "ตารางขนาดยาตามช่วงน้ำหนักของ WHO ให้ 4FDC 3 เม็ดต่อวันสำหรับน้ำหนัก 52 kg ตรวจสอบด้วยการคำนวณ: Isoniazid 225 mg (4.3 mg/kg), Rifampicin 450 mg (8.7 mg/kg), Pyrazinamide 1,200 mg (23 mg/kg) และ Ethambutol 825 mg (15.9 mg/kg) อยู่ในช่วงเป้าหมาย H 4–6, R 8–12, Z 20–30 และ E 15–20 mg/kg ส่วน 4 เม็ดทำให้ Ethambutol เกิน 20 mg/kg",
+   "references": [
+    "World Health Organization. WHO consolidated guidelines on tuberculosis. Module 4: treatment: drug-susceptible tuberculosis treatment. Geneva: WHO; 2022."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "2 เม็ดต่อวัน",
+     "correct": false,
+     "critical": false,
+     "rationale": "Rifampicin 300 mg (5.8 mg/kg) ต่ำกว่าช่วงเป้าหมาย"
+    },
+    {
+     "key": "B",
+     "text": "3 เม็ดต่อวัน",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ยาทุกตัวอยู่ในช่วงขนาดเป้าหมายตามน้ำหนัก"
+    },
+    {
+     "key": "C",
+     "text": "4 เม็ดต่อวัน",
+     "correct": false,
+     "critical": true,
+     "rationale": "Ethambutol 1,100 mg (21 mg/kg) สูงกว่าช่วงเป้าหมาย เสี่ยงพิษต่อเส้นประสาทตา"
+    },
+    {
+     "key": "D",
+     "text": "5 เม็ดต่อวัน",
+     "correct": false,
+     "critical": true,
+     "rationale": "เกินขนาดสำหรับน้ำหนักนี้ เสี่ยงพิษต่อตับและตา"
+    }
+   ]
+  },
+  {
+   "id": "TB-001-Q3",
+   "domain": "Drug Interaction",
+   "stem": "ยาประจำตัวใดที่ต้องติดตามใกล้ชิดหลังเริ่ม Rifampicin และเพราะเหตุใด",
+   "newInfo": "",
+   "explanation": "Rifampicin เป็น Strong inducer ของ CYP3A4, CYP2C9 และเอนไซม์อื่น ทำให้ระดับยาหลายชนิดลดลง รวมถึง Sulfonylurea เช่น Gliclazide จึงเสี่ยงน้ำตาลในเลือดสูง ต้องติดตามระดับน้ำตาลและปรับยา นอกจากนี้ควรแจ้งผู้ป่วยว่าปัสสาวะ น้ำตา และเหงื่ออาจเป็นสีส้มแดงจาก Rifampicin",
+   "references": [
+    "Nahid P, Dorman SE, Alipanah N, et al. Official American Thoracic Society/Centers for Disease Control and Prevention/Infectious Diseases Society of America Clinical Practice Guidelines: Treatment of Drug-Susceptible Tuberculosis. Clin Infect Dis. 2016;63(7):e147-e195."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Gliclazide เพราะ Rifampicin เหนี่ยวนำเอนไซม์ทำให้ระดับยาลดลง",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ต้องติดตามระดับน้ำตาลและปรับยา"
+    },
+    {
+     "key": "B",
+     "text": "Gliclazide ควรลดขนาดลงครึ่งหนึ่งเพราะ Rifampicin ทำให้ระดับยาสูงขึ้น",
+     "correct": false,
+     "critical": false,
+     "rationale": "ทิศทางผิด ระดับ Gliclazide ลดลง การลดขนาดยิ่งทำให้น้ำตาลสูง"
+    },
+    {
+     "key": "C",
+     "text": "ไม่ต้องติดตามยาเบาหวาน เพราะ Rifampicin มีผลเฉพาะกับยาต้านไวรัส",
+     "correct": false,
+     "critical": false,
+     "rationale": "Rifampicin มีปฏิกิริยากับยาหลายกลุ่ม"
+    },
+    {
+     "key": "D",
+     "text": "Metformin เพราะ Rifampicin ทำให้ระดับ Metformin ลดลงจนไม่ได้ผล",
+     "correct": false,
+     "critical": false,
+     "rationale": "ไม่ใช่ปฏิกิริยาหลักที่ต้องจัดการในกรณีนี้"
+    }
+   ]
+  },
+  {
+   "id": "TB-001-Q4",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "ข้อใดเป็นการป้องกันอาการไม่พึงประสงค์ที่เหมาะสมที่สุดสำหรับผู้ป่วยรายนี้",
+   "newInfo": "",
+   "explanation": "ผู้ป่วยมีเบาหวานและดื่มสุราประจำ ซึ่งเป็นปัจจัยเสี่ยงปลายประสาทอักเสบจาก Isoniazid ATS/CDC/IDSA แนะนำให้ Pyridoxine (Vitamin B6) 25–50 mg ต่อวันร่วมด้วย Vitamin B12 ไม่ได้ป้องกันพิษต่อตาจาก Ethambutol และไม่มีข้อบ่งใช้ Allopurinol หรือ Folic acid ขนาดสูงในกรณีนี้",
+   "references": [
+    "Nahid P, Dorman SE, Alipanah N, et al. Official American Thoracic Society/Centers for Disease Control and Prevention/Infectious Diseases Society of America Clinical Practice Guidelines: Treatment of Drug-Susceptible Tuberculosis. Clin Infect Dis. 2016;63(7):e147-e195."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ให้ Vitamin B12 เพื่อป้องกันตาบอดสีจาก Ethambutol",
+     "correct": false,
+     "critical": false,
+     "rationale": "Vitamin B12 ไม่ป้องกันพิษต่อเส้นประสาทตา"
+    },
+    {
+     "key": "B",
+     "text": "ให้ Pyridoxine ร่วมกับ Isoniazid เพื่อป้องกันปลายประสาทอักเสบ",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง ผู้ป่วยมีปัจจัยเสี่ยงหลายข้อ"
+    },
+    {
+     "key": "C",
+     "text": "ให้ Allopurinol เพื่อป้องกันปวดข้อจาก Pyrazinamide",
+     "correct": false,
+     "critical": false,
+     "rationale": "Allopurinol ไม่แนะนำสำหรับป้องกันในกรณีนี้"
+    },
+    {
+     "key": "D",
+     "text": "ให้ Folic acid ขนาดสูงทุกวันเพื่อป้องกันตับอักเสบจาก Rifampicin และ Isoniazid",
+     "correct": false,
+     "critical": false,
+     "rationale": "Folic acid ไม่ป้องกันตับอักเสบจากยา"
+    }
+   ]
+  },
+  {
+   "id": "TB-001-Q5",
+   "domain": "Monitoring and Patient Safety",
+   "stem": "การจัดการข้อใดเหมาะสมที่สุด",
+   "newInfo": "สัปดาห์ที่ 3 ผู้ป่วยมีคลื่นไส้ อาเจียน และตาเหลือง ALT 210 U/L (ULN 40 U/L) และ Total bilirubin 3.2 mg/dL",
+   "explanation": "ATS 2006 แนะนำให้หยุดยาที่เป็นพิษต่อตับเมื่อ ALT ตั้งแต่ 3 เท่าของค่าปกติร่วมกับมีอาการ หรือตั้งแต่ 5 เท่าแม้ไม่มีอาการ หรือมีดีซ่าน ผู้ป่วยมี ALT ประมาณ 5 เท่าร่วมกับอาการและดีซ่าน จึงต้องหยุด Isoniazid, Rifampicin และ Pyrazinamide และส่งพบแพทย์โดยเร็ว เมื่อค่าตับดีขึ้นแพทย์จะพิจารณาเริ่มยาทีละตัว",
+   "references": [
+    "Saukkonen JJ, Cohn DL, Jasmer RM, et al. An official ATS statement: hepatotoxicity of antituberculosis therapy. Am J Respir Crit Care Med. 2006;174(8):935-952.",
+    "Nahid P, Dorman SE, Alipanah N, et al. Official American Thoracic Society/Centers for Disease Control and Prevention/Infectious Diseases Society of America Clinical Practice Guidelines: Treatment of Drug-Susceptible Tuberculosis. Clin Infect Dis. 2016;63(7):e147-e195."
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "ให้ยาต่อตามเดิมและนัดตรวจค่าตับซ้ำอีก 3 เดือน",
+     "correct": false,
+     "critical": true,
+     "rationale": "เสี่ยงตับวายจากยา ต้องหยุดยาทันที"
+    },
+    {
+     "key": "B",
+     "text": "ลดขนาด Rifampicin ลงครึ่งหนึ่งแล้วให้ยาตัวอื่นต่อ",
+     "correct": false,
+     "critical": true,
+     "rationale": "Isoniazid และ Pyrazinamide ก็เป็นพิษต่อตับ การลดยาตัวเดียวไม่พอ"
+    },
+    {
+     "key": "C",
+     "text": "หยุดเฉพาะ Ethambutol เพราะเป็นสาเหตุหลักของตับอักเสบ แล้วให้ยาอีก 3 ตัวต่อ",
+     "correct": false,
+     "critical": false,
+     "rationale": "Ethambutol ไม่ใช่ยาที่เป็นพิษต่อตับหลัก"
+    },
+    {
+     "key": "D",
+     "text": "หยุด Isoniazid, Rifampicin และ Pyrazinamide แล้วส่งพบแพทย์โดยเร็ว",
+     "correct": true,
+     "critical": false,
+     "rationale": "ถูกต้อง เข้าเกณฑ์หยุดยาตามแนวทาง ATS"
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "q": "สูตรมาตรฐานวัณโรคที่ไวต่อยา",
+   "a": "2HRZE/4HR รวม 6 เดือน รับประทานทุกวัน"
+  },
+  {
+   "q": "เกณฑ์หยุดยาวัณโรคจากตับอักเสบ",
+   "a": "ALT ≥3 เท่าของค่าปกติร่วมกับอาการ หรือ ≥5 เท่าแม้ไม่มีอาการ หรือมีดีซ่าน"
+  },
+  {
+   "q": "ใครควรได้ Pyridoxine ร่วมกับ Isoniazid",
+   "a": "ผู้ป่วยเบาหวาน ดื่มสุรา ขาดสารอาหาร HIV โรคไต หญิงตั้งครรภ์และให้นมบุตร"
+  }
+ ],
+ "reviewStatus": "pending"
+}

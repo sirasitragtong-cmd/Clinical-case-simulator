@@ -11,9 +11,10 @@
   doc.documentElement.lang=locale;
   const names=['player','account','competition','progress','training','guidelines','status'];
   const paths=new Map(names.map(n=>[n,'./locale-'+n+'.js?v=i1']));
-  paths.set('player','./locale-player.js?v=i3');
-  paths.set('account','./locale-account.js?v=j1');
-  paths.set('competition','./locale-competition.js?v=k3');
+  paths.set('player','./locale-player.js?v=i4');
+  paths.set('account','./locale-account.js?v=j2');
+  paths.set('competition','./locale-competition.js?v=k4');
+  paths.set('training','./locale-training.js?v=i2');
   const site=new URL(doc.currentScript.src,doc.baseURI).pathname.replace(/[^/]*$/,'');
   const isMain=new URL('.',doc.baseURI).pathname===site;
   const words=new Map(), direct=new Map(), templates=[], loaded=new Set(), pending=new Map(), failed=new Set(), held=new Map(), tries=new Map();
