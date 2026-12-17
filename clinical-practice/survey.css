@@ -1,7 +1,22 @@
 /* Temporary post-quest feedback. All controls remain outside the embedded form. */
-mcs-survey:not(:defined){display:none}
-mcs-survey:defined{display:block;margin-top:10px}
-mcs-survey :is(button,a),.survey-bar a{
+mcs-survey:not(:defined),mcs-survey[hidden]{display:none}
+mcs-survey:defined:not([hidden]){display:block}
+mcs-survey:not([menu]){margin-top:10px}
+mcs-survey[menu] .nav-link{
+ width:100%;border:0;background:transparent;text-align:start;cursor:pointer;position:relative
+}
+mcs-survey[menu] .survey-tick{
+ display:grid;place-items:center;flex:none;margin-inline-start:auto;background:#cbf4e3;color:#00654a;
+ width:20px;height:20px;border-radius:50%
+}
+mcs-survey[menu] .survey-tick .ico{width:14px;height:14px;stroke-width:3}
+@media(min-width:641px) and (max-width:850px){
+ .rail nav:has(mcs-survey[menu]:defined){min-width:44px}
+ .rail .survey-tick{position:absolute;right:0;top:0}
+}
+/* Keep the timed arenas free of optional distractions until the last round ends. */
+body:has(.mcs-comp:is([data-screen="question"],[data-screen="confirm"],[data-screen="pending"],[data-screen="waiting"]):only-child) .rail mcs-survey[menu]{display:none}
+mcs-survey:not([menu]) :is(button,a),.survey-bar a{
  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
  padding:8px 14px;font-size:15px;font-weight:650;line-height:1.5;
  color:#005d58;background:#fff;border:1px solid #548480;border-radius:14px;text-decoration:none
@@ -30,6 +45,12 @@ dialog.quest-survey{
 .survey-actions{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
 .survey-actions .btn{min-height:48px;justify-content:center;gap:9px}
 .survey-actions .primary{flex:1 1 auto}
+.quest-survey .survey-status{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:8px 0 -10px;
+ border:none;background:transparent;color:#335568;font-size:14px;font-weight:550;cursor:pointer;
+ text-decoration:underline;text-underline-offset:4px;border-radius:10px;padding:6px 10px
+}
+.quest-survey .survey-status:hover{background:var(--bg);color:var(--teal)}
 .quest-survey .survey-close{
  display:grid;place-items:center;width:44px;height:44px;flex:none;cursor:pointer;
  background:#fff;color:var(--ink);border:1px solid #688590;border-radius:50%;padding:0
@@ -49,12 +70,33 @@ dialog.quest-survey.survey-form{
 .survey-view{position:relative;flex:1;min-height:100px;background:#f3f7fa}
 .survey-view [role="status"]{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
 .survey-view iframe{position:absolute;inset:0;display:block;border:0;width:100%;height:100%}
+.survey-receipt{
+ display:flex;align-items:center;justify-content:space-between;gap:8px 16px;background:#effaf7;
+ border-top:1px solid #c1e3dc;padding:10px 16px
+}
+.survey-receipt p{font-size:14px;line-height:1.5;color:#254953;margin:0;text-wrap:balance}
+.survey-receipt .btn.light{
+ flex:none;min-height:44px;padding:8px 14px;font-size:15px;gap:7px;
+ background:white;border:1px solid var(--teal);color:#005d58;justify-content:center
+}
+.survey-receipt .btn.light:hover{background:var(--mint)}
+@media(max-width:500px){
+ .survey-receipt{flex-direction:column;gap:6px;text-align:center;padding:8px 12px}
+ .survey-receipt p{font-size:13px}
+ .survey-receipt .btn.light{width:100%}
+}
 @media(max-width:410px){
  .survey-actions{flex-direction:column;margin-top:16px}
  .survey-invite{padding-block:16px 20px}
  .quest-survey .survey-bar h2{font-size:16px}
  .survey-bar a{font-size:14px;gap:4px;padding-inline:4px}
  .q-recap mcs-survey button{font-size:14px;padding-inline:8px;gap:5px}
+}
+@media(max-width:410px) and (max-height:640px){
+ .survey-sky{height:14vh;height:14dvh}
+ .survey-invite h2{font-size:22px}
+ .survey-invite p{font-size:15px}
+ .survey-actions{margin-top:12px;gap:8px}
 }
 @media(max-width:640px),(max-height:500px){
  dialog.quest-survey.survey-form{
@@ -64,6 +106,8 @@ dialog.quest-survey.survey-form{
  .survey-bar{padding:6px 10px;gap:6px}
 }
 @media(max-height:500px){
+ .survey-receipt{padding:5px 10px}
+ .survey-receipt p{font-size:13px}
  .survey-sky{display:none}
  .survey-invite{padding-block:20px}
  .survey-invite h2{font-size:22px;margin-inline:40px}

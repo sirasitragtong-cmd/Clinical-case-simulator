@@ -58,7 +58,7 @@
 
 </style>
 <link rel="stylesheet" href="./learner-design.css?v=catalog-3">
-<script defer src="./competition.js?v=k4"></script>
+<script defer src="./competition.js?v=k5"></script>
 <script defer src="./firebase-account.js?v=k2"></script>
 <script defer src="./guidelines.js?v=g4"></script>
 <script defer src="./spark.js?v=i1"></script>
@@ -96,8 +96,8 @@
 <link rel="stylesheet" href="./levels.css?v=l1">
 <link rel="stylesheet" href="./guidelines.css?v=g4">
 <!-- Temporary post-quest survey. Set data-survey to "off" to disable all entry points. -->
-<link rel="stylesheet" href="./survey.css?v=s1">
-<script defer src="./survey.js?v=s1" data-survey="on"></script>
+<link rel="stylesheet" href="./survey.css?v=s2">
+<script defer src="./survey.js?v=s2" data-survey="on"></script>
 <style>
 body .topbar{height:auto;min-height:68px;flex-wrap:wrap;padding-block:6px}
 body .top-actions{flex-wrap:wrap;justify-content:flex-end;gap:8px;min-width:0}
@@ -158,6 +158,7 @@ body .q-copy,body .q-log li,body .q-domains{overflow-wrap:anywhere}
       <p class="nav-group">แหล่งเรียนรู้</p><a class="nav-link " href="#library" data-route-link="library" aria-label="โรคและหัวข้อ" title="โรคและหัวข้อ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bookmark"/></svg><span class="nav-label">โรคและหัวข้อ</span></a>
       <a class="nav-link " href="#guidelines" data-route-link="guidelines" aria-label="คลังแนวทาง" title="คลังแนวทาง"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span class="nav-label">คลังแนวทาง</span></a>
       <a class="nav-link " href="#voice" data-route-link="voice" aria-label="ฝึกตอบด้วยเสียง" title="ฝึกตอบด้วยเสียง"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span class="nav-label">ฝึกตอบด้วยเสียง</span></a>
+      <mcs-survey menu></mcs-survey>
     </nav>
     <div class="rail-foot"><a class="nav-link " href="#online-account" data-route-link="online-account" aria-label="บัญชีของฉัน" title="บัญชีของฉัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span class="nav-label">บัญชีของฉัน</span></a></div>
   </aside>
@@ -364,7 +365,8 @@ async function placementPage(stamp){
    ${mine&&!ok?`<div class="aws-answer"><strong>${glyph('cross')} <span>คุณเลือก</span></strong><p>${sourceText(mine.text)}</p></div>`:''}
    <p class="method">${sourceText(q.explanation)}</p><h3>แหล่งอ้างอิง</h3><p class="q-ref">${sourceText(q.ref)}</p><div data-guide-review></div></div></details>`;
   }).join('');
-  paint(`<div class="q-recap q-placed"><div><span class="q-kicker">${glyph('star')} ผลแบบวัดระดับ</span><h1>ระดับที่เหมาะกับคุณ</h1><p class="q-verdict" data-level-now>${tierChip(level)}</p></div>${scout(level===3?'celebrate':'ready',level)}</div>
+  paint(`<div class="q-recap q-placed"><div><span class="q-kicker">${glyph('star')} ผลแบบวัดระดับ</span><h1>ระดับที่เหมาะกับคุณ</h1><p class="q-verdict" data-level-now>${tierChip(level)}</p>
+  <mcs-survey invite="placement"></mcs-survey></div>${scout(level===3?'celebrate':'ready',level)}</div>
   <p class="q-levelinfo">${levelInfo[level]}</p>
   <div class="q-bars">${[1,2,3].map(n=>`<div class="q-bar t${n}"><span>${levelNames[n]}</span><span class="q-barline" aria-hidden="true"><i style="--amount:${got[n-1]/4}"></i></span><b>ถูก ${got[n-1]}/4 ข้อ</b></div>`).join('')}</div>
   <aside class="q-safety q-adapt" data-risk="0"><h2>${glyph('bolt')} ระดับจะปรับตามผลการฝึก</h2><p>ถ้าทำชุดระดับของคุณหรือยากกว่าได้ 80% ขึ้นไป 2 ชุดติดกัน ระดับแนะนำจะขยับขึ้นเอง ถ้าทำชุดระดับของคุณหรือง่ายกว่าได้ต่ำกว่า 50% 2 ชุดติดกัน ระดับจะลดลง</p><small>นับเฉพาะการทำครั้งแรกของแต่ละชุด</small></aside>
@@ -1031,7 +1033,7 @@ function extraPage(route){
     main.innerHTML=headingBlock('ฝึกตอบด้วยเสียง','ลองอธิบายการดูแลในบทบาทเภสัชกร แล้วฟังเสียงของคุณบนอุปกรณ์นี้')+'<section class="panel"><h2>ทดลองไมโครโฟน</h2><div id="voicebox"></div></section>';voice();
   }else{
     const links=[['placement','chart','วัดระดับความยาก'],['library','bookmark','โรคและหัวข้อ'],['guidelines','book','คลังแนวทาง'],['voice','mic','ฝึกตอบด้วยเสียง'],[identity.signedIn?'online-account':'online-login','user','บัญชีของฉัน']];
-    main.innerHTML=headingBlock('เมนูเพิ่มเติม','แหล่งเรียนรู้และบัญชีของโครงการ')+`<nav class="panel dashboard-list" aria-label="เมนูเพิ่มเติม">${links.map(([r,k,title])=>`<a class="nav-link" href="#${r}">${svgIcon(k)}<span>${title}</span></a>`).join('')}</nav>`;
+    main.innerHTML=headingBlock('เมนูเพิ่มเติม','แหล่งเรียนรู้และบัญชีของโครงการ')+`<nav class="panel dashboard-list" aria-label="เมนูเพิ่มเติม">${links.map(([r,k,title])=>`<a class="nav-link" href="#${r}">${svgIcon(k)}<span>${title}</span></a>${r==='voice'?'<mcs-survey menu></mcs-survey>':''}`).join('')}</nav>`;
   }
 }
 async function setup(stamp){

@@ -201,6 +201,7 @@
 
     let live=true, controller, stopAuth, stopEvent, app, user, owner, prefix;
     let event, player, schedule, opened=false, current, locked, choice, confirmation='';
+    let played=false, survey=null;
     let anchor, frozen, monitoredPhase=null, noticeShown=false;
     let listenerTimer, watchUntil, subscriptions=0, snapshots=0, reconnects=0, disconnected=false;
     let probes=0, retries=0, resends=0, reserve=96, rankingCalls=0, loadedPages=0, lastProbe;
@@ -694,6 +695,13 @@
         actions(backLink),{bar:timer(label,until,arena?'สนาม '+arena.id:'ห้องแข่งขัน')});
     }
 
+    // One invitation per played event, outside the repeatedly refreshed status panel.
+    function inviteAfterEvent(){
+      if(!played || survey || !live || !root.isConnected) return;
+      survey=document.createElement('mcs-survey');
+      survey.setAttribute('invite','competition');
+      main.append(survey);
+    }
     function waiting(arena){
       clearDeadline();
       current=choice=null;
@@ -704,6 +712,7 @@
       render('waiting',`ส่งครบ 4 ข้อในสนาม ${arena.id} แล้ว`,note(confirmation)+`<p>${info}</p>`+
         lanes()+limitNote(!canRefresh())+actions(button('refresh','ตรวจสอบสถานะ',true,!canRefresh())),{
           bar:timer(next?'เปิดใน':'ปิดใน',arena.closesAt,next?'สนาม '+next.id:'การแข่งขัน')});
+      if(!next) inviteAfterEvent();
     }
     function closed(){
       clearDeadline();
@@ -722,6 +731,7 @@
           (review?button('review','ทบทวนคำตอบ',false,!canLoadReview()):'')+
           button('receipts','ตรวจสอบการรับคำตอบ',true,reserve<extra('receipts',36))+
           button('refresh','ตรวจสอบสถานะ',true,!canRefresh())),{narrow:true});
+      inviteAfterEvent();
     }
 
     function verified(receipt,arena){
@@ -789,6 +799,7 @@
         <b>${letters[k]}</b>${original(o.text)}</label>`).join('');
       const count=`ข้อ ${index+1} จาก 4`;
       const progress=questions.map((_,i)=>`<i class="${i<index?'mc-done':i===index?'mc-current':''}"></i>`).join('');
+      played=true;
       render('question',`${titles[arena.id]} · ${count}`,`
         <div data-question="${id}" data-arena="${arena.id}">
           <div class="mc-track" aria-hidden="true">${progress}</div>${note(confirmation)}
@@ -1203,6 +1214,9 @@
       user=owner=event=player=schedule=current=locked=choice=anchor=monitoredPhase=null;
       forgetContent();
       opened=false;
+      played=false;
+      survey?.remove();
+      survey=null;
       confirmation=cancelledPending='';
     }
 
