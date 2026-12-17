@@ -95,6 +95,9 @@
 <link rel="stylesheet" href="./locale.css?v=i6">
 <link rel="stylesheet" href="./levels.css?v=l1">
 <link rel="stylesheet" href="./guidelines.css?v=g4">
+<!-- Temporary post-quest survey. Set data-survey to "off" to disable all entry points. -->
+<link rel="stylesheet" href="./survey.css?v=s1">
+<script defer src="./survey.js?v=s1" data-survey="on"></script>
 <style>
 body .topbar{height:auto;min-height:68px;flex-wrap:wrap;padding-block:6px}
 body .top-actions{flex-wrap:wrap;justify-content:flex-end;gap:8px;min-width:0}
@@ -415,6 +418,7 @@ function questDashboard(stats,list,summary=questStats(stats,list)){
  const missions=`<span class="q-count"><span class="q-ring" style="--arc:${360*met/Math.max(1,goals.length)}deg"></span>${met}/${goals.length} สำเร็จ</span>
  ${goals.map(g=>`<a class="q-task" href="#${e(g.route)}">${iconTile(g.icon,g.tone)}<span class="q-copy"><b>${g.label}</b><small>${g.original?sourceText(g.desc):e(g.desc)}</small></span><span class="q-trail ${g.value>=g.target?'complete':''}">${g.value}/${g.target} ${glyph(g.value>=g.target?'check':'chev')}</span></a>`).join('')}
  ${all.length<5?`<a class="q-task" href="#training/flashcards">${iconTile('stack','iris')}<span class="q-copy"><b>Flashcard Review</b><small>${all.length?`ทบทวนได้ ${all.length} ใบ · เริ่มภารกิจเมื่อมี 5 ใบ`:"จบชุดแรกเพื่อปลดล็อกบัตรทบทวน"}</small></span>${glyph(all.length?"chev":"lock")}</a>`:''}
+ ${met?'<mcs-survey></mcs-survey>':''}
  `;
  const more=`<div class="q-aside"><section class="q-card q-stats"><div class="q-row"><h2>เส้นทางของฉัน</h2><span class="q-fire">${glyph('flame')} ${stats.streak} วันติดกัน</span></div>${levelBar(stats)}
  <a href="#progress" class="q-medal">${iconTile('award','sun')}<span class="q-copy"><small>${latest?'เหรียญล่าสุด':'เหรียญแรกของคุณ'}</small><b>${e(latest||'ทำชุดแรกให้จบ')}</b></span>${glyph('chev')}</a>${levelRow}</section></div>
@@ -827,8 +831,11 @@ function flash5(key){
 function registerStudy(ev){
  const b=ev.target.closest('button[data-studied]');if(!b||!b.closest('details[open]')||b.getAttribute('aria-disabled')==='true')return;
  const id=b.dataset.studied;
- journal(day=>{if(!day.cards.includes(id))day.cards.push(id)});
+ const today=journal(day=>{if(!day.cards.includes(id))day.cards.push(id)});
  b.setAttribute('aria-disabled','true');b.innerHTML=glyph('check')+' ทบทวนวันนี้แล้ว';announce('ทบทวนบัตรแล้ว');
+ if(today.cards.length===5&&!main.querySelector('mcs-survey')){
+  b.closest('details').insertAdjacentHTML('afterend','<mcs-survey invite></mcs-survey>');
+ }
 }
 main.addEventListener('click',registerStudy);
 main.addEventListener('toggle',ev=>{
@@ -855,7 +862,8 @@ function reviewScreen(key,qs,picks,rows,first,score,errors,type,rx){
   ${options.map((o,index)=>`<div class="aws-answer ${o.correct?'q-yes':o.critical?'q-risk':''}"><strong>${glyph(o.critical?'warn':o.correct?'check':'cross')} ${'ABCD'[index]} <span>${o.correct?'· คำตอบที่ถูก':'· ไม่ถูกต้อง'}</span> ${o.key===picks[j]?'<span>· คุณเลือก</span>':''} ${o.critical?'<span>· เสี่ยงต่อผู้ป่วย</span>':''}</strong><p>${sourceText(o.text)}</p>${sourceText(o.rationale)}</div>`).join('')}
   <h3>แหล่งอ้างอิง</h3><ol data-refs></ol><div data-guide-review></div></div></details>`
  }).join('');
- return `<div class="q-recap ${errors?'q-serious':''}"><div><h1>Session Review · ${score}/${n}</h1><strong class="${first&&!errors?'q-gain':''}">${first?'ได้รับ '+amount+' EXP':'บันทึกผลครั้งแรกแล้ว · ไม่รับ EXP ซ้ำ'}</strong></div>
+ return `<div class="q-recap ${errors?'q-serious':''}"><div><h1>Session Review · ${score}/${n}</h1><strong class="${first&&!errors?'q-gain':''}">${first?'ได้รับ '+amount+' EXP':'บันทึกผลครั้งแรกแล้ว · ไม่รับ EXP ซ้ำ'}</strong>
+ <mcs-survey invite></mcs-survey></div>
  ${scout(!errors&&score===n?'celebrate':'study')}</div>
  ${first?'<div class="q-reward" data-reward aria-live="polite">กำลังอัปเดตความก้าวหน้า…</div>':''}
  <aside class="q-safety" data-risk="${errors}"><h2>${glyph(errors?'warn':'shield')} Safety Feedback</h2>

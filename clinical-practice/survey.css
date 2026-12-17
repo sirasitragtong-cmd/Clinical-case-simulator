@@ -1,0 +1,76 @@
+/* Temporary post-quest feedback. All controls remain outside the embedded form. */
+mcs-survey:not(:defined){display:none}
+mcs-survey:defined{display:block;margin-top:10px}
+mcs-survey :is(button,a),.survey-bar a{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+ padding:8px 14px;font-size:15px;font-weight:650;line-height:1.5;
+ color:#005d58;background:#fff;border:1px solid #548480;border-radius:14px;text-decoration:none
+}
+mcs-survey :is(button,a):hover,.survey-bar a:hover,.quest-survey .survey-close:hover{background:var(--mint)}
+mcs-survey .ico,.quest-survey .ico{width:20px;height:20px;flex:none}
+html:has(.quest-survey[open]){overflow:hidden}
+dialog.quest-survey{
+ box-sizing:border-box;width:min(460px,calc(100% - 28px));max-width:100%;
+ max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;
+ margin:auto;padding:0;border:0;border-radius:24px;color:var(--ink);background:#fff;
+ box-shadow:0 18px 66px #0c223652;overflow-wrap:anywhere
+}
+.quest-survey::backdrop{background:#0c263e99}
+.quest-survey h2{margin:0;line-height:1.4;font-size:clamp(24px,5vw,28px);font-weight:750;outline:none}
+.survey-sky{
+ position:relative;display:grid;place-items:center;height:clamp(116px,22vh,174px);
+ background:linear-gradient(110deg,#ddf8ef,#a2e7ed);overflow:hidden
+}
+.survey-sky .hills{position:absolute;inset:0;width:100%;height:100%}
+.survey-sky .scout{position:absolute;height:93%;width:62%;bottom:2%}
+.survey-invite{text-align:center;padding:22px clamp(16px,5vw,28px) 26px}
+.survey-invite p{margin:8px 0 0;font-size:16px;line-height:1.65;color:var(--ink);text-wrap:balance}
+#survey-detail{display:flex;align-items:center;justify-content:center;gap:7px;color:#385568;font-size:14px;margin-top:12px}
+#survey-detail .ico{color:var(--teal);width:18px;height:18px}
+.survey-actions{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.survey-actions .btn{min-height:48px;justify-content:center;gap:9px}
+.survey-actions .primary{flex:1 1 auto}
+.quest-survey .survey-close{
+ display:grid;place-items:center;width:44px;height:44px;flex:none;cursor:pointer;
+ background:#fff;color:var(--ink);border:1px solid #688590;border-radius:50%;padding:0
+}
+.survey-invite+.survey-close{position:absolute;top:12px;right:12px}
+.quest-survey .survey-close .ico{width:24px;height:24px}
+dialog.quest-survey.survey-form{
+ width:min(800px,calc(100% - 32px));height:min(92vh,940px);height:min(92dvh,940px);
+ border-radius:18px
+}
+.quest-survey.survey-form[open]{display:flex;flex-direction:column}
+.survey-bar{
+ display:flex;align-items:center;gap:8px;padding:10px 14px 10px 20px;border-bottom:1px solid var(--line)
+}
+.quest-survey .survey-bar h2{flex:1;min-width:0;font-size:19px}
+.survey-bar a{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px}
+.survey-view{position:relative;flex:1;min-height:100px;background:#f3f7fa}
+.survey-view [role="status"]{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.survey-view iframe{position:absolute;inset:0;display:block;border:0;width:100%;height:100%}
+@media(max-width:410px){
+ .survey-actions{flex-direction:column;margin-top:16px}
+ .survey-invite{padding-block:16px 20px}
+ .quest-survey .survey-bar h2{font-size:16px}
+ .survey-bar a{font-size:14px;gap:4px;padding-inline:4px}
+ .q-recap mcs-survey button{font-size:14px;padding-inline:8px;gap:5px}
+}
+@media(max-width:640px),(max-height:500px){
+ dialog.quest-survey.survey-form{
+  width:100%;height:100vh;max-height:100vh;height:100dvh;max-height:100dvh;border-radius:0;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+ }
+ .survey-bar{padding:6px 10px;gap:6px}
+}
+@media(max-height:500px){
+ .survey-sky{display:none}
+ .survey-invite{padding-block:20px}
+ .survey-invite h2{font-size:22px;margin-inline:40px}
+ .survey-actions{margin-top:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .quest-survey[open]:not(.survey-form){animation:q-enter .2s var(--ease)}
+ .survey-sky .scout{animation:survey-wave .46s var(--ease);transform-origin:50% 90%}
+}
+@keyframes survey-wave{from{transform:translateY(12px) rotate(-9deg)}65%{transform:rotate(4deg)}}
