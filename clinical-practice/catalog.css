@@ -1,0 +1,499 @@
+/* MCS | #training + #library. Load after the learner, quest and level styles. */
+.clinical-catalog:not([hidden]) {
+  --catalog-ink: #113448;
+  --catalog-green: #006c60;
+  --catalog-muted: #415d6c;
+  --catalog-line: #ccdde1;
+  --catalog-sky: #ccf4ee;
+  --catalog-sun: #ffd05a;
+  --catalog-pad: clamp(1rem, 3cqi, 1.875rem);
+  --catalog-radius: clamp(1rem, 3cqi, 1.375rem);
+  --catalog-depth: 0 3px 0 #1134480a;
+  container: catalog / inline-size;
+  color: var(--catalog-ink);
+  font: 450 1rem/1.6 "Noto Sans Thai", "Leelawadee UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+/* One introduction, with a level strip when placement is available. */
+.clinical-catalog .catalog-mast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem 1.5rem;
+  padding: var(--catalog-pad);
+  border: 1px solid #acdcd7;
+  border-radius: var(--catalog-radius);
+  color: var(--catalog-ink);
+  background: var(--catalog-sky);
+}
+.clinical-catalog .catalog-mast:has(+ .q-levelbar:not([hidden])) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.clinical-catalog .catalog-intro { flex: 1 1 26rem; }
+.clinical-catalog .catalog-mast h1 {
+  /* quest.css sets #main .catalog-mast h1 to white. */
+  color: var(--catalog-ink) !important;
+  font-size: clamp(1.625rem, 1.2rem + 2.15cqi, 2.5rem);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.34;
+  text-wrap: balance;
+}
+.clinical-catalog .catalog-mast p {
+  color: #254e5a;
+  margin-block-start: .25rem;
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+.clinical-catalog .catalog-intro small {
+  display: block;
+  margin-block-start: .25rem;
+  color: var(--catalog-muted);
+  font-size: .875rem;
+  text-wrap: balance;
+}
+.clinical-catalog .catalog-totals {
+  max-width: 100%;
+  margin: 0;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+.clinical-catalog .catalog-totals > div {
+  display: flex;
+  align-items: baseline;
+  gap: .375rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.clinical-catalog .catalog-totals > div + div {
+  padding-inline-start: .75rem;
+  border-inline-start: 1px solid #8bc9c0;
+}
+.clinical-catalog .catalog-totals strong {
+  color: var(--catalog-green);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+.clinical-catalog .catalog-totals span {
+  color: var(--catalog-ink);
+  margin: 0;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.clinical-catalog .q-card.q-levelbar {
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin: 0;
+  padding: .75rem var(--catalog-pad);
+  border: 1px solid var(--catalog-line);
+  border-block-start: 0;
+  border-radius: 0 0 var(--catalog-radius) var(--catalog-radius);
+  box-shadow: var(--catalog-depth);
+}
+.clinical-catalog .q-levelbar .q-tile {
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 50%;
+  background: #fff3d2;
+  color: #794e08;
+}
+.clinical-catalog .q-levelbar .q-tile .ico { fill: var(--catalog-sun); }
+.clinical-catalog .q-copy small { color: var(--catalog-muted); font-size: .875rem; }
+.clinical-catalog .q-copy b { font-size: 1.0625rem; font-weight: 740; }
+.clinical-catalog .q-levelbar .q-copy { flex: 1 1 9rem; }
+.clinical-catalog .q-levelbar[data-level="0"] .q-copy { flex-basis: 68%; }
+.clinical-catalog .q-levelbar .text-link {
+  color: var(--catalog-green);
+  max-width: 100%;
+  text-underline-offset: .22em;
+}
+.clinical-catalog .q-levelbar .btn,
+.clinical-catalog .catalog-empty .btn {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border-radius: .75rem;
+  color: white;
+  background: var(--catalog-green);
+  box-shadow: 0 2px 0 #004e46;
+  font-size: 1rem;
+}
+@container catalog (max-width: 25rem) {
+  .clinical-catalog .catalog-mast { padding: .875rem; gap: .5rem; }
+  .clinical-catalog .catalog-mast h1:lang(en) { font-size: 1.5rem; }
+  .clinical-catalog .catalog-mast :is(p, small) { line-height: 1.5; }
+  .clinical-catalog .q-card.q-levelbar { padding: .625rem .875rem; gap: .5rem; }
+  .clinical-catalog .q-levelbar:not([data-level="0"]) .q-tile { display: none; }
+  .clinical-catalog .q-levelbar .q-copy { flex-basis: 8rem; }
+}
+@container catalog (min-width: 34rem) {
+  .clinical-catalog .q-levelbar[data-level="0"] .q-copy { flex-basis: 14rem; }
+  .clinical-catalog .q-levelbar .btn,
+  .clinical-catalog .catalog-empty .btn { width: auto; }
+}
+@container catalog (min-width: 45rem) {
+  .clinical-catalog .catalog-totals { gap: 1.375rem; }
+  .clinical-catalog .catalog-totals > div { display: block; min-width: 5rem; }
+  .clinical-catalog .catalog-totals > div + div { padding-inline-start: 1.375rem; }
+  .clinical-catalog .catalog-totals strong { font-size: 2rem; }
+  .clinical-catalog .q-card.q-levelbar { gap: 1rem; padding-block: .875rem; }
+  /* Pharmacy cross, decorative only. */
+  .clinical-catalog .catalog-mast h1::before {
+    content: "";
+    display: inline-block;
+    width: .75em;
+    height: .75em;
+    margin-inline-end: .35em;
+    background: var(--catalog-green);
+    clip-path: polygon(32% 0,68% 0,68% 32%,100% 32%,100% 68%,68% 68%,68% 100%,32% 100%,32% 68%,0 68%,0 32%,32% 32%);
+    transform: rotate(-9deg);
+  }
+}
+
+/* Keep all four choices visible. Narrow containers get two equal rows. */
+.clinical-catalog .catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem 1rem;
+  margin: clamp(1rem, 2.4cqi, 1.5rem) 0 1.25rem;
+}
+.clinical-catalog .catalog-search {
+  flex: 1 1 19rem;
+  max-width: none;
+  min-height: 52px;
+  border: 1px solid #607f89;
+  border-radius: .9375rem;
+  color: var(--catalog-green);
+  gap: .5rem;
+  padding-inline: .75rem;
+}
+.clinical-catalog .catalog-search input {
+  min-height: 46px;
+  font-size: 1rem;
+  caret-color: var(--catalog-green);
+}
+.clinical-catalog .catalog-search input::placeholder { color: var(--catalog-muted); }
+@container catalog (max-width: 44rem) {
+  .clinical-catalog .catalog-search input::placeholder { font-size: .875rem; }
+}
+.clinical-catalog .catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 1 1 19rem;
+  min-width: 0;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #b8d5d5;
+  border-radius: .9375rem;
+  background: #e2efef;
+}
+.clinical-catalog .catalog-filters button {
+  position: relative;
+  min-height: 44px;
+  padding: .375rem .25rem;
+  font-size: .9375rem;
+  font-weight: 660;
+  color: var(--catalog-ink);
+  border-radius: .6875rem;
+  overflow-wrap: anywhere;
+}
+.clinical-catalog .catalog-filters button[aria-pressed="true"] {
+  color: white;
+  background: var(--catalog-green);
+  border-color: transparent;
+  box-shadow: 0 2px 3px #11344820;
+}
+.clinical-catalog .catalog-filters button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  margin: auto;
+  width: 1.125rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--catalog-sun);
+}
+@container catalog (min-width: 19rem) {
+  .clinical-catalog .catalog-filters {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .clinical-catalog .catalog-filters button { flex: 1 1 auto; min-width: 44px; }
+}
+@container catalog (min-width: 48rem) {
+  .clinical-catalog .catalog-filters { flex: 0 1 26rem; }
+  .clinical-catalog .catalog-filters button { font-size: 1rem; padding-inline: .625rem; }
+}
+.clinical-catalog .catalog-feedback {
+  color: var(--catalog-green);
+  margin: -.5rem 0 .875rem;
+  font-size: .9375rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grouped cases. Flex lines fill the last row even for partial search results. */
+.clinical-catalog .catalog-section + .catalog-section { margin-top: clamp(1.5rem, 3cqi, 2rem); }
+.clinical-catalog .catalog-section-head {
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: .625rem;
+  gap: .375rem .75rem;
+}
+.clinical-catalog .catalog-section-head h2,
+.clinical-catalog .catalog-empty h2 {
+  font-size: clamp(1.25rem, 1rem + .8cqi, 1.5rem);
+  font-weight: 740;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--catalog-ink);
+}
+.clinical-catalog .catalog-section-head h2 .ico {
+  display: inline-block;
+  margin-inline-end: .125rem;
+  color: var(--catalog-green);
+  vertical-align: -.18em;
+}
+.clinical-catalog .catalog-section-head > span:not(.q-tier) {
+  color: var(--catalog-muted);
+  font-size: .875rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.clinical-catalog .q-tier {
+  max-width: 100%;
+  white-space: normal;
+  font-size: .8125rem;
+  font-weight: 700;
+  padding: .0625rem .5625rem;
+}
+.clinical-catalog .catalog-section-head .q-tier {
+  font-size: .875rem;
+  color: var(--tier-ink);
+  font-weight: 700;
+}
+@container catalog (max-width: 31rem) {
+  .clinical-catalog .catalog-section:not(.q-recommend) .catalog-section-head {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+  }
+  .clinical-catalog .catalog-section-head h2 .ico { display: none; }
+  .clinical-catalog .catalog-section-head h2 .q-tier {
+    display: flex;
+    width: fit-content;
+    margin: .25rem 0 0;
+  }
+}
+.clinical-catalog .catalog-directory {
+  /* index.html fixes grid-template-columns with !important. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  overflow: clip;
+  border: 1px solid var(--catalog-line);
+  border-radius: var(--catalog-radius);
+  background: var(--catalog-line);
+  box-shadow: var(--catalog-depth);
+}
+.clinical-catalog .catalog-row:nth-child(n) {
+  flex: 1 1 19rem;
+  gap: .625rem;
+  padding: .875rem clamp(.75rem, 1.6cqi, 1.125rem);
+  min-height: 4.75rem;
+  border: 0;
+  border-radius: 0;
+  color: var(--catalog-ink);
+  background: white;
+}
+.clinical-catalog .catalog-icon {
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: .75rem;
+}
+.clinical-catalog .catalog-icon[data-tone="mint"] { color: var(--catalog-green); background: var(--catalog-sky); }
+.clinical-catalog .catalog-icon svg { width: 1.3125rem; height: 1.3125rem; }
+.clinical-catalog .catalog-row-end svg { color: var(--catalog-green); width: 1.125rem; height: 1.125rem; }
+.clinical-catalog .catalog-row-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .5rem;
+}
+.clinical-catalog .catalog-row-copy h3 {
+  flex: 1 0 100%;
+  min-width: 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  font-weight: 690;
+  text-wrap: pretty;
+}
+.clinical-catalog .catalog-row-copy > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .1875rem .375rem;
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--catalog-muted);
+}
+.clinical-catalog .catalog-row-copy p + p::before { content: none; }
+.clinical-catalog .q-done { margin: 0; font-size: .8125rem; color: var(--catalog-green); }
+.clinical-catalog .q-done .ico { stroke-width: 2.75; }
+.clinical-catalog .q-recommend {
+  border: 1px solid #e4c572;
+  border-radius: var(--catalog-radius);
+  background: #fff4d3;
+  box-shadow: var(--catalog-depth);
+}
+.clinical-catalog .q-recommend .catalog-section-head {
+  margin: 0;
+  padding: .75rem 1rem;
+  justify-content: flex-start;
+}
+.clinical-catalog .q-recommend .catalog-section-head h2 .ico {
+  display: inline-block;
+  margin: 0;
+  fill: var(--catalog-sun);
+  stroke: #78500b;
+}
+.clinical-catalog .q-recommend .catalog-directory {
+  border: 0;
+  border-top: 1px solid #f0dca7;
+  border-radius: 0 0 var(--catalog-radius) var(--catalog-radius);
+  box-shadow: none;
+}
+@container catalog (max-width: 23rem) {
+  .clinical-catalog .catalog-row:nth-child(n) { gap: .5rem; padding: .75rem .625rem; }
+  .clinical-catalog .catalog-row-copy h3 { font-size: 1rem; }
+  .clinical-catalog .q-recommend .catalog-section-head { gap: .375rem; padding: .625rem .75rem; }
+  .clinical-catalog .q-recommend .catalog-section-head h2 { gap: .375rem; }
+  .clinical-catalog .q-recommend .catalog-section-head h2 .ico { width: 1em; height: 1em; }
+  .clinical-catalog .q-recommend .catalog-section-head .q-tier { font-size: .8125rem; padding-inline: .375rem; }
+  .clinical-catalog .q-recommend .catalog-section-head .q-tier::before { display: none; }
+}
+
+/* Native disclosure controls keep Enter and Space behaviour. */
+.clinical-catalog .q-modes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: .75rem;
+}
+.clinical-catalog :is(.q-mode, .q-task) {
+  border-color: var(--catalog-line);
+  border-radius: 1rem;
+  box-shadow: var(--catalog-depth);
+  color: var(--catalog-ink);
+}
+.clinical-catalog .q-card.q-task {
+  padding: .875rem 1rem;
+  gap: .75rem;
+}
+.clinical-catalog .q-mode > summary {
+  /* Override the ID-specific padding in quest.css. */
+  padding: .875rem 1rem !important;
+  gap: .75rem;
+  color: var(--catalog-ink);
+  margin: 0;
+  border-radius: 1rem;
+  list-style: none;
+}
+.clinical-catalog .q-modes .q-copy small { font-weight: 450; text-wrap: pretty; }
+.clinical-catalog .q-modes small > span { display: inline-block; max-width: 100%; }
+.clinical-catalog .q-mode > summary > .ico {
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: .3125rem;
+  background: #e4f7f4;
+  color: var(--catalog-green);
+  border-radius: 50%;
+  transform: rotate(90deg);
+}
+.clinical-catalog .q-mode[open] > summary {
+  border-radius: 1rem 1rem 0 0;
+  background: var(--tint, var(--catalog-sky));
+}
+.clinical-catalog .q-mode[open] .q-tile { background: white; }
+.clinical-catalog .q-mode[open] > summary > .ico { transform: rotate(-90deg); background: white; }
+.clinical-catalog .q-mode > .catalog-row { border-block-start: 1px solid var(--catalog-line); }
+.clinical-catalog .q-mode > .catalog-row:last-child { border-radius: 0 0 1rem 1rem; }
+.clinical-catalog .q-modes > div.q-task { background: #f3f8f9; box-shadow: none; }
+.clinical-catalog .q-modes > div.q-task:hover .q-tile { transform: none; }
+.clinical-catalog .q-modes > div.q-task:hover b { color: inherit; }
+.clinical-catalog .q-allcards { margin-top: .75rem; }
+.clinical-catalog .catalog-empty {
+  justify-items: center;
+  text-align: center;
+  padding: clamp(1.25rem, 4cqi, 2.25rem);
+}
+.clinical-catalog .catalog-empty > svg {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: .5rem;
+  color: var(--catalog-green);
+  border-radius: 50%;
+  background: var(--catalog-sky);
+}
+
+/* Narrow reading area, including enlarged text. Keep labels and hide decorative art. */
+@container catalog (max-width: 16rem) {
+  .clinical-catalog .catalog-filters { grid-template-columns: minmax(0, 1fr); }
+  .clinical-catalog :is(.catalog-icon, .q-tile) { display: none; }
+  .clinical-catalog .catalog-row-copy .q-unit { white-space: normal; }
+  .clinical-catalog .catalog-section:not(.q-recommend) .catalog-section-head { flex-wrap: wrap; }
+  .clinical-catalog .catalog-search > svg { display: none; }
+}
+
+/* Keep the ring inside clipped rows. Leave the search input's ring on its label. */
+.clinical-catalog :is(a, button, input, summary, h1) { scroll-margin-block: 1rem; }
+.clinical-catalog :is(a, button, summary, h1):focus-visible,
+.clinical-catalog .catalog-search:focus-within {
+  outline: 3px solid var(--catalog-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+.clinical-catalog .catalog-mast h1:focus-visible,
+.clinical-catalog .catalog-search:has(input:focus-visible) {
+  outline-color: var(--catalog-ink) !important;
+}
+.clinical-catalog :is(.catalog-row, summary):focus-visible {
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 5px white;
+}
+@media (hover: hover) {
+  .clinical-catalog .catalog-row:hover,
+  .clinical-catalog .q-mode:not([open]) > summary:hover,
+  .clinical-catalog .catalog-filters button[aria-pressed="false"]:hover { background: #edfaf7; }
+  .clinical-catalog .catalog-row:hover h3 { color: var(--catalog-green); }
+  .clinical-catalog :is(.q-levelbar, .catalog-empty) .btn:hover { background: #00584f; }
+}
+.clinical-catalog .catalog-row:active,
+.clinical-catalog .q-mode > summary:active { background: var(--catalog-sky); }
+@media (prefers-reduced-motion: no-preference) {
+  .clinical-catalog .catalog-row { transition: background-color .14s ease-out; }
+  .clinical-catalog .catalog-row-end svg,
+  .clinical-catalog .q-mode > summary > .ico { transition: transform .18s ease-out; }
+  .clinical-catalog .catalog-filters button:active { transform: translateY(1px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .clinical-catalog .catalog-row:hover .catalog-row-end svg { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clinical-catalog :is(.btn, .catalog-row, .q-mode, .q-allcards, .q-tile) {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .clinical-catalog .catalog-row:nth-child(n) { border: 1px solid CanvasText; }
+  .clinical-catalog .catalog-filters button[aria-pressed="true"] {
+    border: 2px solid Highlight;
+    text-decoration: underline;
+  }
+  .clinical-catalog .catalog-mast h1:focus-visible,
+  .clinical-catalog .catalog-search:focus-within,
+  .clinical-catalog .catalog-search:has(input:focus-visible) { outline-color: Highlight !important; }
+}

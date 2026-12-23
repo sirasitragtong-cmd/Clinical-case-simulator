@@ -9,7 +9,7 @@
 <link rel="preload" href="./fonts/noto-sans-thai-thai-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/noto-sans-thai-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="./locale.js?v=g4"></script>
-<script src="./locale-player.js?v=g4"></script>
+<script src="./locale-player.js?v=studio1"></script>
 <link rel="icon" type="image/svg+xml" href="./workspace/mcs-mark.svg">
 <link rel="stylesheet" href="./workspace/theme.css?v=practice-2">
 <style>
@@ -123,6 +123,8 @@ body .q-copy,body .q-log li,body .q-domains{overflow-wrap:anywhere}
  body .bottom-nav .nav-label{font-size:11px}
 }
 </style>
+<link rel="stylesheet" href="./studio.css?v=1">
+<link rel="stylesheet" href="./catalog.css?v=1">
 </head>
 <body data-mcs-design="practice-2">
 <a class="skip" id="skip-content" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -151,20 +153,20 @@ body .q-copy,body .q-log li,body .q-domains{overflow-wrap:anywhere}
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
 </defs></svg>
 <div class="frame">
-  <aside class="rail"><a class="brand" id="brand" href="#home" aria-label="MCS หน้าหลัก"><img src="./workspace/mcs-mark.svg" alt=""><span><b>MCS</b><small lang="en-US">CLINICAL QUEST</small></span></a>
+  <aside class="rail"><a class="brand" id="brand" href="#home" aria-label="MCS หน้าหลัก"><img src="./workspace/mcs-mark.svg" alt=""><span><b>MCS</b><small lang="en-US">Clinical Quest</small></span></a>
     <nav aria-label="เมนูหลัก"><p class="nav-group">พื้นที่ฝึกของฉัน</p>
       <a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">หน้าหลัก</span></a>
       <a class="nav-link " href="#training" data-route-link="training" aria-label="ฝึกทักษะ" title="ฝึกทักษะ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-steth"/></svg><span class="nav-label">ฝึกทักษะ</span></a>
+      <a class="nav-link " href="#voice" data-route-link="voice" aria-label="คุยกับผู้ป่วย" title="คุยกับผู้ป่วย"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span class="nav-label">คุยกับผู้ป่วย</span></a>
       <a class="nav-link " href="#competition" data-route-link="competition" aria-label="สนามแข่งขัน" title="สนามแข่งขัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span class="nav-label">สนามแข่งขัน</span></a>
       <a class="nav-link " href="#progress" data-route-link="progress" aria-label="ความก้าวหน้า" title="ความก้าวหน้า"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span class="nav-label">ความก้าวหน้า</span></a>
       <p class="nav-group">แหล่งเรียนรู้</p><a class="nav-link " href="#library" data-route-link="library" aria-label="โรคและหัวข้อ" title="โรคและหัวข้อ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bookmark"/></svg><span class="nav-label">โรคและหัวข้อ</span></a>
       <a class="nav-link " href="#guidelines" data-route-link="guidelines" aria-label="คลังแนวทาง" title="คลังแนวทาง"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span class="nav-label">คลังแนวทาง</span></a>
-      <a class="nav-link " href="#voice" data-route-link="voice" aria-label="ฝึกตอบด้วยเสียง" title="ฝึกตอบด้วยเสียง"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span class="nav-label">ฝึกตอบด้วยเสียง</span></a>
       <mcs-survey menu></mcs-survey>
     </nav>
     <div class="rail-foot"><a class="nav-link " href="#online-account" data-route-link="online-account" aria-label="บัญชีของฉัน" title="บัญชีของฉัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span class="nav-label">บัญชีของฉัน</span></a></div>
   </aside>
-  <div class="desk"><header class="topbar"><a class="brand mobile-brand"  href="#home" aria-label="MCS หน้าหลัก"><img src="./workspace/mcs-mark.svg" alt=""><span><b>MCS</b><small lang="en-US">CLINICAL QUEST</small></span></a>
+  <div class="desk"><header class="topbar"><a class="brand mobile-brand"  href="#home" aria-label="MCS หน้าหลัก"><img src="./workspace/mcs-mark.svg" alt=""><span><b>MCS</b><small lang="en-US">Clinical Quest</small></span></a>
     <div class="crumb"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Clinical Quest</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg><b id="current-page">หน้าหลัก</b></div>
     <div class="top-actions"><div data-locale-switch title="ยังเปลี่ยนภาษาไม่ได้ · Language switch unavailable">TH</div><a class="btn light account-login" id="central-login" href="#online-login"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg><span>เข้าสู่ระบบ</span></a></div>
   </header>
@@ -172,10 +174,346 @@ body .q-copy,body .q-log li,body .q-domains{overflow-wrap:anywhere}
     <section id="mcs-online-account" role="main" hidden tabindex="-1"></section>
     <footer id="landing-footer" class="footer-note">สำหรับการศึกษาและฝึกตัดสินใจทางคลินิก · เนื้อหาอ้างอิงแนวทางเวชปฏิบัติ อยู่ระหว่างรอการตรวจทานโดยผู้เชี่ยวชาญ</footer>
   </div></div>
-</div><nav class="bottom-nav" aria-label="เมนูโทรศัพท์"><a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">หน้าหลัก</span></a><a class="nav-link " href="#training" data-route-link="training" aria-label="ฝึกทักษะ" title="ฝึกทักษะ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-steth"/></svg><span class="nav-label">ฝึกทักษะ</span></a><a class="nav-link " href="#competition" data-route-link="competition" aria-label="สนามแข่งขัน" title="สนามแข่งขัน"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span class="nav-label">แข่งขัน</span></a><a class="nav-link " href="#progress" data-route-link="progress" aria-label="ความก้าวหน้า" title="ความก้าวหน้า"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span class="nav-label">สถิติ</span></a><a class="nav-link " href="#more" data-route-link="more" aria-label="เพิ่มเติม" title="เพิ่มเติม"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-more"/></svg><span class="nav-label">เพิ่มเติม</span></a></nav>
+</div><nav class="bottom-nav" aria-label="เมนูโทรศัพท์"><a class="nav-link " href="#home" data-route-link="home" aria-label="หน้าหลัก" title="หน้าหลัก"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="nav-label">หน้าหลัก</span></a><a class="nav-link " href="#training" data-route-link="training" aria-label="ฝึกทักษะ" title="ฝึกทักษะ"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-steth"/></svg><span class="nav-label">ฝึกทักษะ</span></a><a class="nav-link " href="#voice" data-route-link="voice" aria-label="คุยกับผู้ป่วย" title="คุยกับผู้ป่วย"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span class="nav-label">ผู้ป่วย</span></a><a class="nav-link " href="#progress" data-route-link="progress" aria-label="ความก้าวหน้า" title="ความก้าวหน้า"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span class="nav-label">สถิติ</span></a><a class="nav-link " href="#more" data-route-link="more" aria-label="เพิ่มเติม" title="เพิ่มเติม"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-more"/></svg><span class="nav-label">เพิ่มเติม</span></a></nav>
 <div class="sr" role="status" aria-live="polite" id="status"></div>
 <dialog id="confirm" aria-labelledby="modalTitle" aria-describedby="modalText"><h2 id="modalTitle">ยืนยันรายการ</h2><p id="modalText"></p><div class="actions"><button type="button" class="btn ghost" id="no">กลับ</button><button type="button" class="btn" id="yes">ยืนยัน</button></div></dialog>
 
+<template id="pharmacy-scene">
+<svg xmlns="http://www.w3.org/2000/svg" class="sc-pharmacy" viewBox="0 0 600 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .sc-pharmacy{display:block;overflow:hidden;pointer-events:none}
+    .sc-pharmacy .sc-specs,.sc-pharmacy .sc-star{display:none}
+    [data-rank="2"] .sc-specs,[data-rank="3"] .sc-specs,[data-rank="3"] .sc-star{display:inline}
+    @keyframes sc-wave{
+      0%,100%{transform:rotate(0)}
+      18%,58%{transform:rotate(-19deg)}
+      38%{transform:rotate(13deg)}
+      79%{transform:rotate(9deg)}
+    }
+    @keyframes sc-lift{
+      0%,100%{transform:translateY(0)}
+      25%,62%{transform:translateY(-4px)}
+    }
+    @keyframes sc-blink{
+      0%,36%,40%,87%,91%,100%{transform:scaleY(1)}
+      38%,89%{transform:scaleY(.08)}
+    }
+    @keyframes sc-flash{
+      0%,100%{opacity:1;transform:scale(1)}
+      46%{opacity:.35;transform:scale(.64)}
+    }
+    @media (prefers-reduced-motion:no-preference){
+      .sc-wave,.sc-eyes,.sc-flash{transform-box:view-box;transform-origin:0 0}
+      .sc-wave{animation:sc-wave 1.45s .24s cubic-bezier(.45,0,.25,1)}
+      .sc-lift{animation:sc-lift 1.65s .12s cubic-bezier(.45,0,.25,1)}
+      .sc-eyes{animation:sc-blink 4.7s ease-in-out}
+      .sc-flash{animation:sc-flash .76s .27s ease-in-out 2}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .sc-wave,.sc-lift,.sc-eyes,.sc-flash{animation:none}
+    }
+  </style>
+  <defs>
+    <linearGradient id="sc-fade" gradientUnits="userSpaceOnUse" x1="42" x2="207" y1="0" y2="0">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".27" stop-color="#fff" stop-opacity=".13"/>
+      <stop offset=".78" stop-color="#fff" stop-opacity=".91"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="sc-air" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="320">
+      <path fill="url(#sc-fade)" d="M0 0H600V320H0Z"/>
+    </mask>
+    <linearGradient id="sc-wall" x2="0" y2="1">
+      <stop stop-color="#ccf4ee"/><stop offset="1" stop-color="#83d8c9"/>
+    </linearGradient>
+    <linearGradient id="sc-glass" x2=".3" y2="1">
+      <stop stop-color="#8edfe6"/><stop offset="1" stop-color="#f9ffe4"/>
+    </linearGradient>
+    <linearGradient id="sc-light" x2="0" y2="1">
+      <stop stop-color="#fff5bc" stop-opacity=".79"/><stop offset="1" stop-color="#fff5bc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sc-shelf" x2=".14" y2="1">
+      <stop stop-color="#68c3b6"/><stop offset="1" stop-color="#b2ebe0"/>
+    </linearGradient>
+    <linearGradient id="sc-gold" x1=".3" y1=".1" x2=".5" y2=".95">
+      <stop stop-color="#ffe888"/><stop offset=".54" stop-color="#ffd05a"/><stop offset="1" stop-color="#ffac36"/>
+    </linearGradient>
+    <linearGradient id="sc-mint" x1=".1" x2=".7" y2=".96">
+      <stop stop-color="#7cf0d4"/><stop offset=".55" stop-color="#48ccb4"/><stop offset="1" stop-color="#17ad98"/>
+    </linearGradient>
+    <linearGradient id="sc-paper" x2=".34" y2="1">
+      <stop stop-color="#fffef4"/><stop offset=".63" stop-color="#fffdf6"/><stop offset="1" stop-color="#ffefce"/>
+    </linearGradient>
+    <linearGradient id="sc-leaf" x2=".32" y2="1">
+      <stop stop-color="#95e779"/><stop offset="1" stop-color="#21ba85"/>
+    </linearGradient>
+    <linearGradient id="sc-top" x2=".12" y2="1">
+      <stop stop-color="#ffd28a"/><stop offset=".21" stop-color="#ffe1a6"/><stop offset="1" stop-color="#fff2cc"/>
+    </linearGradient>
+    <linearGradient id="sc-counter" x2="0" y2="1">
+      <stop stop-color="#088f84"/><stop offset="1" stop-color="#39bca2"/>
+    </linearGradient>
+    <radialGradient id="sc-shadow">
+      <stop stop-color="#9f6044" stop-opacity=".44"/><stop offset="1" stop-color="#ae7340" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sc-haze">
+      <stop stop-color="#ccf4ee" stop-opacity=".84"/><stop offset="1" stop-color="#ccf4ee" stop-opacity="0"/>
+    </radialGradient>
+    <g id="sc-jar">
+      <path d="M4 8h18v5q4 2 4 6v18q0 5-5 5H5q-5 0-5-5V19q0-4 4-6Z" fill="#f8fffa"/>
+      <path d="M4 9h18v4q4 2 4 6v18q0 5-5 5H5q-4 0-5-4h15q6 0 6-5V19q0-4-6-4H4Z" fill="#b7e5df"/>
+      <path d="M0 20h26v13H0Z" fill="currentColor"/>
+      <path d="M21 20h5v13h-5Z" fill="#137d7a" opacity=".17"/>
+      <rect x="2" width="22" height="10" rx="3" fill="currentColor"/>
+      <path d="M5 3h11M4 18v8" stroke="#f8fffa" stroke-width="2.4" opacity=".65"/>
+      <path d="M10 26.5h6m-3-3v6" stroke="#faffef" stroke-width="2.5"/>
+    </g>
+    <g id="sc-box">
+      <path d="M0 0h15l5 3v42H0Z" fill="#fffcf0"/>
+      <path d="M0 0h15l5 3v10H0ZM0 37h20v8H0Z" fill="currentColor"/>
+      <path d="M15 0l5 3v42h-5Z" fill="#238f8d" opacity=".23"/>
+      <circle cx="7.5" cy="24" r="4" fill="currentColor"/>
+    </g>
+    <path id="sc-spark" d="M0-16Q2-3 12 0Q2 2 0 16Q-2 2-12 0Q-2-3 0-16Z"/>
+    <g id="sc-ring">
+      <circle cx="276" r="6.8" fill="#113448"/>
+      <path d="M248 1Q241-1 242-6Q244-13 260-10Q271-8 276 0" fill="none" stroke="#113448" stroke-width="9"/>
+      <path d="M246-7q7-5 19 0" fill="none" stroke="#77a4b7" stroke-width="2.7"/>
+    </g>
+    <g id="sc-eye">
+      <ellipse rx="11.4" ry="15.8" fill="#113448"/>
+      <path d="M-7 7q7 5 14 0-1 6-7 6T-7 7Z" fill="#317480"/>
+      <circle cx="-3" cy="-6" r="4.4" fill="#fff"/><circle cx="4.7" cy=".6" r="1.9" fill="#efffff"/>
+    </g>
+    <g id="sc-shoe">
+      <path d="M4-4Q-8-9-19-4Q-34-4-38 7Q-42 20-27 20H2Q10 20 9 12L8 3Q8-2 4-4Z" fill="url(#sc-gold)" stroke="#113448" stroke-width="4.6"/>
+      <path d="M-36 11q10 3 43 0v4q0 3-5 3h-30q-8 0-8-7Z" fill="#fff3bc"/>
+      <path d="M-36 11q10 3 42 0" fill="none" stroke="#bf702e" stroke-width="2.5"/>
+      <path d="M-29 4q4-4 9-4" fill="none" stroke="#fff9c7" stroke-width="3.7"/>
+    </g>
+  </defs>
+
+  <!-- Morning light and the back wall -->
+  <g mask="url(#sc-air)">
+    <path fill="url(#sc-wall)" d="M0 0H600V240H0Z"/>
+    <path fill="#82d0cd" d="M45 220V0h250q39 0 39 43v177Z"/>
+    <path fill="#f0ffed" d="M45 214V0h246q34 0 34 39v175Z"/>
+    <path fill="url(#sc-glass)" d="M45 206V0h230q36 0 36 38v168Z"/>
+    <path d="M71 87q4-14 22-12 4-26 31-26 24-1 29 20 14-1 19 18Zm126-48q4-11 15-10 6-18 24-17 18 0 23 14 14-1 17 13Z" fill="#f9ffed" opacity=".83"/>
+    <path d="M46 200v-47q11-25 30-16 9-23 38-17 15 3 23 25 18-3 26 11 27-2 32 22 8-25 41-24 5-29 35-27 8-21 40-23v96Z" fill="#a4e6c5"/>
+    <path d="M48 205v-36q34-22 58 9 21-13 38 9 15-8 33 3 18-5 36 6 38-49 65-27 11-23 33-18v54Z" fill="#78d3b0"/>
+    <path d="M50 102H312M144 0V207M257 0V207" fill="none" stroke="#f8ffef" stroke-width="9"/>
+    <path d="M74 204 234 0h49L123 204Zm70 0L300 5l8 8-150 191Z" fill="#fff" opacity=".28"/>
+    <rect x="40" y="201" width="285" height="10" rx="5" fill="#fffde5"/>
+    <path d="M344 0h48v227h-48z" fill="#def8df" opacity=".56"/>
+    <path d="M353 0h6v227h-6zM402 0h5v227h-5z" fill="#faffed" opacity=".42"/>
+    <g transform="translate(175)">
+      <path d="M-28 55-79 179H92L28 55Z" fill="url(#sc-light)"/>
+      <path d="M0-2v28" stroke="#428e8b" stroke-width="4"/>
+      <rect x="-9" y="17" width="18" height="16" rx="6" fill="#27887e"/>
+      <circle cy="53" r="12" fill="#fffbd7"/>
+      <path d="M-32 54q7-28 32-28t32 28Z" fill="url(#sc-gold)" stroke="#eeb46a" stroke-width="2"/>
+      <path d="M9 28q18 5 23 26H19Q19 35 9 28" fill="#f4a343"/>
+      <path d="M-22 45q4-9 14-12" stroke="#fff6c5" stroke-width="4" fill="none"/>
+      <rect x="-35" y="51" width="70" height="7" rx="3.5" fill="#fff3ae"/>
+    </g>
+
+    <!-- Dispensary shelves -->
+    <path d="M411 226V44q0-27 27-27H600v209Z" fill="#66beb4" opacity=".54"/>
+    <path d="M420 225V39q0-27 27-27H600v213Z" fill="#f0ffeb"/>
+    <path d="M431 222V42q0-20 20-20H600v200Z" fill="url(#sc-shelf)"/>
+    <path d="M431 55V42q0-20 20-20H600v9H465q-19 0-19 20v26h-15Z" fill="#47a69f" opacity=".34"/>
+    <path fill="url(#sc-shelf)" d="M431 90H600v65H431Zm0 75H600v59H431Z"/>
+    <g opacity=".93">
+      <use href="#sc-box" x="443" y="35" color="#6eaca7"/>
+      <use href="#sc-box" x="464" y="35" color="#57c4b7"/>
+      <use href="#sc-jar" transform="translate(490 40) scale(.95)" color="#ffad7a"/>
+      <use href="#sc-jar" transform="translate(520 32) scale(1.14)" color="#28af9b"/>
+      <use href="#sc-jar" transform="translate(553 32) scale(1.14)" color="#28af9b"/>
+      <use href="#sc-box" x="588" y="35" color="#ffbe68"/>
+      <use href="#sc-jar" transform="translate(440 106) scale(1.14)" color="#ffbe5d"/>
+      <use href="#sc-jar" transform="translate(474 106) scale(1.14)" color="#ffbe5d"/>
+      <use href="#sc-box" x="517" y="108" color="#70b2d0"/>
+      <use href="#sc-box" x="538" y="108" color="#70b2d0"/>
+      <use href="#sc-jar" transform="translate(564 102) scale(1.24)" color="#45b7a7"/>
+      <use href="#sc-box" x="455" y="174" color="#f5ad87"/>
+      <use href="#sc-box" x="476" y="174" color="#f5ad87"/>
+      <use href="#sc-jar" transform="translate(505 178)" color="#47aeac"/>
+      <use href="#sc-jar" transform="translate(535 178)" color="#47aeac"/>
+      <use href="#sc-box" x="572" y="175" color="#fec16a"/>
+      <use href="#sc-box" x="593" y="175" color="#fec16a"/>
+    </g>
+    <path d="M429 89h171v9H429zm0 74h171v9H429z" fill="#37a094" opacity=".3"/>
+    <path d="M424 79H600v11H424zm0 74H600v11H424z" fill="#fffbea"/>
+    <path d="M424 88H600m-176 74H600" stroke="#9ad6c8" stroke-width="4"/>
+    <path d="M400 9H600V224H400Z" fill="#ccf4ee" opacity=".18"/>
+    <ellipse cx="511" cy="108" rx="84" ry="86" fill="url(#sc-haze)"/>
+
+    <!-- Counter, warm work surface and shadows -->
+    <path d="M0 218H600V320H0Z" fill="url(#sc-counter)"/>
+    <path d="M60 299H600v8H60Z" fill="#006c60" opacity=".35"/>
+    <path d="M112 305v15m60-15v15m60-15v15m60-15v15m60-15v15m60-15v15m60-15v15m60-15v15m60-15v15" stroke="#087772" stroke-width="3" opacity=".45"/>
+    <path d="M0 222Q285 215 600 218v82H0Z" fill="#f1ac58"/>
+    <path d="M0 222Q285 215 600 218v70H0Z" fill="url(#sc-top)"/>
+    <path d="M46 221Q285 214 600 217" fill="none" stroke="#fff5d2" stroke-width="4"/>
+    <path d="M80 288H600" stroke="#fff9db" stroke-width="5"/>
+    <path d="M55 300H600" stroke="#936244" stroke-width="2.5" opacity=".59"/>
+    <path d="M79 261h74m-61 7h22m66-37h37m227 46h53m-31-6h9m104-5h36" stroke="#e4954a" stroke-width="2.5" opacity=".41"/>
+    <ellipse cx="142" cy="247" rx="76" ry="13" fill="url(#sc-shadow)"/>
+    <ellipse cx="361" cy="268" rx="156" ry="20" fill="url(#sc-shadow)"/>
+    <ellipse cx="544" cy="264" rx="67" ry="12" fill="url(#sc-shadow)"/>
+
+    <!-- Potted herb at the window -->
+    <g transform="translate(-15)">
+    <g stroke="#147764" stroke-width="3">
+      <path d="M153 196q-20-11-24-32t13-38q16-4 18 16t-7 54Z" fill="#22b982"/>
+      <path d="M157 195q-14-37 11-65 16-17 29-10 9 15-6 38t-34 37Z" fill="url(#sc-leaf)"/>
+      <path d="M149 202q-49-3-60-34-4-13 11-13 33 0 49 47Z" fill="#46c879"/>
+      <path d="M153 201q7-26 29-34 21-8 25 1 5 12-17 26t-37 7Z" fill="#17a579"/>
+      <path d="M153 204q-8-23-11-63m13 59q6-37 30-65m-32 69q15-18 39-26m-41 25q-19-26-43-34" fill="none"/>
+      <path d="M163 145q6-14 19-19m-80 35q10 1 19 8" fill="none" stroke="#d8f7a5" stroke-width="4.5"/>
+    </g>
+    <path d="M119 203h66l-6 34q-1 9-11 9h-32q-9 0-11-9Z" fill="url(#sc-gold)" stroke="#aa7546" stroke-width="3"/>
+    <path d="M123 207h60l-5 30q-1 8-11 8h-29q-7 0-10-5h24q11 0 12-11l2-12h-41Z" fill="#f59f56"/>
+    <rect x="115" y="193" width="74" height="16" rx="6" fill="#fff5d3" stroke="#a1784b" stroke-width="3"/>
+    <path d="m132 220 2 12m-10-33h28" stroke="#fff6cc" stroke-width="5"/>
+    </g>
+  </g>
+  <!-- Checklist in perspective, underneath the pencil tip -->
+  <g stroke-width="2.7">
+    <path d="m195 249 91-8 23 32-104 13-48-22Z" fill="#cc9159" opacity=".6"/>
+    <path d="m204 244 67-4 35 30-97 12-54-21Z" fill="#ccebe2" stroke="#326a73"/>
+    <path d="m206 241 63-4 34 29-94 12-54-19Z" fill="#fffff5" stroke="#326a73"/>
+    <path d="m186 257 6 2 5-6" fill="none" stroke="#00a78d" stroke-width="3.6"/>
+    <path d="m205 255 44-7m-52 15 30-4m-18 9 22-3" fill="none" stroke="#a2d9cc"/>
+  </g>
+
+  <!-- Ceramic mortar and pestle -->
+  <g stroke="#26586a" stroke-width="3.6">
+    <path d="M522 242q1 9-7 14-6 9 5 9h40q11-1 4-9-7-6-6-14Z" fill="#e5faf3"/>
+    <path d="M522 247h35l6 14h-14l-3-6h-26Z" fill="#87d7cc" stroke="none"/>
+    <path d="M494 210q3-9 47-9t46 9q2 11-46 11t-47-11Z" fill="#84cfc9"/>
+    <path d="M505 207q27-7 64-1" stroke="#479b9b" fill="none" stroke-width="4"/>
+    <path d="M529 220q11-10 24-29l16-23q7-9 16-2 9 6 2 15l-19 19q-9 9-14 22Z" fill="url(#sc-paper)"/>
+    <path d="M588 172q1 6-4 9l-19 19-13 18-9-1q5-11 18-23Z" stroke="none" fill="#b2dbd7"/>
+    <path d="M569 177l6-8" fill="none" stroke="#fff"/>
+    <path d="M495 210q10 7 46 7 38 0 45-7-4 41-45 41-42 0-46-41Z" fill="#fffef4"/>
+    <path d="M562 217q-8 26-45 26 12 8 30 6 31-3 36-35Z" fill="#a4e1d8" stroke="none"/>
+    <path d="M494 208q5 6 47 6t45-6q6 1 3 8-5 7-48 7t-49-7q-3-7 2-8Z" fill="#f3fff3"/>
+    <path d="M534 236h13m-6.5-6.5v13" fill="none" stroke="#049d8a" stroke-width="5.8"/>
+  </g>
+
+  <!-- Glints at the edge of the silhouette -->
+  <g transform="translate(212 86)">
+    <g class="sc-flash">
+      <use href="#sc-spark" fill="#ffd05a" stroke="#ea9838" stroke-width="2.7"/>
+      <use href="#sc-spark" transform="translate(10 26) scale(.45)" fill="#fffdf1"/>
+    </g>
+  </g>
+  <g transform="translate(458 29)">
+    <g class="sc-flash"><use href="#sc-spark" fill="#fff9bd" stroke="#fffef8" stroke-width="3.4"/></g>
+  </g>
+  <path d="M216 134l-8-7m16 3 1-10" stroke="#fffef8" stroke-width="4"/>
+
+  <!-- Medi Scout -->
+  <g fill="#113448">
+    <ellipse cx="305" cy="278" rx="35" ry="4" opacity=".16"/>
+    <ellipse cx="420" cy="278" rx="36" ry="4" opacity=".16"/>
+    <path d="m304 237 3 29 14-2-1-28m66 2 9 28 14-5-8-31"/>
+    <use href="#sc-shoe" transform="translate(316 258)"/>
+    <use href="#sc-shoe" transform="translate(400 258) scale(-1 1)"/>
+    <g class="sc-lift">
+      <path d="M270 174q-12 33-41 30M429 163q41 43 63-19" fill="none" stroke="#113448" stroke-width="14"/>
+      <path d="M258 185q-9 13-20 14m211-28q21 12 35-18" fill="none" stroke="#386377" stroke-width="3.2"/>
+
+      <!-- Waving hand. Local origin is the wrist. -->
+      <g transform="translate(491 148)">
+        <g class="sc-wave">
+          <g transform="rotate(15)" stroke="#113448" stroke-width="4.5">
+            <path d="M-15-3q-9-5-16-23-4-9 2-13 6-4 14 6l-3-22q-1-10 7-11 8-1 9 9l2 12 2-19q1-10 9-9 8 1 6 12l-2 19 6-12q4-8 11-5 7 3 3 13l-7 18Q23-7 10 0Z" fill="#fffef4"/>
+            <path d="M-17-56q4 19 10 25l-7 2-3-15Zm-12 21Q-25-17-14-11 6 0 21-15q-2 7-11 13l-24-3q-13-8-15-30Z" fill="#b7e6e3" stroke="none"/>
+            <path d="M-14-33q18 0 14 15m1-26v6m14-4-2 6" fill="none" stroke-width="3.6"/>
+            <rect x="-21" y="-9" width="37" height="16" rx="8" fill="url(#sc-gold)"/>
+            <path d="M-14-3h13" fill="none" stroke="#fff6c5" stroke-width="3.5"/>
+          </g>
+        </g>
+      </g>
+      <path d="m533 67 5-13m6 21 14-10m-6 22 11-1" stroke="#fffbea" stroke-width="8.4" fill="none"/>
+      <path d="m533 67 5-13m6 21 14-10m-6 22 11-1" stroke="#ffa731" stroke-width="4.7" fill="none"/>
+
+      <!-- Bevelled cover, indexed pages, binding -->
+      <g transform="rotate(-6.5 350 146)" stroke="#113448" stroke-width="5">
+        <rect x="244" y="45" width="201" height="203" rx="31" fill="#006c60"/>
+        <path d="M257 219q3 21 24 21h39m106-1q12-3 14-16" fill="none" stroke="#2ab6a0" stroke-width="4"/>
+        <rect x="250" y="38" width="196" height="201" rx="28" fill="url(#sc-mint)"/>
+        <path d="M257 102V67q0-21 21-21h30m89 0h17q17 0 22 11" fill="none" stroke="#c7ffdf" stroke-width="5"/>
+        <path d="M276 65h151q8 0 8 9v144q0 13-14 13H285q-11 0-11-11Z" fill="#087e78" stroke="none"/>
+        <path d="M270 58h149q12 0 12 12v145q0 12-12 12H284q-14 0-14-12Z" fill="#c6e4db" stroke-width="3.4"/>
+        <path d="M417 92h28q9 0 9 8v14q0 7-8 7h-29Z" fill="url(#sc-gold)" stroke-width="4"/>
+        <path d="M417 131h24q8 0 8 7v14q0 7-8 7h-24Z" fill="#a8a3ff" stroke-width="4"/>
+        <path d="M433 99h11m-11 39h8" stroke="#fff7db" stroke-width="3" opacity=".85"/>
+        <path d="M270 63q0-11 11-11h136q12 0 12 11v129l-27 27H281q-11 0-11-11Z" fill="url(#sc-paper)" stroke-width="3.8"/>
+        <path d="M426 190h-18q-9 0-9 10v17l-7 1v-21q0-12 13-12h21Z" fill="#fbdda8" stroke="none"/>
+        <path d="M429 192h-18q-9 0-9 9v18Z" fill="#fff9d5" stroke-width="3.5"/>
+        <use href="#sc-ring" y="81"/><use href="#sc-ring" y="120"/>
+        <use href="#sc-ring" y="159"/><use href="#sc-ring" y="198"/>
+        <path d="M307 54v7q0 10 12 10h65q11 0 11-10v-6Z" fill="#f4dba2" stroke="none"/>
+        <path d="M311 55V41q0-10 11-10h12a17 17 0 0 1 34 0h12q12 0 12 10v14q0 9-10 9h-61q-10 0-10-9Z" fill="url(#sc-gold)"/>
+        <path d="M314 51q1 10 9 10h58q7 0 8-10Z" fill="#f39730" stroke="none"/>
+        <path d="M319 45q-1-7 6-7h11m5-11q2-6 8-6" stroke="#fff5bc" stroke-width="4" fill="none"/>
+        <path d="M345 32h12m-6-6v12" stroke-width="4.5" fill="none"/>
+        <path d="M342 84h18m-9-9v18" stroke="#009886" stroke-width="8.2" fill="none"/>
+
+        <!-- Face and rank accessories -->
+        <g stroke="none">
+          <g fill="#ffad92">
+            <ellipse cx="302" cy="157" rx="15" ry="8.6"/>
+            <ellipse cx="400" cy="157" rx="15" ry="8.6"/>
+          </g>
+          <path d="m297 155-2 4m9-4-2 4m95-4-2 4m9-4-2 4" stroke="#ff7f79" stroke-width="2.9" fill="none"/>
+          <g transform="translate(351 132)">
+            <g class="sc-eyes">
+              <use href="#sc-eye" x="-35"/><use href="#sc-eye" x="35"/>
+            </g>
+          </g>
+        </g>
+        <path d="M304 102q7-6 15-5m64 0q8-1 15 5" stroke-width="4.4" fill="none"/>
+        <path d="M334 157q17 5 34 0c3 0 2 6 0 10-8 18-27 18-34 0-2-4-3-10 0-10Z" fill="#532e42" stroke-width="3.9"/>
+        <path d="M339 171q10-10 24 0-12 14-24 0Z" fill="#ff827d" stroke="none"/>
+        <path d="M345 171q4-3 8-2" stroke="#ffb29b" stroke-width="2.8" fill="none"/>
+        <g class="sc-specs" stroke-width="4.8" fill="none">
+          <circle cx="316" cy="132" r="25"/><circle cx="386" cy="132" r="25"/>
+          <path d="M341 132q10-9 20 0m-80-6 10 4m120 0 11-4"/>
+          <path d="M298 126q2-8 11-12m59 12q2-8 11-12" stroke="#afe5e8" stroke-width="3.5"/>
+        </g>
+        <path d="M296 198h26m56 0h12" fill="none" stroke="#b5d9cd" stroke-width="4.4"/>
+        <g class="sc-star" transform="translate(351 204) scale(.82)">
+          <path d="M-3-18q3-5 6 0l5 10 11 2q5 1 1 5l-8 8 2 11q0 5-5 2l-9-5-10 5q-5 2-4-3l2-11-8-8q-3-4 2-5l10-1Z" fill="url(#sc-gold)" stroke-width="3.6"/>
+          <path d="M0-13-1 1-14-3l9-1Z" fill="#fff6bb" stroke="none"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- The writing hand stays planted as Scout waves. -->
+    <g transform="translate(243 264) rotate(-23)" stroke="#113448" stroke-width="4.1">
+      <path d="M-11-101q-14 4-14 20t10 27q10 6 22 0l13-7 2-22q-6-12-15-14Z" fill="#c3e6df"/>
+      <rect x="12" y="-86" width="16" height="33" rx="8" transform="rotate(26 20 -69)" fill="url(#sc-gold)"/>
+      <path d="M-10-96v-17q0-8 9-8h3q8 0 8 8v17Z" fill="#ff8979"/>
+      <path d="M-4-114v5" stroke="#ffd7ae" stroke-width="3.4"/>
+      <path d="M-10-101h20v79L0 0l-10-22Z" fill="url(#sc-gold)"/>
+      <path d="M-8-22v-75h5v76Z" fill="#fff1ad" stroke="none"/>
+      <path d="M4-21v-76h4v75Z" fill="#f59728" stroke="none"/>
+      <path d="M-10-22Q-5-27 0-22q5-5 10 0L0 0Z" fill="#ffdda9" stroke-width="3.2"/>
+      <path d="M-4-9h8L0 0Z" stroke-width="2"/>
+      <rect x="-11" y="-105" width="22" height="12" rx="3" fill="#6fd9cb" stroke-width="3.4"/>
+      <path d="M-5-101v4" fill="none" stroke="#d5fffa" stroke-width="3.1"/>
+      <path d="M-19-86q-14-2-15 8-1 5 4 8-4 10 4 14 2 9 12 9H0q9-1 10-9 3-2 3-8l3-9q7-10-2-16-6-4-16 5Q-9-89-19-86Z" fill="#fffef6"/>
+      <path d="M-27-60q3 7 13 7h12q6 0 11-6-2 10-11 10h-12q-9 0-13-11Z" fill="#b7e6e3" stroke="none"/>
+      <path d="M-2-84q-7 8-3 13t13-2m-38 3q6 4 15 3m-11 11q6 3 12 2" stroke-width="3.4" fill="none"/>
+    </g>
+  </g>
+</svg>
+</template>
 <script>
 'use strict';
 // The deferred scripts (spark.js, guidelines.js, competition.js) run just before DOMContentLoaded,
@@ -282,10 +620,6 @@ function levelPicker(state){
  return `<div class="q-pick"><p>หรือเลือกระดับเอง</p><div class="catalog-filters" role="group" aria-label="เลือกระดับความยาก">${[1,2,3].map(n=>`<button type="button" data-level-pick="${n}" aria-pressed="${state?.level===n}">${levelNames[n]}</button>`).join('')}</div></div>`;
 }
 const levelSaved={1:'ตั้งระดับความยากเป็นพื้นฐานแล้ว',2:'ตั้งระดับความยากเป็นปานกลางแล้ว',3:'ตั้งระดับความยากเป็นขั้นสูงแล้ว'};
-function placementInvite(){
- return `<section class="q-card q-place">${iconTile('star','sun')}<div class="q-copy"><h2>เริ่มต้นด้วยแบบวัดระดับ</h2><p>12 ข้อ ประมาณ 6 นาที เว็บจะเลือกชุดฝึกที่ยากพอดีกับคุณ และปรับให้อัตโนมัติเมื่อคุณเก่งขึ้น</p></div>
- <div class="q-place-go"><a class="btn primary" href="#placement">ทำแบบวัดระดับ ${glyph('arrow')}</a><button type="button" class="btn light" data-level-pick="1">เริ่มจากพื้นฐานเลย</button></div></section>`;
-}
 // Shown on the review screen: how this first attempt moved the suggested level.
 function levelNote(change,first){
  if(!levels()||!first)return '';
@@ -411,25 +745,71 @@ function levelBar(stats){
  return `<div class="q-row q-level"><strong>Level ${level}</strong><b>${xp.toLocaleString('th-TH')} / ${next.toLocaleString('th-TH')} EXP</b></div><div role="progressbar" aria-label="EXP สะสม" aria-valuenow="${xp}" aria-valuemin="0" aria-valuemax="${next}" class="q-meter"><i style="--amount:${Math.min(xp/next,1)}"></i></div><span>อีก ${next-xp} EXP ถึง Level ${level+1}</span>`
 }
 function iconTile(icon,tone='leaf'){return `<span class="q-tile ${tone}">${glyph(icon)}</span>`}
+// Dashboard illustrations are decorative. The action and state are always in the text.
+function stationArt(name){
+ const drawings={
+  cases:`<g transform="rotate(-8 34 35)">
+    <rect x="10" y="16" width="50" height="42" rx="9" fill="#11867c"/>
+    <path d="M12 22v-5q0-5 5-5h10q4 0 6 4l2 3h17q6 0 6 7v23H12Z" fill="#4bd7b7"/>
+    <rect x="21" y="10" width="30" height="35" rx="4" fill="#fffdf3" transform="rotate(14 36 32)"/>
+    <path d="m29 18 14 4m-16 3 9 2" stroke="#68ada4" stroke-width="2.5"/>
+    <path d="M13 29h44q5 0 5 6l-3 17q-1 6-7 6H18q-5 0-6-6L8 35q-1-6 5-6Z" fill="#59dcb6"/>
+    <path d="M14 51q1 5 5 5h32q6 0 6-6" stroke="#21b297" stroke-width="3" fill="none"/>
+    <path d="M35 37v13m-6.5-6.5h13" stroke="#fff" stroke-width="5"/>
+   </g>`,
+  voice:`<path d="M20 16q1-9 11-9h8q7 0 10 6l-5 17H20Z" fill="#36547b"/>
+    <path d="M6 60c0-16 11-20 23-20s24 6 24 20Z" fill="#578de1"/>
+    <path d="M22 40v5q7 8 14 0v-8" fill="#f8ad79"/>
+    <path d="M12 24c-5 0-4 10 2 11 5 13 25 13 29 0 6-2 5-12 1-11L42 13l-17-3-11 6Z" fill="#ffd29d"/>
+    <path d="M12 29Q4 15 15 11c-1-4 5-6 8-4C31 0 54 10 45 29l-6-10q-13 1-19-5 0 7-8 9Z" fill="#385481"/>
+    <g fill="#12334d" stroke="none"><circle cx="22" cy="27" r="1.9"/><circle cx="35" cy="27" r="1.9"/></g>
+    <path d="M25 34q3 4 7 0" fill="none"/>
+    <path d="M13 60v-5m23 5v-6" fill="none"/>
+    <path d="M41 12h18q7 0 7 7v9q0 7-7 7h-6l-7 5 1-5h-6q-7 0-7-7v-9q0-7 7-7Z" fill="#fff"/>
+    <path d="M43 23h.2m6.6 0h.2m6.6 0h.2" stroke="#6650b4" stroke-width="4"/>`,
+  guide:`<g transform="rotate(8 34 34)">
+    <path d="M5 18q13-6 29 2 15-8 29-2v36q-14-5-29 2-15-7-29-2Z" fill="#fdac2d"/>
+    <path d="M9 12q12-6 25 2 14-8 25-2v36q-11-5-25 3-14-8-25-3Z" fill="#fffdf2"/>
+    <path d="M34 15v35" fill="none"/>
+    <path d="M43 9v18l5-4 4 3V9Z" fill="#ff8367" stroke-width="1.8"/>
+    <path d="M15 35h12m-12 5h8m18-8h12m-12 6h10" fill="none" stroke="#bd9866" stroke-width="2.4"/>
+    <path d="M21 19v10m-5-5h10" fill="none" stroke="#0d8b78" stroke-width="4"/>
+   </g>`,
+  badge:`<path d="m20 32-9 28 12-3 7 8 6-25m12-8 9 28-12-3-7 8-6-25" fill="#32bba6"/>
+   <path d="m17 55 4-11m30 11-4-11" stroke="#83edd3"/>
+   <circle cx="34" cy="27" r="23" fill="#f7ac2d"/><circle cx="34" cy="26" r="19.7" fill="#ffdc64" stroke="none"/>
+   <path d="m34 12 4.5 9.6L49 23l-7.5 7.4 1.7 10-9.2-5-9.2 5 1.7-10L19 23l10.5-1.4Z" fill="#fff7d0" stroke="#8c530f" stroke-width="2.2"/>
+   <path d="M16 16q4-7 13-8" stroke="#fff3b6" stroke-width="3.5" fill="none"/>`
+ };
+ return `<svg class="station-art" width="68" height="68" viewBox="0 0 68 68" fill="none" stroke="#15374b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${drawings[name]}</svg>`;
+}
+function stations(list){
+ const count=list?.reduce((sum,t)=>sum+t.questionCount,0);
+ return `<nav class="stations" aria-label="เลือกกิจกรรม">
+  <a href="#training" class="station cases">${stationArt('cases')}<span><b>เลือกเคสฝึก</b><small>${list?`${list.length} ชุด · ${count} ข้อ`:'เลือกหัวข้อฝึก'}</small></span>${glyph('chev')}</a>
+  <a href="#voice" class="station talk">${stationArt('voice')}<span><b>คุยกับผู้ป่วย</b><small>ฝึกตอบคุณสมชาย</small></span>${glyph('chev')}</a>
+  <a href="#guidelines" class="station guide">${stationArt('guide')}<span><b>คลังแนวทาง</b><small>ค้นตามโรคและหัวข้อ</small></span>${glyph('chev')}</a>
+ </nav>`;
+}
 function questDashboard(stats,list,summary=questStats(stats,list)){
  const {goals,all,done}=summary,e=clinicalText;
  const met=goals.filter(g=>g.value>=g.target).length;
- 
  const suited=levels()?levels().recommend(list,done):[],state=myLevel();
- const unplayed=suited[0]||list.find(t=>!done.has(t.id)&&t.caseType==='integrated')||list.find(t=>!done.has(t.id));
+ const unplayed=suited.find(t=>!goals.some(g=>g.route==='training/'+t.id))||suited[0]||list.find(t=>!done.has(t.id));
  const latest=latestBadge(stats);
- const levelRow=state?`<a href="#placement" class="q-medal q-mylevel">${iconTile('star',levelTones[state.level])}<span class="q-copy"><small>ระดับความยากของคุณ</small><b>${levelNames[state.level]}</b></span>${glyph('chev')}</a>`:'';
- const missions=`<span class="q-count"><span class="q-ring" style="--arc:${360*met/Math.max(1,goals.length)}deg"></span>${met}/${goals.length} สำเร็จ</span>
- ${goals.map(g=>`<a class="q-task" href="#${e(g.route)}">${iconTile(g.icon,g.tone)}<span class="q-copy"><b>${g.label}</b><small>${g.original?sourceText(g.desc):e(g.desc)}</small></span><span class="q-trail ${g.value>=g.target?'complete':''}">${g.value}/${g.target} ${glyph(g.value>=g.target?'check':'chev')}</span></a>`).join('')}
- ${all.length<5?`<a class="q-task" href="#training/flashcards">${iconTile('stack','iris')}<span class="q-copy"><b>Flashcard Review</b><small>${all.length?`ทบทวนได้ ${all.length} ใบ · เริ่มภารกิจเมื่อมี 5 ใบ`:"จบชุดแรกเพื่อปลดล็อกบัตรทบทวน"}</small></span>${glyph(all.length?"chev":"lock")}</a>`:''}
- ${met?'<mcs-survey></mcs-survey>':''}
- `;
- const more=`<div class="q-aside"><section class="q-card q-stats"><div class="q-row"><h2>เส้นทางของฉัน</h2><span class="q-fire">${glyph('flame')} ${stats.streak} วันติดกัน</span></div>${levelBar(stats)}
- <a href="#progress" class="q-medal">${iconTile('award','sun')}<span class="q-copy"><small>${latest?'เหรียญล่าสุด':'เหรียญแรกของคุณ'}</small><b>${e(latest||'ทำชุดแรกให้จบ')}</b></span>${glyph('chev')}</a>${levelRow}</section></div>
- <section class="q-links"><a class="q-card" href="#training">${iconTile('book')}<span class="q-copy"><b>คลังฝึกทักษะ</b><small>${list.length} ชุด · ${list.reduce((sum,t)=>sum+t.questionCount,0)} ข้อ</small></span>${glyph('chev')}</a>
- ${unplayed?`<a class="q-card" href="#training/${e(unplayed.id)}">${iconTile('clip','blue')}<span class="q-copy"><small>แนะนำให้ลอง · ${unplayed.minutes} นาที</small><b>${sourceText(practiceHeading(unplayed.id,unplayed.title))}</b>${state?tierChip(tierOf(unplayed)):''}</span>${glyph('chev')}</a>`:`<a class="q-card" href="#training/flashcards">${iconTile('stack','blue')}ทบทวนบัตรทั้งหมด ${all.length} ใบ</a>`}
- <a class="q-card" href="#competition">${iconTile('trophy','iris')}<span class="q-copy"><b>สนามแข่งขัน</b><small>กรอกรหัสรอบซ้อมหรือรอบจริง</small></span>${glyph('chev')}</a></section>`;
- return {missions,more};
+ const names={'Quick Drill':'ทบทวนเร็ว','Clinical Case':'เคสผู้ป่วยประจำวัน','Flashcard Review':'บัตรทบทวน'};
+ const missions=`<div class="daily-title"><h2>ภารกิจวันนี้</h2><span class="q-count"><span class="q-ring" aria-hidden="true" style="--arc:${360*met/Math.max(1,goals.length)}deg"></span>${met}/${goals.length} สำเร็จ</span></div>
+ ${goals.map(g=>`<a class="q-task" href="#${e(g.route)}">${iconTile(g.icon,g.tone)}<span class="q-copy"><b>${names[g.label]||e(g.label)}</b><small>${g.original?sourceText(g.desc):e(g.desc)}</small></span><span class="q-trail ${g.value>=g.target?'complete':''}">${g.value}/${g.target} ${glyph(g.value>=g.target?'check':'chev')}</span></a>`).join('')}
+ ${all.length<5?`<a class="q-task" href="#training/flashcards">${iconTile('stack','iris')}<span class="q-copy"><b>บัตรทบทวน</b><small>${all.length?`ทบทวนได้ ${all.length} ใบ · เริ่มภารกิจเมื่อมี 5 ใบ`:"จบชุดแรกเพื่อปลดล็อกบัตรทบทวน"}</small></span>${glyph(all.length?"chev":"lock")}</a>`:''}
+ ${met?'<mcs-survey></mcs-survey>':''}`;
+ const extra=unplayed?`<a class="more-case" href="#training/${e(unplayed.id)}">${iconTile('clip','blue')}<span class="q-copy"><small>แนะนำให้ลอง · ${unplayed.minutes} นาที</small><b>${sourceText(practiceHeading(unplayed.id,unplayed.title))}</b></span>${glyph('chev')}</a>`:`<a class="more-case" href="#training/flashcards">${iconTile('stack','blue')}<b>ทบทวนบัตรทั้งหมด ${all.length} ใบ</b>${glyph('chev')}</a>`;
+ const progress=`<section class="q-card q-stats"><div class="q-row"><h2>เส้นทางของฉัน</h2><span class="q-fire">${glyph('flame')} ${stats.streak} วันติดกัน</span></div>
+  <a class="rank-progress" href="#progress">${stationArt('badge')}<div>${levelBar(stats)}</div></a>
+  <div class="rank-bottom">
+   <a href="#progress" class="q-medal">${iconTile('award','sun')}<span class="q-copy"><small>${latest?'เหรียญล่าสุด':'เหรียญแรกของคุณ'}</small><b>${e(latest||'ทำชุดแรกให้จบ')}</b></span>${glyph('chev')}</a>
+   ${state?`<a href="#placement" class="q-medal q-mylevel">${iconTile('star',levelTones[state.level])}<span class="q-copy"><small>ระดับความยากของคุณ</small><b>${levelNames[state.level]}</b></span>${glyph('chev')}</a>`:''}
+  </div></section>`;
+ return {missions,progress,extra};
 }
 function latestBadge(stats){
  let previous=new Set(),latest='';
@@ -442,33 +822,58 @@ function latestBadge(stats){
  }
  return latest
 }
+function homePrompt(first,next,topic){
+ if(first)return `<h1>พร้อมเข้าเวรหรือยัง?</h1>
+   <p>วัดระดับเพื่อเลือกเคสที่เหมาะกับคุณ</p>
+   <div class="shift-meta">${glyph('clip')}<span>12 ข้อ</span>${glyph('time')}<span>ประมาณ 6 นาที</span></div>
+   <div class="shift-actions"><a class="btn primary" href="#placement" id="nextMission" aria-label="เริ่มวัดระดับ 12 ข้อ">เริ่มวัดระดับ ${glyph('arrow')}</a>
+   <button type="button" class="skip-level" data-level-pick="1">เริ่มจากพื้นฐานเลย</button></div>`;
+ return `<h1>${next?'ฝึกกันต่อเลยไหม?':'เลือกเคสฝึกได้เลย'}</h1>
+  <p>${next?(next.original?sourceText(next.desc):clinicalText(next.label==='Quick Drill'?'ทบทวนเร็ว':next.desc)):'ฝึกตัดสินใจในบทบาทเภสัชกร'}</p>
+  ${topic?'<div class="shift-meta">'+glyph('clip')+'<span>'+topic.questionCount+' ข้อ</span>'+glyph('time')+'<span>ประมาณ '+clinicalText(topic.minutes)+' นาที</span></div>':''}
+  <div class="shift-actions"><a class="btn primary" href="#${next?clinicalText(next.route):'training'}" id="nextMission">${next?'เริ่มภารกิจ':'เลือกชุดฝึก'} ${glyph('arrow')}</a>
+  ${myLevel()?'<a class="skip-level" href="#placement">ปรับระดับการฝึก</a>':''}</div>`;
+}
 async function home(){
  phase='home';main.dataset.day=bkkDay();const stamp=routeVersion,epoch=subjectEpoch;
- main.innerHTML=`<section class="q-hero"><div class="q-scenery">${landscape()}${scout()}</div><div class="q-welcome"><span class="q-kicker">${glyph('bolt')} DAILY QUEST</span><h1>วันนี้มาฝึก<br>ทักษะเภสัชกัน</h1><a class="btn primary" href="#training" id="nextMission">เลือกชุดฝึก ${glyph('arrow')}</a></div></section>
- <div class="q-board" aria-busy="true"><section class="q-card q-goals"><h2>ภารกิจวันนี้</h2>
- <small class="q-foot">เริ่มใหม่ทุกเที่ยงคืนตามเวลาไทย<br>บัตรและการฝึกซ้ำนับบนอุปกรณ์นี้</small>
- <div data-missions><div class="q-skeleton" role="status">กำลังโหลดภารกิจ…</div></div></section>
- <div class="q-card q-skeleton" aria-hidden="true"></div></div>`;
- const board=main.querySelector('.q-board');
+ const first=!myLevel();
+ main.innerHTML=`<section class="shift">
+  <div class="shift-art" aria-hidden="true" data-rank="1">${document.getElementById('pharmacy-scene').innerHTML}</div>
+  <div class="shift-copy">${homePrompt(first,null)}</div></section>
+  <div class="station-slot" aria-busy="true"></div>
+  <div class="q-board studio-board" aria-busy="true"><section class="q-card q-goals">
+  <div data-missions><div class="q-skeleton" role="status">กำลังโหลดภารกิจ…</div></div>
+  <small class="q-foot">${glyph('time')}<span>เริ่มใหม่ทุกเที่ยงคืนตามเวลาไทย</span> <span>บัตรและการฝึกซ้ำนับบนอุปกรณ์นี้</span></small></section>
+  <div class="q-card q-skeleton" aria-hidden="true"></div></div>`;
+ const board=main.querySelector('.q-board'),slot=main.querySelector('.station-slot');
  try{
-  const list=await topics(),stats=await (await service()).history(list);
+  const list=await topics();
+  if(epoch!==subjectEpoch||stamp!==routeVersion||!board.isConnected)return;
+  slot.innerHTML=stations(list);slot.setAttribute('aria-busy','false');
+  const stats=await (await service()).history(list);
   if(epoch!==subjectEpoch||stamp!==routeVersion||!board.isConnected)return;
   const summary=questStats(stats,list),next=summary.goals.find(g=>g.value<g.target);
-  const cta=main.querySelector('#nextMission');
-  if(next){cta.href='#'+next.route;cta.innerHTML='เริ่มภารกิจ '+glyph('arrow');cta.setAttribute('aria-label','เริ่มภารกิจ '+next.label)}
-  if(stats.level>1)main.querySelector('.q-scenery .scout').outerHTML=scout('ready',stats.level);
-  const {missions,more}=questDashboard(stats,list,summary);
+  main.querySelector('.shift-art').dataset.rank=String(Math.min(3,stats.level));
+  // levels.js is deferred. Re-check the saved level once the service is ready.
+  if(myLevel()&&(first||next)){
+   const copy=main.querySelector('.shift-copy'),active=document.activeElement;
+   const restore=!copy.contains(active)?null:active.matches('h1')?'h1':active.matches('.skip-level')?'.skip-level':'#nextMission';
+   copy.innerHTML=homePrompt(false,next,list.find(t=>'training/'+t.id===next?.route));
+   if(restore){
+    const node=copy.querySelector(restore);
+    if(restore==='h1')node.tabIndex=-1;
+    node?.focus({preventScroll:true});
+   }
+  }
+  const {missions,progress,extra}=questDashboard(stats,list,summary);
   board.querySelector('[data-missions]').innerHTML=missions;
   board.lastElementChild.remove();
-  board.insertAdjacentHTML('beforeend',more);
-  if(levels()&&!myLevel()){
-   // First visit: the placement test decides which sets are suggested.
-   cta.href='#placement';cta.innerHTML='เริ่มแบบวัดระดับ '+glyph('arrow');cta.setAttribute('aria-label','เริ่มแบบวัดระดับ 12 ข้อ');
-   board.insertAdjacentHTML('beforebegin',placementInvite());
-  }
+  board.insertAdjacentHTML('beforeend',progress);
+  board.insertAdjacentHTML('afterend',`<div class="studio-shortcuts">${extra}<a class="more-case" href="#competition">${iconTile('trophy','iris')}<span class="q-copy"><small>สนามแข่งขัน</small><b>กรอกรหัสรอบซ้อมหรือรอบจริง</b></span>${glyph('chev')}</a></div>`);
  }catch{
   if(!board.isConnected)return;
-  board.innerHTML='<section class="q-card"><p>ยังโหลดภารกิจไม่ได้</p><button type="button" class="btn light" data-do="retry-route">ลองอีกครั้ง</button></section>';
+  if(!slot.children.length){slot.innerHTML=stations(null);slot.setAttribute('aria-busy','false')}
+  board.innerHTML='<section class="q-card" role="alert"><p>ยังโหลดภารกิจไม่ได้</p><button type="button" class="btn light" data-do="retry-route">ลองอีกครั้ง</button></section>';
  }finally{board.setAttribute('aria-busy','false')}
 }
 function voiceText(s){const el=document.getElementById('voiceState');if(el)el.textContent=s}
@@ -655,10 +1060,10 @@ function routeError(text='เปิดข้อมูลไม่ได้ ก�
 }
 function highlightRoute(){
   const section=activeRoute.split('/')[0];
-  const group=['online-login','online-register','online-reset'].includes(section)?'online-account':section;
+  const group=['online-login','online-register','online-reset'].includes(section)?'online-account':section==='placement'?'training':section;
   for(const link of document.querySelectorAll('[data-route-link]')){
     const mobile=Boolean(link.closest('.bottom-nav'));
-    const path=mobile&&group==='library'?'training':mobile&&!['home','training','competition','progress'].includes(group)?'more':group;
+    const path=mobile&&group==='library'?'training':mobile&&!['home','training','voice','progress'].includes(group)?'more':group;
     const on=link.dataset.routeLink===path;
     link.classList.toggle('current',on);
     if(on)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
@@ -751,7 +1156,7 @@ function trainingModes(items,look){
   return sets.length?`<details class="q-card q-mode ${tone}" data-mode="${type}" ${look?'open':''}><summary>${head}${glyph('chev')}</summary>${sets.map(catalogCard).join('')}</details>`:`<div class="q-card q-task">${head}</div>`;
  }).join('');
  if(look&&!cards)return '';
- return `<section class="catalog-section"><header class="catalog-section-head"><h2>ฝึกทักษะเพิ่มเติม</h2></header><div class="q-modes">${cards}</div>${look?'':`<a class="q-card q-task q-allcards" href="#training/flashcards">${iconTile('stack','iris')}<span class="q-copy"><b>Flashcard Review</b><small>ทบทวนบัตรจากทุกชุดที่ทำจบแล้ว</small></span>${glyph('chev')}</a>`}</section>`
+ return `<section class="catalog-section"><header class="catalog-section-head"><h2 tabindex="-1" data-extra-heading>ฝึกทักษะเพิ่มเติม</h2></header><div class="q-modes">${cards}</div>${look?'':`<a class="q-card q-task q-allcards" href="#training/flashcards">${iconTile('stack','iris')}<span class="q-copy"><b>Flashcard Review</b><small>ทบทวนบัตรจากทุกชุดที่ทำจบแล้ว</small></span>${glyph('chev')}</a>`}</section>`
 }
 function drawTopics(){
   const grid=main.querySelector('[data-topic-grid]');
@@ -769,20 +1174,34 @@ function drawTopics(){
   const cases=selected.filter(t=>t.caseType==='integrated');
   const picks=state&&!look&&!tierPick?levels().recommend(topicList,topicDone||new Set()).slice(0,3):[];
   const suggested=picks.length?`<section class="catalog-section q-recommend"><header class="catalog-section-head"><h2>${glyph('star')} แนะนำสำหรับระดับคุณ</h2>${tierChip(state.level)}</header><div class="catalog-directory">${picks.map(catalogCard).join('')}</div></section>`:'';
-  const caseGroups=(levels()?[1,2,3]:[0]).map(n=>group('Integrated Clinical Case',n?cases.filter(t=>tierOf(t)===n):cases,'catalog-directory',n)).join('');
+  const caseGroups=(levels()?[1,2,3]:[0]).map(n=>group('เคสผู้ป่วยจำลอง',n?cases.filter(t=>tierOf(t)===n):cases,'catalog-directory',n)).join('');
   const banner=main.querySelector('[data-level-banner]');
   if(banner&&levels()&&banner.dataset.level!==String(state?.level||0)){
     banner.hidden=false;banner.dataset.level=String(state?.level||0);
     banner.innerHTML=state?`${iconTile('star',levelTones[state.level])}<span class="q-copy"><small>ระดับความยากของคุณ</small><b>${levelNames[state.level]}</b></span><a class="text-link" href="#placement">วัดระดับใหม่ ${glyph('arrow')}</a>`:
       `${iconTile('star','sun')}<span class="q-copy"><b>ยังไม่ได้วัดระดับ</b><small>ทำแบบวัดระดับ 12 ข้อ เพื่อให้เว็บแนะนำชุดที่ยากพอดีกับคุณ</small></span><a class="btn primary" href="#placement">เริ่มวัดระดับ ${glyph('arrow')}</a>`;
   }
-  // Redrawing (search, filter, history arriving) keeps keyboard focus on the same link.
-  const held=grid.contains(document.activeElement)?document.activeElement.getAttribute('href'):null;
+  // Delayed history can update the same view. A case may appear in both lists.
+  const savedView=grid.dataset.search===look&&grid.dataset.tier===topicFilter;
+  const held=savedView&&grid.contains(document.activeElement)?document.activeElement:null;
+  const groupOf=el=>el.closest('details')?.dataset.mode||(el.closest('.q-recommend')?'recommended':'all');
+  const openModes=savedView?new Set([...grid.querySelectorAll('details[open]')].map(d=>d.dataset.mode)):null;
+  const heldGroup=held&&groupOf(held);
+  grid.dataset.search=look;
+  grid.dataset.tier=topicFilter;
   grid.innerHTML=(cases.length||library?suggested:'')+caseGroups+(library?'':trainingModes(selected,look||(tierPick?String(tierPick):'')))||
     `<section class="catalog-empty">${catalogIcon('search')}<h2>ไม่พบหัวข้อที่ค้นหา</h2><p>ลองเปลี่ยนคำค้นหรือเลือกดูทุกหัวข้อ</p><button type="button" class="btn light" data-catalog-reset>แสดงทุกหัวข้อ</button></section>`;
-  if(held)[...grid.querySelectorAll('a[href]')].find(a=>a.getAttribute('href')===held)?.focus({preventScroll:true});
+  if(openModes)for(const mode of grid.querySelectorAll('details'))mode.open=openModes.has(mode.dataset.mode);
+  if(held){
+   const targets=[...grid.querySelectorAll('a[href],summary,[data-extra-heading]')].filter(el=>el.tagName===held.tagName&&el.getAttribute('href')===held.getAttribute('href'));
+   (targets.find(el=>groupOf(el)===heldGroup)||targets[0])?.focus({preventScroll:true});
+  }
+  main.querySelector('[data-extra-jump]').hidden=!cases.length||!grid.querySelector('details[data-mode]');
   main.querySelector('[data-total-topics]').textContent=library?new Set(integrated.map(t=>t.title)).size:integrated.length;
-  main.querySelector('[data-total-cases]').textContent=library?integrated.length:topicList.length-integrated.length;
+  const totalCases=main.querySelector('[data-total-cases]');
+  const onlyCases=!library&&topicList.length===integrated.length;
+  totalCases.textContent=library?integrated.length:onlyCases?integrated.reduce((total,t)=>total+t.questionCount,0):topicList.length-integrated.length;
+  if(onlyCases)totalCases.nextElementSibling.textContent='คำถาม';
   const counter=main.querySelector('[data-topic-count]');
   counter.textContent=`พบ ${selected.length} รายการ`;
   counter.hidden=!look&&topicFilter==='all';
@@ -791,12 +1210,15 @@ function drawTopics(){
 async function topicPicker(stamp){
   phase='topics';topicSearch='';topicFilter='all';
   const title=activeRoute==='library'?'คลังโรคและหัวข้อ':'เลือกหัวข้อฝึก';
+  const searchLabel=activeRoute==='library'?'ค้นหาโรคหรือหัวข้อ':'ค้นหาโรคหรือชุดฝึก';
   main.innerHTML=`<div class="clinical-catalog"><header class="catalog-mast">
+    ${stationArt(activeRoute==='library'?'guide':'cases')}
     <div class="catalog-intro"><h1>${title}</h1><p>${activeRoute==='library'?'เลือกหัวข้อที่สนใจ แล้วฝึกตัดสินใจในบทบาทเภสัชกรทีละเคส':'เลือกเคสผู้ป่วยหรือชุดฝึกทักษะ แล้วทบทวนคำตอบเมื่อจบชุด'}</p>${caseNote}</div>
     <div class="catalog-totals"><div><strong data-total-topics>—</strong><span>${activeRoute==='library'?'หัวข้อ':'เคสหลัก'}</span></div><div><strong data-total-cases>—</strong><span>${activeRoute==='library'?'เคสฝึก':'ชุดฝึกเพิ่มเติม'}</span></div></div></header>
     <div class="q-card q-levelbar" data-level-banner hidden></div>
-    <div class="catalog-controls"><label class="catalog-search" for="topic-search">${catalogIcon('search')}<span class="screen-reader-only">ค้นหาโรคหรือหัวข้อ</span><input id="topic-search" type="search" autocomplete="off" placeholder="ค้นหาโรคหรือชุดฝึก"></label>
+    <div class="catalog-controls"><label class="catalog-search" for="topic-search">${catalogIcon('search')}<span class="screen-reader-only">${searchLabel}</span><input id="topic-search" type="search" autocomplete="off" placeholder="${searchLabel}"></label>
     </div>
+    <button type="button" class="text-link" data-extra-jump hidden>ไปที่ชุดฝึกเพิ่มเติม ${glyph('chev')}</button>
     <p class="catalog-feedback" data-topic-count aria-live="polite">กำลังเปิดหัวข้อ…</p><div class="catalog-results" data-topic-grid></div></div>`;
   topicDone=null;
   try{await topics()}catch{if(stamp===routeVersion)routeError();return}
@@ -1035,8 +1457,8 @@ function extraPage(route){
     if(window.McsPatient)return window.McsPatient(main,headingBlock,cleanup);
     main.innerHTML=headingBlock('ฝึกตอบด้วยเสียง','ลองอธิบายการดูแลในบทบาทเภสัชกร แล้วฟังเสียงของคุณบนอุปกรณ์นี้')+'<section class="panel"><h2>ทดลองไมโครโฟน</h2><div id="voicebox"></div></section>';voice();
   }else{
-    const links=[['placement','chart','วัดระดับความยาก'],['library','bookmark','โรคและหัวข้อ'],['guidelines','book','คลังแนวทาง'],['voice','mic','ฝึกตอบด้วยเสียง'],[identity.signedIn?'online-account':'online-login','user','บัญชีของฉัน']];
-    main.innerHTML=headingBlock('เมนูเพิ่มเติม','แหล่งเรียนรู้และบัญชีของโครงการ')+`<nav class="panel dashboard-list" aria-label="เมนูเพิ่มเติม">${links.map(([r,k,title])=>`<a class="nav-link" href="#${r}">${svgIcon(k)}<span>${title}</span></a>${r==='voice'?'<mcs-survey menu></mcs-survey>':''}`).join('')}</nav>`;
+    const links=[['placement','chart','วัดระดับความยาก'],['library','bookmark','โรคและหัวข้อ'],['guidelines','book','คลังแนวทาง'],['competition','trophy','สนามแข่งขัน'],[identity.signedIn?'online-account':'online-login','user','บัญชีของฉัน']];
+    main.innerHTML=headingBlock('เมนูเพิ่มเติม','แหล่งเรียนรู้และบัญชีของโครงการ')+`<nav class="panel dashboard-list" aria-label="เมนูเพิ่มเติม">${links.map(([r,k,title])=>`<a class="nav-link" href="#${r}">${svgIcon(k)}<span>${title}</span></a>${r==='competition'?'<mcs-survey menu></mcs-survey>':''}`).join('')}</nav>`;
   }
 }
 async function setup(stamp){
@@ -1109,6 +1531,12 @@ const pageHeadings=new MutationObserver(entries=>{
 for(const region of [main,account])pageHeadings.observe(region,{childList:true});
 main.addEventListener('input',e=>{if(e.target.id==='topic-search'){topicSearch=e.target.value;drawTopics()}});
 main.addEventListener('click',event=>{
+  if(event.target.closest('[data-extra-jump]')){
+   const heading=main.querySelector('[data-extra-heading]');
+   heading?.focus({preventScroll:true});
+   heading?.scrollIntoView({block:'center'});
+   return;
+  }
   const reset=event.target.closest('[data-catalog-reset]');
   const filter=event.target.closest('[data-catalog-filter]');
   if(!reset&&!filter)return;
