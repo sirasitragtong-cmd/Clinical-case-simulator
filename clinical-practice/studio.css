@@ -48,7 +48,8 @@ body .footer-note {font-size:13px;line-height:1.7;text-wrap:balance}
 .catalog-mast > .station-art {flex:none;align-self:center;width:clamp(62px,6vw,88px);height:auto}
 @container catalog (max-width:50rem) {.catalog-mast > .station-art {display:none}}
 @container catalog (min-width:50rem) {#main .clinical-catalog .catalog-mast h1::before {content:none}}
-.clinical-catalog [data-extra-jump]:not([hidden]) {display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-8px 0 8px;color:var(--studio-action);font-size:15px;font-weight:660}
+.clinical-catalog [data-extra-jump]:not([hidden]) {display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-8px 0 8px;padding:0 3px;border:none;background:none;color:var(--studio-action);font-size:15px;font-weight:660;cursor:pointer}
+.clinical-catalog [data-extra-jump]:hover {text-decoration:underline;text-underline-offset:4px}
 .clinical-catalog [data-extra-jump] .ico {width:18px;height:18px;transform:rotate(90deg)}
 .clinical-catalog [data-extra-heading]:focus-visible {outline:3px solid var(--studio-action);outline-offset:4px;border-radius:3px}
 
@@ -120,6 +121,7 @@ body .footer-note {font-size:13px;line-height:1.7;text-wrap:balance}
 .rank-progress .q-meter i {background:var(--teal)}
 .rank-progress div>span {display:block;font-size:14px;color:var(--muted)}
 .rank-bottom {margin-top:auto}
+@media(min-width:761px){.rank-progress {margin-block:auto}.rank-bottom {margin-top:0}}
 .studio-board .q-medal {margin:0;border-top:1px solid var(--line);padding:14px 0 0}
 .studio-board .q-medal+.q-medal {margin-top:14px}
 .studio-board .q-skeleton {min-height:260px}
