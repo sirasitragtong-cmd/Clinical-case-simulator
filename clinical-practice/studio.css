@@ -22,6 +22,7 @@ body .rail .nav-link {gap:14px;line-height:1.45;padding-block:10px;font-weight:5
 body .rail .nav-link .ico {width:21px;height:21px;flex:none}
 body .rail .nav-link:not(.current):hover {background:#eff8f7;color:var(--studio-action)}
 body .rail .nav-link.current {background:var(--teal);color:#fff;box-shadow:0 3px 0 #004d42;font-weight:700}
+body .rail-foot .nav-link.current {border-top-color:transparent;border-radius:14px}
 body .rail .nav-link.current .ico {stroke-width:2.3}
 body .topbar {padding-inline:max(var(--gutter), (100% - 1160px) / 2);min-height:70px;gap:12px}
 body .crumb {font-size:15px;font-weight:540}
