@@ -200,6 +200,8 @@
     'ask.send': ['ส่งคำถาม', 'Ask question'],
     'ask.need': ['พิมพ์คำถามก่อนส่ง', 'Type a question before sending.'],
     'ask.none': ['ไม่พบข้อมูลที่ตรงกับคำถามนี้ ลองเลือกคำถามที่มีให้', 'No matching details found in this case. Try a listed question.'],
+    'ask.choose': ['พบ {n} เรื่อง เลือกเรื่องที่อยากถามก่อน', 'Found {n} topics. Choose one to ask about first.'],
+    'ask.reset': ['ดูคำถามทั้งหมด', 'Show all questions'],
     'ask.unclear': ['ยังจับคู่คำถามไม่ได้ ลองถามสั้น ๆ ทีละเรื่อง', 'No matching question found. Try one short question at a time.'],
     'ask.empty': ['ไม่มีคำถามเพิ่ม ไปตัดสินใจได้เลย', 'No more questions here. Go ahead and decide.'],
     'ask.count': ['ดูข้อมูลแล้ว {n} จาก {m} เรื่อง', 'Viewed {n} of {m} details'],

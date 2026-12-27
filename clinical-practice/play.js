@@ -41,7 +41,7 @@ function question(q) {
 function onChoice(root,fn){
   const field=$('.options',root);
   field.onchange=e=>{
-    if(e.target.name!=='choice')return;
+    if(field.disabled||!field.isConnected||e.target.name!=='choice')return;
     fn(e.target.value);
     $('[data-submit]',root).disabled=false;
     const instruction=$('[data-need]',root);
@@ -50,14 +50,9 @@ function onChoice(root,fn){
 }
 const norm=s=>String(s).normalize('NFC').toLowerCase().replace(/[?.,!ฯ:()/-]/g,' ').replace(/\s+/g,' ').trim();
 function match(rows,query){
+  // A missing matcher must never turn an unknown question into a different answer.
   const text=norm(query);
-  const matches=rows.map((row,i)=>{
-    const terms=[row.label,...row.meta.words,...row.meta.name,...row.meta.ask].map(norm).filter(v=>v.length>1);
-    const strength=Math.max(0,...terms.map(v=>v===text?1000+v.length:
-      (/[ก-๛]/.test(v)?text.includes(v):(' '+text+' ').includes(' '+v+' '))?v.length:0));
-    return {i,strength};
-  }).filter(x=>x.strength).sort((a,b)=>b.strength-a.strength);
-  return matches.filter(x=>x.strength===matches[0].strength).map(x=>x.i);
+  return rows.flatMap((row,i)=>text&&[row.label,...row.meta.name,...row.meta.ask].some(term=>norm(term)===text)?[i]:[]);
 }
 function annotated(data,tutorial=false){
   const rows=data.patientProfile?.table||[];
@@ -206,12 +201,12 @@ function run(ctx,session,topic,learn,d) {
       <p class="speech">${source(opening)}</p>${learn?'':`<details class="role"><summary>${say('play.role')}</summary><p>${source(data.playerRole||t('play.short'))}</p>${goals?`<ul>${goals.map(g=>`<li>${source(g)}</li>`).join('')}</ul>`:''}</details>`}
       ${cost(data,topic,learn,per)}${button(icon(canAsk?'ask':'play')+say(canAsk?'play.start.ask':'play.start.answer'),'begin','btn primary big')}</article></div>`,0);
   }
-  function ask(focus=true,typed=false){
+  function ask(focus=true,typed=false,candidates=null){
     const unseen=rows.map((r,i)=>i).filter(i=>!state.asked.includes(i));
     const target=learn?unseen.length?1+unseen[0]:3:0;
     const first=(entry.first||[]).map(k=>rows.findIndex(r=>r.label===k)).find(i=>unseen.includes(i)&&rows[i]?.meta.kind===filter);
-    const preferred=tier===1&&!learn?(first??unseen.find(i=>rows[i].meta.kind===filter)):-1;
-    const buttons=rows.map((r,i)=>({r,i})).filter(({r})=>r.meta.kind===filter).sort((a,b)=>Number(b.i===preferred)-Number(a.i===preferred)).map(({r,i})=>{
+    const preferred=tier===1&&!learn&&!candidates ? (first??-1) : -1;
+    const buttons=rows.map((r,i)=>({r,i})).filter(({r,i})=>candidates?candidates.includes(i):r.meta.kind===filter).sort((a,b)=>Number(b.i===preferred)-Number(a.i===preferred)).map(({r,i})=>{
       const seen=state.asked.includes(i);
       return button(`${learn?'':art.prop(r.meta.icon)}<span>${esc(pick(r.meta.ask))}${!learn?`<small>${source(r.label)}</small>`:''}</span>${seen?icon('check'):icon('plus')}`,'ask','query'+(seen?' seen':'')+(i===preferred?' suggested':''),`data-row="${i}" aria-pressed="${seen}"`);
     }).join('');
@@ -227,8 +222,9 @@ function run(ctx,session,topic,learn,d) {
       </section>
       <section class="interact"><h2>${say(learn?'learn.ask':'ask.title')}</h2>
         ${learn?'':`<form class="searchbar" data-ask-form><input autocomplete="off" maxlength="130" aria-label="${say('ask.type')}" name="q" placeholder="${say('ask.example')}">${button(icon('ask')+say('ask.send'),'ask-send','btn light').replace('type="button"','type="submit"')}</form>
-          <div class="seg">${groups.map(g=>button(icon(g)+say(labels[g]),'group','segment',`data-group="${g}" aria-pressed="${filter===g}"`)).join('')}</div>
-          <p class="quiet">${say(!unseen.length?'ask.complete':preferred!==undefined&&preferred>=0?'ask.hint':'ask.optional')}</p>`}
+          ${candidates?`<div class="row between"><p role="status">${say('ask.choose',{n:candidates.length})}</p>${button(say('ask.reset'),'all-questions','text-btn')}</div>`:
+            `<div class="seg">${groups.map(g=>button(icon(g)+say(labels[g]),'group','segment',`data-group="${g}" aria-pressed="${filter===g}"`)).join('')}</div>
+            <p class="quiet">${say(!unseen.length?'ask.complete':preferred>=0?'ask.hint':'ask.optional')}</p>`}`}
         <div class="queries">${buttons}</div>
         ${footer(button(say('ask.go'),'to-decide','btn primary',learn&&unseen.length?'disabled aria-describedby="need-ask"':''),learn&&unseen.length?`<small id="need-ask">${say(state.asked.length?'learn.more':'learn.need')}</small>`:'')}
       </section></div>${chart(data,rows,state.index,learn)}`,target,focus);
@@ -272,7 +268,7 @@ function run(ctx,session,topic,learn,d) {
     }
   }
   function decide(){
-    const i=state.index,q=list[i],key=state.picks[i],locked=busy||failed;
+    const i=state.index,q=list[i],key=state.picks[i],locked=busy||failed||!!state.locked[i];
     const action=per?'decide.ok':i===total-1?'decide.send':'decide.advance';
     const hint=learn?'':`<div class="clue">${button(icon('hint')+say('decide.hint'),'hint','text-btn','aria-expanded="false" aria-controls="clue"')}<div id="clue" class="guide-help" hidden></div></div>`;
     page(`<article class="question sheet">
@@ -285,7 +281,7 @@ function run(ctx,session,topic,learn,d) {
       ${footer(button(say(failed?'decide.again':busy?'decide.sending':action),failed?'send-again':'confirm','btn primary',`data-submit ${!key||busy?'disabled':''} ${key?'':'aria-describedby="need"'}`),`<small id="need" data-need ${key?'hidden':''}>${say('decide.need')}</small>${canAsk&&!locked&&!learn?button(icon('ask')+say('ask.more'),'ask-more','text-btn'):''}`)}
     </article>${chart(data,rows,i,learn)}`,4);
     $('.options',root).disabled=locked;
-    onChoice(root,val=>{state.picks[i]=val;$('[data-submit]',root).removeAttribute('aria-describedby');save();});
+    if(!locked)onChoice(root,val=>{state.picks[i]=val;$('[data-submit]',root).removeAttribute('aria-describedby');save();});
     if(!learn&&tier===1)toggleHint(true);
   }
   async function toggleHint(preview=false){
@@ -328,17 +324,21 @@ function run(ctx,session,topic,learn,d) {
       page(`<article class="notice"><div class="notice-art">${art.scout('read')}</div><h1>${say('learn.done')}</h1><p>${tt('ใช้วิธีเดียวกันกับเคสผู้ป่วยได้เลย','You’re ready to try a patient case.')}</p><div class="notice-actions">${button(say(learnedBefore?'learn.return':'learn.next'),'finish')}${button(say('learn.replay'),'replay','btn light')}</div></article>`,6);
       return;
     }
-    busy=true; failed=false;save();
+    busy=true; failed=false;
+    // The final choice must be immutable while the server is processing the attempt.
+    const picks=state.picks.slice(0,total);
+    const field=$('.options',root);if(field)field.disabled=true;
+    save();
     $$('button',root).forEach(b=>b.disabled=true);
     const submit=$('[data-act=continue],[data-submit]',root);if(submit)submit.textContent=t('decide.sending');
     try{
       if(topic.source==='remote'&&!navigator.onLine)throw Error('offline');
-      const outcome=await session.finish(state.picks.slice(0,total));
+      const outcome=await session.finish(picks.slice());
       if(store.subject()!==subject)return;
       done=true;
       if(store.draft.get()?.id===id)store.draft.clear();
-      const earned=outcome.key.questions.map((q,i)=>q.options.some(o=>o.correct&&o.key===state.picks[i]));
-      store.results.add({id,earned,picks:[...state.picks],at:Date.now(),first:outcome.first});
+      const earned=outcome.key.questions.map((q,i)=>q.options.some(o=>o.correct&&o.key===picks[i]));
+      store.results.add({id,earned,picks,at:Date.now(),first:outcome.first});
       store.day.addSet(id,Date.now());A.forget();
       if(!live())return;
       state.step='summary';
@@ -386,13 +386,15 @@ function run(ctx,session,topic,learn,d) {
         if(await A.confirm({title:t('exit.title'),text:t(saved?'exit.body':'exit.unsaved'),yes:t('exit.yes'),no:t('exit.no')})&&live())go(back);break;
       case 'begin':state.step=canAsk?'ask':'decide';render();break;
       case 'ask':replyTo(+target.dataset.row);break;
+      case 'all-questions':reply='';ask(false,true);$('.queries button',root)?.focus();break;
       case 'group':filter=target.dataset.group;ask(false);$('[data-group="'+filter+'"]',root).focus({preventScroll:true});break;
       case 'ask-more':state.step='ask';render();break;
       case 'to-decide':state.step='decide';render();break;
       case 'hint':if(!target.classList.contains('guide-flip'))toggleHint();break;
       case 'confirm':
-        if(!state.picks[state.index])return;
+        if(!state.picks[state.index]||state.locked[state.index])return;
         state.locked[state.index]=true;
+        $('.options',root).disabled=true;
         if(per){state.step='result';render();}else advance();break;
       case 'continue':advance();break;
       case 'send-again':finish();break;
@@ -407,6 +409,12 @@ function run(ctx,session,topic,learn,d) {
     // Typed text stays in this form. Persist only indices of disclosed rows, like a button tap.
     if(typeof MCSCaseMap.find==='function'){
       const hit=MCSCaseMap.find(id,data.patientProfile,input.value);
+      if(hit.rows.length>3){
+        reply='';
+        ask(false,true,hit.rows);
+        $('.queries button',root)?.focus();
+        return;
+      }
       const extra=[hit.opening?opening:'',hit.chart?tt('เรื่องนี้อยู่ในประวัติ กดดูข้อมูลทั้งหมดเพื่ออ่านต่อ','This is in the history. Open the full chart to read it.'):'',hit.partial?t('ask.partial'):''].filter(Boolean).join(' ');
       replyTo(hit.rows,extra,true);
     }else{

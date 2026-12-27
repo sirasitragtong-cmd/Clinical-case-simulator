@@ -6,7 +6,7 @@
   const list = text => [...new Set(text.split(';').map(word => word.trim()).filter(Boolean))];
   const DUR = 'เป็นมานาน;เป็นมานานแค่ไหน;เป็นมานานเท่าไร;เป็นมากี่วัน;เป็นมากี่เดือน;เป็นมากี่;เป็นมาตั้งแต่;กี่วันแล้ว;นานแค่ไหน;นานหรือยัง;มานานเท่าไร;มากี่ชั่วโมง;มากี่วัน;มากี่สัปดาห์;มากี่อาทิตย์;มากี่เดือน;มากี่ปี;ตั้งแต่เมื่อ;เริ่มเมื่อ;เริ่มตั้งแต่;เริ่มเป็น;เริ่มมีอาการ;how long;since when;when did it start';
   const SYM = 'อาการ;มีอาการ;มีอาการอะไร;อาการเป็นยังไง;อาการเป็นอย่างไร;symptom;symptoms';
-  const CHIEF = 'เป็นอะไรมา;มาเรื่องอะไร;มาทำอะไร;มาทำไม;เป็นยังไงบ้าง;เป็นอย่างไรบ้าง;ไม่สบาย;ให้ช่วยอะไร;มีอะไรให้ช่วย;สวัสดี;what brings you;how do you feel;how can i help;what happened;hello';
+  const CHIEF = 'เป็นอะไรมา;มาเรื่องอะไร;มาทำอะไร;มาทำไม;เป็นยังไงบ้าง;เป็นอย่างไรบ้าง;ไม่สบาย;ให้ช่วยอะไร;มีอะไรให้ช่วย;สวัสดี;what brings you;how do you feel;how are you feeling;how are you;how can i help;what happened;hello';
   const FREQ = 'บ่อยแค่ไหน;เป็นบ่อย;บ่อยไหม;กี่วันต่อสัปดาห์;สัปดาห์ละกี่;อาทิตย์ละกี่;ถี่แค่ไหน;how often;how many days a week';
   const LAB = 'ผลเลือด;ผลตรวจเลือด;ผลแล็บ;ผลแลป;ผลแลบ;ค่าแล็บ;blood test;lab result';
   const TOPICS = [
@@ -90,8 +90,16 @@
     'เหล้า;แอลกอฮอล์;เบียร์;ดื่มเหล้า;ดื่มแอลกอฮอล์;alcohol',
     'กาแฟ;คาเฟอีน;coffee;caffeine',
     'ออกกำลังกาย;exercise',
-    'ทำงานอะไร;ทำงานเกี่ยวกับ;อาชีพ;occupation;your job;what work;~ทำงานใน;~พนักงาน',
+    'ทำงานอะไร;ทำงานเกี่ยวกับ;ทำงานที่ไหน;เรียนที่ไหน;อาชีพ;occupation;your job;what work;where do you work;where do you study;~ทำงานใน;~พนักงาน',
+    'บ้านอยู่;บ้านอยู่ที่ไหน;พักอยู่ที่ไหน;พักอยู่;อาศัยอยู่;อยู่กับใคร;อยู่คนเดียว;where do you live;live alone;live with',
     'ครอบครัว;กรรมพันธุ์;พันธุกรรม;family history',
+    'กินนม;ดูดนม;feeding',
+    'หยุดหายใจ;apnea;apnoea;stop breathing;stops breathing',
+    'กินยาได้;กินยาไม่ได้;กลืนยา;swallow;~กินอาหารและยาได้',
+    'มีแผล;บาดแผล;โดนอะไร;อุบัติเหตุ;หกล้ม;ล้มมา;กระแทก;สัตว์กัด;หมากัด;แมวข่วน;แมลงกัด;wound;injury;injured;accident;bite;bitten;~แผลถูกแทง;~รอยแตก',
+    'ระดับลิเทียม;ระดับยา;ระดับยาในเลือด;lithium level;drug level',
+    'ความดันที่บ้าน;วัดความดันที่บ้าน;วัดที่บ้าน;วัดเองที่บ้าน;home blood pressure;home bp;~วัดความดันโลหิตที่บ้าน',
+    'ไอเป็นเลือด;ไอมีเลือด;เสมหะมีเลือด;เสมหะปนเลือด;เสมหะเป็นเลือด;hemoptysis;cough up blood;coughing up blood;coughing blood',
   ];
 
   // ชื่อยาที่พิมพ์มาตรงๆ เช่น "กิน metformin อยู่ไหม" หรือ "แพ้ penicillin ไหม"
@@ -112,6 +120,8 @@
     [/ศีรษะ|ศรีษะ/g, 'หัว'],
     [/ฉี่/g, 'ปัสสาวะ'],
     [/หอบหืด/g, 'หืด'],
+    [/ตีกับ/g, 'ตีกัน'],
+    [/ห?วี[้๊]ด+/g, 'หวีด'],
     [/พาราเซตามอล|พาราเซต|พารา/g, 'paracetamol'],
     [/ไอบูโพรเฟน|ไอบูโปรเฟน|ไอบู/g, 'ibuprofen'],
     [/แอสไพริน|แอสไพลิน/g, 'aspirin'],
@@ -120,6 +130,20 @@
     [/เมทฟอร์มิน|เมตฟอร์มิน/g, 'metformin'],
     [/ลิเทียม/g, 'lithium'],
     [/ซัลฟา/g, 'sulfa'],
+    [/แคลเซียม/g, 'calcium'],
+    [/ธาตุเหล็ก|ยาบำรุงเลือด/g, 'ferrous'],
+    [/แอมโลดิปีน|แอมโลดิพีน|แอมโล/g, 'amlodipine'],
+    [/ลอซาร์แทน|โลซาร์แทน/g, 'losartan'],
+    [/อีนาลาพริล|อีนาลาปริล/g, 'enalapril'],
+    [/ซิมวาสแตติน|ซิมวาสตาติน|ซิมวา/g, 'simvastatin'],
+    [/อะทอร์วาสแตติน|อะทอร์วาสตาติน/g, 'atorvastatin'],
+    [/ฟูโรซีไมด์|ฟูโรซีมายด์/g, 'furosemide'],
+    [/ซาลบูทามอล|เวนโทลิน|ventolin/g, 'salbutamol'],
+    [/คลาริโทรมัยซิน/g, 'clarithromycin'],
+    [/เฟนิโทอิน|เฟนิทอยน์/g, 'phenytoin'],
+    [/นาพรอกเซน/g, 'naproxen'],
+    [/วาร์ฟาริน/g, 'warfarin'],
+    [/สเตียรอยด์|สเตอรอยด์/g, 'steroid'],
     [/diarrhoea/g, 'diarrhea'],
     [/tumour/g, 'tumor'],
     [/คุณ(?:ลุง|ป้า|ยาย|พ่อ|แม่|พี่|น้อง|น้า|ตา(?!พร่า|แดง|มัว|เหลือง|บวม|กระตุก|แห้ง))/g, ' '],
@@ -180,8 +204,8 @@
   const find = (id, profile, text) => {
     const here = cases[id], table = (profile && profile.table) || [], result = { rows: [], opening: false, chart: false };
     if (!here || !table.length) return result;
-    const words = openBook(), extra = new Map(), told = new Set(list((here.openingWords || []).join(';')).map(norm));
-    Object.keys(here.words || {}).forEach(label => list(here.words[label].join(';')).forEach(word => {
+    const words = openBook(), extra = new Map(), told = new Set((here.openingWords || []).map(norm));
+    Object.keys(here.words || {}).forEach(label => here.words[label].forEach(word => {
       const key = norm(word);
       extra.set(key, (extra.get(key) || new Set()).add(label));
     }));
@@ -225,9 +249,10 @@
         // เรื่องที่ชัดกว่าแต่เคสนี้ไม่มี ห้ามเลื่อนไปตอบคำย่อยที่คนละความหมาย (ออกซิเจนที่บ้าน ไม่ใช่ SpO2)
         if (!hit.topic && dropped.some(old => hit.at < old.end && old.at < hit.end)) continue;
         if (hit.drug) {
-          const taking = pick(row => isAsk(row) && speaks(row.value, [hit.phrase]));
+          const named = pick(row => isAsk(row) && speaks(row.value, [hit.phrase])), taking = [...new Set([...owned(hit.phrase), ...named])];
           if (allergy) return { hit, ...only(owned(norm('แพ้ยา'))) };
-          return { hit, ...only(taking.length ? taking : owned(norm('กินยาอะไร'))) };
+          // ยาที่ยังไม่ได้กินแต่ผู้ป่วยพูดถึงในประโยคแรก เช่น กำลังจะซื้อ ให้ทวนประโยคนั้นด้วย
+          return { hit, ...only(taking.length ? taking : owned(norm('กินยาอะไร')), !named.length && here.opening.some(said => speaks(said, [hit.phrase]))) };
         }
         const rows = owned(hit.phrase);
         if (rows.length) return timed(hit, only(rows));
@@ -253,7 +278,7 @@
 
     const baby = table.some(row => /^Maternal/.test(row.label));
     const answer = part => {
-      const kin = baby ? /ครอบครัว|พ่อ|พี่น้อง|พันธุกรรม|กรรมพันธุ์|\b(?:family|father|siblings?)\b/ : /ครอบครัว|พ่อ|แม่|พี่น้อง|ญาติ|พันธุกรรม|กรรมพันธุ์|\b(?:family|parents?|mother|father|siblings?|relatives?)\b/;
+      const kin = baby ? /ครอบครัว|พ่อ|พี่น้อง|คนในบ้าน|คนใกล้ชิด|คนรอบตัว|พันธุกรรม|กรรมพันธุ์|\b(?:family|household|father|siblings?)\b/ : /ครอบครัว|พ่อ|แม่|พี่น้อง|ญาติ|คนในบ้าน|คนใกล้ชิด|คนรอบตัว|พันธุกรรม|กรรมพันธุ์|\b(?:family|household|parents?|mother|father|siblings?|relatives?)\b/;
       if (kin.test(part)) return [mention(words.get(norm('ครอบครัว')).topic)];
       const whole = look(glue(part));
       if (!whole.hit) return [whole];

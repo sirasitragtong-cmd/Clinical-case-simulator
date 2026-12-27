@@ -53,7 +53,7 @@ const bubble = (html, attrs = '') => html ? `<p class="bubble" ${attrs}>${html}<
 const levelName = n => t('level.' + n);
 const dose = n => `<span class="dose" aria-hidden="true">${[1, 2, 3].map(i => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span>`;
 const tier = topic => window.MCSLevels?.tierOf(topic) || topic?.tier || 2;
-const heading = topic => (!lang() && caseEntry(topic.id)?.short) || (window.practiceHeading ? practiceHeading(topic.id, topic.title) : topic.title);
+const heading = topic => (!lang() && window.practiceThaiHeading?.(topic.id)) || (window.practiceHeading ? practiceHeading(topic.id, topic.title) : topic.title);
 const typeIcons = {integrated: 'user', prescription_review: 'rx', calculation_drill: 'calc', clinical_skills: 'skill', quick_drill: 'quick'};
 const questionsText = n => n === 1 ? t('n.one') : t('n.questions', {n});
 const facts = topic => `<ul class="facts">

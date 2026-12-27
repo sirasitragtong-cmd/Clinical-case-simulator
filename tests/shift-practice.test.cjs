@@ -226,3 +226,44 @@ test('compound questions use distinct chart rows and cannot mistake an allergy f
   assert.deepEqual(label('ฟังเพลงอะไร'),[]);
   assert.equal(find('AR-001',pack('AR-001').patientProfile,'อายุและฟังเพลงอะไร').partial,true);
 });
+test('typed symptom and medication questions only disclose matching details',()=>{
+  const find=require('../clinical-practice/case-match.js');
+  const table=['Current Medication','Chief Complaint','Affected Area','Known Drug Allergy'].map(label=>({label,value:'sample'}));
+  assert.deepEqual(find('CELL-001',{table},'ปวดตรงไหน').rows,[2]);
+  for(const q of ['แพ้ยาอะไรบ้าง','แพ้ไอบูโพรเฟนไหม','แพ้ Paracetamol ไหม','allergic to penicillin?']){
+    assert.deepEqual(find('CELL-001',{table},q).rows,[3]);
+    assert.deepEqual(find('SMK-001',pack('SMK-001').patientProfile,q),{rows:[],opening:false,chart:false});
+  }
+  assert.deepEqual(find('TB-001',pack('TB-001').patientProfile,'ไอเป็นเลือดไหม'),{rows:[],opening:false,chart:false});
+  assert.deepEqual(find('CALC-001',{table,text:'กินอาหารและยาได้'},'กินยาได้ไหม'),{rows:[],opening:false,chart:true});
+  const profile=pack('AR-001').patientProfile;
+  const many=find('AR-001',profile,'อายุ น้ำหนัก ส่วนสูง ประวัติแพ้ยา ยาที่กิน');
+  assert.ok(new Set(many.rows).size>3);
+});
+test('every case has a Thai preview title and only selected local cases use early feedback',()=>{
+  const {cases}=require('../clinical-practice/casemap.js');
+  const heading=vm.runInNewContext(file('headings.js')+'\npracticeThaiHeading',{});
+  const early=new Set(['DENG-001','PREG-001','TB-001','AF-001','HF-001']);
+  for(const [id,entry] of Object.entries(cases)){
+    assert.match(heading(id),/[ก-๛]/,id);
+    assert.equal(entry.feedback,early.has(id)?'each':'end',id);
+  }
+  assert.equal(heading('unknown'),null);
+});
+test('a confirmed choice and a detached question cannot mutate the submitted answers',()=>{
+  const field={disabled:false,isConnected:true},submit={disabled:true},received=[];
+  const app={screens:{},$:selector=>({'.options':field,'[data-submit]':submit}[selector])};
+  vm.runInNewContext(file('play.js'),{window:{MCSApp:app}});
+  app.onChoice({},v=>received.push(v));
+  const choose=value=>field.onchange({target:{name:'choice',value}});
+  choose('A');
+  assert.equal(submit.disabled,false);
+  field.disabled=true;
+  submit.disabled=true;
+  choose('B');
+  field.disabled=false;
+  field.isConnected=false;
+  choose('C');
+  assert.deepEqual(received,['A']);
+  assert.equal(submit.disabled,true);
+});
