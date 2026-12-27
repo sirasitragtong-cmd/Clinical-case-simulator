@@ -235,23 +235,22 @@ test('blocked storage falls back to a tab or the page, never treating dismissal 
 });
 
 test('daily flashcard invitation appears once, on the fifth distinct reviewed card', () => {
-  const source = html.slice(html.indexOf('function registerStudy('), html.indexOf("main.addEventListener('click',registerStudy)"));
-  const day = {cards: []}, inserts = [];
-  const register = vm.runInNewContext(source + '\nregisterStudy', {
-    journal(fn) { fn(day); return day; }, glyph() {}, announce() {},
-    main: {querySelector: () => inserts.length}
-  });
-  function review(id) {
-    const button = {
-      dataset: {studied: id}, getAttribute() {}, setAttribute() {},
-      closest: () => ({insertAdjacentHTML(where, markup) { inserts.push(markup); }})
-    };
-    register({target: {closest: () => button}});
-  }
+  const study=read('study.js'), player=read('play.js');
+  const source=study.slice(study.indexOf('function registerStudy('),study.indexOf('screens.flashcards='));
+  const storage = new Map(), inserts=[];
+  const vmPage={localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}};
+  vmPage.window=vmPage;
+  vm.runInNewContext(read('store.js'),vmPage);
+  const A={localOnly:()=>false};
+  A.survey=vm.runInNewContext(player.slice(player.indexOf('const survey='),player.indexOf('function ensureSurvey'))+'\nsurvey',{A});
+  const register=vm.runInNewContext(source+'\nregisterStudy',{A,store:vmPage.MCSStore});
+  function review(id) { const invite=register(id); if(invite)inserts.push(invite); }
   ['1', '2', '2', '3', '4'].forEach(review);
   assert.equal(inserts.length, 0);
   review('5');
-  assert.deepEqual(inserts, ['<mcs-survey invite></mcs-survey>']);
+  assert.equal(inserts.length,1);
+  assert.match(inserts[0],/<mcs-survey invite="practice"><\/mcs-survey>/);
+  review('5');
   review('6');
   assert.equal(inserts.length, 1);
 });

@@ -141,12 +141,9 @@ test('safety-sensitive summaries keep home and hospital thresholds in their own 
 });
 
 test('practice headings leave classifications and treatment choices to the learner',()=>{
-  const html=file('index.html');
-  const begin=html.indexOf('const previewNames=');
-  const end=html.indexOf('async function topics()',begin);
-  assert.ok(begin>=0 && end>begin);
+  assert.match(file('index.html'),/src="\.\/headings\.js/);
   const {practiceHeading,practiceTopic}=vm.runInNewContext(
-    html.slice(begin,end)+'\n({practiceHeading,practiceTopic})'
+    file('headings.js')+'\n({practiceHeading,practiceTopic})'
   );
   const cases=Object.values(cards.practice).flat();
   const original=cases.map(t=>t.title);
@@ -163,17 +160,15 @@ test('practice headings leave classifications and treatment choices to the learn
   assert.doesNotMatch(names.get('CELL-001')+practiceTopic('CELL-001','Cellulitis'),/cellulitis|necrotizing/i);
   assert.doesNotMatch(names.get('NEO-001')+practiceTopic('NEO-001','Neonatal Sepsis'),/sepsis/i);
   assert.equal(practiceHeading('NEW-001','Clinical visit'),'Clinical visit');
-  assert.match(html,/sourceText\(practiceHeading\(caseId,c\.title\)\)/);
-  assert.match(html,/sourceText\(practiceHeading\(t\.id,t\.title\)\)/);
+  assert.match(file('app.js'),/practiceHeading\(topic\.id, topic\.title\)/);
+  assert.match(file('play.js'),/data\.title:heading\(topic\)/);
+  assert.match(file('library.js'),/const name=heading\(o\)/);
 });
 
 test('previews teach skills in either locale and reserve full objectives for completed reviews',()=>{
-  const html=file('index.html');
-  const start=html.indexOf('const previewSkills=');
-  const end=html.indexOf('async function topics()',start);
-  assert.ok(start>=0 && end>start);
+  const player=file('play.js');
   const {practiceGoals,goalPanel}=vm.runInNewContext(
-    html.slice(start,end)+'\n({practiceGoals,goalPanel})',
+    file('headings.js')+'\n({practiceGoals,goalPanel})',
     {glyph:()=>'',sourceText:v=>v.replaceAll('<','&lt;')}
   );
   const cases=Object.values(cards.practice).flat();
@@ -196,8 +191,11 @@ test('previews teach skills in either locale and reserve full objectives for com
     assert.doesNotMatch(practiceGoals('SMK-001',locale).join(' '),/varenicline|วาเรนิคลีน/i);
     assert.doesNotMatch(practiceGoals('HP-001',locale).join(' '),/bismuth|บิสมัท/i);
   }
-  assert.match(html,/goalPanel\(practiceGoals\(caseId,window\.McsLocale\?\.locale\)\|\|c\.learningObjectives\)/);
-  assert.ok(html.indexOf('goalPanel(c.learningObjectives)')>html.indexOf('await session.finish(picks)'));
+  assert.match(player,/practiceGoals\?\.\(id,lang\(\)\?'en-US':'th-TH'\)/);
+  assert.match(player,/goals\.map\(g=>/);
+  const finish=player.indexOf('await session.finish(');
+  assert.ok(finish>0 && player.indexOf('goalPanel(key.learningObjectives)')>finish);
+  assert.doesNotMatch(player.slice(0,finish),/\.learningObjectives/);
 });
 
 test('ARIA separates symptom frequency and quality of life without assigning a patient category',()=>{

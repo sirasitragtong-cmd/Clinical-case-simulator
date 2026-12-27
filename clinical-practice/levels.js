@@ -10,15 +10,24 @@
   const subject = () => window.MCSOnlineAccountState?.subject || null;
   const resultsKey = sub => 'mcs-local-results:' + (sub || 'guest');
   const levelKey = sub => 'mcs-level:' + (sub || 'guest');
-  // Guests keep results for this tab only, like the anonymous Firebase session in spark.js.
-  const resultStore = sub => { try { return sub ? localStorage : sessionStorage; } catch { return null; } };
+  const resultStore = () => { try { return localStorage; } catch { return null; } };
+  const temporary = new Map();
+  const resetCache = () => {
+    temporary.delete(levelKey(subject()));temporary.delete(resultsKey(subject()));
+    clearTimeout(syncTimer); lastStats=null;
+  };
   const levelStore = () => { try { return localStorage; } catch { return null; } };
 
   function readJSON(store, key) {
+    if (temporary.has(key)) return temporary.get(key);
     try { const raw = store && store.getItem(key); return raw ? JSON.parse(raw) : null; } catch { return null; }
   }
   function writeJSON(store, key, value) {
-    try { if (store) store.setItem(key, JSON.stringify(value)); return Boolean(store); } catch { return false; }
+    try {
+      if(store){ store.setItem(key, JSON.stringify(value)); temporary.delete(key); return true; }
+    } catch {}
+    temporary.set(key,value);
+    return false;
   }
 
   function tierOf(t) {
@@ -50,12 +59,21 @@
   async function localIds() {
     try { return new Set((await localCatalog()).map(t => t.id)); } catch { return new Set(); }
   }
+  const packs = new Map();
   async function fetchSet(id) {
     if (!/^[-A-Za-z0-9_]+$/.test(id)) throw Error('id');
-    const key = await getJSON('sets/' + id + '.json');
-    if (!key || key.id !== id || !Array.isArray(key.questions)) throw Error('case mismatch');
-    return key;
+    if(!packs.has(id)){
+      const job=getJSON('sets/' + id + '.json').then(key=>{
+        if (!key || key.id !== id || !Array.isArray(key.questions)) throw Error('case mismatch');
+        return key;
+      }).catch(error=>{packs.delete(id);throw error;});
+      packs.set(id,job);
+    }
+    return packs.get(id);
   }
+  // Keep the small public practice packs available for the rest of this visit.
+  // This never preloads an online session, learner record or remote answer key.
+  const localReady = () => localCatalog().then(rows => Promise.allSettled(rows.map(({id}) => fetchSet(id))));
   function shuffle(list) {
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -65,7 +83,7 @@
   }
   // The player only receives question text; correctness and rationale stay in the key until finish.
   function playable(key) {
-    const {flashcards, reviewStatus, ...rest} = key;
+    const {flashcards, reviewStatus, learningObjectives, ...rest} = key;
     return {
       ...rest,
       questions: key.questions.map(q => ({
@@ -77,7 +95,8 @@
   const correctCount = (key, answers) => key.questions.filter((q, i) => q.options.find(o => o.correct)?.key === answers[i]).length;
 
   async function catalog() {
-    const [remote, local] = await Promise.allSettled([base.catalog(), localCatalog()]);
+    localReady().catch(()=>{});
+    const [remote, local] = await Promise.allSettled([limit(base.catalog()), localCatalog()]);
     if (remote.status === 'rejected' && local.status === 'rejected') throw remote.reason;
     const seen = new Set(), list = [];
     for (const t of remote.status === 'fulfilled' ? remote.value : []) { seen.add(t.id); list.push({...t, tier: tierOf(t), source: 'remote'}); }
@@ -87,38 +106,75 @@
     return list;
   }
 
-  function readResults(sub) { const r = readJSON(resultStore(sub), resultsKey(sub)); return r && typeof r === 'object' ? r : {}; }
+  function limit(promise,timeout=5200) {
+    if(typeof setTimeout!=='function')return promise;
+    let timer;
+    return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('offline')),timeout);})])
+      .finally(()=>clearTimeout(timer));
+  }
+  function readResults(sub) {
+    const key=resultsKey(sub);
+    let r=readJSON(resultStore(sub),key);
+    if(!r||typeof r!=='object'||Array.isArray(r))r={};
+    if(!sub)try{
+      const old=JSON.parse(sessionStorage.getItem(key));
+      if(old&&typeof old==='object'&&!Array.isArray(old)){
+        // An older tab and this device may both hold a first attempt. Preserve the earliest valid one.
+        const valid=x=>Array.isArray(x?.answers)&&Number.isFinite(x.at);
+        r={...r};
+        for(const [id,item] of Object.entries(old)){
+          if(!/^[a-zA-Z0-9_-]+$/.test(id)||id==='__proto__'||!valid(item))continue;
+          if(!valid(r[id])||item.at<r[id].at)r[id]=item;
+        }
+        if(writeJSON(resultStore(sub),key,r))sessionStorage.removeItem(key);
+      }
+    }catch{}
+    return r;
+  }
 
   async function openCase(id) {
     if (!(await localIds()).has(id)) {
-      const session = await base.openCase(id);
+      const owner=subject();
+      const session = await limit(base.openCase(id),12000);
+      if(owner!==subject()) throw Error('changed');
       const finish = session.finish;
       return {data: session.data, async finish(answers) {
-        const result = await finish(answers);
+        if(owner!==subject()) throw Error('changed');
+        const result = await limit(finish(answers),16000);
+        if(owner!==subject()) throw Error('changed');
         return {...result, levelChange: record(id, result.key, answers, result.first)};
       }};
     }
     const owner = subject();
-    const data = playable(await fetchSet(id));
-    return {data, async finish(answers) {
+    const pack=await fetchSet(id), data=playable(pack);
+    return {data, reveal(index, pickedKey){
+      const q=pack.questions[index], o=q?.options.find(a=>a.key===pickedKey);
+      if(!o) throw Error('choice');
+      return {correct:!!o.correct,critical:!!o.critical,bestKey:q.options.find(a=>a.correct)?.key,
+        options:q.options.map(({key,rationale,correct,critical})=>({key,rationale,correct,critical})),
+        explanation:q.explanation,references:q.references};
+    }, async finish(answers) {
       if (subject() !== owner) throw Error('changed');
       const key = await fetchSet(id);
       const results = readResults(owner);
-      let first = false;
-      if (!results[id]) {
+      let first = false, persisted = true;
+      if (!Array.isArray(results[id]?.answers) || !Number.isFinite(results[id].at)) {
         results[id] = {answers: answers.slice(0, key.questions.length), at: Date.now()};
-        first = writeJSON(resultStore(owner), resultsKey(owner), results);
+        first = true;
+        persisted = writeJSON(resultStore(owner), resultsKey(owner), results);
       }
-      return {first, key, levelChange: record(id, key, answers, first)};
+      return {first, key, persisted, levelChange: record(id, key, answers, first)};
     }};
   }
 
   async function history(list) {
+    const owner=subject();
     const ids = await localIds();
     const remoteList = list.filter(t => !ids.has(t.id));
     const localList = list.filter(t => ids.has(t.id));
-    const remote = await base.history(remoteList);
-    const results = readResults(subject());
+    const remote = remoteList.length ? await limit(base.history(remoteList)).catch(()=>({items:[],remoteFailed:true})) : {items:[]};
+    if(subject()!==owner) throw Error('changed');
+    const results = readResults(owner);
     const localItems = (await Promise.all(localList.filter(t => results[t.id]).map(async topic => {
       const {answers, at} = results[topic.id];
       if (!Array.isArray(answers) || !Number.isFinite(at)) return null;
@@ -129,7 +185,6 @@
         return {topic, clinical, earned, at: stamp, first: stamp};
       } catch { return null; }
     }))).filter(Boolean);
-    if (!localItems.length) { noteStats(remote.items); return remote; }
     // Same scoring as spark.js history(), recomputed over remote and local items together.
     const items = [...remote.items, ...localItems];
     const dates = new Set(items.map(i => day(i.at.toMillis())));
@@ -145,8 +200,9 @@
     if (items.length) awards.push('ชุดแรก');
     if (streak >= 7) awards.push('ฝึกต่อเนื่อง 7 วัน');
     if (outcomes.map(Number).join('').includes('1111111111')) awards.push('ถูกติดกัน 10 ข้อ');
-    noteStats(items);
-    return {items, xp, level, next, streak, awards};
+    if(subject()!==owner) throw Error('changed');
+    if(!remote.remoteFailed && remoteList.length && localList.length) noteStats(items);
+    return {items, xp, level, next, streak, awards, remoteFailed:!!remote.remoteFailed};
   }
 
   // ---------- difficulty level ----------
@@ -155,11 +211,6 @@
     const store = levelStore(), sub = subject();
     const mine = readJSON(store, levelKey(sub));
     if (valid(mine)) return mine;
-    if (sub) {
-      // A placement taken before signing in on this device carries over to the account.
-      const guest = readJSON(store, levelKey(null));
-      if (valid(guest)) { writeJSON(store, levelKey(sub), guest); scheduleSync(); return guest; }
-    }
     return null;
   }
   function save(state) {
@@ -234,6 +285,7 @@
     const sub = subject();
     if (!sub || !window.mcsDatabaseReady || !window.firebase) return;
     const state = get();
+    if (!state) return; // Don't replace an account level with null if the read is pending or offline.
     const body = {
       v: 1,
       level: state ? state.level : null,
@@ -260,13 +312,22 @@
       const app = await window.mcsDatabaseReady();
       const snap = await app.firestore().doc('mcs_users/' + sub).get({source: 'server'});
       const data = snap.exists ? snap.data() : null;
-      if (subject() !== sub || !data || ![1, 2, 3].includes(data.level) || valid(readJSON(levelStore(), levelKey(sub)))) return;
-      writeJSON(levelStore(), levelKey(sub), {v: 1, level: data.level, source: 'account', placement: data.placement || null, placedAt: data.placedAt || null, at: Date.now(), recent: []});
-      window.dispatchEvent(new CustomEvent('mcs-level-change', {detail: {level: data.level}}));
+      if (subject() !== sub || valid(readJSON(levelStore(), levelKey(sub)))) return;
+      // Only carry a placement over if the account has no saved level. Never copy guest attempts.
+      const guest = readJSON(levelStore(),levelKey(null));
+      const stored = [1, 2, 3].includes(data?.level);
+      if (!stored && (!valid(guest) || !guest.placement)) return;
+      const info = stored ? data : guest;
+      writeJSON(levelStore(), levelKey(sub), {v: 1, level: info.level, source: stored?'account':'placement', placement: info.placement || null, placedAt: info.placedAt || null, at: Date.now(), recent: []});
+      if (!stored) scheduleSync();
+      window.dispatchEvent(new CustomEvent('mcs-level-change', {detail: {level: info.level, fromAccount:true}}));
     } catch { /* not readable yet */ }
   }
-  window.addEventListener('mcs-online-state', () => { if (subject()) { syncDown(); scheduleSync(); } });
+  window.addEventListener('mcs-online-state', () => {
+    clearTimeout(syncTimer);lastStats=null;
+    if (subject()) syncDown();
+  });
 
   window.MCSSpark = Object.freeze({...base, catalog, openCase, history});
-  window.MCSLevels = Object.freeze({get, set, clear: () => save(null) && null, tierOf, names, placement, score, recommend});
+  window.MCSLevels = Object.freeze({get, set, resetCache, localReady, clear: () => save(null) && null, tierOf, names, placement, score, recommend});
 })();

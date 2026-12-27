@@ -82,7 +82,7 @@
       this.translate = false;
       this.renderLink();
       // A new result is a new opportunity, even after an earlier dismissal.
-      if (this.hasAttribute('invite') && popups) queueMicrotask(() => {
+      if (this.hasAttribute('invite') && this.getAttribute('invite')!=='practice' && popups) queueMicrotask(() => {
         if (this.isConnected && !acknowledgement()) this.open(true);
       });
     }
@@ -113,7 +113,18 @@
         button.title = text.menu + (done ? ' · ' + text.quiet : '');
         button.setAttribute('aria-label', button.title);
         button.innerHTML = `${glyph('chat')}<span class="nav-label">${text.menu}</span>${done ? `<span class="survey-tick" aria-hidden="true">${glyph('check')}</span>` : ''}`;
-      } else button.innerHTML = `${glyph('chat')} ${text.start}`;
+      } else {
+        button.innerHTML = `${glyph('chat')} ${text.start}`;
+        if(this.getAttribute('invite')==='practice'){
+          let ack=this.querySelector('[data-act="survey-done"]');
+          if(!ack){
+            ack=document.createElement('button');ack.type='button';ack.className='text-btn';ack.dataset.act='survey-done';
+            ack.onclick=()=>{remember(true);window.MCSApp?.announce(window.MCSApp.t('survey.done'));};
+            this.append(ack);
+          }
+          ack.textContent=window.MCSApp?.t('survey.confirm')||text.confirm;
+        }
+      }
     }
 
     open(prompt) {
@@ -200,6 +211,7 @@
   customElements.define('mcs-survey', Survey);
   const closeSurvey = () => document.querySelector('dialog.quest-survey[open]')?.close();
   window.addEventListener('hashchange', closeSurvey);
+  window.addEventListener('mcs-practice-cleared', () => remember(false));
   window.addEventListener('mcs:locale', refresh);
   window.addEventListener('mcs-online-state', event => {
     const next = keyFor(event.detail);

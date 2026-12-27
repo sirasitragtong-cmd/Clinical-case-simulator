@@ -7,7 +7,7 @@
   let saved;
   try {saved=localStorage.getItem(pref)} catch {}
   let locale=([th,en,'th','en'].includes(saved) && supported(saved)) ||
-    Array.from(navigator.languages||[],supported).find(Boolean) || supported(navigator.language) || th;
+    (window.MCSPreview ? th : Array.from(navigator.languages||[],supported).find(Boolean) || supported(navigator.language) || th);
   doc.documentElement.lang=locale;
   const names=['player','account','competition','progress','training','guidelines','status'];
   const paths=new Map(names.map(n=>[n,'./locale-'+n+'.js?v=i1']));
@@ -139,7 +139,7 @@
   }
   const relevant=()=>[...failed].filter(n=>!isMain || n==='player'||n===active||n==='status');
   // Training keeps the language chosen before entry; switching there is paused.
-  const locked=()=>isMain && packForRoute()==='training';
+  const locked=()=>isMain && /^#training\/(?!flashcards)/.test(location.hash);
   function route(){
     if(!isMain)return;
     active=packForRoute();
