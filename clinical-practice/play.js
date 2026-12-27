@@ -285,8 +285,9 @@ function run(ctx,session,topic,learn,d,committed) {
       <header class="row between"><div class="meter">${number(i+1,total)}</div>${chartButton()}</header>
       ${!learn&&!per&&i===0?`<p class="caption">${icon('info')}${say(topic.source==='remote'?'play.online':'play.end')}</p>`:''}
       ${question(q)}
-      ${learn?`<p class="quiet">${say('learn.hint')}</p>`:hint}
+      ${learn?`<p class="quiet">${say('learn.hint')}</p>`:''}
       ${options(q,key)}
+      ${hint}
       ${failed?`<div class="alert" role="alert">${say(navigator.onLine?'decide.fail':'decide.offline')}</div>`:''}
       ${footer(button(say(failed?'decide.again':busy?'decide.sending':action),failed?'send-again':'confirm','btn primary',`data-submit ${!key||busy?'disabled':''} ${key?'':'aria-describedby="need"'}`),`<small id="need" data-need ${key?'hidden':''}>${say('decide.need')}</small>${canAsk&&!locked&&!learn?button(icon('ask')+say('ask.more'),'ask-more','text-btn'):''}`)}
     </article>${chart(data,rows,i,learn)}`,4);

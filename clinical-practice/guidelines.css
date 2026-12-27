@@ -230,7 +230,7 @@ html[lang^="en"] .guide-room .guide-th{display:none}
 }
 .guide-locator{
  display:flex;gap:6px;align-items:flex-start;flex-basis:100%;min-width:0;margin:5px 0 0;
- font-size:14px;line-height:1.5;color:#624c24;overflow-wrap:anywhere
+ font-size:16px;line-height:1.65;color:#624c24;overflow-wrap:anywhere
 }
 .guide-locator .ico{width:15px;height:15px;margin-top:3px}
 .guide-related :is(.guide-cite,.guide-edition,.guide-more),.guide-unavailable .guide-more{

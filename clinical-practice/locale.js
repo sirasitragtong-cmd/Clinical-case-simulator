@@ -19,6 +19,13 @@
   const site=new URL(doc.currentScript.src,doc.baseURI).pathname.replace(/[^/]*$/,'');
   const isMain=new URL('.',doc.baseURI).pathname===site;
   const words=new Map(), direct=new Map(), templates=[], loaded=new Set(), pending=new Map(), failed=new Set(), held=new Map(), tries=new Map();
+  // Boot copy must work before the stylesheet and even without the player pack.
+  if(isMain){
+    direct.set('กำลังโหลด','Loading');
+    direct.set('โหลดหน้าใหม่','Reload page');
+    direct.set('ข้ามไปยังเนื้อหา','Skip to content');
+  }
+  const messages=new WeakMap();
   const source=new WeakMap(), attrs=['title','aria-label','aria-description','placeholder','alt','content','aria-valuetext'];
   const slot=/\{([A-Za-z_][A-Za-z_0-9]*)\}/g;
   const vars=s=>Array.from(s.matchAll(slot),m=>m[1]).sort().join('/');
@@ -162,16 +169,16 @@
     if(!need.length)return true;
     return Promise.all(need.map(n=>{failed.delete(n);return load(n)})).then(r=>{controls();return r.every(Boolean)});
   }
-  function change(next,retry=false) {
+  function change(next) {
     if(next!==th && next!==en)return;
     if(locked()){controls();return}
     const run=++sequence;wanted=next;
-    const pathsToLoad=[...new Set([...relevant(),...(active?[active]:[]),...pending.keys()])];
-    if(!retry && relevant().length){controls();return}
+    // Thai is embedded. It must work even when an English request fails or stalls.
+    const pathsToLoad=next===th?[]:[...new Set([...relevant(),...(active?[active]:[]),...pending.keys()])];
     const finish=()=>{
-      if(run!==sequence || relevant().length)return;
+      if(run!==sequence || (next!==th && relevant().length))return;
       if(locked()){wanted=locale;controls();return}
-      if(active && !loaded.has(active)){if(pending.has(active))pending.get(active).then(finish);return}
+      if(next!==th && active && !loaded.has(active)){if(pending.has(active))pending.get(active).then(finish);return}
       locale=next;
       doc.documentElement.lang=next;
       repaint();
@@ -184,7 +191,7 @@
   function controls() {
     for(const host of doc.querySelectorAll('[data-locale-switch]')) {
       const text=locale===th?labels.th:labels.en;
-      if(!host.classList.contains('mcs-languages')){
+      if(!messages.has(host)){
         host.classList.add('mcs-languages');host.setAttribute('role','group');host.removeAttribute('title');
         host.replaceChildren();
         for(const tag of [th,en]){
@@ -192,8 +199,13 @@
           b.textContent=tag.slice(0,2).toUpperCase();b.onclick=()=>change(tag);host.append(b);
         }
         const note=doc.createElement('span');note.setAttribute('role','status');note.className='mcs-lang-error';
-        const retry=doc.createElement('button');retry.type='button';retry.onclick=()=>change(wanted,true);
-        note.append(doc.createTextNode(''),retry);host.append(note);
+        const retry=doc.createElement('button');retry.type='button';retry.onclick=()=>change(wanted);
+        note.setAttribute('translate','no');
+        note.append(doc.createTextNode(''),retry);
+        // Give the learner notice its own row. Other pages retain their original control.
+        const bar=isMain && host.closest('header.top');
+        if(bar)bar.after(note);else host.append(note);
+        messages.set(host,note);
       }
       host.setAttribute('aria-label',text[0]);
       const lock=locked();
@@ -203,8 +215,8 @@
         b.lang=i?en:locale;b.setAttribute('aria-label',text[i+1]);b.setAttribute('aria-pressed',String(b.dataset.locale===locale));
         b.disabled=lock;if(lock)b.title=text[5];else b.removeAttribute('title');
       });
-      const note=host.lastElementChild;
-      note.hidden=!relevant().length;
+      const note=messages.get(host);
+      note.hidden=wanted===th||!relevant().length;
       note.firstChild.data=text[3];note.lastChild.textContent=text[4];note.lastChild.hidden=lock
     }
   }

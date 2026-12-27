@@ -1,12 +1,14 @@
 html[lang="th-TH"] .mcs-en-only, html[lang="en-US"] .mcs-th-only, .mcs-languages [hidden]{display:none!important}
 [data-locale-switch]{display:inline-flex;flex:0 0 92px;min-width:92px;min-height:44px;align-items:center}
 .mcs-languages{isolation:isolate;gap:4px;align-items:center;justify-content:center}
-.mcs-languages button[data-locale],.mcs-languages .mcs-lang-error button{display:inline-grid;place-items:center;font:700 14px/1.15 system-ui,sans-serif;letter-spacing:.02em;min-width:44px;min-height:44px;width:44px;border-radius:12px;padding:0;margin:0;cursor:pointer;background:#fff;color:#165952;border:1px solid #628983;box-shadow:none}
+.mcs-languages button[data-locale],.mcs-lang-error button{display:inline-grid;place-items:center;font:700 14px/1.15 system-ui,sans-serif;letter-spacing:.02em;min-width:44px;min-height:44px;width:44px;border-radius:12px;padding:0;margin:0;cursor:pointer;background:#fff;color:#165952;border:1px solid #628983;box-shadow:none}
 .mcs-languages button[aria-pressed="true"]{background:#00635e;color:white;border-color:#005750;text-decoration:underline;text-underline-offset:4px}
-.mcs-languages button:hover{border-color:#14293d}
-.mcs-languages button:focus-visible{outline:3px solid #39319b;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.mcs-languages button:hover,.mcs-lang-error button:hover{border-color:#14293d}
+.mcs-languages button:focus-visible,.mcs-lang-error button:focus-visible{outline:3px solid #39319b;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 .mcs-lang-error{position:fixed;top:70px;right:8px;max-width:calc(100vw - 16px);background:#fff5df;border:1px solid #8d6104;color:#583e00;display:flex;align-items:center;gap:12px;padding:6px 12px;z-index:2000;border-radius:12px;white-space:normal;font-size:14px}
-.mcs-languages .mcs-lang-error button{width:auto;padding-inline:10px}
+.mcs-lang-error button{width:auto;padding-inline:10px;line-height:1.5}
+body>.mcs-lang-error{position:static;max-width:min(92%,42rem);margin:12px auto 0;justify-content:space-between;gap:8px;line-height:1.6;flex-wrap:wrap}
+body>.mcs-lang-error[hidden],body:is([data-screen=learn],[data-screen=play],[data-screen=placement])>.mcs-lang-error{display:none}
 .mcs-languages[data-locked] button[data-locale]{cursor:not-allowed;opacity:.55}
 @media(forced-colors:active){.mcs-languages button[aria-pressed=true]{border:3px solid ButtonText}}
 /* Reserve the lobby area while checking a round. Keep the footer below it. */

@@ -207,21 +207,24 @@ async function show(force = false, note = {}) {
   const isAccount = next.screen === 'account';
   document.body.dataset.screen = next.screen;
   const locale = window.McsLocale;
-  const waitForAccount = isAccount && lang() && locale?.load && !locale.packs?.includes('account');
-  main.hidden = isAccount && !waitForAccount;
-  account.hidden = !isAccount || Boolean(waitForAccount);
+  // These modules render Thai markup that the selected language pack translates.
+  const pack = {account:'account', competition:'competition', guides:'guidelines'}[next.screen];
+  const translating = pack && lang() && locale?.load && !locale.packs?.includes(pack);
+  main.hidden = isAccount && !translating;
+  account.hidden = !isAccount || Boolean(translating);
   $('#account-note').hidden=!isAccount || Boolean(window.MCSPreview);
   main.removeAttribute('data-ready');
   markTab(); setTitle();
+  if (translating) {
+    main.innerHTML = wait();
+    if (!first) focusPage();
+    // Share the pending request. On failure, keep the Thai form usable with Retry.
+    await locale.load(pack);
+    if (!live()) return;
+  }
   if (isAccount) {
-    if (waitForAccount) {
-      main.innerHTML = wait();
-      // Reuse the route's language request. On failure the language bar offers Retry.
-      await locale.load('account');
-      if (!live()) return;
-      main.hidden = true;
-      account.hidden = false;
-    }
+    main.hidden = true;
+    account.hidden = false;
     main.replaceChildren(); main.dataset.ready='1'; focusPage(account); return;
   }
   const ctx = {root: main, live, route: next, from, note, first, onLeave: fn => leave.push(fn), title: setTitle};
@@ -278,7 +281,12 @@ function start() {
   accountState(window.MCSOnlineAccountState);
   window.addEventListener('mcs-online-state', e => accountState(e.detail));
   window.addEventListener('hashchange', () => show());
-  window.addEventListener('mcs:locale', () => { paintShell(); if (route.screen !== 'account' && route.screen !== 'competition') show(true, {language: true}); else setTitle(); });
+  window.addEventListener('mcs:locale', () => {
+    paintShell();
+    // A language change can cancel a loading screen. Never remount a live form.
+    if (main.dataset.ready && ['account','competition'].includes(route.screen)) setTitle();
+    else show(true, {language: true});
+  });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && route.screen === 'home' && Number(main.dataset.day) !== today()) show(true); });
   window.addEventListener('pageshow', e => { if (e.persisted) show(true); });
   window.addEventListener('pagehide', cleanup);
