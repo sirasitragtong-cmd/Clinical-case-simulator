@@ -34,7 +34,7 @@
 .guide-filters{flex-wrap:wrap}
 .guide-filters button{
  border:1px solid #cbdbe4;padding:8px 15px;min-height:44px;min-width:44px;color:#324d61;background:#fff;
- border-radius:999px;font-size:15px;font-weight:600;line-height:1.4
+ border-radius:999px;font-size:15px;font-weight:600;line-height:1.6
 }
 .guide-filters button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
 .guide-filters button[aria-pressed=false]:hover{background:#e3f6f2;border-color:#659893}

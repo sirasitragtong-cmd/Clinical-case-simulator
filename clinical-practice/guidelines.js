@@ -533,8 +533,8 @@
     });
   }
 
-  // Construct the card only when requested and discard it on close.
-  async function hint(slot, caseId, qid) {
+  // Beginner practice starts with the summary visible. Other callers opt in.
+  async function hint(slot, caseId, qid, {expanded = false} = {}) {
     if (!slot) return;
     if (typeof qid !== 'string' || !qid.startsWith(caseId + '-Q')) {
       fallback(slot);
@@ -576,8 +576,7 @@
         if (toggle.getBoundingClientRect().top < 76) row.scrollIntoView({block:'start'});
         toggle.focus({preventScroll:true});
       };
-      toggle.onclick = () => {
-        if (!panel.hidden) { close(); return; }
+      const expand = (scroll) => {
         toggle.setAttribute('aria-expanded','true');
         caption.textContent = 'เก็บการ์ด';
         summary(panel,entry,lang);
@@ -587,6 +586,8 @@
         icon(fold,'chev');
         fold.onclick = close;
         panel.hidden = false;
+        // Opening a hint with the question must not scroll past its stem.
+        if (!scroll) return;
         // Keep the sticky confirmation bar clear. For long summaries leave
         // the controls visible and let the whole page scroll normally.
         const work = slot.closest('.q-work');
@@ -601,13 +602,15 @@
         const available = rect.top - reserve;
         if (overflow > 0 && available > 0) window.scrollBy(0, Math.min(overflow, available));
       };
+      toggle.onclick = () => panel.hidden ? expand(true) : close();
       slot.onkeydown = event => {
         if (event.key === 'Escape' && !panel.hidden) close();
       };
       slot.replaceChildren(controls);
+      if (expanded && !slot.hidden) expand(false);
       if (keepFocus && document.activeElement === document.body) toggle.focus({preventScroll:true});
     } catch {
-      if (slot.isConnected) fallback(slot, () => hint(slot, caseId, qid));
+      if (slot.isConnected) fallback(slot, () => hint(slot, caseId, qid, {expanded}));
     } finally {
       slot.removeAttribute('aria-busy');
     }

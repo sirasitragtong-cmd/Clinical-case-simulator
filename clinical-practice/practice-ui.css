@@ -375,6 +375,8 @@ progress::-moz-progress-bar{background:var(--green)}
 /* Keep instructions and reference links readable and tappable on narrow screens. */
 .account-note{max-width:36rem;width:92%;margin:20px auto 0;padding:14px 18px;border-radius:14px;background:var(--sky);color:var(--ink);font-size:15px;line-height:1.65}
 .account-note:not([hidden])+#mcs-online-account{margin-top:12px}
+/* The account module may draw its form again while translations are still loading. */
+html[lang^="en"] #main:not([hidden])~#mcs-online-account{display:none}
 #mcs-online-account :is(.mcs-fb-eyebrow,.mcs-fb-foot,.mcs-fb-badge){font-size:14px;line-height:1.55}
 #mcs-online-account .mcs-fb-links a{min-height:44px}
 .ask-needed{color:#963b11;line-height:1.6;font-weight:600}

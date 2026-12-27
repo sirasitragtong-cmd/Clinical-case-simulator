@@ -206,11 +206,24 @@ async function show(force = false, note = {}) {
   const stamp = ++version, live = () => stamp === version;
   const isAccount = next.screen === 'account';
   document.body.dataset.screen = next.screen;
-  main.hidden = isAccount; account.hidden = !isAccount;
+  const locale = window.McsLocale;
+  const waitForAccount = isAccount && lang() && locale?.load && !locale.packs?.includes('account');
+  main.hidden = isAccount && !waitForAccount;
+  account.hidden = !isAccount || Boolean(waitForAccount);
   $('#account-note').hidden=!isAccount || Boolean(window.MCSPreview);
   main.removeAttribute('data-ready');
   markTab(); setTitle();
-  if (isAccount) { main.replaceChildren(); main.dataset.ready='1'; focusPage(account); return; }
+  if (isAccount) {
+    if (waitForAccount) {
+      main.innerHTML = wait();
+      // Reuse the route's language request. On failure the language bar offers Retry.
+      await locale.load('account');
+      if (!live()) return;
+      main.hidden = true;
+      account.hidden = false;
+    }
+    main.replaceChildren(); main.dataset.ready='1'; focusPage(account); return;
+  }
   const ctx = {root: main, live, route: next, from, note, first, onLeave: fn => leave.push(fn), title: setTitle};
   try {
     // Case text and controls must be complete in the chosen language before a case opens.

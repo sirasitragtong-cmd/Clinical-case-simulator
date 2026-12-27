@@ -292,7 +292,8 @@ function run(ctx,session,topic,learn,d,committed) {
     </article>${chart(data,rows,i,learn)}`,4);
     $('.options',root).disabled=locked;
     if(!locked)onChoice(root,val=>{state.picks[i]=val;$('[data-submit]',root).removeAttribute('aria-describedby');save();});
-    if(!learn&&tier===1)toggleHint(true);
+    // Basic opens the reference, Intermediate shows its cover and Advanced waits for a request.
+    if(!learn&&!locked&&tier<=2)toggleHint(true);
   }
   async function toggleHint(preview=false){
     const holder=$('#clue',root),trigger=$('[data-act=hint]',root);
@@ -301,7 +302,7 @@ function run(ctx,session,topic,learn,d,committed) {
     trigger.innerHTML=icon('hint')+say(holder.hidden?'decide.hint':'decide.hide');
     if(!holder.hidden&&!holder.firstChild){
       if(!window.MCSGuides){holder.textContent=t('decide.hint.empty');return;}
-      await MCSGuides.hint(holder,id,list[state.index].id);
+      await MCSGuides.hint(holder,id,list[state.index].id,{expanded:preview&&tier===1});
       if(!holder.isConnected)return;
     }
     // The reference pack has its own accessible control. Only one disclosure is needed.

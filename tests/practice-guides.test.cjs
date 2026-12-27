@@ -310,6 +310,28 @@ test('a summary is opt-in, language-aware, non-submitting and dismissible with E
   }
   assert.equal(f.requests.length,2,'reuses both local resources');
 });
+test('beginner practice opens the hint without moving focus or scrolling away from the question', async()=>{
+  for(const locale of ['th-TH','en-US']){
+    const f=fixture(), slot=f.slot(), qid='AR-001-Q1';
+    f.window.McsLocale.locale=locale;
+    f.document.activeElement=f.document.body;
+    f.window.scrollBy=()=>assert.fail('initial expansion must preserve the question position');
+    await f.api.hint(slot,'AR-001',qid,{expanded:true});
+    const flip=slot.find('guide-flip'), panel=slot.find('guide-clue');
+    assert.equal(flip.attrs['aria-expanded'],'true');
+    assert.equal(panel.hidden,false);
+    assert.equal(panel.find('guide-thought-title').children[1].textContent,cards.hints[qid][locale.slice(0,2)]);
+    assert.ok(panel.find('guide-rule'));
+    assert.equal(f.document.activeElement,f.document.body);
+    flip.click();
+    assert.equal(panel.hidden,true);
+    assert.equal(flip.attrs['aria-expanded'],'false');
+    flip.click();
+    assert.equal(panel.hidden,false);
+    slot.onkeydown({key:'Escape'});
+    assert.equal(panel.hidden,true);
+  }
+});
 test('every card shows its full neutral rule list and the right source in both languages',async()=>{
   const f=fixture();
   for(const [id,entry] of Object.entries(cards.hints)) for (const lang of ['th','en']) {
