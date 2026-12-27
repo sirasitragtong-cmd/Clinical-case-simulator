@@ -130,7 +130,9 @@ async function loadCase(ctx,learn) {
       const session=await A.service().openCase(route.id);
       if(!live())return;
       if(!session.data.questions?.length)throw Error('empty');
-      run(ctx,session,topic,false,d);
+      const locked=d?.id===route.id && d.locked.length===session.data.questions.length && d.locked.every(Boolean);
+      const past=locked && session.recover ? await A.history(true) : null;
+      if(live())run(ctx,session,topic,false,d,past?.items?.find(item=>item.topic.id===route.id));
     }catch(err){
       if(!live())return;
       root.innerHTML=notice({title:t('play.fail'),text:t('lib.need'),actions:button(say('retry'),'retry')+link(say('lib.back'),'library')});
@@ -145,7 +147,7 @@ async function loadCase(ctx,learn) {
   }
   await begin();
 }
-function run(ctx,session,topic,learn,d) {
+function run(ctx,session,topic,learn,d,committed) {
   const {root,live}=ctx, data=session.data, id=data.id, entry=caseEntry(id);
   const list=data.questions, total=list.length, rows=annotated(data,learn);
   if(!learn&&!A.myLevel())MCSLevels.set(1,'manual');
@@ -166,6 +168,7 @@ function run(ctx,session,topic,learn,d) {
   const back=ctx.from==='library'?'library':ctx.from==='me'?'progress':'home';
   const subject=store.subject();
   let busy=false,failed=!per&&state.locked.length===total&&state.locked.every(Boolean),saved=true,done=false,reply='',filter='ask';
+  if(failed)state.pendingAt=d.pendingAt??d.at;
   const labels={ask:learn?'learn.ask':'ask.'+(entry.speaker||'patient'),measure:'ask.measure',document:'ask.document'};
   const groups=Object.keys(labels).filter(k=>rows.some(r=>r.meta.kind===k));
   filter=groups[0];
@@ -222,6 +225,7 @@ function run(ctx,session,topic,learn,d) {
       </section>
       <section class="interact"><h2>${say(learn?'learn.ask':'ask.title')}</h2>
         ${learn?'':`<form class="searchbar" data-ask-form><input autocomplete="off" maxlength="130" aria-label="${say('ask.type')}" name="q" placeholder="${say('ask.example')}">${button(icon('ask')+say('ask.send'),'ask-send','btn light').replace('type="button"','type="submit"')}</form>
+          <small id="ask-needed" class="ask-needed" hidden>${say('ask.need')}</small>
           ${candidates?`<div class="row between"><p role="status">${say('ask.choose',{n:candidates.length})}</p>${button(say('ask.reset'),'all-questions','text-btn')}</div>`:
             `<div class="seg">${groups.map(g=>button(icon(g)+say(labels[g]),'group','segment',`data-group="${g}" aria-pressed="${filter===g}"`)).join('')}</div>
             <p class="quiet">${say(!unseen.length?'ask.complete':preferred>=0?'ask.hint':'ask.optional')}</p>`}`}
@@ -229,6 +233,12 @@ function run(ctx,session,topic,learn,d) {
         ${footer(button(say('ask.go'),'to-decide','btn primary',learn&&unseen.length?'disabled aria-describedby="need-ask"':''),learn&&unseen.length?`<small id="need-ask">${say(state.asked.length?'learn.more':'learn.need')}</small>`:'')}
       </section></div>${chart(data,rows,state.index,learn)}`,target,focus);
     const messages=$('.transcript',root);messages.scrollTop=messages.scrollHeight;
+    const input=$('[data-ask-form] input',root);
+    if(input)input.oninput=()=>{
+      if(!input.value.trim())return;
+      $('#ask-needed',root).hidden=true;
+      input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby');
+    };
     if(!focus&&!typed){
       const targetBtn=$(learn?MCSTutorial.steps[target].target:'[data-act="ask"][data-row="'+state.asked.at(-1)+'"]',root);
       if(targetBtn)targetBtn.focus({preventScroll:true});
@@ -258,7 +268,7 @@ function run(ctx,session,topic,learn,d) {
           transcript.scrollTop=start;
         }
         const output=$('.profile-pic p',root);
-        if(output)output.textContent+=' · '+tt('พบ '+matched.length+' เรื่อง',matched.length+' matches');
+        if(output)output.textContent+=' / '+tt('พบ '+matched.length+' เรื่อง',matched.length+' matches');
       }
       if(typed){
         // On small screens returning focus to the input would reopen the keyboard over the answers.
@@ -324,7 +334,9 @@ function run(ctx,session,topic,learn,d) {
       page(`<article class="notice"><div class="notice-art">${art.scout('read')}</div><h1>${say('learn.done')}</h1><p>${tt('ใช้วิธีเดียวกันกับเคสผู้ป่วยได้เลย','You’re ready to try a patient case.')}</p><div class="notice-actions">${button(say(learnedBefore?'learn.return':'learn.next'),'finish')}${button(say('learn.replay'),'replay','btn light')}</div></article>`,6);
       return;
     }
+    const retrying=failed && session.recover && topic.source==='remote';
     busy=true; failed=false;
+    if(topic.source==='remote')state.pendingAt??=Date.now();
     // The final choice must be immutable while the server is processing the attempt.
     const picks=state.picks.slice(0,total);
     const field=$('.options',root);if(field)field.disabled=true;
@@ -333,21 +345,36 @@ function run(ctx,session,topic,learn,d) {
     const submit=$('[data-act=continue],[data-submit]',root);if(submit)submit.textContent=t('decide.sending');
     try{
       if(topic.source==='remote'&&!navigator.onLine)throw Error('offline');
-      const outcome=await session.finish(picks.slice());
-      if(store.subject()!==subject)return;
-      done=true;
-      if(store.draft.get()?.id===id)store.draft.clear();
-      const earned=outcome.key.questions.map((q,i)=>q.options.some(o=>o.correct&&o.key===picks[i]));
-      store.results.add({id,earned,picks,at:Date.now(),first:outcome.first});
-      store.day.addSet(id,Date.now());A.forget();
-      if(!live())return;
-      state.step='summary';
-      summary(outcome,earned);
+      // A direct case link can open before the first history read. The write may
+      // have succeeded even though the confirmation or review failed to arrive.
+      if(retrying){
+        const history=await A.history(true);
+        if(!live()||store.subject()!==subject)return;
+        const prior=history.items?.find(item=>item.topic.id===id);
+        const outcome=prior&&session.recover(prior,picks,state.pendingAt);
+        if(outcome){complete(outcome,picks,true);return;}
+      }
+      const outcome=await session.finish(picks.slice(),state.pendingAt);
+      complete(outcome,picks);
     }catch(error){
       if(!live())return;
       if(done){root.innerHTML=notice({title:t('sum.fail'),actions:link(say('sum.first'),'progress','btn primary')});return;}
       failed=true;busy=false;state.step='decide';decide();
     }
+  }
+  function complete(outcome,picks,restored=false){
+    if(done||store.subject()!==subject)return;
+    done=true;busy=false;failed=false;
+    const draft=store.draft.get();
+    if(draft?.id===id&&draft.locked.every(Boolean)&&draft.picks.every((v,i)=>v===picks[i]))store.draft.clear();
+    const earned=outcome.key.questions.map((q,i)=>q.options.some(o=>o.correct&&o.key===picks[i]));
+    const at=restored?state.pendingAt:Date.now();
+    const kept=store.results.add({id,earned,picks,at,first:outcome.first});
+    store.day.addSet(id,at);
+    if(!restored)A.forget();
+    if(!live())return;
+    state.step='summary';
+    summary({...outcome,persisted:outcome.persisted!==false&&kept},earned);
   }
   function summary({key,first,levelChange:delta,persisted},earned){
     const n=earned.filter(Boolean).length, m=earned.length;
@@ -366,7 +393,7 @@ function run(ctx,session,topic,learn,d) {
     Promise.all([A.topics(),A.history()]).then(([catalog,h])=>{
       if(!live()||!done)return;
       const items=h.items.some(x=>x.topic.id===id)?h.items:[{topic,clinical:key,earned,at:{toMillis:Date.now}},...h.items];
-      const next=A.chosen(catalog,items,A.myLevel(),id);
+      const next=A.chosen(catalog,A.planning({...h,items}),A.myLevel(),id);
       const target=catalog.find(x=>x.id===next?.id);
       if(target) $('#suggestion',root).innerHTML=`<div><strong>${esc(heading(target))}</strong><p data-reason="${esc(next.reason.code)}">${esc(A.reasonText(next.reason))}</p></div>${link(say(target.caseType==='integrated'?'home.take':'lib.open'),'training/'+target.id,'btn primary',`data-next-case="${target.id}" data-act="next-patient"`)}`;
     }).catch(()=>{});
@@ -405,7 +432,11 @@ function run(ctx,session,topic,learn,d) {
     if(!e.target.matches('[data-ask-form]'))return;
     e.preventDefault();
     const input=e.target.elements.q;
-    if(!input.value.trim()){input.focus();A.announce(t('ask.need'));return;}
+    if(!input.value.trim()){
+      $('#ask-needed',root).hidden=false;
+      input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby','ask-needed');
+      input.focus();A.announce(t('ask.need'));return;
+    }
     // Typed text stays in this form. Persist only indices of disclosed rows, like a button tap.
     if(typeof MCSCaseMap.find==='function'){
       const hit=MCSCaseMap.find(id,data.patientProfile,input.value);
@@ -429,6 +460,10 @@ function run(ctx,session,topic,learn,d) {
   root.addEventListener('click',click);
   root.addEventListener('submit',submit);
   ctx.onLeave(()=>{root.removeEventListener('click',click);root.removeEventListener('submit',submit);});
+  if(failed&&committed){
+    const outcome=session.recover(committed,state.picks,state.pendingAt);
+    if(outcome){complete(outcome,state.picks.slice(),true);return;}
+  }
   render();
 }
 screens.play=ctx=>loadCase(ctx,false);

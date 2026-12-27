@@ -126,7 +126,7 @@
     'reason.level': ['เคสนี้ตรงกับระดับ{level}ของคุณ', 'This case matches your level ({level}).'],
     'reason.stretch': ['ทำเคสระดับ{level}ครบแล้ว ลองยากขึ้นอีกนิด', 'You’ve finished all the {level} cases. Try a harder one.'],
     'reason.down': ['ทวนพื้นฐานก่อนกลับไปฝึกระดับ{level}', 'Brush up before returning to {level}.'],
-    'reason.new': ['ลองเรื่องที่คุณยังไม่เคยฝึก', 'Try a topic you haven’t practiced yet.'],
+    'reason.new': ['ลองเคสที่คุณยังไม่เคยทำ', 'Try a case you haven’t done yet.'],
     'reason.repeat': ['เล่นซ้ำได้ คะแนนครั้งแรกยังอยู่', 'Replay without changing your first score.'],
     'reason.all': ['ครบทุกเคสแล้ว เลือกเคสที่อยากทวนได้เลย', 'All cases complete. Pick one to revisit.'],
     'today.title': ['ฉลากฝึกวันนี้', 'Today’s practice label'],
@@ -143,6 +143,7 @@
 
     /* Saving, leaving, and starting a different case */
     'guest.title': ['ก่อนเล่นเคสออนไลน์', 'Before you play online'],
+    'guest.disconnected': ['ถ้ายังไม่ได้เข้าสู่ระบบ ผลที่เล่นออฟไลน์จะอยู่กับผู้เยี่ยมชมในเครื่องนี้', 'When you play offline before signing in, your results stay with the guest on this device.'],
     'guest.online': ['ผลครั้งแรกของผู้เยี่ยมชมจะอยู่ออนไลน์ถาวร ล้างข้อมูลในเครื่องก็ลบไม่ได้', 'Your first guest result stays online permanently. Clearing this device won’t erase it.'],
     'guest.tab': ['ปิดแท็บแล้วอาจดูผลไม่ได้อีก ถ้าอยากเก็บผลในบัญชี ให้เข้าสู่ระบบก่อนเล่น', 'You may lose access when you close this tab. Sign in first to save results to your account.'],
     'guest.play': ['เล่นแบบผู้เยี่ยมชม', 'Play as a guest'],
@@ -391,7 +392,8 @@
     'clear.body': ['ล้างเฉพาะข้อมูล MCS ของคุณในเครื่องนี้ กู้คืนจากเครื่องไม่ได้', 'This clears only your MCS data on this device. You can’t undo it here.'],
     'clear.guest': ['ข้อมูลผู้เยี่ยมชมในเครื่องนี้จะหาย รวมถึงเคสที่เล่นค้างไว้', 'Guest data on this device will be lost, including any unfinished case.'],
     'clear.online': ['ผลที่บันทึกออนไลน์ไว้จะไม่ถูกลบ', 'Your online results won’t be deleted.'],
-    'clear.member': ['คุณจะยังอยู่ในระบบและระดับของบัญชีจะคงเดิม', 'You’ll stay signed in and keep your account level.'],
+    'clear.member': ['คุณจะยังอยู่ในระบบและระดับจะคงเดิม ยอดรวมอาจลดลงเมื่อคำนวณจากผลที่เหลือ', 'You’ll stay signed in and keep your level. Totals may decrease when recalculated from the remaining results.'],
+    'clear.shared': ['ผลออนไลน์อาจยังแสดงในแท็บนี้ ถ้าใช้เครื่องร่วมกัน ให้ปิดแท็บนี้ด้วย', 'Online results may still appear in this tab. Close it when you leave a shared device.'],
     'clear.keep': ['เก็บข้อมูลไว้', 'Keep data'],
     'clear.confirm': ['ล้างข้อมูลในเครื่องนี้', 'Clear data on this device'],
     'clear.busy': ['กำลังล้างข้อมูลในเครื่อง', 'Clearing data on this device'],

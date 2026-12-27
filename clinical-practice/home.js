@@ -5,14 +5,21 @@ const {screens, $, art, icon, pick, say, esc, t, button, link, store, room, fact
 const tt=(th,en)=>pick([th,en]);
 const open=(id,quick=false)=>{ A.quick=quick?id:null; go('training/'+id); };
 const localOnly=()=>window.MCSPreview===true;
-const chosen = (list, items, level, last, skip=[]) => {
-  const available=list.filter(x=>navigator.onLine || x.source==='local');
-  return MCSCoach.next({catalog:available,items,level:level||1,last,skip,now:Date.now()});
+// Cached rows can guide practice even when the matching online chart is unavailable.
+// Keep them separate from screens that need the full question or the official score.
+const planning = h => {
+  const saved=store.results.list(), recent=h.items[0];
+  const last=saved.length && (!recent || saved[0].last.at>=recent.at.toMillis()) ? saved[0].id : recent?.topic.id;
+  return {items:MCSCoach.merge(h.items,saved),last,online:navigator.onLine&&!h.remoteFailed&&!h.failed};
+};
+const chosen = (list, plan, level, last=plan.last) => {
+  const available=list.filter(x=>plan.online || x.source==='local');
+  return MCSCoach.next({catalog:available,items:plan.items,level:level||1,last,now:Date.now()});
 };
 const reviewQueue = items=>MCSCoach.missed(items,{review:store.review.all(),now:Date.now()});
 const offline = (list,failed=false)=>localOnly() ? '' : !A.isOnline(list) || failed ?
   `<aside role="status" class="alert">${icon('info')}<span>${failed && A.isOnline(list)?say('me.history.partial'):say('home.offline',{n:list.length})}</span>${button(say('reconnect'),'reconnect','text-btn')}</aside>`:'';
-Object.assign(A,{tt,open,chosen,reviewQueue,localOnly,offline});
+Object.assign(A,{tt,open,planning,chosen,reviewQueue,localOnly,offline});
 A.main.addEventListener('click',event=>{
   if(event.target.closest('[data-act=reconnect]')){A.forget();A.topics(true).then(()=>A.show(true),()=>A.show(true));}
 });
@@ -35,14 +42,17 @@ screens.home=async ctx=>{
   if(!ctx.live())return;
   const d=store.draft.get(), items=hist.items, lvl=myLevel();
   const draft=list.find(t=>t.id===d?.id);
-  const first=!draft && !lvl && !items.length;
-  const next=chosen(list,items,lvl,items[0]?.topic.id);
+  const plan=planning(hist);
+  const first=!draft && !lvl && !plan.items.length;
+  const next=chosen(list,plan,lvl);
+  const cleared=A.cleared;
+  A.cleared=null;
   const queue=[next,...(next?.alternatives||[])].filter(Boolean);
   let pos=0;
   function draw(){
     const part=daypart(), suggestion=queue[pos];
     const topic=draft||list.find(x=>x.id===suggestion?.id);
-    if(!topic) {root.innerHTML=A.notice({title:t('home.empty'),actions:link(say('home.pick'),'library')});return;}
+    if(!topic) {root.innerHTML=A.notice({title:t('home.empty'),actions:link(say('home.pick'),'library')})+offline(list,hist.remoteFailed);return;}
     const line=draft?say('home.resume.note',{n:d.locked?.filter?.(Boolean)?.length??d.picks?.filter(Boolean).length??0,m:topic.questionCount}):esc(A.reasonText(suggestion.reason));
     const intro=first?`<h1>${tt('เข้าเวรร้านยา','Pharmacy shift')}</h1><p class="intro">${say('first.body')}</p>
       ${button(icon('play')+say('first.start'),'start-tutorial','btn primary big')}
@@ -53,9 +63,10 @@ screens.home=async ctx=>{
       <div class="row sub">${!draft&&queue.length>1?button(icon('refresh')+say('home.swap'),'swap-patient','text-btn'):''}${link(say('home.pick'),'library','text-btn')}</div>`;
     const others=queue.filter(q=>q.id!==topic.id).map(q=>q.id);
     const shift=`<span class="shift">${icon({morning:'sun',afternoon:'noon',night:'moon'}[part])}${say('shift.'+part)}</span>`;
-    root.innerHTML=`<div class="lobby"><section class="counter" data-next-case="${esc(topic.id)}">
+    root.innerHTML=`<div class="lobby">${cleared?`<aside role="status" class="alert" data-cleared>${esc(cleared)}</aside>`:''}<section class="counter" data-next-case="${esc(topic.id)}">
       <div class="shop">${room({id:topic.id,queue:others,place:first?'shop':undefined,mood:first?'happy':undefined,walking:pos>0})}${shift}</div>
       <div class="ticket">${intro}</div></section>${offline(list,hist.remoteFailed)}
+      ${!localOnly()&&!A.identity.signedIn&&(!navigator.onLine||!A.isOnline(list))?`<p class="quiet">${say('guest.disconnected')}</p>`:''}
       ${daily(items)}
       <div class="row footlinks">${lvl?link(A.dose(lvl)+esc(levelName(lvl)),'progress','text-btn'):''}
         ${!first?link(icon('book')+say('learn.title'),'learn','text-btn'):''}
@@ -91,7 +102,8 @@ screens.start=ctx=>{
       const existing=store.draft.get();
       if(existing){go('home');return;}
       const local=list.filter(x=>x.source==='local');
-      const target=chosen(!h.items.length&&local.some(x=>A.tier(x)===level)?local:list,h.items,level,h.items[0]?.topic.id);
+      const plan=planning(h);
+      const target=chosen(!plan.items.length&&local.some(x=>A.tier(x)===level)?local:list,plan,level);
       if(target) open(target.id,true);else go('library');
     }catch{if(ctx.live())ctx.root.innerHTML=A.notice({title:t('home.fail'),actions:button(say('retry'),'reload-screen')});}
   };

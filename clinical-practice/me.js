@@ -4,9 +4,11 @@ const A=window.MCSApp;
 const {$,$$,screens,art,icon,say,t,tt,esc,store,heading,levelName,skillName,dose,button,link,wait,notice,go}=A;
 A.clearLocal=async()=>{
   const counts=store.summary(),who=store.subject();
-  if(!await A.confirm({title:t('clear.title'),text:[t('clear.count',counts),t('clear.body'),t(who?'clear.member':'clear.guest'),A.localOnly()?'':t('clear.online')].join(' '),yes:t('clear.confirm'),no:t('clear.keep'),danger:true})||store.subject()!==who)return;
+  const shared=!who&&!A.localOnly()?t('clear.shared'):'';
+  if(!await A.confirm({title:t('clear.title'),text:[t('clear.count',counts),t('clear.body'),t(who?'clear.member':'clear.guest'),A.localOnly()?'':t('clear.online'),shared].filter(Boolean).join(' '),yes:t('clear.confirm'),no:t('clear.keep'),danger:true})||store.subject()!==who)return;
   const ok=store.clearDevice();A.forget();A.motion();A.announce(t(ok?'clear.done':'clear.fail'));
   if(!ok){const message=document.createElement('p');message.role='alert';message.className='alert';message.textContent=t('clear.fail');A.main.prepend(message);message.scrollIntoView();return;}
+  A.cleared=[t('clear.done'),shared].filter(Boolean).join(' ');
   if(A.route.screen==='home')A.show(true);else go('home');
 };
 function historyList(h){
@@ -30,8 +32,9 @@ function achievements(h){
 function nextAction(list,h,level) {
   const draft=store.draft.get();
   const open=list.find(c=>c.id===draft?.id);
-  const first=!open&&!level&&!h.items.length;
-  const next=first||open?null:A.chosen(list,h.items,level,h.items[0]?.topic.id);
+  const plan=A.planning(h);
+  const first=!open&&!level&&!plan.items.length;
+  const next=first||open?null:A.chosen(list,plan,level);
   const target=open||list.find(c=>c.id===next?.id);
   const review=A.reviewQueue(h.items);
   const due=review.filter(q=>q.dueNow).length;
@@ -73,12 +76,12 @@ function levelPanel(level,h,list){
   </section>`;
 }
 function skills(h,list,level){
-  const p=MCSCoach.profile(h.items), draftId=store.draft.get()?.id;
+  const plan=A.planning(h),p=MCSCoach.profile(plan.items), draftId=store.draft.get()?.id;
   const rows=p.skills.filter(s=>s.total>0).sort((a,b)=>Number(b.id===p.weakest)-Number(a.id===p.weakest));
   const unit=s=>{
-    const focus=MCSCoach.forSkill({skill:s.id,items:h.items,catalog:list,level:level||1,draftId,online:navigator.onLine,last:h.items[0]?.topic.id});
+    const focus=MCSCoach.forSkill({skill:s.id,...plan,catalog:list,level:level||1,draftId});
     const topic=focus&&list.find(x=>x.id===focus.id);
-    const score=say('me.skill',{n:s.right,m:s.total})+(s.pct!==null?` · ${s.pct}%`:'');
+    const score=say('me.skill',{n:s.right,m:s.total})+(s.pct!==null?` (${s.pct}%)`:'');
     const skill=esc(skillName(s.id));
     const text=`<span class="skill-row"><strong>${skill}</strong><span>${score}</span></span>`;
     const meter=s.pct===null?'':`<progress aria-label="${say('sr.score',{skill:skillName(s.id),n:s.right,m:s.total})}" value="${s.right}" max="${s.total}"></progress>`;
@@ -89,8 +92,8 @@ function skills(h,list,level){
     return `<details class="skill" name="skill-practice" data-skill="${s.id}" ${active?'open':''}>
       <summary>${text}${meter}</summary>
       <div class="skill-pick">${active?`<span>${icon('hint')}${tt('แนะนำให้ฝึกเพิ่ม','Suggested focus')}</span>`:''}
-        <b>${esc(heading(topic))}</b><small>${esc(levelName(A.tier(topic)))} · ${count}</small>
-        ${link(label+icon('chevron'),'training/'+topic.id,'text-btn',`data-practise="${s.id}" aria-label="${label} · ${skill}"`)}
+        <b>${esc(heading(topic))}</b><small>${esc(levelName(A.tier(topic)))} / ${count}</small>
+        ${link(label+icon('chevron'),'training/'+topic.id,'text-btn',`data-practise="${s.id}" aria-label="${label} (${skill})"`)}
       </div></details>`;
   };
   return `<section class="sheet skill-sheet"><h2>${say('me.skills')}</h2>${rows.length?
@@ -106,6 +109,7 @@ function settings(){
     ${link(icon('play')+say('me.learn'),'learn','text-btn','data-act="start-tutorial"')}
     ${A.localOnly()?'':`${link(icon('user')+say(A.identity.signedIn?'account.me':'account.in'),A.identity.signedIn?'online-account':'online-login','text-btn')}${link(icon('trophy')+say('me.arena'),'competition','text-btn')}<mcs-survey menu></mcs-survey>`}
     <p class="quiet">${A.localOnly()?tt('บันทึกผลทดลองในเบราว์เซอร์นี้เท่านั้น','Preview results are stored in this browser only.'):esc(A.identity.signedIn?t('clear.online'):guestNote)}</p>
+    ${!A.localOnly()&&A.identity.signedIn?`<p class="quiet">${esc(A.pick(store.notes.member))}</p>`:''}
     ${button(icon('trash')+say('me.clear'),'clear','text-btn danger-text')}</section>`;
 }
 screens.me=async ctx=>{

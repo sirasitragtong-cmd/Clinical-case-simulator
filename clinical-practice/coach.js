@@ -5,7 +5,7 @@
   const DAY = 86400000, THAI = 25200000;
   const ENOUGH = 4;            // answers in one skill before a percentage is fair
   const GOOD = 80, POOR = 50;  // the same 80% and 50% as the level rules in levels.js
-  // Days to wait: after correcting a mistake, then after each successful scheduled review.
+  // Days to wait: after a mistake was corrected, then after each right answer on time. The one after the last wait means it is remembered.
   const schedule = Object.freeze([1, 3, 7]);
 
   // ---------- skills ----------
@@ -95,10 +95,22 @@
       if (rows.has(id) && rows.get(id).at <= at) continue;
       const asked = item.clinical?.questions, set = SETS.get(id);
       const right = item.earned.filter(Boolean).length;
-      rows.set(id, {id, at, right, total: item.earned.length, earned: item.earned.map(Boolean), topic: item.topic || {id},
+      rows.set(id, {id, at, right, total: item.earned.length, earned: item.earned.map(Boolean), topic: item.topic || {id}, asked: asked || [],
         asks: item.earned.map((_, i) => asked?.[i]?.domain ? skillOf(asked[i].domain) : set?.asks[i] || null)});
     }
     return [...rows.values()].sort((a, b) => b.at - a.at);
+  }
+  // Joins history() with what this browser remembers (MCSStore.results.list()). A guest is new to the database in every tab, and a member can be offline,
+  // but the first result of a case still counts. Results that only the browser has come without question text, so there is nothing to review.
+  function merge(items, saved) {
+    const firsts = new Map((Array.isArray(saved) ? saved : []).filter(s => s?.id && Array.isArray(s.first?.earned)).map(s => [s.id, s.first]));
+    const from = ({earned, at}) => ({earned, at: {toMillis: () => at}, first: {toMillis: () => at}});
+    const list = (Array.isArray(items) ? items : []).map(item => {
+      const id = item?.topic?.id, mine = firsts.get(id);
+      firsts.delete(id);
+      return mine && mine.at < millis(item.first ?? item.at) && String(mine.earned) !== String(item.earned) ? {...item, ...from(mine)} : item;
+    });
+    return [...list, ...[...firsts].map(([id, first]) => ({topic: {id}, clinical: null, ...from(first)}))];
   }
   const under = (r, pct) => r.right * 100 < pct * r.total;
   const share = r => r.right / r.total;
@@ -121,7 +133,7 @@
 
   // ---------- next case ----------
   const idOf = value => typeof value === 'string' ? value : value?.id || value?.topic?.id || null;
-  // Full patient cases first, then sets on this device, then the order of the case list.
+  // Full patient cases first, then sets on this device (answers after every question), then the order of the case list.
   const usual = (a, b) => (b.whole - a.whole) || (b.local - a.local) || (a.order - b.order);
 
   // Takes the most common topic early enough that it never has to appear twice in a row later.
@@ -142,13 +154,19 @@
     const rows = results(items), done = new Set(rows.map(r => r.id));
     const card = id => cards.find(c => c.id === id);
     // When one source did not load (offline), its sets still count as waiting, so "all done" is never said too early.
-    const missing = (typeof window !== "undefined" && window.MCSPreview ? [] : [...SETS.values()]).filter(s => !card(s.id) && !cards.some(c => c.local === s.local));
+    const all = typeof window !== 'undefined' && window.MCSPreview ? [] : [...SETS.values()]; // the offline preview has the local sets only
+    const missing = all.filter(s => !card(s.id) && !cards.some(c => c.local === s.local));
     const waiting = tier => [...cards, ...missing].some(c => !done.has(c.id) && (!tier || c.tier === tier));
 
     const lastId = idOf(last) || rows[0]?.id || null;
     const lastTopic = lastId && (card(lastId) || describe(rows.find(r => r.id === lastId)?.topic || {id: lastId})).topic;
-    const skipped = new Set([...(skip || [])].map(idOf).filter(Boolean));
     const open = cards.filter(c => !done.has(c.id));
+    // Cases that were swapped away. Once all of them were, a new round starts, without the one that was refused just now.
+    const skipped = new Set(), offer = open.length ? open : cards.filter(c => c.id !== lastId);
+    for (const id of [...(skip || [])].map(idOf).filter(Boolean)) {
+      if (offer.every(c => c.id === id || skipped.has(c.id))) skipped.clear();
+      skipped.add(id);
+    }
 
     if (!open.length) {
       // Every set in the list is done: walk through all of them, lowest first score first, so a replay never sticks to one case.
@@ -166,7 +184,7 @@
       const from = tour.findIndex(c => c.id === lastId) + 1;
       const queue = [...tour.slice(from), ...tour.slice(0, from)];
       const fresh = queue.filter(c => c.id !== lastId && !skipped.has(c.id));
-      const best = fresh.find(c => c.topic !== lastTopic) || fresh[0] || queue.find(c => c.id !== lastId) || queue[0];
+      const best = fresh.find(c => c.topic !== lastTopic) || fresh[0] || queue[0];
       return {
         id: best.id, reason: {code: waiting() ? 'repeat' : 'all-done'},
         alternatives: fresh.filter(c => c !== best).slice(0, 3).map(c => ({id: c.id, reason: {code: 'repeat'}}))
@@ -174,7 +192,7 @@
     }
 
     const weak = weakOf(tally(rows)), poor = r => Boolean(r) && under(r, POOR);
-    const tierOf = r => card(r.id)?.tier || r.topic?.tier || SETS.get(r.id)?.tier || here;
+    const tierOf = r => card(r.id)?.tier || r.topic.tier || SETS.get(r.id)?.tier || here;
     const [newest, second] = rows;
     // The level above yours where you just had a hard time, or 0.
     const hard = !poor(newest) ? 0 : tierOf(newest) > here ? tierOf(newest) : poor(second) && tierOf(second) > here ? tierOf(second) : 0;
@@ -206,8 +224,7 @@
       return (tier < here && training(tier)) || [usualPick(tier), {code: 'new-topic'}];
     }
 
-    const lately = [...skipped].pop();
-    const free = [open.filter(c => !skipped.has(c.id)), open.filter(c => c.id !== lately), open].find(list => list.length);
+    const free = [open.filter(c => !skipped.has(c.id)), open].find(list => list.length);
     const avoid = new Set([lastTopic]), trained = new Set();
     const [best, reason] = pick(free, avoid, trained);
     // Other choices come from the same rules, with another topic and another weak skill each time.
@@ -223,35 +240,38 @@
     return {id: best.id, reason, alternatives};
   }
 
-  // Let the player correct a mistake immediately. Correct reviews unlock on the Thai calendar.
-  function missed(items, {review = {}, now = Date.now()} = {}) {
-    const out = [];
+  // ---------- review rounds ----------
+  const dayOf = ms => Math.floor((ms + THAI) / DAY);
+  // A missed question can be corrected at once. Each right answer on time then gives it a rest of 1, 3 and 7 Thai days,
+  // and the next one takes it off the list. A new miss starts over. review = MCSStore.review.all().
+  function missed(items, {review = null, now = Date.now()} = {}) {
+    const today = dayOf(now), out = [];
     for (const row of results(items)) row.earned.forEach((ok, index) => {
-      if (ok) return;
+      if (ok || !row.asked[index]) return; // only questions whose text is here, so every entry can be shown
       const key = row.id + '#' + index, saved = review?.[key];
       const stage = Number.isInteger(saved?.stage) && saved.stage > 0 && Number.isFinite(saved.at) ? saved.stage : 0;
       if (stage > schedule.length) return;
-      const due = stage ? (Math.floor((saved.at+THAI)/DAY) + schedule[stage-1])*DAY - THAI : row.at;
-      out.push({key, caseId: row.id, index, stage, due, dueNow: !stage || due <= now});
+      // A date from a clock that was wrong does not hold the question back.
+      const due = !stage ? Math.min(row.at, now) : (dayOf(saved.at) > today + 1 ? today : dayOf(saved.at) + schedule[stage - 1]) * DAY - THAI;
+      out.push({key, caseId: row.id, index, due, dueNow: due <= now, stage, inDays: Math.max(0, dayOf(due) - today)});
     });
-    return out.sort((a,b) => a.due - b.due);
+    return out.sort((a, b) => a.due - b.due);
   }
-  // A learner can deliberately practise a particular skill, independently of auto-selection.
-  function forSkill({skill, catalog=[], items=[], level=1, last, draftId, online=true}) {
-    if(!skills.some(s=>s.id===skill))return null;
-    const available=catalog.filter(c=>(online || c.source==='local') && mix(c.id)[skill]);
-    if(!available.length)return null;
-    const done=new Set(items.map(row=>row.topic?.id));
-    const fresh=available.filter(c=>!done.has(c.id));
-    const open=available.find(c=>c.id===draftId);
-    const candidates=fresh.length?fresh:available;
-    const distance=c=>Math.abs(describe(c).tier-level);
-    const nearest=Math.min(...candidates.map(distance));
-    const near=candidates.filter(c=>distance(c)===nearest);
-    const picked=open?.id||next({catalog:near,items,level,last})?.id;
-    return picked ? {id:picked,count:mix(picked)[skill],resume:!!open,replay:!open&&done.has(picked)} : null;
+
+  // ---------- a case for one skill that the player picked ----------
+  // The unfinished one first, then one that was not done yet, as near to the level as possible.
+  function forSkill({skill, catalog, items, level, last = null, draftId = null, online = true} = {}) {
+    if (!skills.some(s => s.id === skill)) return null;
+    const here = [1, 2, 3].includes(level) ? level : 1, done = new Set((Array.isArray(items) ? items : []).map(item => item?.topic?.id));
+    const fits = (Array.isArray(catalog) ? catalog : []).filter(c => c?.id && (online || c.source === 'local') && mix(c.id)[skill]);
+    if (!fits.length) return null;
+    const open = fits.find(c => c.id === draftId), fresh = fits.filter(c => !done.has(c.id)), list = fresh.length ? fresh : fits;
+    const far = c => Math.abs(describe(c).tier - here), least = Math.min(...list.map(far));
+    const id = open ? open.id : next({catalog: list.filter(c => far(c) === least), items, level: here, last}).id;
+    return {id, count: mix(id)[skill], resume: Boolean(open), replay: !open && done.has(id)};
   }
-  const api = Object.freeze({skills, skillOf, mix, profile, next, missed, schedule, forSkill});
+
+  const api = Object.freeze({skills, skillOf, mix, merge, profile, next, missed, forSkill, schedule});
   if (typeof window !== 'undefined') window.MCSCoach = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

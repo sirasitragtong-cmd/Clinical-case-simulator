@@ -74,7 +74,14 @@
     let record=source.get(node);
     const prev=record?.get(key);
     const original=prev?.last===str?prev.original:str;
-    const next=lookup(original);
+    // Format only the fixed interface labels, keeping the source for language switches.
+    // Leave all clinical text, document titles and publisher names intact.
+    let next=lookup(original);
+    if(!key && next.includes('·')){
+      const owner=node.parentElement;
+      if(owner?.matches?.('.mcs-fb-eyebrow'))next=locale===en?'MCS account':'บัญชี MCS';
+      else if(owner?.matches?.('.guide-intro > p,.guide-review-status'))next=next.replaceAll(' · ', ' / ');
+    }
     if(!prev && next===str)return;
     if(!record)source.set(node,record=new Map());
     record.set(key,{original,last:next});

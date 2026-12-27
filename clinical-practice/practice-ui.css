@@ -371,3 +371,33 @@ progress::-moz-progress-bar{background:var(--green)}
   .profile .level-tools .btn{padding-inline:12px}
   .profile .level-tools .text-btn{padding-inline:5px}
 }
+
+/* Keep instructions and reference links readable and tappable on narrow screens. */
+.account-note{max-width:36rem;width:92%;margin:20px auto 0;padding:14px 18px;border-radius:14px;background:var(--sky);color:var(--ink);font-size:15px;line-height:1.65}
+.account-note:not([hidden])+#mcs-online-account{margin-top:12px}
+#mcs-online-account :is(.mcs-fb-eyebrow,.mcs-fb-foot,.mcs-fb-badge){font-size:14px;line-height:1.55}
+#mcs-online-account .mcs-fb-links a{min-height:44px}
+.ask-needed{color:#963b11;line-height:1.6;font-weight:600}
+.searchbar input[aria-invalid=true]{border-color:#a73b16}
+.lobby .ticket .sub{gap:8px;margin-top:0}
+.lobby .footlinks,.summary .row{row-gap:10px;column-gap:12px}
+.choose>.choices+.text-btn{margin-top:12px}
+.guide-paper .guide-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;color:var(--muted)}
+.guide-paper .guide-meta span{color:var(--teal);font-weight:600}
+.guide-paper .guide-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#main .guide-paper .guide-actions .guide-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:12px;max-width:100%;overflow-wrap:anywhere}
+#main .guide-paper .guide-actions .guide-link .ico{flex:none}
+#main :is(.guide-name small,.guide-meta small,.guide-room .guide-access,.guide-room .guide-notice,.guide-review-status,.guide-section-number,.guide-rule .guide-alt){font-size:14px;line-height:1.6}
+#main .guide-related{gap:10px}
+#main .guide-more{min-height:44px}
+#main .guide-fold-summary{margin-top:8px}
+.play .answer ol,.play .coach-tip,.play .guide-rules,.play .guide-rule,.play .speech,.play .response,.play .guide-cite,.play .guide-more,#suggestion p{font-size:16px;line-height:1.65}
+@media(max-width:720px){
+  .lobby .ticket,.welcome .ticket{gap:8px}
+  .lesson .profile-pic{display:block}
+  .lesson .profile-pic svg,.lesson .profile-pic p{display:none}
+  .lesson .profile-pic h1{font-size:17px;line-height:1.5;margin-bottom:6px}
+}
+/* In an expanded entry the topic button already shows the title. Keep its heading available by keyboard. */
+#main .guide-room[data-compact] .guide-page-top:has(>.guide-page-title:only-child),
+#main .guide-room[data-compact] .guide-page-title{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0;padding:0;border:0}

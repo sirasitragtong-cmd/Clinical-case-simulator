@@ -173,6 +173,7 @@ function paintLogin() {
   login.innerHTML = `${icon(identity.signedIn ? 'user' : 'login')}<span>${esc(text)}</span>`;
 }
 function paintShell() {
+  $('#account-note').textContent=pick(store.notes.member);
   footer.textContent=pick(['สำหรับฝึกตัดสินใจเท่านั้น เนื้อหาอยู่ระหว่างรอผู้เชี่ยวชาญตรวจทาน','For practice only. Content is awaiting expert review.']);
   if(window.MCSPreview)footer.textContent=pick(['รุ่นทดลอง เก็บผลไว้ในเครื่องนี้เท่านั้น','Offline preview. Results stay on this device.'])+' '+footer.textContent;
   const now = tabOf[route.screen] || '';
@@ -206,6 +207,7 @@ async function show(force = false, note = {}) {
   const isAccount = next.screen === 'account';
   document.body.dataset.screen = next.screen;
   main.hidden = isAccount; account.hidden = !isAccount;
+  $('#account-note').hidden=!isAccount || Boolean(window.MCSPreview);
   main.removeAttribute('data-ready');
   markTab(); setTitle();
   if (isAccount) { main.replaceChildren(); main.dataset.ready='1'; focusPage(account); return; }

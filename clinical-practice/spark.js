@@ -62,7 +62,9 @@
       const {answers,at}=docs.get(topic.id).data();
       const clinical=await documentData(db,reviewPath(topic.id));
       const earned=clinical.questions.map((q,i)=>q.options.find(o=>o.correct).key===answers[i]);
-      return {topic,clinical,earned,at,first:at};
+      // Compare a pending draft to this user's result without another database read.
+      const matches=picks=>Array.isArray(picks)&&picks.length===answers.length&&picks.every((v,i)=>v===answers[i]);
+      return {topic,clinical,earned,at,first:at,matches};
     }));
     const dates=new Set(items.map(i=>day(i.at.toMillis())));
     let cursor=day(Date.now()),streak=0;

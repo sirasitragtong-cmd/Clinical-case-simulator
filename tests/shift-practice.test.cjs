@@ -267,3 +267,36 @@ test('a confirmed choice and a detached question cannot mutate the submitted ans
   assert.deepEqual(received,['A']);
   assert.equal(submit.disabled,true);
 });
+
+test('A locked draft can recover its own completed case without sending the answers or adjusting the level twice',async()=>{
+  const w=lab(), id='CELL-001', key=pack(ids[0]), answers=asAnswers(ids[0],100), now=Date.now();
+  w.MCSSpark={openCase:async()=>({data:key,finish(){assert.fail('recovery must not submit');}})};
+  vm.runInContext(file('levels.js'),w);
+  w.MCSLevels.set(1);
+  const session=await w.MCSSpark.openCase(id);
+  const row={topic:{id},at:{toMillis:()=>now},clinical:key,matches:p=>String(p)===String(answers)};
+  assert.equal(session.recover({...row,topic:{id:'other'}},answers,now),null);
+  assert.equal(session.recover({...row,clinical:null},answers,now),null);
+  assert.equal(session.recover(row,answers,now+20000).first,false);
+  assert.equal(session.recover({...row,matches:()=>false},answers,now).first,false);
+  assert.equal(w.MCSLevels.get().recent.length,0);
+  assert.equal(session.recover(row,answers,now).first,true);
+  assert.equal(session.recover(row,answers,now).levelChange,null);
+  assert.equal(w.MCSLevels.get().recent.length,1);
+  w.MCSOnlineAccountState.subject='different';
+  assert.throws(()=>session.recover(row,answers,now),/changed/);
+});
+
+test('Recommendations can use saved results without offering an unavailable case or adding an incomplete chart to review',()=>{
+  const w=lab(), app={screens:{},main:{addEventListener(){}},store:w.MCSStore};
+  w.navigator={onLine:true};
+  w.MCSApp=app;
+  vm.runInContext(file('home.js'),w);
+  const id=ids[0], history={items:[],remoteFailed:true};
+  w.MCSStore.results.add({id,earned:[true],picks:['a'],at:Date.now(),first:true});
+  const plan=app.planning(history);
+  assert.equal(plan.online,false);
+  assert.equal(plan.items[0].topic.id,id);
+  assert.equal(history.items.length,0);
+  assert.equal(app.chosen([{id:'CELL-001',source:'remote'},{id:ids[1],source:'local'}],plan,1).id,ids[1]);
+});

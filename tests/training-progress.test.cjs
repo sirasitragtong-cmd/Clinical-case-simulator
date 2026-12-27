@@ -78,6 +78,9 @@ for (const guest of [false, true]) {
         const history = await api.history([topic]);
         assert.equal(history.items.length, 1);
         assert.deepEqual(Array.from(history.items[0].earned), [true, false]);
+        assert.equal(history.items[0].matches(['a', 'b']), true);
+        assert.equal(history.items[0].matches(['a', 'a']), false);
+        assert.equal(history.items[0].matches(['a']), false);
         assert.equal(history.xp, 12);
         assert.deepEqual(reads, [
             'cases6/synthetic', 'reviews6/synthetic', 'reviews6/synthetic',
