@@ -1,47 +1,21 @@
 <!doctype html>
-<html lang="th-TH">
+<html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16334c">
-<meta name="description" content="PharmVille โรงพยาบาลจำลองสำหรับนักศึกษาเภสัชศาสตร์ สำรวจ สวมบทบาท และฝึกคิดผ่านกระบวนการ SOAP">
-<title>PharmVille · โรงพยาบาลแห่งการเรียนรู้</title>
-<link rel="manifest" href="./manifest.json?v=20261213144720"><link rel="stylesheet" href="./css/game-hub.css?v=20261213144720">
-<script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-<script defer src="./js/firebase-service.js?v=20261213144720"></script><script defer src="./js/clinic-room.js?v=20261213144720"></script><script defer src="./js/learning-engine.js?v=20261213144720"></script><script defer src="./js/game-hub.js?v=20261213144720"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>แบบฝึก SOAP Note ปิดให้บริการแล้ว | PharmVille</title>
+  <style>
+    body { margin: 0; background: #f6f8f9; color: #16334c; font-family: system-ui, sans-serif; }
+    main { text-align: center; padding: 28vh 1.25rem 2rem; }
+    p { margin: 0 0 .5rem; color: #456274; font-weight: 600; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.5; }
+  </style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
-<div class="game-shell">
-<aside class="side-rail" aria-label="เมนูหลัก">
-<a href="./" class="brand" aria-label="PharmVille หน้าหลัก"><span class="brand-mark" aria-hidden="true">✚</span><span>Pharm<span class="brand-end">Ville</span><small>HOSPITAL SIMULATION</small></span></a>
-<div class="rail-label">โรงพยาบาลของเรา</div>
-<nav class="main-nav"><button class="nav-item is-active" data-view="hub" aria-current="page"><span aria-hidden="true">▦</span><span>โรงพยาบาล</span></button><button class="nav-item" data-view="stages"><span aria-hidden="true">▤</span><span>ด่านและเคส</span></button><button class="nav-item" data-view="ranking"><span aria-hidden="true">★</span><span>ความก้าวหน้า</span></button><button class="nav-item" data-view="missions"><span aria-hidden="true">?</span><span>คู่มือการเล่น</span></button></nav>
-<div class="rail-note"><div class="tiny-cross" aria-hidden="true">✚</div><strong>เรียนรู้จากการลงมือทำ</strong><p>ฝึกคิดอย่างเภสัชกร<br>ทีละการตัดสินใจ</p><div class="soap-badges" aria-hidden="true"><span>S</span><span>O</span><span>A</span><span>P</span></div></div>
-<div class="rail-footer"><span class="online-dot"></span> โรงพยาบาลมีชีวิต</div>
-</aside>
-<div class="main-wrap">
-<header class="player-bar"><div class="breadcrumb">PHARMVILLE <span>/</span> <strong id="breadcrumb-view">โรงพยาบาล</strong></div><div class="player-tools"><span class="level-chip">Lv. <b id="player-level">1</b></span><span class="xp-chip"><span aria-hidden="true">✦</span> <strong id="player-xp">0</strong> XP</span><span class="player-identity"><span class="player-avatar" aria-hidden="true">♟</span><span id="player-name">ผู้มาเยือน</span></span><button id="login-button" class="button navy small">เข้าสู่ระบบ</button><button id="logout-button" class="button subtle small" hidden>ออกจากระบบ</button></div></header>
-<main id="main-content" tabindex="-1">
-<section data-panel="hub" class="view-panel is-active" aria-labelledby="hub-title">
-<div class="welcome-row"><div class="welcome-copy"><div class="eyebrow">ยินดีต้อนรับสู่โรงพยาบาล</div><h1 id="hub-title">ทุกวันคือโอกาส <span>ในการเรียนรู้</span></h1><p>สำรวจแผนก แล้วรับช่วงเภสัชกรเพื่อเริ่มเวร</p></div><div class="welcome-art" aria-hidden="true"><span class="art-roof"></span><span class="art-cross">✚</span><span class="art-window art-window-one"></span><span class="art-window art-window-two"></span><span class="art-door"></span></div><div class="hospital-badge"><span aria-hidden="true">✚</span><div>PHARMVILLE<small>LEARN · PRACTICE · GROW</small></div></div></div>
-<div class="hub-grid">
-<section class="room-card" aria-labelledby="room-title"><div class="panel-header"><h2 id="room-title"><span class="online-dot"></span> โรงพยาบาล PharmVille</h2><span class="floor-tag">ชั้น 01</span></div>
-<div class="world-toolbar"><span class="mode-pill" id="mode-label">โหมดชมโรงพยาบาล</span><div class="world-controls"><button id="zoom-out" class="icon-button" aria-label="ย่อแผนที่">−</button><button id="zoom-reset" class="icon-button" aria-label="แสดงแผนที่ทั้งหมด">⌖</button><button id="zoom-in" class="icon-button" aria-label="ขยายแผนที่">+</button><button id="motion-button" class="motion-button" aria-pressed="false">พักภาพ</button></div></div>
-<div class="scene-viewport"><canvas id="clinic-room" width="960" height="600" tabindex="0" aria-label="แผนที่โรงพยาบาลจำลอง คลิกเภสัชกรเพื่อสวมบทบาท หรือใช้ปุ่มเริ่มเวรด้านล่าง">ใช้ปุ่มสวมบทเภสัชกรและปุ่มแผนกด้านล่างแทนแผนที่ได้</canvas></div>
-<div class="room-pins" aria-label="สำรวจแผนก"><button data-room="reception">เวชระเบียน</button><button data-room="exam">อายุรกรรม</button><button data-room="orthopedics">ออร์โธปิดิกส์</button><button data-room="pediatrics">กุมารเวช</button><button data-room="ward">หอผู้ป่วย</button><button data-room="lab">ห้องแล็บ</button><button data-room="pharmacy">เภสัชกรรม</button><button data-room="waiting">โถงพักคอย</button></div>
-<div class="room-bottom"><div><strong id="world-status">โรงพยาบาลกำลังดำเนินงาน</strong><p id="room-caption">ผู้ป่วยและบุคลากรมีกิจวัตรของตัวเอง ลองคลิกตัวละครในฉาก</p></div><button id="possess-button" class="button orange">✚ สวมบทเภสัชกร</button><button id="watch-button" class="button subtle" hidden>กลับโหมดชม</button></div>
-</section>
-<aside class="mission-board" aria-labelledby="mission-heading"><div class="panel-header"><h2 id="mission-heading">✦ เวรของคุณ</h2><span class="tiny-label">MISSION</span></div><div class="mission-body"><div class="shift-card"><span class="shift-icon" aria-hidden="true">✚</span><div><small>บทบาทที่เปิดให้เล่น</small><strong>เภสัชกร</strong><span>ดูแลผู้ป่วยด้วยความเข้าใจ</span></div></div><div class="progress-label"><span>ความคืบหน้าของงาน</span><strong id="mission-progress" aria-live="polite">0 / 12</strong></div><div class="mission-progress-track"><span id="mission-progress-fill"></span></div><ol id="mission-list" class="mission-list"><li><span>1</span><div><strong>สวมบทเภสัชกร</strong><small>คลิกตัวละคร หรือปุ่มใต้แผนที่</small></div></li><li><span>2</span><div><strong>รับเคสและเปิดชาร์ต</strong><small>รวบรวมข้อมูลที่เกี่ยวข้อง</small></div></li><li><span>3</span><div><strong>ประเมินและวางแผน</strong><small>เลือกคำตอบ พร้อมเหตุผล</small></div></li></ol><div class="service-card"><span class="eyebrow">NEXT STEP</span><p id="game-status" role="status" aria-live="polite">สวมบทเภสัชกรเพื่อเริ่มรับงาน</p><button id="start-case" class="button orange">รับเคส / ทำงานต่อ</button></div><p class="mission-footnote">ระหว่างอ่านชาร์ต เคสจะรอคุณ<br>ไม่มีการหักคะแนนจากเวลาที่ใช้</p></div></aside>
-</div>
-<div class="hospital-strip"><span><i class="status-dot mint"></i> ตัวละครทำงานอัตโนมัติ</span><span><i class="status-dot blue"></i> คุณตัดสินใจในบทบาทเภสัชกร</span><span><i class="status-dot gold"></i> เรียนรู้ด้วยเหตุผลและหลักฐาน</span></div>
-</section>
-<section data-panel="stages" class="view-panel" hidden aria-labelledby="stages-title"><div class="page-heading"><div class="eyebrow">YOUR NEXT CHAPTER</div><h1 id="stages-title">ด่านและเคสการเรียนรู้</h1><p>เลือกเคสเพื่อเริ่มฝึก หรือใช้เคสที่ทีมผู้สอนเตรียมไว้</p></div><div id="case-list" class="case-grid"></div><div class="import-panel"><div><h2>พื้นที่สำหรับทีมสร้างเคส</h2><p>นำเข้าเคส JSON ที่มีข้อมูล ตัวเลือก หลักฐาน และเกณฑ์ประเมิน</p></div><div class="button-row"><label for="import-input" class="button navy">นำเข้าเคส / แบบร่าง</label><input type="file" id="import-input" accept=".json,application/json" class="file-input"><button id="export-button" class="button subtle">ดาวน์โหลดเคสตัวอย่าง</button></div></div></section>
-<section data-panel="ranking" class="view-panel" hidden aria-labelledby="ranking-title"><div class="page-heading"><div class="eyebrow">EVERY STEP COUNTS</div><h1 id="ranking-title">ความก้าวหน้าของคุณ</h1><p>ทบทวนผลการฝึกและดูพัฒนาการในแต่ละเวร</p></div><div id="ranking-list" class="ranking-list"></div><p class="section-note">ผลการฝึกในอุปกรณ์นี้แยกจากอันดับออนไลน์ ไม่เปรียบเทียบเคสสาธิตกับความสามารถทางคลินิก</p></section>
-<section data-panel="missions" class="view-panel" hidden aria-labelledby="missions-title"><div class="page-heading"><div class="eyebrow">A LITTLE GUIDE TO PHARMVILLE</div><h1 id="missions-title">เริ่มเวรแรกอย่างมั่นใจ</h1><p>คุณควบคุมการตัดสินใจ ส่วนตัวละครจัดการเดินไปทำงานให้</p></div><div class="guide-grid"><article class="guide-card"><span class="guide-number">01</span><h2>สำรวจและสวมบท</h2><p>โรงพยาบาลทำงานเองตั้งแต่เข้าเกม คลิกเภสัชกรเพื่อรับช่วงควบคุม บทบาทอื่นยังไม่เปิดให้เล่น</p></article><article class="guide-card"><span class="guide-number">02</span><h2>อ่านชาร์ตและเก็บหลักฐาน</h2><p>เลือกข้อมูล Subjective และ Objective ที่เกี่ยวข้อง ประเมินปัญหาและเหตุปัจจัยจากข้อมูลที่มี</p></article><article class="guide-card"><span class="guide-number">03</span><h2>เลือกประกอบแผน</h2><p>ประเมินการรักษา เลือกยาจากบัญชีที่เตรียมไว้ กำหนดแผนติดตาม ให้คำแนะนำ และวางแผนถัดไป</p></article><article class="guide-card"><span class="guide-number">04</span><h2>ทบทวนและเติบโต</h2><p>บันทึกแต่ละหัวข้อเพื่อดูข้อเสนอแนะ การแก้คำตอบต้นทางอาจทำให้ต้องทบทวนหัวข้อที่เกี่ยวข้องก่อนส่งงาน</p></article></div><div class="guide-tip"><strong>ไม่ต้องรีบตอบ</strong><p>เกมไม่เลือกคำตอบแทนคุณ และไม่ลงโทษเมื่อใช้เวลาอ่าน คุณกลับโหมดชมได้โดยเก็บงานที่ค้างไว้</p><button data-view="hub" class="button orange">กลับโรงพยาบาล</button></div></section>
-<footer class="page-footer"><span>PharmVille <b>✚</b> เรียนรู้การดูแลผู้ป่วย ผ่านการเล่นเกม</span><span>สำหรับนักศึกษาเภสัชศาสตร์</span></footer>
-</main></div></div>
-<section id="learning-workspace" class="learning-workspace" hidden aria-labelledby="case-title" role="dialog" aria-modal="true"><div class="workspace-shell"><header class="workspace-header"><div><span class="eyebrow">PHARMACIST WORKSPACE</span><h2 id="case-title">โต๊ะทบทวนการรักษา</h2></div><div class="button-row"><button id="export-draft" class="button subtle small">ส่งออกแบบร่าง</button><button id="close-workspace" class="button navy small">กลับโรงพยาบาล ×</button></div></header><div id="patient-summary" class="patient-summary"></div><div class="workspace-grid"><nav id="section-tabs" class="section-tabs" aria-label="หัวข้อการประเมิน"></nav><div class="work-content"><div class="work-topline"><span class="eyebrow">YOUR CLINICAL REASONING</span><strong id="section-progress">1 / 12</strong></div><div id="section-content"></div><div id="section-feedback" class="section-feedback" role="status" aria-live="polite"></div><div class="workspace-actions"><button id="prev-section" class="button subtle">ย้อนกลับ</button><button id="save-section" class="button navy">บันทึกและตรวจคำตอบ</button><button id="next-section" class="button orange">ถัดไป →</button></div><button id="submit-case" class="button orange submit-case">ส่งงานและดูผลการฝึก</button></div><aside id="chart-panel" class="chart-panel"><div class="chart-header"><h3>▤ เวชระเบียน / หลักฐาน</h3><span>ใช้ข้อมูลนี้ประกอบการตัดสินใจ</span></div><div id="evidence-list"></div></aside></div></div></section>
-<dialog id="result-dialog" aria-labelledby="result-title"><div class="result-hero"><span aria-hidden="true">★ ★ ★</span><h2 id="result-title">ผลการฝึกของคุณ</h2></div><div id="result-content"></div><button id="result-close" class="button navy">กลับโรงพยาบาล</button></dialog>
-<dialog id="auth-dialog" aria-labelledby="auth-title"><button id="auth-close" class="dialog-close" aria-label="ปิดหน้าต่างเข้าสู่ระบบ">×</button><span class="dialog-symbol" aria-hidden="true">✚</span><h2 id="auth-title">ยินดีต้อนรับสู่ PharmVille</h2><p>เข้าสู่ระบบด้วยบัญชีของคุณ หรือปิดหน้าต่างเพื่อเล่นแบบผู้มาเยือน</p><button id="auth-google" class="button subtle">เข้าสู่ระบบด้วย Google</button><p id="auth-error" class="error-message" role="alert"></p><button id="auth-guest" class="button navy">เล่นแบบผู้มาเยือน</button></dialog>
-<dialog id="info-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="dialog-close" aria-label="ปิดหน้าต่าง">×</button><h2 id="dialog-title"></h2><p id="dialog-copy"></p><button class="button navy">เข้าใจแล้ว</button></form></dialog>
-<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-</body></html>
+  <main>
+    <p>PharmVille · แบบฝึก SOAP Note</p>
+    <h1>ปิดให้บริการแล้ว</h1>
+  </main>
+</body>
+</html>

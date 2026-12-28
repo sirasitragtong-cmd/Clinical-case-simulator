@@ -1,6 +1,7 @@
 'use strict';
-const CACHE_NAME = 'pharmsim-20261213144720';
-const SHELL = ['./', './index.html', './css/game-hub.css?v=20261213144720', './js/game-hub.js?v=20261213144720', './js/clinic-room.js?v=20261213144720', './js/firebase-service.js?v=20261213144720', './manifest.json?v=20261213144720', './js/learning-engine.js?v=20261213144720', './data/demo-case.json?v=20261213144720', './data/pain-migraine-case.json?v=20261213144720', './icons/icon-192.png', './icons/icon-512.png'];
+// Previously installed copies must never fall back to the old PharmVille app.
+const CACHE_NAME = 'pharmsim-closed-v1';
+const SHELL = ['./', './index.html'];
 const RETIRED = /\/(?:tools\/build-case-001\.js|js\/(?:game-engine|ui-controller|i18n|pharmville-shell)\.js|hospital(?:-scene)?\.js)/;
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(CACHE_NAME);
@@ -8,7 +9,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
-  await Promise.all((await caches.keys()).filter(name => name.startsWith('pharmsim-') && name !== CACHE_NAME).map(name => caches.delete(name)));
+  await Promise.all((await caches.keys()).filter(name => /^pharmsim-\d{12,14}$/.test(name) && name !== CACHE_NAME).map(name => caches.delete(name)));
   await self.clients.claim();
 })()));
 self.addEventListener('fetch', event => {
@@ -25,7 +26,8 @@ self.addEventListener('fetch', event => {
     let cache;
     try { cache = await caches.open(CACHE_NAME); } catch (_) {}
     try {
-      const response = await fetch(request);
+      const entry = request.mode === 'navigate' && SHELL.some(path => new URL(path, self.location.href).pathname === url.pathname);
+      const response = entry ? await fetch(request, {cache:'reload'}) : await fetch(request);
       if (response.ok && cache && !/no-store/i.test(response.headers?.get?.('cache-control') || '')) { try { await cache.put(request, response.clone()); } catch (_) {} }
       return response;
     } catch (error) {
